@@ -122,13 +122,17 @@ Les chemins de page, les sources, les campagnes, les noms d’événements et le
 
 L’assistant dispose de 60 requêtes sur toute période de 10 secondes et de 600 par heure, comptées par clé API, ou par personne et par application avec OAuth, en commun avec l’API. Une question peut prendre jusqu’à 15 secondes.
 
-### Outils MCP Google Search Console & Cloudflare (14 outils au total)
+### Les 41 outils MCP natifs (18 cœur + 23 SEO & IA)
 
-En plus des 7 outils principaux, `https://a7s.ai/mcp` expose 7 outils supplémentaires :
+![Boîte de dialogue Ask AI A7s avec 4 préréglages, briefing de 19 sections et clé API lecture seule](./media/ask-ai-dialog-en.png)
 
-- `get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities` (4 radars SEO : Striking Distance, risque AI Overview, déclin de contenu, cannibalisation)
-- `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths` (archivage permanent des crawlers IA et croisement 4xx/5xx avec GSC)
+En plus des 7 outils de base ci-dessus, `https://a7s.ai/mcp` met à disposition **41 outils natifs** répartis sur 3 niveaux d’autorisation (`stats:read` par défaut ; `site:write` et `intelligence:spend` avec plafond quotidien de crédits en option par clé API) :
 
-### Ask AI (Paquet sans configuration + clé API lecture seule)
+- **Espace de travail, sessions et annotations (4)** : `get_workspace_overview`, `get_session_stats`, `list_annotations`, `create_annotation`
+- **Google Search Console & 4 radars SEO (4)** : `get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities`
+- **Cloudflare Edge & robots d’IA (3)** : `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
+- **Growth Intelligence SEO & IA (23)** : `get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`
 
-Cliquez sur **Ask AI** dans le tableau de bord pour copier ou télécharger un briefing Markdown en 17 sections avec 4 préréglages et une clé `stats:read` générée en un clic.
+### Ask AI (briefing Markdown en 19 sections + clé API lecture seule)
+
+Cliquez sur **Ask AI** dans le tableau de bord pour discuter avec le Copilot intégré ou copier un **briefing Markdown en 19 sections** avec 4 préréglages et clé `stats:read` en un clic.

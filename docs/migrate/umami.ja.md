@@ -3,6 +3,10 @@ title: Umami
 description: Umami から A7s へサイトを移行するプロンプト。イベントと収益も移行します。
 ---
 
+## Umami 履歴データの一括インポート（生イベント CSV 自動 8 テーブル分解 / 集計 CSV）
+
+**サイト設定 → `#import-history`** に Umami の `website_event` 生イベント CSV（`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_type`, `event_name`）をそのままアップロードすると、ブラウザ内で最大 **8 つの日次テーブル**へ自動分解・重複排除して取り込めます。
+
 Umami は、Umami Cloud または自前のサーバーにあるスクリプトで、`data-website-id` 属性を付けて読み込まれます。イベントは `umami.track('name', data)` で送信するか、リンクやボタンの `data-umami-event` 属性で送信します。収益は、データに `revenue` と `currency` を含むイベントです。
 
 | Umami | A7s |

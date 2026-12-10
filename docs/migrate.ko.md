@@ -51,3 +51,19 @@ A7s는 모든 요금제에서 일별 합계 데이터를 영구 보관하며 **�
 - **사람 대 AI**: A7s는 사람 방문자와 AI 크롤러, 페처, 에이전트, 봇을 구분합니다. 다른 도구는 AI 트래픽을 완전히 버리거나 헤드리스 브라우저를 사람 수치에 섞어 집계합니다.
 - **7–30일 순 방문자 수**: 쿠키리스 도구(예: Plausible)는 매일 자정에 방문자 해시를 초기화합니다. A7s는 기본적으로 퍼스트파티 무작위 ID를 사용해 여러 날에 걸친 재방문자를 중복 제거합니다(당일 수치는 비슷하지만, [쿠키리스 모드](/ko/docs/privacy-options)를 켜지 않으면 30일 순 방문자 수는 A7s가 약간 낮게 나오는 것이 일반적입니다).
 - **이탈률 정합성**: 이전 도구가 건너뛰던 수동적 뷰포트/노출 이벤트를 A7s로 미러링하지 마세요. 상호작용 맞춤 이벤트는 Plausible과 A7s 모두에서 참여로 계산됩니다.
+
+## 주요 도구 과거 데이터 원클릭 가져오기 (GA4 · Plausible · Umami · Fathom · Simple Analytics · Matomo)
+
+**사이트 설정**(`#ga4-import` 및 `#import-history`)에서 자동 기준일 보호(이중 집계 방지)와 SHA-256 중복 제거가 적용된 과거 데이터 가져오기를 지원합니다:
+
+- **Google Analytics 4**: 원클릭 Google OAuth 직접 가져오기(최대 2년 · 7개 차원) 또는 GA4 CSV 업로드(`#` 주석 자동 건너뛰기, `YYYYMMDD` 및 영문 국가명 자동 변환).
+- **Plausible**: 내보낸 `.zip` 아카이브를 압축 해제 없이 그대로 업로드하면 핵심 8개 테이블을 한 번에 가져옵니다.
+- **Umami**: 원본 `website_event` CSV(`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_name`) 1개만 올려도 브라우저에서 최대 8개 일별 집계 테이블로 자동 분해해 가져오며, 요약 CSV도 지원합니다.
+- **Fathom · Simple Analytics · Matomo**: 내보낸 CSV를 바로 업로드(쉼표 `,` 및 세미콜론 `;` 구분자, `uniques`, `nb_uniq_visitors`, `pathname`, 국가명 자동 인식).
+
+### AI 에이전트 실행 플레이북 (Claude Code · Codex · Cursor)
+
+1. 코드베이스에서 기존 분석 도구를 확인하고 `https://a7s.ai/ko/docs/migrate/<provider>.md` 원문을 읽습니다.
+2. **1A단계**: `/ko/dashboard/sites/<siteId>/settings#ga4-import`(GA4) 또는 `#import-history`(Plausible/Umami/Fathom/Simple Analytics/Matomo)에서 과거 데이터를 가져옵니다(로그인·2FA·CAPTCHA 발생 시 즉시 일시 중지).
+3. **1B단계**: 기존 도구를 삭제하지 않은 채 A7s 스크립트를 병행 추가하고 상호작용 이벤트를 `try/catch`로 미러링한 뒤(PII 금지) 테스트를 실행하고 보고 후 **멈춥니다**.
+4. **2단계 (명시적 승인 후에만)**: 24~72시간 뒤 A7s MCP(`https://a7s.ai/mcp`)로 정합성을 확인하고 기존 도구를 제거합니다.

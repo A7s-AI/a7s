@@ -1,0 +1,37 @@
+# Changelog
+
+Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
+
+## v2026.12.10.20 (2026-12-10)
+
+### Highlights & Improvements
+- Expand one-click historical data import to support **Umami** (auto-splitting raw `website_event` CSV exports into up to 8 daily rollup tables + summary CSVs), **GA4 CSV** (handling `#` comments, `YYYYMMDD` dates, and country names alongside 1-click Google OAuth import), **Fathom**, **Simple Analytics**, and semicolon-delimited **Matomo** exports in addition to **Plausible** `.zip` / CSV archives.
+- Expose public unauthenticated version endpoint `GET /api/version` (`vYYYY.MM.DD.N`), display the active release version in the site footer, and automatically prefill the latest version when reporting issues.
+- Update all 8-locale documentation and UI metadata to reflect all **41 native MCP tools** (18 core analytics/GSC/Cloudflare/annotation tools + 23 SEO & AI Growth Intelligence tools), **19 Ask AI packet sections**, and agent-executable migration playbooks.
+
+## v2026.12.10.19 (2026-12-10)
+
+### Highlights & Improvements
+- Add vision image upload support to Growth Intelligence Copilot, cannibalization page-level detail drilldowns, and a Search Console `query_pages` analysis tool.
+- Improve Copilot chat scrolling stability and streaming message deduplication.
+
+## v2026.12.10.18 (2026-12-10)
+
+### Highlights & Improvements
+- Standardize geographic region labels and flags across all 8 locales on the interactive world map and breakdowns (`中国大陆` / `Mainland China`, `中国台湾` / `Taiwan, China`).
+- Launch the public 8-locale documentation and issue tracking hub (`https://github.com/A7s-AI/a7s`) with direct per-page "Edit on GitHub" and "Report an Issue" links plus doc image/video streaming support.
+
+## v2026.12.10.17 (2026-12-10)
+
+### Highlights & Improvements
+- Preserve active locale across Google OAuth redirects, surface site and workspace switchers directly in the dashboard header, default the traffic breakdown panel to **Sources**, and refine the coding-agent install prompt.
+
+## v2026.12.10.16 (2026-12-10)
+
+### Fixes
+- Fix cached public SVG badge unwrapping (`GET /api/sites/{siteId}/badge.svg`) and retention query alias handling.
+
+## v2026.12.10.15 (2026-12-10)
+
+### Highlights & Improvements
+- Ship 12-pillar analytics upgrades, SEO & AI Growth Intelligence suite (AI Visibility, Keywords & SEO, Rank Tracking, AEO Audit, Reports & Memory, Copilot), 3-tier MCP permission scopes (`stats:read`, `site:write`, `intelligence:spend`), Dodo Payments native connector, and `< 2 KB` tracker upgrades.

@@ -253,6 +253,25 @@ A share link opens one site, or every site of a workspace, for people without an
 
 To embed any public dashboard or share link in an `<iframe>`, append `?embed=true` (optional `&theme=light|dark&background=transparent` or a hex color such as `%23ffffff`). Embed mode removes the navigation bar and footer and allows framing.
 
+### Live SVG visitor badge
+
+Any site with a public dashboard exposes a cacheable live SVG badge you can embed directly in a GitHub README or site footer without credentials:
+
+```markdown
+![Live analytics](https://a7s.ai/api/sites/st_4f9k2m/badge.svg?theme=dark&metric=auto)
+```
+
+Supported query parameters: `theme=dark|light` and `metric=auto|live|30d`.
+
+### Public platform version
+
+Check the active live production release version (CalVer, unauthenticated, CORS-enabled) at:
+
+```sh
+curl "https://a7s.ai/api/version"
+# {"version":"v2026.12.10.20","releasedAt":"2026-12-10T...Z"}
+```
+
 ## Errors
 
 A refusal has one shape:

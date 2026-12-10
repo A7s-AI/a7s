@@ -254,3 +254,20 @@ Unbekannte Parameter werden abgelehnt statt ignoriert, damit ein vertippter Filt
 - `GET /api/sites/{id}/stats/gsc?period=30d&view=summary|timeseries|queries|pages|countries|devices|opportunities` — Search-Console-Daten & 4 SEO-Radare.
 - `GET /api/sites/{id}/stats/cloudflare?period=30d&view=summary|timeseries|crawlers|paths&kind=ai_crawl|error_4xx|error_5xx` — Cloudflare-Edge- & KI-Crawler-Archiv.
 - `compare=previous|dow|yoy` (gleicher Wochentag / Vorjahr), `interval=hour|day|week|month`, Filter-Operatoren `is`, `is_not`, `contains`, `is_not_contains`, sowie alle 21 Dimensionen inkl. `utm_*`, `entry_page`, `exit_page`, `region`, `city`, `browser_version`, `os_version`, `prop_key`.
+
+## Öffentliches Live-SVG-Badge & Versions-API
+
+Jede Website mit öffentlichem Dashboard stellt ein cachebares Live-SVG-Badge ohne Zugangsdaten bereit:
+
+```markdown
+![A7s Live Analytics](https://a7s.ai/api/sites/st_4f9k2m/badge.svg?theme=dark&metric=auto)
+```
+
+Parameter: `theme=dark|light` und `metric=auto|live|30d`.
+
+Aktuelle Produktionsversion (CalVer, öffentlich, CORS-fähig):
+
+```sh
+curl "https://a7s.ai/api/version"
+# {"version":"v2026.12.10.20","releasedAt":"2026-12-10T...Z"}
+```

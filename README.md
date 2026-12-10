@@ -19,7 +19,7 @@
 </p>
 
 <p>
-  <a href="#english"><strong>English</strong></a> &nbsp;·&nbsp; <a href="#chinese"><strong>中文说明</strong></a> &nbsp;·&nbsp; <a href="./CONTRIBUTING.md"><strong>Contributing Guide / 文档贡献指南</strong></a> &nbsp;·&nbsp; <a href="#connect"><strong>WeChat &amp; X / 关注公众号</strong></a>
+  <a href="#english"><strong>English</strong></a> &nbsp;·&nbsp; <a href="#chinese"><strong>中文说明</strong></a> &nbsp;·&nbsp; <a href="./CHANGELOG.md"><strong>Changelog / 更新日志</strong></a> &nbsp;·&nbsp; <a href="./CONTRIBUTING.md"><strong>Contributing Guide / 文档贡献指南</strong></a> &nbsp;·&nbsp; <a href="#connect"><strong>WeChat &amp; X / 关注公众号</strong></a>
 </p>
 
 <br/>
@@ -104,6 +104,7 @@ A7s 核心服务端与分析引擎代码不开源，但我们把**全套多语�
 - **A7s 官网**：https://a7s.ai
 - **中文在线实时演示站（免登录）**：https://a7s.ai/zh/share/demo
 - **中文接入文档**：https://a7s.ai/zh/docs
+- **版本更新日志**：[CHANGELOG.md](./CHANGELOG.md) · 公网版本接口：https://a7s.ai/api/version
 - **提交 Issue 反馈**：https://github.com/A7s-AI/a7s/issues/new/choose
 
 ---

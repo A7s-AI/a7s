@@ -253,6 +253,25 @@ curl "https://a7s.ai/api/sites/st_4f9k2m/stats/top?period=7d"
 
 如需用 `<iframe>` 嵌入公开仪表盘或分享链接，在地址后加上 `?embed=true`（可选 `&theme=light|dark&background=transparent` 或十六进制颜色如 `%23ffffff`），页面会自动隐藏导航栏和页脚并允许跨站嵌入。
 
+### 实时 SVG 访客徽章
+
+开启公开仪表盘的站点会自动提供一个可缓存的实时 SVG 徽章地址，无需任何密钥即可直接贴进 GitHub README 或官网页脚：
+
+```markdown
+![A7s 实时统计](https://a7s.ai/api/sites/st_4f9k2m/badge.svg?theme=dark&metric=auto)
+```
+
+可选参数：`theme=dark|light`（深/浅色样式）、`metric=auto|live|30d`（自动 / 实时在线 / 近 30 天访客）。
+
+### 公网版本号接口
+
+无需鉴权即可查询当前线上生产环境版本号（支持跨域，提交 Issue 时会自动带入）：
+
+```sh
+curl "https://a7s.ai/api/version"
+# {"version":"v2026.12.10.20","releasedAt":"2026-12-10T...Z"}
+```
+
 ## 错误
 
 拒绝请求时返回统一的格式：

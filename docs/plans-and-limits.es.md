@@ -27,8 +27,9 @@ Un año cuesta lo mismo que diez meses. Los precios están en dólares estadouni
 | Enlaces compartidos | 3 (con distintivo) | 20 (sin distintivo) | 100 (sin distintivo) |
 | Embudos por sitio | 1 | Sin límite | Sin límite |
 | Google Search Console | 30 días, 5.000 filas/día, top 5 por radar | 16 meses, 25.000 filas/día, 4 radares sin límite | 16 meses, 25.000 filas/día, 4 radares sin límite |
-| Conectores de ingresos (Stripe, Creem, Waffo) | — | Incluido | Incluido |
+| Conectores de ingresos (Stripe, Creem, Waffo, Dodo Payments) | — | Incluido | Incluido |
 | Archivo permanente de Cloudflare y cruce 4xx/5xx | — | — | Incluido |
+| Créditos mensuales de SEO e IA | 100 créditos de prueba (al conectar GSC) | 1.800 / mes | 4.000 – 40.000 / mes |
 
 ## Qué cuenta
 

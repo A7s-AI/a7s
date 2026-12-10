@@ -254,3 +254,20 @@ curl "https://a7s.ai/api/sites/st_4f9k2m/stats/top?period=7d"
 - `GET /api/sites/{id}/stats/gsc?period=30d&view=summary|timeseries|queries|pages|countries|devices|opportunities` — Search Console 및 4대 SEO 레이더.
 - `GET /api/sites/{id}/stats/cloudflare?period=30d&view=summary|timeseries|crawlers|paths&kind=ai_crawl|error_4xx|error_5xx` — Cloudflare 엣지 및 AI 크롤러 아카이브.
 - `compare=previous|dow|yoy`, `interval=hour|day|week|month`, 필터 연산자 `is`/`is_not`/`contains`/`is_not_contains`, 전체 21개 차원(`utm_*`, `entry_page`, `exit_page`, `region`, `city`, `browser_version`, `os_version`, `prop_key`) 지원.
+
+## 공개 실시간 SVG 배지 및 버전 API
+
+공개 대시보드가 활성화된 사이트는 인증 없이 삽입 가능한 실시간 SVG 배지를 제공합니다:
+
+```markdown
+![A7s Live Analytics](https://a7s.ai/api/sites/st_4f9k2m/badge.svg?theme=dark&metric=auto)
+```
+
+매개변수: `theme=dark|light`, `metric=auto|live|30d`.
+
+공개 프로덕션 버전 API (인증 불필요, CORS 허용):
+
+```sh
+curl "https://a7s.ai/api/version"
+# {"version":"v2026.12.10.20","releasedAt":"2026-12-10T...Z"}
+```

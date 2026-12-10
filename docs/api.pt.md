@@ -254,3 +254,20 @@ Parâmetros desconhecidos são recusados em vez de ignorados, para que um filtro
 - `GET /api/sites/{id}/stats/gsc?period=30d&view=summary|timeseries|queries|pages|countries|devices|opportunities` — Search Console e 4 radares de SEO.
 - `GET /api/sites/{id}/stats/cloudflare?period=30d&view=summary|timeseries|crawlers|paths&kind=ai_crawl|error_4xx|error_5xx` — edge Cloudflare e crawlers de IA.
 - `compare=previous|dow|yoy`, `interval=hour|day|week|month`, operadores `is`, `is_not`, `contains`, `is_not_contains` e todas as 21 dimensões (`utm_*`, `entry_page`, `exit_page`, `region`, `city`, `browser_version`, `os_version`, `prop_key`).
+
+## Selo SVG ao vivo e API pública de versão
+
+Qualquer site com painel público expõe um selo SVG em tempo real sem credenciais:
+
+```markdown
+![A7s Live Analytics](https://a7s.ai/api/sites/st_4f9k2m/badge.svg?theme=dark&metric=auto)
+```
+
+Parâmetros: `theme=dark|light` e `metric=auto|live|30d`.
+
+Versão pública de produção (CalVer, sem autenticação, com CORS):
+
+```sh
+curl "https://a7s.ai/api/version"
+# {"version":"v2026.12.10.20","releasedAt":"2026-12-10T...Z"}
+```

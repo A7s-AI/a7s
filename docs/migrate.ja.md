@@ -51,3 +51,19 @@ A7s はすべてのプランで日次集計データを無期限に保持して�
 - **人間と AI の分離**：A7s は人間の訪問者と、AI クローラー・フェッチャー・エージェント・ボットを分けて集計します。ほかのツールは AI トラフィックを完全に除外するか、ヘッドレスブラウザを人間の数値に混ぜて集計します。
 - **7〜30 日間のユニーク訪問者数**：Cookie を使わないツール（Plausible など）は毎日午前 0 時に訪問者ハッシュをリセットします。A7s は既定でファーストパーティのランダム ID を使用するため、複数日にまたがる再訪者が重複排除されます（当日の数値は近く、30 日間のユニーク訪問者数は[Cookie 不使用モード](/ja/docs/privacy-options)を有効にしない限り A7s の方がやや少なくなるのが一般的です）。
 - **直帰率の一致**：以前のツールがスキップしていた受動的なビューポート表示・インプレッション系イベントを A7s にミラーリングしないでください。インタラクティブなカスタムイベントは、Plausible と A7s の両方でエンゲージメントとして扱われます。
+
+## 主要ツールからの履歴ワンクリックインポート（GA4 / Plausible / Umami / Fathom / Simple Analytics / Matomo）
+
+**サイト設定**（`#ga4-import` および `#import-history`）から主要アナリティクスの過去データを重複なしで取り込めます（切替日の自動スキップと SHA-256 重複排除付き）：
+
+- **Google Analytics 4**：Google OAuth ワンクリック直接インポート（最大 2 年・7 次元）、または GA4 CSV アップロード（先頭 `#` コメント除去・`YYYYMMDD`・英語国名自動変換に対応）。
+- **Plausible**：エクスポートした `.zip` を解凍せずそのままドロップするだけで主要 8 テーブルを一括取り込み。
+- **Umami**：`website_event` の生イベント CSV（`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_name`）を 1 ファイルアップロードするだけで、ブラウザ内で最大 8 つの日次集計テーブルへ自動分解して取り込み。集計 CSV にも対応。
+- **Fathom / Simple Analytics / Matomo**：CSV をそのままアップロード（カンマ `,` / セミコロン `;` 区切り、`uniques`、`nb_uniq_visitors`、`pathname`、国名を自動判別）。
+
+### AI エージェント実行プレイブック（Claude Code / Codex / Cursor）
+
+1. リポジトリ内の現行ツールを検出し、`https://a7s.ai/ja/docs/migrate/<provider>.md` を読み込む。
+2. **Phase 1A**：`/ja/dashboard/sites/<siteId>/settings#ga4-import`（GA4）または `#import-history`（Plausible/Umami/Fathom/Simple Analytics/Matomo）から履歴を取り込む（ログイン・2FA・CAPTCHA 時は即座に一時停止）。
+3. **Phase 1B**：旧ツールを残したまま A7s スクリプトを併設し、インタラクティブイベントを `try/catch` でミラーリング（PII 厳禁）、テスト実行後に報告して**停止**する。
+4. **Phase 2（明示承認後のみ）**：24〜72 時間後に A7s MCP（`https://a7s.ai/mcp`）で突合し、旧ツールを削除する。

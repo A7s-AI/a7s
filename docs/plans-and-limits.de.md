@@ -27,8 +27,9 @@ Ein Jahr kostet so viel wie zehn Monate. Die Preise sind in US-Dollar. Kostenpfl
 | Freigabelinks | 3 (mit Hinweis) | 20 (ohne Hinweis) | 100 (ohne Hinweis) |
 | Conversion-Funnels pro Website | 1 | Unbegrenzt | Unbegrenzt |
 | Google Search Console | 30 Tage, 5.000 Zeilen/Tag, Top 5 im Radar | 16 Monate, 25.000 Zeilen/Tag, alle 4 Radars | 16 Monate, 25.000 Zeilen/Tag, alle 4 Radars |
-| Zahlungs-Umsatz-Attribution (Stripe, Creem, Waffo) | — | Enthalten | Enthalten |
+| Zahlungs-Umsatz-Attribution (Stripe, Creem, Waffo, Dodo Payments) | — | Enthalten | Enthalten |
 | Cloudflare-Dauerarchiv & 4xx/5xx-SEO-Prüfung | — | — | Enthalten |
+| Monatliche SEO- & KI-Wachstums-Credits | 100 Test-Credits (bei GSC-Verbindung) | 1.800 / Monat | 4.000 – 40.000 / Monat |
 
 ## Was zählt
 

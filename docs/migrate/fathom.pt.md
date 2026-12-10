@@ -3,6 +3,10 @@ title: Fathom Analytics
 description: A prompt that moves a site from Fathom Analytics to A7s, events and revenue values included.
 ---
 
+## Importar histórico via CSV
+
+Exporte seus CSVs diários e envie diretamente em **Configurações do site → `#import-history`**. O A7s reconhece colunas, delimitadores `,`/`;` e nomes de países automaticamente com proteção de data de corte e deduplicação SHA-256.
+
 Fathom loads `script.js` from `cdn.usefathom.com` (or a custom domain) and tracks goals via `fathom.trackEvent(name, { _value })` (where `_value` is usually in cents).
 
 | Fathom Analytics | A7s |

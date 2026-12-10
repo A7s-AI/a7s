@@ -31,6 +31,8 @@ A7s 把网站的访客分成两类来数：用浏览器的真人，和读你页�
 
 部署后，用浏览器打开你的网站，再打开 A7s 里这个站点的仪表盘，就能看到你刚才的访问。
 
+![A7s 实时数据看板：真人流量、AI 爬虫、来源渠道与支付收入一屏打通](./media/dashboard-overview-zh.png)
+
 脚本在 `localhost` 等本地地址上不发送任何数据，所以开发服务器上的页面不会被统计。想在本地试，可以再添加一个域名为 `localhost` 的站点，并在开发时给标签加上 `data-debug`。这样它会在 `localhost` 上发送，并在浏览器控制台里打印每个事件：
 
 ```html
@@ -46,5 +48,6 @@ A7s 把网站的访客分成两类来数：用浏览器的真人，和读你页�
 - [自定义事件](/zh/docs/custom-events)：注册、下载，以及其他你想统计的动作。
 - [收入归因](/zh/docs/revenue)：零代码接入 Stripe / Creem / Waffo / Dodo Payments（含 365 天回填），或用接口上报每笔订单。
 - [数据集成](/zh/docs/integrations)：接入 Google Search Console（16 个月 + 4 大 SEO 雷达）、Cloudflare 边缘与 AI 爬虫、GA4 一键历史导入与支付连接器。
-- [MCP 服务与 Ask AI](/zh/docs/mcp)：用 36 个原生 MCP 工具直连 Claude/Cursor/Codex（覆盖流量、AI 爬虫、GSC、Cloudflare、收入、标注与 SEO & AI 增长智能），或一键复制 17 模块 Ask AI 情报包与只读密钥。
+- [MCP 服务与 Ask AI](/zh/docs/mcp)：用 41 个原生 MCP 工具直连 Claude Code / Cursor / Codex / OpenClaw（18 项核心流量、工作区、会话、AI 爬虫、GSC、Cloudflare、收入与标注工具 + 23 项 SEO & AI 增长智能工具），或一键复制 19 模块 Ask AI 情报包与只读密钥。
+- [从其他工具迁移](/zh/docs/migrate)：一键导入 GA4（OAuth / CSV）、Plausible（`.zip` / CSV）、Umami（原始事件表自动拆 8 维 / 汇总 CSV）、Fathom、Simple Analytics、Matomo 历史数据，附 Agent 可直接执行的双计迁移手册。
 - [套餐与限额](/zh/docs/plans-and-limits)：哪些流量计入套餐用量。

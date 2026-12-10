@@ -54,7 +54,7 @@ Jedes Website-Dashboard bleibt auf einer einzigen schnellen Seite und umfasst:
 - **Conversion-Funnels:** Definieren Sie mehrstufige Seitenaufruf- oder Ereignis-Funnels (**1** pro Website im kostenlosen Tarif, **unbegrenzt** in Indie und Pro) mit Absprungraten zwischen den Schritten.
 - **Interaktive Diagramme:** Klicken und ziehen Sie über das Haupt-Zeitreihendiagramm, um direkt in einen eigenen Zeitraum zu zoomen, oder vergleichen Sie mit dem vorherigen Zeitraum, demselben **Wochentag** (`compare=dow`) oder dem Vorjahr.
 - **Live-Auto-Refresh & Tastenkürzel:** Dashboards aktualisieren sich automatisch live im Hintergrund; drücken Sie `⌘K` (oder `Ctrl+K`), um zwischen Websites, Zeiträumen und Aktionen zu springen, oder `?` für alle Tastenkürzel.
-- **Ask AI:** Klicken Sie in der Dashboard-Symbolleiste auf **Ask AI**, um ein 17-teiliges Live-Markdown-Diagnosepaket (optional mit schreibgeschütztem API-Schlüssel und `curl`-Leitfaden) zum direkten Einfügen in ChatGPT, Claude oder Cursor zu exportieren. Siehe [MCP-Server](/de/docs/mcp).
+- **Ask AI:** Klicken Sie in der Dashboard-Symbolleiste auf **Ask AI**, um ein 19-teiliges Live-Markdown-Diagnosepaket (optional mit schreibgeschütztem API-Schlüssel und `curl`-Leitfaden) zum direkten Einfügen in ChatGPT, Claude oder Cursor zu exportieren. Siehe [MCP-Server](/de/docs/mcp).
 
 ## Tariflimits
 

@@ -3,6 +3,12 @@ title: Fathom Analytics
 description: A prompt that moves a site from Fathom Analytics to A7s, events and revenue values included.
 ---
 
+## 1. Import Fathom historical CSV data
+
+Export your daily CSVs from Fathom (totals, pages, referrers, devices, browsers, or countries) and upload them directly under **Site Settings → Import history** (`/dashboard/sites/<siteId>/settings#import-history`). A7s natively recognizes Fathom column names (`uniques`, `pageviews`, `pathname`, `referrer_hostname`, country names), strips full URLs to clean paths, applies the automatic cutover date (`Skip dates on/after`) to prevent double counting, and deduplicates repeat uploads via SHA-256.
+
+## 2. How Fathom maps to A7s
+
 Fathom loads `script.js` from `cdn.usefathom.com` (or a custom domain) and tracks goals via `fathom.trackEvent(name, { _value })` (where `_value` is usually in cents).
 
 | Fathom Analytics | A7s |
@@ -14,12 +20,17 @@ Fathom loads `script.js` from `cdn.usefathom.com` (or a custom domain) and track
 
 Need zero browser storage? See [privacy options](/docs/privacy-options). See also the full [A7s vs Fathom Analytics comparison](/vs/fathom).
 
-## The prompt
+## 3. Agent-executable migration prompt
 
 ```text
-My A7s site key is SITE_KEY. Move this project's analytics from Fathom Analytics to A7s in two steps. Do step 1 now, then stop.
+My A7s site key is SITE_KEY and my A7s history import URL is https://a7s.ai/dashboard/sites/SITE_ID/settings#import-history.
+Reference doc (plain Markdown): https://a7s.ai/docs/migrate/fathom.md
+Move this project's analytics from Fathom Analytics to A7s in two stages. Complete Stage 1 now, run checks, and STOP before removing Fathom.
 
-Step 1, side by side:
+Stage 1A — Historical CSV import (if browser tools or local Fathom CSV exports are available):
+- Upload the exported Fathom CSV files at https://a7s.ai/dashboard/sites/SITE_ID/settings#import-history, confirm the auto-filled "Skip dates on/after" cutover date, and click Import (pause immediately for login/2FA/CAPTCHA).
+
+Stage 1B — Side-by-side dual-tracking in code (do NOT remove Fathom yet):
 - Add these two lines, in this order, inside <head> on every page, once, next to the Fathom Analytics script:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>

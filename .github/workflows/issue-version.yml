@@ -1,0 +1,60 @@
+name: Stamp Live A7s Version on Issues
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+
+jobs:
+  stamp-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check version and attach live production version if missing
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const issue = context.payload.issue;
+            if (!issue) return;
+
+            const body = issue.body || '';
+            // If the user or a7s.ai deep link already filled a CalVer release version, skip.
+            if (/\bv20\d{2}\.\d{2}\.\d{2}(?:\.\d+)?\b/.test(body)) {
+              core.info('Issue already includes a release version.');
+              return;
+            }
+
+            let version = '';
+            let releasedAt = '';
+            try {
+              const res = await fetch('https://a7s.ai/api/version', {
+                headers: { Accept: 'application/json', 'User-Agent': 'a7s-issue-version-bot' },
+              });
+              if (res.ok) {
+                const data = await res.json();
+                if (typeof data.version === 'string' && /^v20\d{2}\.\d{2}\.\d{2}(?:\.\d+)?$/.test(data.version)) {
+                  version = data.version;
+                }
+                if (typeof data.releasedAt === 'string') {
+                  releasedAt = data.releasedAt;
+                }
+              }
+            } catch (err) {
+              core.warning(`Failed to fetch https://a7s.ai/api/version: ${err}`);
+              return;
+            }
+
+            if (!version) {
+              core.info('No public release version returned from /api/version; skipping.');
+              return;
+            }
+
+            const releaseLink = `https://github.com/A7s-AI/a7s/blob/main/CHANGELOG.md`;
+            const releasedPart = releasedAt ? ` (released \`${releasedAt}\`)` : '';
+            await github.rest.issues.createComment({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              issue_number: issue.number,
+              body: `**Live A7s version at report time:** \`${version}\`${releasedPart} · [Changelog](${releaseLink})`,
+            });

@@ -254,3 +254,20 @@ curl "https://a7s.ai/api/sites/st_4f9k2m/stats/top?period=7d"
 - `GET /api/sites/{id}/stats/gsc?period=30d&view=summary|timeseries|queries|pages|countries|devices|opportunities` — Search Console と 4 大 SEO レーダー。
 - `GET /api/sites/{id}/stats/cloudflare?period=30d&view=summary|timeseries|crawlers|paths&kind=ai_crawl|error_4xx|error_5xx` — Cloudflare エッジと AI クローラー永久保存。
 - `compare=previous|dow|yoy`（前週同曜日／前年同日）、`interval=hour|day|week|month`、演算子 `is` / `is_not` / `contains` / `is_not_contains`、全 21 ディメンション（`utm_*`・`entry_page`・`exit_page`・`region`・`city`・`browser_version`・`os_version`・`prop_key`）に対応。
+
+## 公開ライブ SVG バッジ & バージョン API
+
+公開ダッシュボードを有効にしたサイトでは、認証不要のライブ SVG バッジを README やフッターに埋め込めます：
+
+```markdown
+![A7s Live Analytics](https://a7s.ai/api/sites/st_4f9k2m/badge.svg?theme=dark&metric=auto)
+```
+
+パラメータ：`theme=dark|light`、`metric=auto|live|30d`。
+
+本番リリースバージョンの公開 API（認証不要・CORS 対応）：
+
+```sh
+curl "https://a7s.ai/api/version"
+# {"version":"v2026.12.10.20","releasedAt":"2026-12-10T...Z"}
+```

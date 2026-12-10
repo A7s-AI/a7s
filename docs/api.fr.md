@@ -254,3 +254,20 @@ Les paramètres inconnus sont refusés plutôt qu’ignorés : un filtre mal sa
 - `GET /api/sites/{id}/stats/gsc?period=30d&view=summary|timeseries|queries|pages|countries|devices|opportunities` — Search Console et 4 radars SEO.
 - `GET /api/sites/{id}/stats/cloudflare?period=30d&view=summary|timeseries|crawlers|paths&kind=ai_crawl|error_4xx|error_5xx` — edge Cloudflare et crawlers IA.
 - `compare=previous|dow|yoy`, `interval=hour|day|week|month`, opérateurs `is`, `is_not`, `contains`, `is_not_contains` et les 21 dimensions (`utm_*`, `entry_page`, `exit_page`, `region`, `city`, `browser_version`, `os_version`, `prop_key`).
+
+## Badge SVG en direct et API publique de version
+
+Tout site disposant d’un tableau de bord public propose un badge SVG en direct sans identifiants :
+
+```markdown
+![A7s Live Analytics](https://a7s.ai/api/sites/st_4f9k2m/badge.svg?theme=dark&metric=auto)
+```
+
+Paramètres : `theme=dark|light` et `metric=auto|live|30d`.
+
+Version publique en production (CalVer, sans authentification, CORS activé) :
+
+```sh
+curl "https://a7s.ai/api/version"
+# {"version":"v2026.12.10.20","releasedAt":"2026-12-10T...Z"}
+```

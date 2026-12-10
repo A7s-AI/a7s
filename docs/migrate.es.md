@@ -51,3 +51,19 @@ Dos herramientas de analítica rara vez coinciden hasta el último visitante:
 - **Personas vs. IA**: A7s separa a los visitantes humanos de los rastreadores, lectores, agentes de IA y bots. Otras herramientas descartan por completo el tráfico de IA o mezclan navegadores headless en las cifras de personas.
 - **Visitantes únicos en 7–30 días**: Las herramientas sin cookies (como Plausible) reinician los hashes de visitantes cada día a medianoche. A7s utiliza por defecto un identificador aleatorio de origen propio para deduplicar a los visitantes recurrentes entre varios días (las cifras de un mismo día son muy parecidas; los visitantes únicos a 30 días en A7s suelen ser algo menores, salvo que actives el [modo sin cookies](/es/docs/privacy-options)).
 - **Paridad en la tasa de rebote**: Nunca reflejes eventos pasivos de impresión o viewport en A7s si tu herramienta anterior los omitía: los eventos personalizados interactivos cuentan como interacción tanto en Plausible como en A7s.
+
+## Importación histórica en un clic (GA4, Plausible, Umami, Fathom, Simple Analytics, Matomo)
+
+En **Ajustes del sitio** (`#ga4-import` y `#import-history`), A7s importa el historial de las principales herramientas con protección automática de fecha de corte (`Skip dates on/after`) y deduplicación SHA-256:
+
+- **Google Analytics 4**: Importación directa con Google OAuth en 1 clic (hasta 2 años y 7 dimensiones) o subida de CSV de GA4 (omite comentarios `#`, convierte `YYYYMMDD` y nombres de países).
+- **Plausible**: Sube directamente el archivo `.zip` completo (descomprime e importa las 8 tablas principales automáticamente).
+- **Umami**: Sube un único CSV bruto de `website_event` (`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_name`) — A7s lo agrupa y divide automáticamente en el navegador en hasta 8 tablas diarias; también admite CSV resumidos.
+- **Fathom, Simple Analytics y Matomo**: Sube los CSV directamente (admite delimitadores `,` y `;`, `uniques`, `nb_uniq_visitors`, `pathname` y nombres de países).
+
+### Playbook ejecutable para Agentes IA (Claude Code, Codex, Cursor)
+
+1. Detecta la herramienta instalada en el repositorio y lee su guía Markdown en `https://a7s.ai/es/docs/migrate/<provider>.md`.
+2. **Fase 1A**: Importa el historial desde `/es/dashboard/sites/<siteId>/settings#ga4-import` (GA4) o `#import-history` (Plausible/Umami/Fathom/Simple Analytics/Matomo); pausa ante inicio de sesión, 2FA o CAPTCHA.
+3. **Fase 1B**: Añade el script de A7s en paralelo sin eliminar la herramienta anterior, replica eventos interactivos dentro de `try/catch` (sin PII), ejecuta pruebas y **detente para revisión**.
+4. **Fase 2 (solo tras aprobación explícita)**: Verifica paridad tras 24–72 h vía MCP (`https://a7s.ai/mcp`) y elimina la herramienta antigua.

@@ -3,6 +3,10 @@ title: Umami
 description: Um prompt que leva um site do Umami para o A7s, incluindo eventos e receita.
 ---
 
+## Importar histórico do Umami (CSV bruto dividido em 8 tabelas ou CSV resumido)
+
+Envie seu CSV bruto `website_event` do Umami (`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_type`, `event_name`) diretamente em **Configurações do site → `#import-history`** — o A7s agrega e divide automaticamente em até **8 tabelas diárias** com deduplicação SHA-256.
+
 O Umami é carregado por um script do Umami Cloud ou do seu próprio servidor, com um atributo `data-website-id`. Os eventos são enviados com `umami.track('name', data)` ou por atributos `data-umami-event` em links e botões. A receita é um evento com `revenue` e `currency` nos dados.
 
 | Umami | A7s |

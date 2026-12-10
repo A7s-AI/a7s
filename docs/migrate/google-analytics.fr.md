@@ -3,6 +3,10 @@ title: Google Analytics 4
 description: Un prompt qui fait passer un site de GA4 à A7s, événements et achats compris.
 ---
 
+## Importer l’historique GA4 en un clic (OAuth ou CSV)
+
+Ouvrez **Paramètres du site → `#ga4-import`**, connectez Google Analytics 4 via OAuth en lecture seule (`analytics.readonly`) et importez jusqu’à **2 ans** d’historique journalier avec date de bascule automatique. L’import de fichiers CSV GA4 est également pris en charge dans `#import-history`.
+
 GA4 est chargé par l’extrait `gtag.js` (`googletagmanager.com/gtag/js?id=G-…`) ou via Google Tag Manager. Les événements sont envoyés avec `gtag('event', …)`, et les achats sont l’événement `purchase`, avec `value`, `currency` et `transaction_id`.
 
 | GA4 | A7s |

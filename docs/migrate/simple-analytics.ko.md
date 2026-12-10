@@ -3,6 +3,10 @@ title: Simple Analytics
 description: A prompt that moves a site from Simple Analytics to A7s, including `sa_event` and auto-events.
 ---
 
+## 과거 CSV 데이터 원클릭 가져오기
+
+일별 CSV를 내보내 **사이트 설정 → `#import-history`**에 바로 업로드하세요. 컬럼명, 구분자(`,` / `;`), 국가명을 자동 인식하고 기준일 보호와 SHA-256 중복 제거로 안전하게 병합합니다.
+
 Simple Analytics loads `latest.js` (and optionally `auto-events.js`) and sends custom events through `window.sa_event(name, metadata)`.
 
 | Simple Analytics | A7s |

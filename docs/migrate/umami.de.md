@@ -3,6 +3,10 @@ title: Umami
 description: Ein Prompt, der eine Website von Umami auf A7s umstellt, einschließlich Ereignissen und Umsatz.
 ---
 
+## Umami-Verlaufsimport (Roh-Event-CSV automatisch in 8 Tabellen oder Summen-CSV)
+
+Lade unter **Website-Einstellungen → `#import-history`** deine Umami-`website_event`-CSV (`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_type`, `event_name`) direkt hoch — A7s aggregiert sie automatisch im Browser in bis zu **8 Tages-Tabellen** mit Stichtags-Schutz und SHA-256-Deduplizierung. Auch Tages-Summen-CSVs werden direkt erkannt.
+
 Umami wird mit einem Skript von Umami Cloud oder von Ihrem eigenen Server geladen, mit einem Attribut `data-website-id`. Ereignisse werden mit `umami.track('name', data)` gesendet oder über `data-umami-event`-Attribute an Links und Schaltflächen. Umsatz ist ein Ereignis mit `revenue` und `currency` in seinen Daten.
 
 | Umami | A7s |

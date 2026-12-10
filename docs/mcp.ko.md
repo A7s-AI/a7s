@@ -122,13 +122,17 @@ Cursor에서는 다음과 같습니다.
 
 어시스턴트는 10초 동안 60건, 1시간에 600건까지 요청할 수 있습니다. 한도는 API 키별로, OAuth라면 사람과 앱의 조합별로 API와 함께 계산합니다. 질문 하나는 최대 15초까지 걸릴 수 있습니다.
 
-### Google Search Console 및 Cloudflare MCP 도구 (총 14개)
+### 전체 41개 네이티브 MCP 도구 (핵심 18종 + SEO & AI 성장 인텔리전스 23종)
 
-기본 7개 도구 외에 `https://a7s.ai/mcp`는 7개의 추가 도구를 제공합니다:
+![4가지 분석 프리셋, 19개 섹션 패킷 및 읽기 전용 API 키를 포함한 A7s Ask AI 대화창](./media/ask-ai-dialog-en.png)
 
-- `get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities` (4대 SEO 레이더: Striking Distance, AI Overview 위험, 콘텐츠 하락, 키워드 카니발리제이션)
-- `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths` (AI 크롤러 영구 보관 및 4xx/5xx × GSC 교차 검증)
+위 7개 기본 도구 외에 `https://a7s.ai/mcp`는 3단계 권한 범위(기본 읽기 전용 `stats:read`, API 키별 선택형 `site:write` 및 일일 크레딧 한도가 적용되는 `intelligence:spend`)로 **총 41개 도구**를 제공합니다:
 
-### Ask AI (무설정 17개 섹션 패킷 + 읽기 전용 API 키)
+- **워크스페이스 · 세션 품질 · 타임라인 주석 (4종)**: `get_workspace_overview`, `get_session_stats`, `list_annotations`, `create_annotation`
+- **Google Search Console 및 4대 SEO 레이더 (4종)**: `get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities`
+- **Cloudflare 엣지 및 AI 크롤러 아카이브 (3종)**: `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
+- **SEO & AI 성장 인텔리전스 (23종)**: `get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`
 
-대시보드 상단 **Ask AI**에서 17개 섹션 Markdown 패킷을 복사/다운로드하고 원클릭으로 `stats:read` 키를 curl 가이드에 포함할 수 있습니다.
+### Ask AI (19개 섹션 실시간 Markdown 패킷 + 읽기 전용 API 키)
+
+대시보드 상단 **Ask AI**에서 내장 Copilot과 바로 대화하거나 4가지 프리셋의 **19개 섹션 Markdown 패킷**(선택형 `stats:read` 키 포함)을 원클릭으로 복사할 수 있습니다.

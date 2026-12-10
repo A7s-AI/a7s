@@ -1,14 +1,16 @@
 ---
 title: MCP server & Ask AI
-description: Ask Claude, ChatGPT, Cursor or any coding agent about your traffic, AI crawlers, Search Console SEO radars, Cloudflare edge errors, payment revenue, and SEO & AI Growth Intelligence — via 36 MCP tools or 1-click Ask AI.
+description: Ask Claude, ChatGPT, Cursor, Codex, or OpenClaw about your traffic, AI crawlers, Search Console SEO radars, Cloudflare edge errors, payment revenue, and SEO & AI Growth Intelligence — via 41 native MCP tools or 1-click Ask AI.
 ---
 
-A7s gives your AI assistant two ways to analyze live numbers and run SEO & AI growth checks:
+A7s gives your AI assistant **two native ways** to read live telemetry and run SEO & AI growth checks:
 
-1. **MCP server (`https://a7s.ai/mcp`)** — 36 live tools over OAuth 2.1 or an API key (16 analytics, GSC, Cloudflare & annotation tools + 20 Growth Intelligence SEO & AI tools), ideal for Claude Code, Cursor, Codex, VS Code, Claude Desktop, and ChatGPT.
-2. **Ask AI (zero-setup dashboard packet)** — click **Ask AI** in any site bar to copy or download a 17-section live Markdown brief (with 4 analysis presets) and optionally mint & embed a read-only `stats:read` API key inside a 9-endpoint `curl` playbook.
+1. **MCP server (`https://a7s.ai/mcp`)** — **41 live tools** over OAuth 2.1 or a workspace API key (**18** core analytics, workspace overview, session quality, GSC, Cloudflare & annotation tools + **23** Growth Intelligence SEO & AI tools), ready for Claude Code, Cursor, Codex, VS Code, Claude Desktop, OpenClaw, and ChatGPT.
+2. **Ask AI (zero-setup dashboard packet)** — click **Ask AI** in any site bar to chat with the built-in Copilot or copy/download a **19-section** live Markdown brief (with 4 analysis presets) and optionally mint & embed a read-only `stats:read` API key inside a `curl` playbook.
 
-Both read the exact same numbers as the dashboard and the [HTTP API](/docs/api), and neither can modify any site or workspace setting.
+![A7s Ask AI dialog with 4 analysis presets, 19-section packet export, and read-only API key](./media/ask-ai-dialog-en.png)
+
+Both read the exact same numbers as the dashboard and the [HTTP API](/docs/api). Read access (`stats:read`) is the default; write and credit-spending tools are strictly opt-in.
 
 The MCP server address is:
 
@@ -18,11 +20,11 @@ https://a7s.ai/mcp
 
 ## Connect MCP
 
-Most assistants connect by that address alone. When you add it, the assistant opens an A7s consent page: sign in, choose the workspace it may read, and click **Allow** (see [Signing in](#signing-in)).
+Most assistants connect by that address alone. When you add it, the assistant opens an A7s consent page: sign in, choose the workspace it may read, and click **Allow** (see [Signing in & permission scopes](#signing-in--permission-scopes)).
 
 ### claude.ai and Claude Desktop
 
-In claude.ai or Claude Desktop, open **Settings → Connectors**, choose **Add custom connector**, name it **A7s**, and enter `https://a7s.ai/mcp`. Claude opens the sign-in page; once you allow it, all 36 tools are available in your chats.
+In claude.ai or Claude Desktop, open **Settings → Connectors**, choose **Add custom connector**, name it **A7s**, and enter `https://a7s.ai/mcp`. Claude opens the sign-in page; once you allow it, all authorized tools are available in your chats.
 
 ### Claude Code
 
@@ -64,7 +66,7 @@ In `.vscode/mcp.json`:
 
 VS Code prompts you to sign in when the server first starts.
 
-### Other clients
+### Other clients (Codex, OpenClaw, custom agents)
 
 Any client speaking MCP over Streamable HTTP can connect with OAuth 2.1 or [an API key](#with-an-api-key).
 
@@ -73,19 +75,23 @@ Any client speaking MCP over Streamable HTTP can connect with OAuth 2.1 or [an A
 When you want to drop full context into a web chat (Claude, ChatGPT, Gemini) or hand a coding agent an ad-hoc briefing without setting up MCP:
 
 1. Open any site dashboard and click **Ask AI** (or press `⌘K` → *Open Ask AI*).
-2. Pick one of 4 analysis presets: **Anomaly & Growth Audit**, **GEO & AI Visibility**, **Conversion & Goals**, or **Executive Brief**.
-3. *(Optional, members only)* Click **Generate read-only key** (or paste an existing `a7s_…` key) to embed a `stats:read` workspace key directly into the exported `curl` playbook so the AI can run follow-up queries across all 9 stats endpoints on its own. Keys stay in browser memory only and can be revoked anytime under **Settings → API Keys**.
-4. Click **Copy Full AI Packet** (up to 17 Markdown sections: KPIs + deltas, session quality, timeseries + peak/low, channels, sources, campaigns, pages, entry/exit pages, countries, devices, browsers, OS, goals with CR%, AI crawlers, GSC, and Cloudflare) or **Download `.md`**.
+2. Choose **Ask AI Copilot** to chat directly inside A7s, or switch to **Export Packet** and pick one of 4 analysis presets: **Anomaly & Growth Audit**, **GEO & AI Visibility**, **Conversion & Goals**, or **Executive Brief**.
+3. *(Optional, members only)* Click **Generate read-only key** (or paste an existing `a7s_…` key) to embed a `stats:read` workspace key directly into the exported `curl` playbook so the AI can run follow-up queries across all stats endpoints on its own. Keys stay in browser memory only and can be revoked anytime under **Settings → API Keys**.
+4. Click **Copy Full AI Packet** (up to **19 Markdown sections**: task brief, site context, KPIs + deltas & session quality, timeseries + peak/low, 10 breakdowns across channels/sources/campaigns/pages/entry/exit/countries/devices/browsers/OS, goals with CR%, AI crawlers, GSC, Cloudflare, and live API/MCP playbook) or **Download `.md`**.
 
 Copying static Ask AI packets does **not** count toward your monthly MCP/API query quota.
 
-## Signing in
+## Signing in & permission scopes
 
-When an MCP assistant connects for the first time, A7s shows a consent page naming the app and redirect URI. Sign in, pick the **workspace** it may read, and click **Allow**.
+A7s enforces **3-tier MCP permission scopes** so agents never modify data or spend credits without your explicit opt-in:
 
-- The assistant reads every site in that workspace and nothing else.
-- Every tool is strictly read-only (`stats:read`).
-- **Settings → Connected apps** lists every authorized client with its last-used time and 1-click revoke.
+| Scope | Default | What it allows |
+| --- | --- | --- |
+| `stats:read` | Always on | Read traffic, session quality, AI readers, revenue (if allowed), GSC, Cloudflare, annotations, cached AEO audits, saved keywords, rank tracking, and reports (`0` credits). |
+| `site:write` | Opt-in on API keys | Create timeline annotations (`create_annotation`), update site context memory (`update_site_context`), save reports (`save_report`), manage saved/tracked keywords, and trigger zero-credit checks (`run_aeo_audit`, `submit_indexnow_urls`). |
+| `intelligence:spend` | Opt-in + daily credit cap | Run credit-billed SEO & AI research tools (`check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_ai_visibility_check`, `explore_ai_prompt`, `run_page_lighthouse`, `run_rank_check`). Always bounded by your workspace's daily MCP credit limit. |
+
+Manage OAuth grants anytime under **Settings → Connected apps** and API key scopes/credit guardrails under **Settings → API Keys**.
 
 ### With an API key
 
@@ -107,21 +113,23 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 }
 ```
 
-## All 36 MCP tools
+## All 41 MCP tools
 
-### Web traffic, AI readers & revenue
+### Web traffic, workspaces, AI readers & revenue (9 tools)
 
 | Tool | What it answers |
 | --- | --- |
 | `list_sites` | All sites the assistant can read, with IDs, domains, and time zones (never counts against monthly query quota). |
+| `get_workspace_overview` | Multi-site workspace rollup comparing visitors, pageviews, AI visits, AI-referred humans, and revenue across all accessible sites in one call. |
 | `get_top_stats` | Visitors, pageviews, AI visits, AI share, AI-referred humans, and revenue, compared with `previous`, `dow` (same day of week), or `yoy`. |
+| `get_session_stats` | Visits (sessions), views per visit, bounce rate, average visit duration, custom interactive events, scroll depth, and active time on page. |
 | `get_timeseries` | Time series by `hour`, `day`, `week`, or `month` with human and AI traffic side by side. |
 | `get_breakdown` | Top rows across any of 21 dimensions (sources, channels, UTMs, pages, entry/exit pages, geo, devices/browsers/OS versions, AI agents, events, custom properties) plus last-30-minute realtime. |
 | `get_ai_readers` | AI crawlers (`ai_crawler`), live fetchers (`ai_fetch`), browser agents (`ai_agent`), and other bots with distinct pages and last seen. |
 | `get_realtime` | Active humans and AI clients in the last 5 minutes plus minute-by-minute counts over the last 30 minutes. |
 | `get_revenue` | Verified net revenue, orders, renewals, and refunds attributed by first-touch source, channel, landing page, or country. |
 
-### Google Search Console & SEO radars
+### Google Search Console & SEO radars (4 tools)
 
 | Tool | What it answers |
 | --- | --- |
@@ -130,7 +138,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 | `get_search_pages` | Organic landing pages joined directly with A7s visitors, pageviews, AI crawler reads, and attributed revenue. |
 | `get_seo_opportunities` | All 4 automated SEO radars: **Striking Distance** (pos 4–20 upside), **AI Overview Risk** (CTR drop at steady impressions), **Content Decay**, and **Keyword Cannibalization**. |
 
-### Cloudflare edge & AI crawl control
+### Cloudflare edge & AI crawl control (3 tools)
 
 | Tool | What it answers |
 | --- | --- |
@@ -138,30 +146,40 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 | `get_cloudflare_ai_crawlers` | Non-JS edge AI crawlers & bots (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot, Bytespider, etc.) with 2xx/3xx vs 4xx/5xx counts and bandwidth. |
 | `get_cloudflare_edge_paths` | Top AI-crawled paths and `4xx`/`5xx` error paths cross-checked against Google Search Console organic clicks so broken SEO pages jump out immediately. |
 
-### Annotations
+### Annotations (2 tools)
 
 | Tool | What it answers |
 | --- | --- |
 | `list_annotations` | List timeline annotations (launches, migrations, incidents) for a site and date range. |
-| `create_annotation` | Record a release, campaign, or incident marker on the site's analytics timeline. |
+| `create_annotation` | Record a release, campaign, or incident marker on the site's analytics timeline (`site:write`). |
 
-### Growth Intelligence (SEO & AI — 20 tools)
+### Growth Intelligence — SEO & AI (23 tools)
 
-Read-only tools cost `0` credits; paid research, SERP, AI Visibility, and audit actions deduct A7s Credits only when explicitly invoked (and respect your workspace's MCP credit guardrails).
+Read-only tools cost `0` credits; paid research, SERP, rank-checking, AI Visibility, and audit actions deduct A7s Credits only when explicitly invoked with `intelligence:spend` enabled (and respect your workspace's daily MCP credit cap).
 
 | Tool | What it answers |
 | --- | --- |
-| `get_credit_balance` / `estimate_action_credits` | Check remaining workspace SEO & AI credits and estimate credit cost before running a paid check. |
+| `get_credit_balance` / `estimate_action_credits` | Check remaining workspace SEO & AI credits and estimate exact credit cost before running any paid check. |
 | `get_site_context` / `update_site_context` | Read or update Site Context Memory (business overview, target audience, goals, brand voice). |
-| `get_aeo_audit` / `run_aeo_audit` | Read cached or run a fresh AEO / GEO readiness audit (robots.txt, llms.txt, structured data, crawlability). |
+| `get_aeo_audit` / `run_aeo_audit` | Read cached or run a fresh AEO / GEO readiness audit (`robots.txt`, `llms.txt`, structured data, crawlability). |
 | `get_ai_visibility_summary` / `run_ai_visibility_check` / `explore_ai_prompt` | Measure and explore brand share-of-voice across ChatGPT, Perplexity, Gemini, and Google AI Overviews. |
-| `list_saved_keywords` / `save_keywords` / `check_serp_and_aio` | Manage tracked keywords and check live Google SERP ranks plus AI Overview citations. |
+| `get_rank_tracking` / `add_rank_keywords` / `run_rank_check` | Track daily/on-demand Google search positions for target keywords and monitor rank movements over time. |
+| `list_saved_keywords` / `save_keywords` / `check_serp_and_aio` | Manage saved keyword lists and check live Google SERP ranks plus AI Overview citations. |
 | `research_keywords` / `enrich_keywords_metrics` | Discover keyword ideas and fetch search volume, CPC, and keyword difficulty metrics. |
 | `get_competitor_overview` / `get_backlinks_profile` / `run_page_lighthouse` | Inspect competitor domains, backlink profiles, and live Lighthouse Core Web Vitals scores. |
 | `submit_indexnow_urls` | Ping IndexNow-enabled search engines (Bing, Yandex, etc.) with updated URLs. |
 | `list_reports` / `save_report` | List or publish sandboxed HTML Growth Intelligence reports with shareable links. |
 
 Dates are local days in the site's time zone. Untrusted visitor-controlled strings (paths, sources, queries, bot names) are quoted, length-capped, and framed as untrusted data to protect your assistant against prompt injection.
+
+## Agent quick-start checklist
+
+When an AI agent starts an audit via A7s MCP:
+
+1. Call `list_sites` (free, does not count against quota) to resolve `siteId`, domain, and timezone.
+2. Call `get_top_stats` + `get_session_stats` with `compare: "dow"` (same day of week) before drilling down into `get_breakdown` or `get_revenue`.
+3. For SEO / GEO triage, pair `get_seo_opportunities` with `get_cloudflare_edge_paths` (`error_4xx`) and `get_ai_readers`.
+4. Before invoking any credit-billed tool, call `estimate_action_credits` and `get_credit_balance` first.
 
 ## Example prompts
 
@@ -172,4 +190,4 @@ Dates are local days in the site's time zone. Untrusted visitor-controlled strin
 ## Limits
 
 - **Burst / hourly safety limit**: 60 requests per 10 seconds and 600 per hour per API key or OAuth grant (15-second query timeout).
-- **Monthly workspace allowance**: shared between MCP tool calls (except `list_sites`) and HTTP Stats API queries — 100/mo on Free, 1,000/mo on Indie, and 10,000–250,000+/mo on Pro (see [Plans and limits](/docs/plans-and-limits)).
+- **Monthly workspace allowance**: shared between MCP tool calls (except `list_sites`) and HTTP Stats API queries — 100/mo on Free, 1,000/mo on Indie, and 10,000–500,000/mo on Pro (see [Plans and limits](/docs/plans-and-limits)).

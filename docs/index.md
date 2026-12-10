@@ -31,6 +31,8 @@ You can also hand this step to a coding agent: [Install with an agent](/docs/ins
 
 Deploy, open your site in a browser, then open the site's dashboard in A7s. Your visit is there.
 
+![A7s live dashboard showing human visitors, AI crawlers, sources, and revenue on one screen](./media/dashboard-overview-en.png)
+
 The script sends nothing from `localhost` and other local addresses, so pages served by a development server are not counted. To try it locally, add a second site with the domain `localhost` and put `data-debug` on the tag while you develop. It then sends from `localhost` and logs each event in the browser's console:
 
 ```html
@@ -46,5 +48,6 @@ The script counts people, and AI agents that operate a browser. AI crawlers, and
 - [Custom events](/docs/custom-events): sign-ups, downloads, anything else you want counted.
 - [Revenue](/docs/revenue): connect Stripe, Creem, Waffo, or Dodo Payments with 365-day backfill, or report orders via API.
 - [Integrations](/docs/integrations): connect Google Search Console (16-mo + 4 SEO radars), Cloudflare edge/AI crawlers, GA4 history import, and payments — by hand or with an AI agent.
-- [MCP & Ask AI](/docs/mcp): query all 36 MCP tools (traffic, AI crawlers, Search Console, Cloudflare, revenue, annotations, and SEO & AI Growth Intelligence) from Claude/Cursor/Codex or export a 17-section Ask AI packet with a 1-click read-only API key.
+- [MCP & Ask AI](/docs/mcp): query all 41 native MCP tools (18 core traffic, workspace, session, AI crawler, Search Console, Cloudflare, revenue & annotation tools + 23 SEO & AI Growth Intelligence tools) from Claude/Cursor/Codex/OpenClaw or export a 19-section Ask AI packet with a 1-click read-only API key.
+- [Migrate from another tool](/docs/migrate): import historical data in one click from GA4 (OAuth or CSV), Plausible (`.zip` / CSV), Umami (raw event or summary CSV), Fathom, Simple Analytics, or Matomo, and run agent-executable dual-tracking.
 - [Plans and limits](/docs/plans-and-limits): what counts toward your plan.

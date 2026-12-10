@@ -54,7 +54,7 @@ O painel de cada site fica reunido em uma única página rápida e inclui:
 - **Funis de conversão:** defina funis em várias etapas por visualização de página ou evento personalizado (**1** por site no plano gratuito, **ilimitados** no Indie e no Pro) com taxas de abandono entre etapas.
 - **Gráficos interativos:** clique e arraste sobre o gráfico principal de série temporal para dar zoom direto em um intervalo personalizado, ou compare com o período anterior, **mesmo dia da semana** (`compare=dow`) ou ano contra ano.
 - **Atualização automática ao vivo e atalhos:** os painéis se atualizam automaticamente em segundo plano; pressione `⌘K` (ou `Ctrl+K`) para alternar entre sites, intervalos de datas e ações, ou pressione `?` para ver todos os atalhos de teclado.
-- **Perguntar à IA (Ask AI):** clique em **Perguntar à IA** na barra de ferramentas do painel para exportar um pacote de diagnóstico ao vivo em Markdown com 17 seções (com chave de API somente leitura e guia `curl` opcionais), pronto para colar no ChatGPT, Claude ou Cursor. Veja [Servidor MCP](/pt/docs/mcp).
+- **Perguntar à IA (Ask AI):** clique em **Perguntar à IA** na barra de ferramentas do painel para exportar um pacote de diagnóstico ao vivo em Markdown com 19 seções (com chave de API somente leitura e guia `curl` opcionais), pronto para colar no ChatGPT, Claude ou Cursor. Veja [Servidor MCP](/pt/docs/mcp).
 
 ## Limites dos planos
 

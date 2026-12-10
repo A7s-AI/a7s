@@ -3,6 +3,10 @@ title: Simple Analytics
 description: A prompt that moves a site from Simple Analytics to A7s, including `sa_event` and auto-events.
 ---
 
+## Historische CSV-Daten importieren
+
+Exportiere deine Tages-CSVs und lade sie direkt unter **Website-Einstellungen → `#import-history`** hoch. A7s erkennt Spaltennamen, Komma/Semikolon-Trennzeichen und Ländernamen automatisch, setzt das Stichtagsdatum gegen Doppelzählung und dedupliziert per SHA-256.
+
 Simple Analytics loads `latest.js` (and optionally `auto-events.js`) and sends custom events through `window.sa_event(name, metadata)`.
 
 | Simple Analytics | A7s |

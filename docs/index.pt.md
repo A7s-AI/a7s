@@ -31,6 +31,8 @@ Você também pode passar esta etapa para um agente de programação: [Instalar 
 
 Faça o deploy, abra seu site em um navegador e depois abra o painel do site no A7s. Sua visita estará lá.
 
+![Painel ao vivo do A7s com visitantes humanos, rastreadores de IA, fontes e receita na mesma tela](./media/dashboard-overview-en.png)
+
 O script não envia nada a partir de `localhost` e de outros endereços locais, então as páginas servidas por um servidor de desenvolvimento não são contadas. Para testar localmente, adicione um segundo site com o domínio `localhost` e coloque `data-debug` na tag enquanto desenvolve. Assim, o script passa a enviar a partir de `localhost` e registra cada evento no console do navegador:
 
 ```html

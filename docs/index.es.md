@@ -31,6 +31,8 @@ También puedes encargarle este paso a un agente de programación: [Instalar con
 
 Despliega los cambios, abre tu sitio en un navegador y luego abre el panel del sitio en A7s. Ahí está tu visita.
 
+![Panel en vivo de A7s con visitantes humanos, rastreadores de IA, fuentes e ingresos en una sola pantalla](./media/dashboard-overview-en.png)
+
 El script no envía nada desde `localhost` ni desde otras direcciones locales, así que las páginas que sirve un servidor de desarrollo no se cuentan. Para probarlo en local, agrega un segundo sitio con el dominio `localhost` y pon `data-debug` en la etiqueta mientras desarrollas. Así envía desde `localhost` y muestra cada evento en la consola del navegador:
 
 ```html

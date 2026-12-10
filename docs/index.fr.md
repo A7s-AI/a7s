@@ -31,6 +31,8 @@ Vous pouvez aussi confier cette étape à un agent de code : [Installer avec un
 
 Déployez, ouvrez votre site dans un navigateur, puis ouvrez le tableau de bord du site dans A7s. Votre visite y figure.
 
+![Tableau de bord en direct A7s réunissant visiteurs humains, robots d’IA, sources et revenus](./media/dashboard-overview-en.png)
+
 Le script n’envoie rien depuis `localhost` ni depuis les autres adresses locales : les pages servies par un serveur de développement ne sont donc pas comptées. Pour l’essayer en local, ajoutez un second site avec le domaine `localhost` et mettez `data-debug` sur la balise pendant le développement. Le script envoie alors depuis `localhost` et affiche chaque événement dans la console du navigateur :
 
 ```html

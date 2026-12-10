@@ -31,6 +31,8 @@ Sie können diesen Schritt auch einem Coding-Agenten überlassen: [Installation 
 
 Deployen Sie die Änderung, öffnen Sie Ihre Website im Browser und dann das Dashboard der Website in A7s. Ihr Besuch ist dort zu sehen.
 
+![A7s-Live-Dashboard mit menschlichen Besuchern, KI-Crawlern, Quellen und Umsatz auf einer Seite](./media/dashboard-overview-en.png)
+
 Das Skript sendet nichts von `localhost` und anderen lokalen Adressen; Seiten von einem Entwicklungsserver werden also nicht gezählt. Um es lokal auszuprobieren, legen Sie eine zweite Website mit der Domain `localhost` an und setzen während der Entwicklung `data-debug` in das Tag. Dann sendet es auch von `localhost` und schreibt jedes Ereignis in die Konsole des Browsers:
 
 ```html

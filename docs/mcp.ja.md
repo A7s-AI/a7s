@@ -122,13 +122,17 @@ Cursor では次のとおりです。
 
 アシスタントが送れるリクエストは、任意の 10 秒間に 60 回、1 時間に 600 回です。API キーごと、OAuth の場合は人とアプリケーションの組み合わせごとに、API と合わせて数えます。1 回の問い合わせには最大 15 秒かかることがあります。
 
-### Google Search Console・Cloudflare MCP ツール（全 14 ツール）
+### 全 41 のネイティブ MCP ツール（コア 18 種 + SEO & AI 成長インテリジェンス 23 種）
 
-基本 7 ツールに加え、`https://a7s.ai/mcp` はさらに 7 つのツールを提供します：
+![4 つの分析プリセットと 19 セクション診断パケット・読取専用キーを備えた A7s Ask AI 画面](./media/ask-ai-dialog-en.png)
 
-- `get_search_console_summary`・`get_search_queries`・`get_search_pages`・`get_seo_opportunities`（4 大 SEO レーダー：Striking Distance・AI Overview リスク・コンテンツ劣化・カニバリゼーション）
-- `get_cloudflare_summary`・`get_cloudflare_ai_crawlers`・`get_cloudflare_edge_paths`（AI クローラー永久保存と 4xx/5xx × GSC 突合）
+上記の基本 7 ツールに加え、`https://a7s.ai/mcp` は 3 段階の権限スコープ（既定は読み取り専用の `stats:read`、オプションで `site:write` と日次クレジット上限付きの `intelligence:spend`）のもと **41 ツール**すべてを提供します：
 
-### Ask AI（設定不要の 17 セクション Markdown＋読取専用 API キー）
+- **ワークスペース・セッション品質・注釈（4 種）**：`get_workspace_overview`, `get_session_stats`, `list_annotations`, `create_annotation`
+- **Google Search Console & 4 大 SEO レーダー（4 種）**：`get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities`
+- **Cloudflare エッジ & AI クローラー（3 種）**：`get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
+- **SEO & AI 成長インテリジェンス（23 種）**：`get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`
 
-ダッシュボード上部の **Ask AI** から 17 セクションの完全 Markdown パケットをコピー／ダウンロードでき、ワンクリックで `stats:read` キーを curl 手順へ埋め込めます。
+### Ask AI（19 セクション Markdown パケット + 読取専用 API キー）
+
+ダッシュボード右上の **Ask AI** から内蔵 Copilot に直接質問するか、4 プリセット・**19 セクションのライブ Markdown パケット**（任意の `stats:read` キー埋め込み可）をワンクリックでコピーできます。

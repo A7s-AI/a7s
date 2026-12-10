@@ -3,6 +3,12 @@ title: Matomo
 description: A prompt that moves a site from Matomo to A7s, mapping `_paq.push` events and ecommerce orders.
 ---
 
+## 1. Import Matomo historical CSV data
+
+Export daily CSV reports from Matomo and upload them directly under **Site Settings → Import history** (`/dashboard/sites/<siteId>/settings#import-history`). A7s natively parses both `,` and European `;` delimiters, recognizes Matomo headers (`nb_uniq_visitors`, `nb_visits`, `nb_pageviews`, country names), applies automatic cutover-date protection (`Skip dates on/after`), and deduplicates repeat uploads via SHA-256.
+
+## 2. How Matomo maps to A7s
+
 Matomo queues calls through `window._paq.push([...])` for page views, link tracking, custom events (`trackEvent`), and orders (`trackEcommerceOrder`).
 
 | Matomo | A7s |
@@ -15,12 +21,17 @@ Matomo queues calls through `window._paq.push([...])` for page views, link track
 
 Need zero browser storage? See [privacy options](/docs/privacy-options). See also the full [A7s vs Matomo comparison](/vs/matomo).
 
-## The prompt
+## 3. Agent-executable migration prompt
 
 ```text
-My A7s site key is SITE_KEY. Move this project's analytics from Matomo to A7s in two steps. Do step 1 now, then stop.
+My A7s site key is SITE_KEY and my A7s history import URL is https://a7s.ai/dashboard/sites/SITE_ID/settings#import-history.
+Reference doc (plain Markdown): https://a7s.ai/docs/migrate/matomo.md
+Move this project's analytics from Matomo to A7s in two stages. Complete Stage 1 now, run checks, and STOP before removing Matomo.
 
-Step 1, side by side:
+Stage 1A — Historical CSV import (if browser tools or local Matomo CSV exports are available):
+- Upload the exported Matomo CSV files (comma- or semicolon-delimited) at https://a7s.ai/dashboard/sites/SITE_ID/settings#import-history, confirm the auto-filled "Skip dates on/after" cutover date, and click Import (pause immediately for login/2FA/CAPTCHA).
+
+Stage 1B — Side-by-side dual-tracking in code (do NOT remove Matomo yet):
 - Add these two lines, in this order, inside <head> on every page, once, next to the Matomo script:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-outbound-links data-file-downloads src="https://a7s.ai/js/a7s.js"></script>

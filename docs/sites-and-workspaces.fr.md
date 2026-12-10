@@ -54,7 +54,7 @@ Le tableau de bord de chaque site reste sur une seule page rapide et comprend :
 - **Entonnoirs de conversion :** définissez des entonnoirs multi-étapes basés sur des pages vues ou des événements personnalisés (**1** par site en Gratuit, **illimités** en Indie et Pro) avec les taux d’abandon entre chaque étape.
 - **Graphiques interactifs :** cliquez et faites glisser sur le graphique principal pour zoomer directement sur une plage de dates personnalisée, ou comparez avec la période précédente, le **même jour de la semaine** (`compare=dow`) ou l’année précédente.
 - **Actualisation automatique et raccourcis :** les tableaux de bord s’actualisent automatiquement en direct en arrière-plan ; appuyez sur `⌘K` (ou `Ctrl+K`) pour basculer entre sites, périodes et actions, ou sur `?` pour afficher tous les raccourcis clavier.
-- **Demander à l’IA (Ask AI) :** cliquez sur **Demander à l’IA** dans la barre d’outils du tableau de bord pour exporter un dossier de diagnostic Markdown en direct de 17 sections (avec clé API en lecture seule et commandes `curl` en option), prêt à être collé dans ChatGPT, Claude ou Cursor. Voir [Serveur MCP](/fr/docs/mcp).
+- **Demander à l’IA (Ask AI) :** cliquez sur **Demander à l’IA** dans la barre d’outils du tableau de bord pour exporter un dossier de diagnostic Markdown en direct de 19 sections (avec clé API en lecture seule et commandes `curl` en option), prêt à être collé dans ChatGPT, Claude ou Cursor. Voir [Serveur MCP](/fr/docs/mcp).
 
 ## Limites des offres
 

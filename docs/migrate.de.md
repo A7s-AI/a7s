@@ -51,3 +51,19 @@ Zwei Analysetools stimmen selten bis auf den einzelnen Besucher überein:
 - **Menschen vs. KI**: A7s trennt menschliche Besucher von KI-Crawlern, Fetchern, Agenten und Bots. Andere Tools verwerfen KI-Traffic komplett oder mischen Headless-Browser in die menschlichen Besucherzahlen.
 - **Eindeutige Besucher über 7–30 Tage**: Cookielose Tools (wie Plausible) setzen Besucher-Hashes täglich um Mitternacht zurück. A7s verwendet standardmäßig eine First-Party-Zufalls-ID, sodass wiederkehrende Besucher über mehrere Tage hinweg dedupliziert werden (Tageswerte bleiben sehr nah beieinander; 30-Tage-Uniques liegen in A7s typischerweise etwas niedriger, sofern Sie nicht den [cookielosen Modus](/de/docs/privacy-options) aktivieren).
 - **Vergleichbare Absprungrate**: Spiegeln Sie niemals passive Viewport- oder Impressions-Ereignisse an A7s, wenn Ihr altes Tool sie ignoriert hat — interaktive eigene Ereignisse zählen sowohl in Plausible als auch in A7s als Interaktion.
+
+## 1-Klick-Verlaufsimport (GA4, Plausible, Umami, Fathom, Simple Analytics, Matomo)
+
+Unter **Website-Einstellungen** (`#ga4-import` und `#import-history`) übernimmt A7s den Verlauf aller gängigen Tools inklusive automatischem Stichtags-Schutz (`Skip dates on/after`) und SHA-256-Deduplizierung:
+
+- **Google Analytics 4**: 1-Klick-Google-OAuth-Import (bis zu 2 Jahre, 7 Dimensionen) oder GA4-CSV-Upload (`#`-Kommentare, `YYYYMMDD` & Ländernamen werden automatisch erkannt).
+- **Plausible**: Das gesamte `.zip`-Exportarchiv direkt hochladen (alle 8 Kerntabellen automatisch).
+- **Umami**: Einzelne `website_event`-Roh-CSV (`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_name`) direkt hochladen — A7s aggregiert sie automatisch im Browser in bis zu 8 Tages-Tabellen; Summen-CSVs funktionieren ebenfalls.
+- **Fathom, Simple Analytics & Matomo**: CSV-Exporte (Komma oder Semikolon `;`, `uniques`, `nb_uniq_visitors`, `pathname`, Ländernamen) direkt hochladen.
+
+### Agent-Ausführungsplan (für Claude Code, Codex & Cursor)
+
+1. Erkenne das aktuelle Tracking-Tool im Code und lies dessen Markdown-Leitfaden unter `https://a7s.ai/de/docs/migrate/<provider>.md`.
+2. **Phase 1A**: Importiere zuerst den Verlauf über `/de/dashboard/sites/<siteId>/settings#ga4-import` (GA4) oder `#import-history` (Plausible/Umami/Fathom/Simple Analytics/Matomo) — pausiere sofort bei Login, 2FA oder CAPTCHA.
+3. **Phase 1B**: Füge das A7s-Skript parallel zum bestehenden Tool hinzu, spiegle interaktive Events per `try/catch` (ohne PII), führe Tests aus und **stoppe vor dem Entfernen des alten Tools**.
+4. **Phase 2 (erst nach Freigabe)**: Vergleiche nach 24–72 h über A7s MCP (`https://a7s.ai/mcp`) und entferne das alte Tool.

@@ -27,8 +27,9 @@ A year costs ten months. Prices are in US dollars. Paid plans are subscriptions,
 | Read-only share links | 3 (with subtle badge) | 20 (badge removed) | 100 (badge removed) |
 | Conversion funnels per site | 1 | No limit | No limit |
 | Google Search Console | 30 days, 5,000 rows/day, top 5 radar items | Full 16-month backfill, 25,000 rows/day, all 4 radars uncapped | Full 16-month backfill, 25,000 rows/day, all 4 radars uncapped |
-| Payment revenue connectors (Stripe, Creem, Waffo) | — | Included | Included |
+| Payment revenue connectors (Stripe, Creem, Waffo, Dodo Payments) | — | Included | Included |
 | Cloudflare 6-hourly permanent archive & 4xx/5xx SEO checks | — | — | Included |
+| Monthly SEO & AI Growth Intelligence credits | 100 trial credits (upon GSC connect) | 1,800 / mo | 4,000 – 40,000 / mo (scales with tier) |
 
 ## What counts
 

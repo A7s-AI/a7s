@@ -3,6 +3,10 @@ title: Umami
 description: 이벤트와 매출까지 포함해 사이트를 Umami에서 A7s로 옮기는 프롬프트입니다.
 ---
 
+## Umami 과거 데이터 원클릭 가져오기 (원본 이벤트 CSV 8개 테이블 자동 분해 / 요약 CSV)
+
+**사이트 설정 → `#import-history`**에 Umami `website_event` 원본 CSV(`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_type`, `event_name`)를 업로드하면 브라우저에서 최대 **8개 일별 테이블**로 자동 집계·분해하여 중복 없이 가져옵니다.
+
 Umami는 Umami Cloud나 자체 서버의 스크립트로 로드되며, 스크립트에 `data-website-id` 속성이 붙습니다. 이벤트는 `umami.track('name', data)`로 보내거나, 링크와 버튼에 `data-umami-event` 속성을 붙여 보냅니다. 매출은 데이터에 `revenue`와 `currency`가 담긴 이벤트입니다.
 
 | Umami | A7s |

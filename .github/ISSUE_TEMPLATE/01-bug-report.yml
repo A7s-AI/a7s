@@ -8,6 +8,12 @@ body:
       value: |
         Thanks for reporting an issue! Feel free to write in **English** or **中文**.
         *Security reminder: never paste secret keys (`a7s_sk_...`) or private tokens.*
+  - type: input
+    id: version
+    attributes:
+      label: A7s Version / 版本号
+      description: Auto-filled when opened from a7s.ai. Leave blank to auto-detect the latest live version from https://a7s.ai/api/version. / 从 a7s.ai 页面跳转会自动填入；直接留空提交时，系统会自动填入当前线上最新版本号。
+      placeholder: "e.g. v2026.12.10.20 (optional)"
   - type: dropdown
     id: area
     attributes:
@@ -15,6 +21,7 @@ body:
       options:
         - Dashboard UI (仪表盘与图表)
         - Tracker Script a7s.js (前端采集脚本)
+        - Historical Data Import — GA4 / Plausible / Umami / CSV (历史数据导入)
         - Server-side /api/collect (服务端上报)
         - Revenue Attribution — Stripe / Waffo / Creem / Dodo (收入归因)
         - Google Search Console / Cloudflare Integration (GSC 与 Cloudflare 集成)

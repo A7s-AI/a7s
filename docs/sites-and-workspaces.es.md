@@ -54,7 +54,7 @@ El panel de cada sitio permanece en una sola página rápida e incluye:
 - **Embudos de conversión:** define embudos multipaso de páginas vistas o eventos personalizados (**1** por sitio en Gratis, **sin límite** en Indie y Pro) con tasas de abandono entre pasos.
 - **Gráficos interactivos:** haz clic y arrastra sobre el gráfico principal de serie temporal para hacer zoom directo a un rango personalizado, o compara con el periodo anterior, el **mismo día de la semana** (`compare=dow`) o el año anterior.
 - **Actualización en vivo y atajos:** los paneles se actualizan en vivo automáticamente en segundo plano; pulsa `⌘K` (o `Ctrl+K`) para saltar entre sitios, rangos de fechas y acciones, o pulsa `?` para ver todos los atajos de teclado.
-- **Ask AI:** haz clic en **Ask AI** en la barra de herramientas del panel para exportar un paquete de diagnóstico en vivo en Markdown de 17 secciones (con una clave API de solo lectura opcional y una guía `curl`) listo para pegar en ChatGPT, Claude o Cursor. Consulta [Servidor MCP](/es/docs/mcp).
+- **Ask AI:** haz clic en **Ask AI** en la barra de herramientas del panel para exportar un paquete de diagnóstico en vivo en Markdown de 19 secciones (con una clave API de solo lectura opcional y una guía `curl`) listo para pegar en ChatGPT, Claude o Cursor. Consulta [Servidor MCP](/es/docs/mcp).
 
 ## Límites de los planes
 

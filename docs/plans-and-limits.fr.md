@@ -27,8 +27,9 @@ Une année coûte le prix de dix mois. Les prix sont en dollars américains. Les
 | Liens de partage | 3 (avec badge) | 20 (sans badge) | 100 (sans badge) |
 | Entonnoirs par site | 1 | Illimité | Illimité |
 | Google Search Console | 30 jours, 5 000 lignes/jour, top 5 par radar | 16 mois, 25 000 lignes/jour, 4 radars complets | 16 mois, 25 000 lignes/jour, 4 radars complets |
-| Connecteurs de revenus (Stripe, Creem, Waffo) | — | Inclus | Inclus |
+| Connecteurs de revenus (Stripe, Creem, Waffo, Dodo Payments) | — | Inclus | Inclus |
 | Archivage permanent Cloudflare & contrôle 4xx/5xx | — | — | Inclus |
+| Crédits mensuels SEO & IA | 100 crédits d’essai (à la connexion GSC) | 1 800 / mois | 4 000 – 40 000 / mois |
 
 ## Ce qui est décompté
 

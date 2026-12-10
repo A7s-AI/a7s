@@ -3,6 +3,10 @@ title: Matomo
 description: A prompt that moves a site from Matomo to A7s, mapping `_paq.push` events and ecommerce orders.
 ---
 
+## Importar histórico via CSV
+
+Exporte seus CSVs diários e envie diretamente em **Configurações do site → `#import-history`**. O A7s reconhece colunas, delimitadores `,`/`;` e nomes de países automaticamente com proteção de data de corte e deduplicação SHA-256.
+
 Matomo queues calls through `window._paq.push([...])` for page views, link tracking, custom events (`trackEvent`), and orders (`trackEcommerceOrder`).
 
 | Matomo | A7s |

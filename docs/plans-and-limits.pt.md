@@ -27,8 +27,9 @@ Um ano custa dez meses. Os preços são em dólares americanos. Os planos pagos 
 | Links de compartilhamento | 3 (com selo) | 20 (sem selo) | 100 (sem selo) |
 | Funis por site | 1 | Sem limite | Sem limite |
 | Google Search Console | 30 dias, 5.000 linhas/dia, top 5 por radar | 16 meses, 25.000 linhas/dia, 4 radares completos | 16 meses, 25.000 linhas/dia, 4 radares completos |
-| Conectores de receita (Stripe, Creem, Waffo) | — | Incluído | Incluído |
+| Conectores de receita (Stripe, Creem, Waffo, Dodo Payments) | — | Incluído | Incluído |
 | Arquivo permanente Cloudflare e checagem 4xx/5xx | — | — | Incluído |
+| Créditos mensais de SEO e IA | 100 créditos de teste (ao conectar GSC) | 1.800 / mês | 4.000 – 40.000 / mês |
 
 ## O que conta
 

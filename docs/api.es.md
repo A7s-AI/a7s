@@ -254,3 +254,20 @@ Los parámetros desconocidos se rechazan en lugar de ignorarse, para que un filt
 - `GET /api/sites/{id}/stats/gsc?period=30d&view=summary|timeseries|queries|pages|countries|devices|opportunities` — Search Console y 4 radares SEO.
 - `GET /api/sites/{id}/stats/cloudflare?period=30d&view=summary|timeseries|crawlers|paths&kind=ai_crawl|error_4xx|error_5xx` — borde de Cloudflare y rastreadores IA.
 - `compare=previous|dow|yoy`, `interval=hour|day|week|month`, operadores `is`, `is_not`, `contains`, `is_not_contains` y las 21 dimensiones (`utm_*`, `entry_page`, `exit_page`, `region`, `city`, `browser_version`, `os_version`, `prop_key`).
+
+## Insignia SVG en vivo y API de versión pública
+
+Cualquier sitio con panel público ofrece una insignia SVG en vivo sin credenciales:
+
+```markdown
+![A7s Live Analytics](https://a7s.ai/api/sites/st_4f9k2m/badge.svg?theme=dark&metric=auto)
+```
+
+Parámetros: `theme=dark|light` y `metric=auto|live|30d`.
+
+Versión pública en producción (CalVer, sin autenticación, con CORS):
+
+```sh
+curl "https://a7s.ai/api/version"
+# {"version":"v2026.12.10.20","releasedAt":"2026-12-10T...Z"}
+```

@@ -1,53 +1,71 @@
 ---
 title: Migrate from another tool
-description: Human- and agent-ready playbooks to move your site, custom events, and historical data to A7s, with side-by-side verification via API or MCP.
+description: Human- and agent-executable playbooks to import historical data from GA4, Plausible, Umami, Fathom, Simple Analytics, or Matomo and migrate your code cleanly to A7s.
 ---
 
-Moving to A7s is designed for both humans and coding agents (Claude Code, Cursor, Codex). Every guide below includes a feature mapping table and a ready-to-paste prompt that migrates your site in **two safe stages**:
+Moving to A7s is designed so **either you or your coding agent** (Claude Code, Codex, Cursor, OpenClaw) can complete the migration end to end without losing a single day of history. Every guide below follows a **two-stage safety protocol**:
 
-1. **Side by side (dual-tracking).** The agent adds A7s next to your current analytics tool and mirrors interactive events to both. Nothing is removed yet.
-2. **Verify & cut over.** Import your historical data, compare numbers over a few days (manually or automatically through A7s MCP / API), then ask the agent to remove the old tool.
+1. **Stage 1 — Import history + side-by-side dual-tracking.** Import past traffic into A7s first (with automatic cutover-date protection so live traffic is never double-counted), then add the `< 2 KB` A7s snippet beside your current tool and mirror interactive events to both. Nothing is deleted yet.
+2. **Stage 2 — Verify & cut over.** Compare numbers for 24–72 hours (in the dashboard or automatically via A7s MCP / HTTP API), then remove the old analytics snippet only after explicit approval.
 
-## For AI agents
+## One-click historical data import (supported tools)
 
-Every documentation page on A7s is available as raw Markdown by appending `.md` (for example `https://a7s.ai/docs/migrate/plausible.md`), and the complete machine-readable index lives at `https://a7s.ai/llms.txt`.
+A7s keeps daily aggregated history **forever on every plan** and accepts historical imports from all major analytics tools under **Site Settings**:
 
-Agents can also verify your migration automatically using read-only analytics access:
+| Current tool | Import method in A7s | What gets imported automatically |
+| --- | --- | --- |
+| **Google Analytics 4 (GA4)** | **1-click Google OAuth** (`Site Settings → #ga4-import`) *or* **GA4 CSV upload** (`#import-history`) | Up to 2 years of daily totals, pages, sources, channels, countries, devices, browsers, OS & events. CSV uploader also strips leading `#` comments, parses `YYYYMMDD` dates, and maps country names to ISO-2. |
+| **Plausible (Cloud or CE)** | **Drop the full `.zip` archive** (`#import-history`) | Unpacks and imports all 8 core tables (`visitors`, `pages`, `sources`, `locations`, `devices`, `browsers`, `operating_systems`, `custom_events`) in one click; auxiliary files are skipped automatically. |
+| **Umami (Cloud or self-hosted)** | **Drop raw event CSV or daily summary CSV** (`#import-history`) | Dropping a raw `website_event` CSV (`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_type`, `event_name`) automatically aggregates and splits it into up to **8 daily rollup tables** in the browser before upload. |
+| **Fathom Analytics** | **CSV upload** (`#import-history`) | Auto-detects `uniques` / `pathname` / `referrer_hostname`, strips domains & query strings to clean paths. |
+| **Simple Analytics** | **CSV upload** (`#import-history`) | Auto-detects `path`, `referrer`, `country_code`, `device_type`, `browser_name`, `os_name`, `pageviews`, `visitors`. |
+| **Matomo (Piwik)** | **CSV upload** (`#import-history`) | Supports both `,` and European `;` delimiters plus `nb_uniq_visitors`, `nb_visits`, `nb_pageviews`, and country names. |
+| **Cloudflare / Other tools** | **CSV upload** (`#import-history`) | Any CSV with a date column (`YYYY-MM-DD`, ISO timestamp, `YYYYMMDD`, or `YYYY/MM/DD`) and `visitors`/`users`/`pageviews`/`events`. |
 
-- **MCP server (`https://a7s.ai/mcp`)**: Connect Claude Code, Cursor, VS Code, or ChatGPT with OAuth and manage authorized clients under **Settings → Connected apps** (`/settings/connected-apps`). See [MCP server](/docs/mcp).
-- **API keys (`a7s_k_…`)**: Create, inspect, or revoke workspace API keys under **Settings → API Keys** (`/settings/apikeys`) for scripts, CI parity checks, or non-OAuth MCP clients. See [API](/docs/api).
+**Built-in safety guarantees:**
+
+- **Automatic cutover guard (`beforeDate`)**: Once your site receives its first live A7s event, `#ga4-import` and `#import-history` automatically pre-fill **Skip dates on/after** with that local date so dual-tracking days are never double-counted.
+- **SHA-256 idempotent deduplication**: Re-uploading the exact same CSV or re-running an import never double-counts existing rows in ClickHouse.
+
+## Agent-executable playbook (for Claude Code, Codex, Cursor & browser agents)
+
+Every documentation page is served as raw Markdown by appending `.md` (for example `https://a7s.ai/docs/migrate.md`, `https://a7s.ai/docs/migrate/umami.md`), and the full machine index lives at `https://a7s.ai/llms.txt`.
+
+If you are an AI agent migrating a site for the user, follow this exact checklist:
+
+1. **Inspect the codebase first** to detect which analytics tool is currently installed (`gtag.js` / GTM, Plausible, Umami, Fathom, Simple Analytics, Matomo, PostHog, Vercel, Cloudflare, etc.) and read its dedicated guide at `https://a7s.ai/docs/migrate/<provider>.md`.
+2. **Collect required inputs (never guess)**:
+   - Public A7s site key (`s_…`) and target A7s `siteId` (if missing, ask the user or locate them in A7s).
+   - Never ask for or print secret keys (`a7s_sk_…`) or API tokens in prompts/logs.
+3. **Phase 1A — Historical import** *(when browser tools or local export files are available)*:
+   - **GA4**: Open `https://a7s.ai/dashboard/sites/<siteId>/settings#ga4-import`, verify Google OAuth connection & matched property, confirm the auto-filled cutover date, and click **Import GA4 history** (pause immediately if Google sign-in, 2FA, or CAPTCHA appears).
+   - **Plausible / Umami / Fathom / Simple Analytics / Matomo**: Export `.zip` or `.csv` from the old tool (or use the user's local export files), open `https://a7s.ai/dashboard/sites/<siteId>/settings#import-history`, confirm **Skip dates on/after**, upload the archive/CSVs directly (do **not** manually unzip Plausible `.zip` or manually split Umami raw event CSVs — A7s handles both automatically), and click **Import**.
+4. **Phase 1B — Side-by-side dual-tracking in code (do NOT remove the old tool yet)**:
+   - Mount the A7s stub and `<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>` once in the shared `<head>` / layout. Do not add manual pageview listeners.
+   - Mirror interactive custom events to `window.a7s?.(name, props)` inside `try/catch` with the same filters (skip passive impression events; never send PII such as emails, names, or user IDs).
+   - Run project typecheck/tests and report: modified files, mapped/unmapped events, and imported historical date ranges & row counts. **Then STOP and wait for user approval.**
+5. **Phase 2 — Parity verification & clean removal (only after explicit user confirmation)**:
+   - Verify 24–72h live numbers using A7s [MCP server (`https://a7s.ai/mcp`)](/docs/mcp) or read-only [HTTP API](/docs/api) (`Settings → API Keys`), then remove the legacy script, calls, packages, and environment variables.
 
 ## Choose your current tool
 
-- [Plausible](/docs/migrate/plausible) *(includes 1-click `.zip` / CSV historical import)*
-- [Google Analytics 4](/docs/migrate/google-analytics)
-- [Umami](/docs/migrate/umami)
+- [Plausible](/docs/migrate/plausible) *(1-click `.zip` / CSV import + native `plausible-event-name=` compatibility)*
+- [Google Analytics 4](/docs/migrate/google-analytics) *(1-click Google OAuth import + GA4 CSV support)*
+- [Umami](/docs/migrate/umami) *(1-click raw `website_event` CSV auto-split into 8 tables + summary CSV)*
+- [Fathom Analytics](/docs/migrate/fathom) *(1-click CSV import)*
+- [Simple Analytics](/docs/migrate/simple-analytics) *(1-click CSV import)*
+- [Matomo](/docs/migrate/matomo) *(1-click `,` / `;` CSV import)*
 - [DataFast](/docs/migrate/datafast)
 - [Vercel Web Analytics](/docs/migrate/vercel-analytics)
 - [Cloudflare Web Analytics](/docs/migrate/cloudflare-web-analytics)
 - [PostHog](/docs/migrate/posthog)
-- [Matomo](/docs/migrate/matomo)
-- [Fathom Analytics](/docs/migrate/fathom)
-- [Simple Analytics](/docs/migrate/simple-analytics)
 - [Microsoft Clarity](/docs/migrate/microsoft-clarity)
 - [Baidu Tongji](/docs/migrate/baidu-tongji)
 
-## Before you start
-
-Add your site in A7s and copy its public site key (starts with `s_`). Each prompt begins with `My A7s site key is SITE_KEY.` — replace `SITE_KEY` before pasting it into your agent. If you also enable [server-side collection](/docs/server-side) for AI crawlers or verified revenue webhooks, put the secret key (`a7s_sk_…`) in your server environment yourself; never paste it into a prompt or commit it to git.
-
-## Importing historical data
-
-A7s keeps aggregated daily totals forever on every plan and supports importing past data directly into **Site Settings → Import history (Plausible ZIP / CSV)**:
-
-- **From Plausible**: Export your site's `.zip` archive in Plausible and drop the entire `.zip` directly into A7s. All 8 core tables (`visitors`, `pages`, `sources`, `locations`, `devices`, `browsers`, `operating_systems`, `custom_events`) unpack and import in one click.
-- **From GA4, Umami, Fathom, Matomo, or any other tool**: Export daily summary CSVs with a `date` (`YYYY-MM-DD`) column plus `visitors` / `pageviews` (and optional dimension column `page`, `source`, `country`, `device`, `browser`, `operating_system`, or `name` + `events`), then upload them on the same page.
-- **Preventing double-counting during dual-tracking**: Set the optional **Skip dates on/after** date to the first day A7s started collecting live traffic. Re-uploading the exact same file is automatically deduplicated by ClickHouse.
-
 ## Expect small differences during dual-tracking
 
-Two analytics tools rarely match to the single visitor:
+Two analytics tools rarely match to the exact single visitor:
 
 - **Humans vs. AI**: A7s separates human visitors from AI crawlers, fetchers, agents, and bots. Other tools either drop AI traffic completely or mix headless browsers into human counts.
-- **Unique visitors over 7–30 days**: Cookieless tools (like Plausible) reset visitor hashes daily at midnight. A7s uses a first-party random ID by default so multi-day returning visitors are deduplicated across days (same-day counts stay close; 30-day unique visitors in A7s are typically slightly lower unless you enable [cookieless mode](/docs/privacy-options)).
-- **Bounce rate parity**: Never mirror passive viewport/impression events into A7s if your old tool skipped them — interactive custom events count as engagement in both Plausible and A7s.
+- **Unique visitors over 7–30 days**: Cookieless tools (like Plausible or Umami) reset visitor hashes daily or per session. A7s uses a first-party random ID by default so multi-day returning visitors are deduplicated across days (same-day counts stay close; 30-day unique visitors in A7s are typically slightly lower unless you enable [cookieless mode](/docs/privacy-options)).
+- **Bounce rate parity**: Never mirror passive viewport/impression events into A7s if your old tool skipped them — interactive custom events count as engagement in A7s.

@@ -122,13 +122,17 @@ Seitenpfade, Quellen, Kampagnen, Ereignisnamen und Bot-Namen stammen von Ihren B
 
 Der Assistent hat 60 Anfragen in beliebigen 10 Sekunden und 600 pro Stunde, gezählt pro API-Schlüssel oder, bei OAuth, pro Person und App, gemeinsam mit der API. Eine Frage kann bis zu 15 Sekunden dauern.
 
-### Google Search Console & Cloudflare MCP-Tools (insgesamt 14 Tools)
+### Alle 41 nativen MCP-Tools (18 Kern-Tools + 23 SEO- & KI-Wachstums-Tools)
 
-Zusätzlich zu den 7 Kern-Tools bietet `https://a7s.ai/mcp` 7 weitere Tools:
+![A7s Ask AI Dialog mit 4 Analyse-Presets, 19-teiligem Paket und Nur-Lese-API-Schlüssel](./media/ask-ai-dialog-en.png)
 
-- `get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities` (4 SEO-Radare: Striking Distance, AI-Overview-Risiko, Content Decay, Kannibalisierung)
-- `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths` (KI-Crawler-Archiv & 4xx/5xx-Abgleich mit GSC)
+Zusätzlich zu den 7 oben genannten Basis-Tools stellt `https://a7s.ai/mcp` alle **41 nativen Tools** über 3 Berechtigungsstufen bereit (`stats:read` standardmäßig aktiv; `site:write` und `intelligence:spend` mit Tages-Credit-Limit optional pro API-Schlüssel):
 
-### Ask AI (Zero-Setup-Paket + Nur-Lese-API-Schlüssel)
+- **Workspace, Sitzungsqualität & Annotationen (4 Tools)**: `get_workspace_overview`, `get_session_stats`, `list_annotations`, `create_annotation`
+- **Google Search Console & 4 SEO-Radare (4 Tools)**: `get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities`
+- **Cloudflare Edge & KI-Crawler-Archiv (3 Tools)**: `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
+- **SEO & AI Growth Intelligence (23 Tools)**: `get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`
 
-Klicke im Dashboard auf **Ask AI**, um ein 17-teiliges Markdown-Paket mit 4 Analyse-Presets zu kopieren oder herunterzuladen — optional inklusive direkt erzeugtem `stats:read`-Schlüssel für eigene `curl`-Nachfragen deines KI-Agenten.
+### Ask AI (19-teiliges Live-Markdown-Paket + Nur-Lese-API-Schlüssel)
+
+Klicke im Dashboard auf **Ask AI**, um direkt mit dem integrierten Copilot zu chatten oder ein **19-teiliges Markdown-Paket** mit 4 Analyse-Presets und optionalem `stats:read`-API-Schlüssel für eigene `curl`-Abfragen deines Agenten zu kopieren.

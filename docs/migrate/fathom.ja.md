@@ -3,6 +3,10 @@ title: Fathom Analytics
 description: A prompt that moves a site from Fathom Analytics to A7s, events and revenue values included.
 ---
 
+## 履歴 CSV のワンクリックインポート
+
+日次 CSV をエクスポートし、**サイト設定 → `#import-history`** からそのままアップロードしてください。列名・区切り文字（`,` / `;`）・国名を自動判別し、切替日保護と SHA-256 重複排除で安全に取り込みます。
+
 Fathom loads `script.js` from `cdn.usefathom.com` (or a custom domain) and tracks goals via `fathom.trackEvent(name, { _value })` (where `_value` is usually in cents).
 
 | Fathom Analytics | A7s |
