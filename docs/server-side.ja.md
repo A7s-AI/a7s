@@ -1,0 +1,241 @@
+---
+title: サーバーサイド計測
+description: JavaScript を実行しない AI クローラーや AI アシスタントを、サーバーやエッジで計測します。
+---
+
+AI 企業のクローラーや、誰かの質問に答えるためにページを取得する AI アシスタントは、HTML をダウンロードしたら去っていきます。A7s のスクリプトを実行することはありません。それでも、サーバーやその手前のエッジには、そうしたリクエストが 1 件ずつ届いています。そこに数行のコードを加えれば、それらを A7s に送信できます。
+
+## しくみ
+
+コードがすべてのリクエストを調べ、ユーザーエージェントが自動化されたクライアントのものに見えたら、短い記録を A7s に送ります。
+
+```http
+POST https://a7s.ai/api/collect
+Authorization: Bearer A7S_SECRET_KEY
+Content-Type: application/json
+
+{ "events": [ { "t": 1796720000, "u": "https://example.com/docs/api", "ua": "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)", "ip": "20.171.207.1", "r": "", "st": 200 } ] }
+```
+
+| フィールド | 意味 |
+| --- | --- |
+| `t` | リクエストが届いた日時。1970 年からの秒数（Unix 時間）です。省略すると現在時刻になります。最大 7 日前まで。 |
+| `u` | リクエストされた完全なアドレス。 |
+| `ua` | `User-Agent` ヘッダー。 |
+| `ip` | クライアントの IP アドレス。 |
+| `r` | `Referer` ヘッダー。ない場合は空文字列。 |
+| `st` | レスポンスのステータス。レスポンスができる前にコードが動く場合は、`0` を送るか省略します。 |
+
+1 回のリクエストで送れるのは最大 500 イベント、256 KB までです。A7s は `202` を返し、受け付けた件数を示します（例：`{"accepted": 3, "dropped": 0}`）。1 つのサイトに対して 1 分間に 600 を超えるリクエストがあると、送信元がどこであっても、`Retry-After` ヘッダー付きの `429` を返します。そのため、他の顧客とアドレスを共有しているサーバー（Cloudflare Worker やサーバーレス関数など）でも、サイトごとに独自の上限で数えられます。シークレットキーが間違っているリクエストには `401` を返し、1 つのアドレスから 1 分間に 60 を超えて送られると `429` を返します。
+
+同じエンドポイントで支払い、更新、返金も受け付けます。同じリクエストにまとめてもかまいません。[収益](/ja/docs/revenue)を参照してください。
+
+各クライアントが何者か、つまり AI クローラーか、ページをその場で取得する AI アシスタントか、AI エージェントか、その他のボットかは A7s が判定します。人間からのものと判明したリクエストは破棄します。人間はすでにスクリプトで数えているからです。IP アドレスはクライアントの見分けに使いますが、保存はしません。
+
+## シークレットキー
+
+`Authorization` ヘッダーには、サイトのシークレットキーを入れます。シークレットキーは `a7s_sk_` で始まり、サイトを追加したときに A7s が一度だけ表示します。サイトの設定で新しいキーを作ることもでき、そうすると古いキーは無効になります。キーは環境変数に保存してください（下の例では `A7S_SECRET_KEY` を読み込みます）。ブラウザで動くコードやリポジトリには、絶対に入れないでください。
+
+## 例で送信するもの
+
+以下の例では、どれも同じ 2 つのパターンを使います。`AUTOMATED` は、送信する価値のあるユーザーエージェントに一致し、通常のブラウザには一致しません。届いたリクエストは、A7s が独自のより長いリストで分類します。`ASSET` は画像、スクリプト、スタイルシートを除外しますが、AI クローラーが読む `robots.txt`、サイトマップ、`llms.txt` は除外しません。
+
+どの例も、リクエストの処理が終わってから送信し、5 秒でタイムアウトし、エラーは無視します。そのため、A7s の応答が遅かったり A7s に接続できなかったりしても、サイトが遅くなったり壊れたりすることはありません。
+
+## Next.js
+
+プロジェクトのルートにある `proxy.ts` に書きます。Next.js 16 より前のバージョンでは、ファイル名は `middleware.ts`、関数名は `middleware` です。
+
+```ts
+import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server';
+
+const AUTOMATED =
+  /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
+const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
+
+export function proxy(request: NextRequest, event: NextFetchEvent) {
+  const key = process.env.A7S_SECRET_KEY;
+  const ua = request.headers.get('user-agent') ?? '';
+  if (key && AUTOMATED.test(ua) && !ASSET.test(request.nextUrl.pathname)) {
+    event.waitUntil(
+      fetch('https://a7s.ai/api/collect', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          events: [
+            {
+              t: Math.floor(Date.now() / 1000),
+              u: request.url,
+              ua,
+              // Vercel では、先頭のアドレスがクライアントのアドレスです。
+              // 別のプロキシの背後では、そのプロキシが設定するヘッダーを使ってください。
+              ip: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '',
+              r: request.headers.get('referer') ?? '',
+              st: 0, // この時点ではまだページをレンダリングしていない
+            },
+          ],
+        }),
+        signal: AbortSignal.timeout(5000),
+      }).catch(() => {})
+    );
+  }
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+};
+```
+
+## Express
+
+```js
+// a7s.js
+const AUTOMATED =
+  /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
+const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
+
+export function a7s(key = process.env.A7S_SECRET_KEY) {
+  return (req, res, next) => {
+    const ua = req.get('user-agent') ?? '';
+    if (key && AUTOMATED.test(ua) && !ASSET.test(req.path)) {
+      const t = Math.floor(Date.now() / 1000);
+      res.on('finish', () => {
+        fetch('https://a7s.ai/api/collect', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            events: [
+              {
+                t,
+                u: `${req.protocol}://${req.get('host')}${req.originalUrl}`,
+                ua,
+                ip: req.ip ?? '',
+                r: req.get('referer') ?? '',
+                st: res.statusCode,
+              },
+            ],
+          }),
+          signal: AbortSignal.timeout(5000),
+        }).catch(() => {});
+      });
+    }
+    next();
+  };
+}
+```
+
+```js
+// app.js
+import express from 'express';
+import { a7s } from './a7s.js';
+
+const app = express();
+app.set('trust proxy', 1); // プロキシが 1 段ある場合。req.ip がクライアントのアドレスになる
+app.use(a7s());
+```
+
+## Hono
+
+Node.js、Bun、Deno、Cloudflare Workers で動きます。
+
+```ts
+import type { MiddlewareHandler } from 'hono';
+import { env } from 'hono/adapter';
+
+const AUTOMATED =
+  /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
+const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
+
+export const a7s = (): MiddlewareHandler => async (c, next) => {
+  await next();
+  const key = env<{ A7S_SECRET_KEY?: string }>(c).A7S_SECRET_KEY;
+  const ua = c.req.header('user-agent') ?? '';
+  if (!key || !AUTOMATED.test(ua) || ASSET.test(c.req.path)) return;
+  const sent = fetch('https://a7s.ai/api/collect', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      events: [
+        {
+          t: Math.floor(Date.now() / 1000),
+          u: c.req.url,
+          ua,
+          ip:
+            c.req.header('cf-connecting-ip') ??
+            c.req.header('x-forwarded-for')?.split(',')[0]?.trim() ??
+            '',
+          r: c.req.header('referer') ?? '',
+          st: c.res.status,
+        },
+      ],
+    }),
+    signal: AbortSignal.timeout(5000),
+  }).catch(() => {});
+  try {
+    c.executionCtx.waitUntil(sent); // Cloudflare Workers
+  } catch {
+    // Node.js、Bun、Deno には実行コンテキストがない。リクエストはそのまま完了する。
+  }
+};
+```
+
+```ts
+const app = new Hono();
+app.use(a7s());
+```
+
+## Cloudflare Worker
+
+サイトの手前のルート（例：`example.com/*`）に置いた Worker が、すべてのリクエストをオリジンに渡しつつ、自動化されたクライアントからのリクエストを送信します。サイト自体が Worker の場合は、その `fetch` ハンドラーに同じコードを加えてください。
+
+```js
+const AUTOMATED =
+  /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
+const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
+
+export default {
+  async fetch(request, env, ctx) {
+    const response = await fetch(request);
+    const ua = request.headers.get('user-agent') ?? '';
+    const { pathname } = new URL(request.url);
+    if (env.A7S_SECRET_KEY && AUTOMATED.test(ua) && !ASSET.test(pathname)) {
+      ctx.waitUntil(
+        fetch('https://a7s.ai/api/collect', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${env.A7S_SECRET_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            events: [
+              {
+                t: Math.floor(Date.now() / 1000),
+                u: request.url,
+                ua,
+                ip: request.headers.get('cf-connecting-ip') ?? '',
+                r: request.headers.get('referer') ?? '',
+                st: response.status,
+              },
+            ],
+          }),
+          signal: AbortSignal.timeout(5000),
+        }).catch(() => {})
+      );
+    }
+    return response;
+  },
+};
+```
+
+キーは Worker のシークレットとして保存してください。たとえば `wrangler secret put A7S_SECRET_KEY` を使います。
+
+## 確認する
+
+デプロイしたら、クローラーのユーザーエージェントでページをリクエストします。
+
+```sh
+curl -A "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)" https://example.com/
+```
+
+続けてサイトのダッシュボードを開き、AI に切り替えると、そのリクエストが表示されています。

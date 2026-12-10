@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Live Interactive Demo / 免登录在线演示站
+    url: https://a7s.ai/share/demo
+    about: Explore A7s visitors, AI crawlers, GSC radars, and revenue attribution live.
+  - name: Online Documentation / 在线文档 (a7s.ai/docs)
+    url: https://a7s.ai/docs
+    about: Read the live documentation in 8 languages (also available as .md and /llms.txt for AI agents).

@@ -1,0 +1,23 @@
+name: Feature Request / 功能建议
+description: Suggest a new feature, integration, or MCP capability / 提出新功能、新集成或体验改进建议
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Tell us what would make A7s more useful for your workflow! Feel free to write in **English** or **中文**.
+  - type: textarea
+    id: problem
+    attributes:
+      label: Use case or problem / 你的使用场景或痛点
+      description: What are you trying to accomplish or automate? / 你正在用 A7s 解决什么问题？目前哪里还不够顺手？
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed solution / 你期望的功能形态
+      description: How should this work in the dashboard, tracker, API, or MCP?
+    validations:
+      required: true

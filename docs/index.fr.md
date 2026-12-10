@@ -1,0 +1,49 @@
+---
+title: Démarrage rapide
+description: Ajoutez A7s à un site en quelques minutes et voyez les humains et l’IA comptés séparément.
+---
+
+A7s compte les visiteurs de votre site en deux groupes : les humains, dans un navigateur, et les systèmes d’IA qui lisent vos pages. Il montre quels assistants IA vous envoient des visiteurs et, si vous signalez vos paiements, ce que rapporte chaque source.
+
+## 1. Créer un compte
+
+[Inscrivez-vous](/fr/auth/register) avec Google ou avec un code envoyé à votre adresse e-mail. L’offre gratuite ne demande aucune carte bancaire. Votre compte comprend un espace de travail, qui contient vos sites.
+
+## 2. Ajouter votre site
+
+Dans le tableau de bord, ajoutez un site avec son domaine, par exemple `example.com`. Les visites de ses sous-domaines comptent pour le même site. Choisissez le fuseau horaire de vos rapports : les journées commencent à minuit dans ce fuseau.
+
+A7s affiche ensuite la balise script du site. Sa valeur `data-site` est la clé du site. Cette clé est publique : elle figure dans vos pages et indique seulement à A7s à quel site appartient un événement.
+
+## 3. Ajouter la balise script
+
+Placez la balise dans le `<head>` de chaque page du site :
+
+```html
+<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+```
+
+Remplacez `SITE_KEY` par votre clé. Si votre code appelle `a7s()` pendant le chargement des pages, placez avant la balise la ligne d’amorce présentée dans [La balise script](/fr/docs/script). En général, une mise en page ou un modèle commun produit le `<head>` de toutes les pages : la balise s’y ajoute une seule fois. [La balise script](/fr/docs/script) explique ce qu’elle fait, et [Applications monopages](/fr/docs/single-page-apps) indique où la placer dans les frameworks courants.
+
+Vous pouvez aussi confier cette étape à un agent de code : [Installer avec un agent](/fr/docs/install-with-an-agent) propose un prompt pour Claude Code, Codex ou Cursor.
+
+## 4. Vérifier que tout fonctionne
+
+Déployez, ouvrez votre site dans un navigateur, puis ouvrez le tableau de bord du site dans A7s. Votre visite y figure.
+
+Le script n’envoie rien depuis `localhost` ni depuis les autres adresses locales : les pages servies par un serveur de développement ne sont donc pas comptées. Pour l’essayer en local, ajoutez un second site avec le domaine `localhost` et mettez `data-debug` sur la balise pendant le développement. Le script envoie alors depuis `localhost` et affiche chaque événement dans la console du navigateur :
+
+```html
+<script defer data-debug data-site="LOCALHOST_SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+```
+
+## 5. Voir l’IA qui n’exécute jamais JavaScript
+
+Le script compte les humains, ainsi que les agents IA qui pilotent un navigateur. Les robots d’exploration IA, et les assistants qui lisent une page en direct pour répondre à la question de quelqu’un, téléchargent généralement le HTML sans jamais exécuter ses scripts : aucun script ne peut donc les voir. Votre serveur, lui, voit chaque requête. [Collecte côté serveur](/fr/docs/server-side) montre comment signaler ces requêtes avec quelques lignes de code.
+
+## Pour aller plus loin
+
+- [Événements personnalisés](/fr/docs/custom-events) : inscriptions, téléchargements, tout ce que vous voulez compter d’autre.
+- [Revenus](/fr/docs/revenue) : les paiements, rattachés à la source qui a amené chaque acheteur.
+- [Intégrations](/fr/docs/integrations) : connectez Google Search Console, Cloudflare, GA4 et Stripe/Creem/Waffo/Dodo Payments — manuellement ou via un agent IA.
+- [Offres et limites](/fr/docs/plans-and-limits) : ce qui est décompté de votre offre.

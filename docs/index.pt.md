@@ -1,0 +1,49 @@
+---
+title: Como começar
+description: Adicione o A7s a um site em poucos minutos e veja pessoas e IA contadas separadamente.
+---
+
+O A7s conta os visitantes do seu site em dois grupos: pessoas em um navegador e sistemas de IA que leem suas páginas. Ele mostra quais assistentes de IA enviam pessoas até você e, se você informar os pagamentos, quanto cada origem rende.
+
+## 1. Crie uma conta
+
+[Cadastre-se](/pt/auth/register) com o Google ou com um código enviado ao seu e-mail. O plano gratuito não pede cartão. Sua conta já vem com um espaço de trabalho, onde ficam os seus sites.
+
+## 2. Adicione seu site
+
+No painel, adicione um site com o domínio dele, por exemplo `example.com`. As visitas aos subdomínios contam para o mesmo site. Escolha o fuso horário dos relatórios: os dias começam à meia-noite nesse fuso.
+
+Em seguida, o A7s mostra a tag de script do site. O valor de `data-site` é a chave do site. A chave é pública: ela fica nas suas páginas e só informa ao A7s a qual site cada evento pertence.
+
+## 3. Adicione a tag de script
+
+Coloque a tag dentro do `<head>` em todas as páginas do site:
+
+```html
+<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+```
+
+Troque `SITE_KEY` pela sua chave. Se o seu código chama `a7s()` enquanto as páginas ainda estão carregando, coloque antes da tag o stub de uma linha descrito em [A tag de script](/pt/docs/script). Um layout ou template compartilhado costuma renderizar um único `<head>` para todas as páginas, então a tag vai ali, uma vez só. [A tag de script](/pt/docs/script) explica o que ela faz, e [Aplicações de página única](/pt/docs/single-page-apps) mostra onde colocá-la nos frameworks mais comuns.
+
+Você também pode passar esta etapa para um agente de programação: [Instalar com um agente](/pt/docs/install-with-an-agent) traz um prompt para o Claude Code, o Codex ou o Cursor.
+
+## 4. Confira se funciona
+
+Faça o deploy, abra seu site em um navegador e depois abra o painel do site no A7s. Sua visita estará lá.
+
+O script não envia nada a partir de `localhost` e de outros endereços locais, então as páginas servidas por um servidor de desenvolvimento não são contadas. Para testar localmente, adicione um segundo site com o domínio `localhost` e coloque `data-debug` na tag enquanto desenvolve. Assim, o script passa a enviar a partir de `localhost` e registra cada evento no console do navegador:
+
+```html
+<script defer data-debug data-site="LOCALHOST_SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+```
+
+## 5. Veja a IA que nunca executa JavaScript
+
+O script conta pessoas e agentes de IA que operam um navegador. Rastreadores de IA e assistentes que carregam uma página para responder à pergunta de alguém costumam baixar o HTML sem nunca executar os scripts dele, então nenhum script consegue vê-los. Já o seu servidor vê todas as requisições. [Coleta no servidor](/pt/docs/server-side) mostra como informar essas requisições com algumas linhas de código.
+
+## Próximos passos
+
+- [Eventos personalizados](/pt/docs/custom-events): cadastros, downloads e qualquer outra coisa que você queira contar.
+- [Receita](/pt/docs/revenue): pagamentos ao lado da origem que trouxe cada comprador.
+- [Integrações](/pt/docs/integrations): conecte Google Search Console, Cloudflare, GA4 e Stripe/Creem/Waffo/Dodo Payments, manualmente ou com um agente de IA.
+- [Planos e limites](/pt/docs/plans-and-limits): o que conta para o seu plano.

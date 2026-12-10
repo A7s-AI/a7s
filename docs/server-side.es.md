@@ -1,0 +1,241 @@
+---
+title: Recopilación en el servidor
+description: Cuenta los rastreadores y asistentes de IA que nunca ejecutan JavaScript, desde tu servidor o desde el borde de la red.
+---
+
+Los rastreadores de las empresas de IA, y los asistentes que leen una página para responder a la pregunta de alguien, descargan tu HTML y se van. Nunca ejecutan el script de A7s. Aun así, tu servidor, o el borde de la red (edge) que tiene delante, ve cada una de esas solicitudes, y unas pocas líneas de código ahí pueden enviarlas a A7s.
+
+## Cómo funciona
+
+Tu código revisa cada solicitud. Cuando el user agent parece automatizado, envía un registro breve a A7s:
+
+```http
+POST https://a7s.ai/api/collect
+Authorization: Bearer A7S_SECRET_KEY
+Content-Type: application/json
+
+{ "events": [ { "t": 1796720000, "u": "https://example.com/docs/api", "ua": "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)", "ip": "20.171.207.1", "r": "", "st": 200 } ] }
+```
+
+| Campo | Significado |
+| --- | --- |
+| `t` | Cuándo llegó la solicitud, en segundos desde 1970 (hora Unix). Si falta, el momento actual; como máximo, 7 días de antigüedad. |
+| `u` | La dirección completa que se solicitó. |
+| `ua` | El encabezado `User-Agent`. |
+| `ip` | La dirección IP del cliente. |
+| `r` | El encabezado `Referer`, o una cadena vacía. |
+| `st` | El código de estado de la respuesta. Envía `0`, u omítelo, si tu código se ejecuta antes de que exista la respuesta. |
+
+Una solicitud lleva hasta 500 eventos y como máximo 256 KB. A7s responde `202` con lo que conservó, por ejemplo `{"accepted": 3, "dropped": 0}`. Si llegan más de 600 solicitudes por minuto para un mismo sitio, la respuesta es `429`, con un encabezado `Retry-After`, vengan de donde vengan; por eso un servidor cuya dirección comparten otros clientes (un Cloudflare Worker, una función sin servidor) tiene su propio cupo. Las solicitudes con una clave secreta incorrecta reciben `401`, y `429` cuando una misma dirección envía más de 60 de ellas en un minuto.
+
+El mismo endpoint acepta pagos, renovaciones y reembolsos, en la misma solicitud si quieres; consulta [Ingresos](/es/docs/revenue).
+
+A7s decide qué es cada cliente: un rastreador de IA, un asistente de IA que lee una página en vivo, un agente de IA u otro bot. Las solicitudes que resultan venir de personas se descartan, porque el script ya cuenta a las personas. La dirección IP ayuda a distinguir los clientes y no se guarda.
+
+## La clave secreta
+
+El encabezado `Authorization` lleva la clave secreta del sitio, que empieza por `a7s_sk_`. A7s la muestra una sola vez, cuando agregas el sitio. Puedes crear una nueva en la configuración del sitio, lo que retira la anterior. Guárdala en una variable de entorno (los ejemplos leen `A7S_SECRET_KEY`), nunca en código que se ejecute en el navegador ni en tu repositorio.
+
+## Qué envían los ejemplos
+
+Todos los ejemplos de abajo usan los mismos dos patrones. `AUTOMATED` coincide con los user agents que vale la pena enviar y con ningún navegador normal; A7s clasifica lo que llega con su propia lista, más larga. `ASSET` omite imágenes, scripts y hojas de estilo, pero no `robots.txt`, los mapas del sitio ni `llms.txt`, que los rastreadores de IA leen.
+
+Cada ejemplo envía después de atender la solicitud, abandona a los cinco segundos e ignora los errores, así que un A7s lento o inaccesible nunca ralentiza ni rompe tu sitio.
+
+## Next.js
+
+En `proxy.ts`, en la raíz del proyecto. Antes de Next.js 16, el archivo es `middleware.ts` y la función se llama `middleware`.
+
+```ts
+import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server';
+
+const AUTOMATED =
+  /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
+const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
+
+export function proxy(request: NextRequest, event: NextFetchEvent) {
+  const key = process.env.A7S_SECRET_KEY;
+  const ua = request.headers.get('user-agent') ?? '';
+  if (key && AUTOMATED.test(ua) && !ASSET.test(request.nextUrl.pathname)) {
+    event.waitUntil(
+      fetch('https://a7s.ai/api/collect', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          events: [
+            {
+              t: Math.floor(Date.now() / 1000),
+              u: request.url,
+              ua,
+              // En Vercel, la primera dirección es la del cliente. Detrás de otro
+              // proxy, usa el encabezado que ponga ese proxy.
+              ip: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '',
+              r: request.headers.get('referer') ?? '',
+              st: 0, // la página aún no se ha generado
+            },
+          ],
+        }),
+        signal: AbortSignal.timeout(5000),
+      }).catch(() => {})
+    );
+  }
+  return NextResponse.next();
+}
+
+export const config = {
+  matcher: ['/((?!_next/static|_next/image|favicon.ico).*)'],
+};
+```
+
+## Express
+
+```js
+// a7s.js
+const AUTOMATED =
+  /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
+const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
+
+export function a7s(key = process.env.A7S_SECRET_KEY) {
+  return (req, res, next) => {
+    const ua = req.get('user-agent') ?? '';
+    if (key && AUTOMATED.test(ua) && !ASSET.test(req.path)) {
+      const t = Math.floor(Date.now() / 1000);
+      res.on('finish', () => {
+        fetch('https://a7s.ai/api/collect', {
+          method: 'POST',
+          headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            events: [
+              {
+                t,
+                u: `${req.protocol}://${req.get('host')}${req.originalUrl}`,
+                ua,
+                ip: req.ip ?? '',
+                r: req.get('referer') ?? '',
+                st: res.statusCode,
+              },
+            ],
+          }),
+          signal: AbortSignal.timeout(5000),
+        }).catch(() => {});
+      });
+    }
+    next();
+  };
+}
+```
+
+```js
+// app.js
+import express from 'express';
+import { a7s } from './a7s.js';
+
+const app = express();
+app.set('trust proxy', 1); // detrás de un proxy, para que req.ip sea la dirección del cliente
+app.use(a7s());
+```
+
+## Hono
+
+Funciona en Node.js, Bun, Deno y Cloudflare Workers.
+
+```ts
+import type { MiddlewareHandler } from 'hono';
+import { env } from 'hono/adapter';
+
+const AUTOMATED =
+  /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
+const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
+
+export const a7s = (): MiddlewareHandler => async (c, next) => {
+  await next();
+  const key = env<{ A7S_SECRET_KEY?: string }>(c).A7S_SECRET_KEY;
+  const ua = c.req.header('user-agent') ?? '';
+  if (!key || !AUTOMATED.test(ua) || ASSET.test(c.req.path)) return;
+  const sent = fetch('https://a7s.ai/api/collect', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      events: [
+        {
+          t: Math.floor(Date.now() / 1000),
+          u: c.req.url,
+          ua,
+          ip:
+            c.req.header('cf-connecting-ip') ??
+            c.req.header('x-forwarded-for')?.split(',')[0]?.trim() ??
+            '',
+          r: c.req.header('referer') ?? '',
+          st: c.res.status,
+        },
+      ],
+    }),
+    signal: AbortSignal.timeout(5000),
+  }).catch(() => {});
+  try {
+    c.executionCtx.waitUntil(sent); // Cloudflare Workers
+  } catch {
+    // Node.js, Bun y Deno no tienen contexto de ejecución; la solicitud termina por sí sola.
+  }
+};
+```
+
+```ts
+const app = new Hono();
+app.use(a7s());
+```
+
+## Cloudflare Worker
+
+Un Worker en una ruta delante de tu sitio (por ejemplo `example.com/*`) pasa cada solicitud a tu origen y envía las automatizadas. Si tu sitio ya es un Worker, agrega las mismas líneas a su controlador `fetch`.
+
+```js
+const AUTOMATED =
+  /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
+const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
+
+export default {
+  async fetch(request, env, ctx) {
+    const response = await fetch(request);
+    const ua = request.headers.get('user-agent') ?? '';
+    const { pathname } = new URL(request.url);
+    if (env.A7S_SECRET_KEY && AUTOMATED.test(ua) && !ASSET.test(pathname)) {
+      ctx.waitUntil(
+        fetch('https://a7s.ai/api/collect', {
+          method: 'POST',
+          headers: {
+            Authorization: `Bearer ${env.A7S_SECRET_KEY}`,
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            events: [
+              {
+                t: Math.floor(Date.now() / 1000),
+                u: request.url,
+                ua,
+                ip: request.headers.get('cf-connecting-ip') ?? '',
+                r: request.headers.get('referer') ?? '',
+                st: response.status,
+              },
+            ],
+          }),
+          signal: AbortSignal.timeout(5000),
+        }).catch(() => {})
+      );
+    }
+    return response;
+  },
+};
+```
+
+Guarda la clave como secreto del Worker, por ejemplo con `wrangler secret put A7S_SECRET_KEY`.
+
+## Compruébalo
+
+Después de desplegar, solicita una página con el user agent de un rastreador:
+
+```sh
+curl -A "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)" https://example.com/
+```
+
+Luego abre el panel del sitio y cambia a IA: la solicitud aparece ahí.

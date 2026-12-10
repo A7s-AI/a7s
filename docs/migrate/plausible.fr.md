@@ -1,0 +1,114 @@
+---
+title: Plausible
+description: Guide complet pour humains et agents IA afin de migrer scripts, événements personnalisés, revenus et historique complet depuis Plausible (Cloud ou CE auto-hébergé) vers A7s en une seule fois.
+---
+
+A7s est conçu comme une évolution directe depuis Plausible (aussi bien Plausible Cloud que Plausible CE auto-hébergé). Vous conservez le tableau de bord épuré sur un seul écran, vos classes CSS `plausible-event-name=` et `plausible-event-prop-*=` continuent de fonctionner sans modifier votre HTML, vous importez l’intégralité de votre archive `.zip` Plausible en un clic, et vous bénéficiez en plus du suivi des robots/agents IA, de l’attribution des revenus côté serveur et de l’accès MCP/API.
+
+> **Pour les agents IA :** Cette page est également servie en Markdown brut à l’adresse `https://a7s.ai/docs/migrate/plausible.md` et indexée dans `https://a7s.ai/llms.txt`. Dans A7s, `/settings/integrations` (onglet **Migrer depuis Plausible**) et la carte `/dashboard/sites/<siteId>/settings#import-history` de chaque site proposent un bouton en 1 clic **Copier le prompt de migration Plausible** déjà pré-rempli avec votre clé de site et votre URL d’import.
+
+## Correspondance des fonctionnalités et de l’API
+
+| Plausible | A7s |
+| --- | --- |
+| `<script defer data-domain="example.com" src="…/js/script.js">` | `<script defer data-site="s_xxxxxxxx" src="https://a7s.ai/js/a7s.js">` (`< 2 Ko` compressé en gzip) |
+| `plausible('Signup', { props: { plan: 'pro' } })` | `a7s('Signup', { plan: 'pro' })` |
+| `plausible('Purchase', { revenue: { amount: 10.29, currency: 'USD' } })` | `a7s('revenue', { amount: 10.29, currency: 'USD', orderId: '…' })` (ou vérifié côté serveur via `/api/collect`) |
+| `class="plausible-event-name=Signup plausible-event-prop-plan=pro"` | **Natif d’origine** — `a7s.js` lit automatiquement `plausible-event-name=` et `plausible-event-prop-*=` |
+| `script.outbound-links.file-downloads.js` | Ajoutez `data-outbound-links` et/ou `data-file-downloads` sur la balise `<script>` |
+| `script.hash.js` / soumissions de formulaires / profondeur de défilement | Ajoutez `data-hash-routing`, `data-form-submissions` et/ou `data-scroll-depth` |
+| Objectifs configurés manuellement dans les paramètres Plausible | Aucune configuration requise — chaque événement personnalisé est indexé automatiquement par nom et propriétés |
+| Archive CSV `.zip` exportée de Plausible | Import `.zip` en 1 clic dans **Paramètres du site → Importer l’historique** (`#import-history`, 8 tables dont `custom_events`) |
+
+> **Note sur le taux de rebond en double suivi :** N’activez `data-outbound-links` / `data-file-downloads` / `data-form-submissions` que si votre script Plausible actuel les active déjà ; sinon, ces événements interactifs supplémentaires feront baisser le taux de rebond d’A7s par rapport à Plausible. Les signaux passifs `data-scroll-depth` n’affectent jamais le taux de rebond.
+
+Plausible ne conserve rien dans le navigateur (réinitialisation quotidienne du hachage). A7s utilise par défaut un identifiant aléatoire propriétaire afin de dédupliquer les visiteurs qui reviennent d’un jour à l’autre ; activez le [mode sans cookie](/fr/docs/privacy-options) si vous souhaitez retrouver la réinitialisation quotidienne de Plausible.
+
+---
+
+## Option 1 · Migration de bout en bout avec un agent IA (Navigateur + Code)
+
+Si vous utilisez **Claude Code (avec Chrome DevTools / MCP navigateur)**, **OpenClaw**, **Cursor** ou **Codex**, collez cet unique prompt pour automatiser **à la fois** l’export et l’import de votre historique `.zip` Plausible dans le navigateur **et** l’ajout d’A7s en parallèle dans votre code. Remplacez `SITE_KEY` si vous avez déjà créé le site (ou laissez l’agent le créer dans A7s).
+
+```text
+Help me migrate my site end-to-end from Plausible (Cloud or self-hosted CE) to A7s. Execute Phase 1 now (historical .zip export/import + side-by-side code dual-tracking), run checks, and STOP before removing Plausible.
+
+Reference guide (plain Markdown): https://a7s.ai/docs/migrate/plausible.md
+My A7s site key (if already created): SITE_KEY
+
+Phase 1A — Historical data migration in the browser (when browser tools are available):
+1. Open my Plausible dashboard in the browser (if sign-in or 2FA is needed, pause and ask me to sign in). Go to Site Settings -> Imports & Exports -> Export and download the full .zip export archive.
+2. Open https://a7s.ai/dashboard (pause if I need to sign in). Open the matching site (or create it first and note its s_xxxxxxxx site key), then go to Site Settings -> Import history (#import-history).
+3. Verify the auto-filled "Skip dates on/after" cutover date (set to the first local day A7s received live events so dual-tracking never double-counts), upload the downloaded .zip directly (no manual unzipping — A7s imports all 8 core tables with SHA-256 deduplication), click Import, and wait until every table shows OK.
+
+Phase 1B — Side-by-side dual-tracking in code (do NOT remove Plausible yet):
+1. Locate where the Plausible <script> tag is loaded (e.g. app/layout.tsx, app/[locale]/layout.tsx, index.html, or base template). Next to it, add these lines once in this order:
+   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
+   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   (In Next.js App Router, mount <Script id="a7s-analytics" src="https://a7s.ai/js/a7s.js" data-site="SITE_KEY" strategy="afterInteractive" /> right beside the Plausible <Script>.)
+   - a7s.js tracks initial pageviews and SPA pushState/popstate transitions automatically. Do NOT add manual pageview listeners.
+   - Match the existing Plausible script's extensions only: add data-outbound-links, data-file-downloads, or data-hash-routing ONLY if the Plausible script URL currently enables them.
+2. Find every wrapper or direct call to plausible(name, { props }):
+   - Mirror each interactive call to window.a7s?.(name, props) inside a try/catch, reusing the EXACT same channel/filter guard that Plausible uses (do NOT forward passive impression events that Plausible skips, so bounce rates stay comparable).
+   - Skip the reserved name 'visitor' if present. Leave all existing plausible() calls untouched.
+3. For plausible(name, { revenue: { amount, currency } }), add window.a7s?.('revenue', { amount, currency, orderId }) using the real orderId available in context (never invent an orderId; tell me if none exists).
+4. Leave existing class="plausible-event-name=..." and class="plausible-event-prop-*=..." attributes untouched — a7s.js tracks them natively.
+5. Run the project's typecheck/analytics tests and report: modified files, mapped events, any unmapped events, imported historical row counts, and how to verify live dual-tracking.
+
+Phase 2 — Clean cutover (ONLY when I explicitly ask after verifying parity):
+Remove the Plausible script, queue stub, plausible() calls, and Plausible-only proxy routes/env vars (you may keep plausible-event-* CSS classes or migrate them to data-a7s-event).
+
+Strict safety rules:
+- NEVER send emails, names, or PII to A7s, and NEVER print, log, or commit deployment secrets or API keys.
+- NEVER bypass login screens, 2FA prompts, or CAPTCHAs; pause immediately and let me complete them in the browser.
+```
+
+---
+
+## Option 2 · Import manuel des données historiques
+
+### Import web (recommandé, jusqu’à 15 Mo par CSV)
+
+1. Dans Plausible (Cloud ou CE auto-hébergé), ouvrez **Site Settings → Imports & Exports → Export** et cliquez sur **Download** (ou **Prepare download**). Plausible exporte une archive unique du type `example_com_20261209.zip`.
+2. Dans A7s, ouvrez votre site → **Paramètres → Importer l’historique (ZIP / CSV Plausible)** (`/dashboard/sites/<siteId>/settings#import-history`).
+3. **Protection automatique par date de coupure :** Si A7s a déjà reçu des événements en direct pour ce site, le champ **Ignorer à partir du** est pré-rempli automatiquement avec le premier jour local de données en direct afin que la journée de bascule ne soit jamais comptée deux fois.
+4. Cliquez sur **Choisir ZIP ou CSV** et sélectionnez directement l’archive `.zip` téléchargée (inutile de la décompresser manuellement).
+5. A7s décompresse et importe automatiquement les 8 tables prises en charge dans `daily_stats` de ClickHouse :
+   - `imported_visitors_*.csv` → visiteurs et pages vues quotidiens
+   - `imported_pages_*.csv` → pages principales
+   - `imported_sources_*.csv` → sources d’acquisition (`Direct / None` → `Direct`)
+   - `imported_locations_*.csv` → pays (ISO-2)
+   - `imported_devices_*.csv` → appareils (`Laptop` → `desktop`)
+   - `imported_browsers_*.csv` → navigateurs
+   - `imported_operating_systems_*.csv` → systèmes d’exploitation
+   - `imported_custom_events_*.csv` → événements personnalisés / objectifs
+   *(Les fichiers auxiliaires `imported_entry_pages`, `imported_exit_pages` et `imported_custom_props` sont ignorés sans risque.)*
+6. Cliquez sur **Importer** : l’historique importé apparaît immédiatement dans les vues 7 derniers jours / 30 derniers jours / 12 mois / Depuis le début. Réimporter le même fichier est automatiquement dédupliqué grâce aux jetons SHA-256 de ClickHouse.
+
+### Exports Plausible auto-hébergés très volumineux (> 15 Mo par CSV)
+
+Si votre site comporte des millions de lignes d’historique, exécutez l’outil d’import CLI fourni en faisant pointer `CLICKHOUSE_URL` et `DATABASE_URL` vers votre instance A7s :
+
+```sh
+node scripts/import-plausible.mjs \
+  --site s_xxxxxxxx \
+  --zip ./example_com_20261209.zip \
+  --before auto
+```
+
+L’option `--before auto` inspecte la table `events` pour déterminer le premier jour local en direct du site et ignore automatiquement ce jour ainsi que les suivants. Utilisez d’abord `--dry-run` pour prévisualiser le nombre de lignes.
+
+---
+
+## Étape 3 · Vérifier le double suivi automatiquement avec MCP ou l’API
+
+Gérez vos clés et connexions OAuth dans A7s sous **Paramètres** :
+
+- **Clés API** : `/settings/apikeys` (créez/révoquez des clés `a7s_k_…`, avec commandes de copie rapide pour MCP). Voir [API](/fr/docs/api).
+- **Applications connectées (MCP)** : `/settings/connected-apps` (sessions OAuth pour Claude Code, Cursor, ChatGPT). Voir [Serveur MCP](/fr/docs/mcp).
+
+Une fois connecté à `https://a7s.ai/mcp`, collez ce prompt de vérification dans votre agent après 24 à 72 heures de double suivi :
+
+```text
+Using the A7s MCP server, pull the last 7 days of stats for my site (visitors, pageviews, bounce rate, visit duration, top 10 pages, top 10 sources, and top 10 custom events) and compare them against the Plausible numbers I paste below. Flag any metric diverging by more than 10% and diagnose whether the cause is timezone mismatch, cookieless vs. first-party visitor ID, bot/AI separation, or a missing custom event mapping.
+```

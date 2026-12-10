@@ -1,0 +1,110 @@
+<div align="center">
+
+<a href="https://a7s.ai">
+  <img src="https://raw.githubusercontent.com/A7s-AI/.github/main/assets/logo.png" alt="A7s Logo" width="68" height="68" />
+</a>
+
+<h1>A7s — Official Documentation &amp; Community Issues</h1>
+
+<p>
+  <strong>Web analytics built for the AI agent era — humans, AI, and revenue on one clean page.</strong><br/>
+  Official documentation repository (Markdown, images &amp; videos across 8 languages) and public issue tracker for <a href="https://a7s.ai"><strong>a7s.ai</strong></a>.
+</p>
+
+<p>
+  <a href="https://a7s.ai"><img src="https://img.shields.io/badge/Website-a7s.ai-141112?style=for-the-badge" alt="Website" /></a>
+  <a href="https://a7s.ai/share/demo"><img src="https://img.shields.io/badge/Live_Demo-Explore-A8423F?style=for-the-badge" alt="Live Demo" /></a>
+  <a href="https://a7s.ai/docs"><img src="https://img.shields.io/badge/Docs-a7s.ai%2Fdocs-141112?style=for-the-badge" alt="Docs" /></a>
+  <a href="https://github.com/A7s-AI/a7s/issues/new/choose"><img src="https://img.shields.io/badge/Feedback-Open_an_Issue-A8423F?style=for-the-badge" alt="Open an Issue" /></a>
+</p>
+
+<p>
+  <a href="#english"><strong>English</strong></a> &nbsp;·&nbsp; <a href="#chinese"><strong>中文说明</strong></a> &nbsp;·&nbsp; <a href="./CONTRIBUTING.md"><strong>Contributing Guide / 文档贡献指南</strong></a>
+</p>
+
+<br/>
+
+<a href="https://a7s.ai">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/A7s-AI/.github/main/assets/hero-dark.png" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/A7s-AI/.github/main/assets/hero-light.png" />
+    <img src="https://raw.githubusercontent.com/A7s-AI/.github/main/assets/hero-light.png" alt="A7s — Web analytics for the AI agent era" width="100%" />
+  </picture>
+</a>
+
+</div>
+
+---
+
+<a id="english"></a>
+
+## About This Repository
+
+The A7s core platform (`a7s.ai`) is proprietary software, while **all official documentation and community issue tracking live publicly right here**:
+
+1. **Report Bugs & Request Features**: Found an edge case, integration request, or dashboard bug? [Open an Issue](https://github.com/A7s-AI/a7s/issues/new/choose).
+2. **Contribute Documentation (Text, Images & Videos)**: Every page under [`https://a7s.ai/docs`](https://a7s.ai/docs) (and its agent-readable `.md` endpoints + [`/llms.txt`](https://a7s.ai/llms.txt)) is synced from the [`docs/`](./docs) folder in this repository.
+
+### Repository Layout
+
+```text
+.
+├── docs/                  # All documentation pages across 8 languages
+│   ├── index.md           # English (/docs)
+│   ├── index.zh.md        # Simplified Chinese (/zh/docs)
+│   ├── migrate/           # Migration guides (/docs/migrate/*)
+│   └── media/             # Images (.png, .jpg, .webp, .gif, .svg) & videos (.mp4, .webm)
+├── scripts/
+│   └── validate-docs.mjs  # Frontmatter, media link & XSS safety validator
+└── CONTRIBUTING.md        # How to edit docs and embed images/videos
+```
+
+### Supported Languages
+
+Every documentation slug has an English source file (`<slug>.md`) alongside translations in 7 languages:
+- `zh` — Simplified Chinese (简体中文): `<slug>.zh.md`
+- `de` — German: `<slug>.de.md`
+- `es` — Spanish: `<slug>.es.md`
+- `pt` — Portuguese: `<slug>.pt.md`
+- `fr` — French: `<slug>.fr.md`
+- `ja` — Japanese: `<slug>.ja.md`
+- `ko` — Korean: `<slug>.ko.md`
+
+See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for full instructions on editing pages and embedding screenshots or `.mp4` / `.webm` walkthrough videos.
+
+---
+
+<a id="chinese"></a>
+
+## 中文说明 · A7s 官方文档与社区 Issue 仓库
+
+欢迎来到 **[A7s](https://a7s.ai)**（为 AI Agent 时代而生的网站统计工具）的公开文档与社区反馈仓库！
+
+A7s 核心服务端与分析引擎代码不开源，但我们把**全套多语言官方文档（含图文与视频资源）以及产品 Issue 反馈入口**全部公开放在这里：
+
+1. **提 Issue 反馈问题或建议**：不管是用着不顺手的地方、新收款渠道/框架接入需求，还是 Bug 反馈，直接点击 **[新建 Issue](https://github.com/A7s-AI/a7s/issues/new/choose)** 提交即可。
+2. **补充与完善文档（支持图文与视频）**：[`https://a7s.ai/zh/docs`](https://a7s.ai/zh/docs) 上的每一篇文档（包括给 AI Agent 直接读取的 `.md` 纯文本接口和 [`/llms.txt`](https://a7s.ai/llms.txt)）都源自本仓库的 [`docs/`](./docs) 目录。
+
+### 如何提交文档修改（含图片与视频）
+
+- **修改文字**：直接编辑 `docs/<slug>.zh.md`（中文）或 `docs/<slug>.md`（英文）并提交 Pull Request。
+- **插入图片或视频**：
+  - 将图片（`.png` / `.jpg` / `.webp` / `.gif` / `.svg` / `.avif`）或视频（`.mp4` / `.webm`）放入 `docs/media/` 目录；
+  - 在 `docs/<slug>.zh.md` 中使用相对路径 `![截图说明](./media/example.png)` 或 `![演示视频](./media/demo.mp4)`（若在 `docs/migrate/` 子目录下则写 `../media/...`）；
+  - PR 通过自动校验并由维护者审核合并后，会通过发版工作流同步上线至 `a7s.ai`。
+
+详细规范请查看 **[CONTRIBUTING.md](./CONTRIBUTING.md)**。
+
+### 常用链接
+
+- **A7s 官网**：https://a7s.ai
+- **中文在线实时演示站（免登录）**：https://a7s.ai/zh/share/demo
+- **中文接入文档**：https://a7s.ai/zh/docs
+- **作者 X (Twitter)**：[@bourneliu66](https://x.com/bourneliu66)
+- **微信公众号**：**刘小排r**
+
+---
+
+## License
+
+Documentation content in [`docs/`](./docs) is licensed under [CC-BY-4.0](./LICENSE). © 2026 RAPHAEL AI PTE. LTD.

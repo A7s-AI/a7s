@@ -1,0 +1,20 @@
+name: Documentation / 文档补充与纠错
+description: Suggest missing docs, clearer examples, screenshots/videos, or translation fixes / 补充文档、截图视频或修正翻译
+title: "[Docs] "
+labels: ["documentation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Spotted something unclear or missing in [`a7s.ai/docs`](https://a7s.ai/docs)? Let us know — or open a Pull Request directly against [`docs/`](https://github.com/A7s-AI/a7s/tree/main/docs)!
+  - type: input
+    id: page
+    attributes:
+      label: Doc page URL or file / 涉及的文档链接或文件名
+      placeholder: "e.g. https://a7s.ai/zh/docs/mcp or docs/mcp.zh.md"
+  - type: textarea
+    id: details
+    attributes:
+      label: Suggested improvement / 建议修改或补充的内容
+    validations:
+      required: true

@@ -1,0 +1,46 @@
+name: Bug Report / 问题反馈
+description: Report a bug or unexpected behavior on a7s.ai, tracker script, API, or MCP / 反馈产品 Bug 或异常
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting an issue! Feel free to write in **English** or **中文**.
+        *Security reminder: never paste secret keys (`a7s_sk_...`) or private tokens.*
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area / 所属模块
+      options:
+        - Dashboard UI (仪表盘与图表)
+        - Tracker Script a7s.js (前端采集脚本)
+        - Server-side /api/collect (服务端上报)
+        - Revenue Attribution — Stripe / Waffo / Creem / Dodo (收入归因)
+        - Google Search Console / Cloudflare Integration (GSC 与 Cloudflare 集成)
+        - Ask AI / MCP Server / SEO & AI Beta (Agent 与 AI 功能)
+        - Account & Billing (账户与计费)
+        - Other (其他)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened? / 问题描述
+      description: Clear description of what happened vs. what you expected. / 请描述实际发生了什么，以及你期望的正常表现。
+      placeholder: "When clicking Ask AI on..."
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤（可选）
+      placeholder: |
+        1. Go to ...
+        2. Click on ...
+        3. See error ...
+  - type: input
+    id: context
+    attributes:
+      label: Browser, OS, or Agent client / 浏览器或 Agent 环境（可选）
+      placeholder: "e.g. Chrome 142 on macOS / Claude Code MCP"

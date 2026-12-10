@@ -1,0 +1,49 @@
+---
+title: Erste Schritte
+description: Binden Sie A7s in wenigen Minuten in eine Website ein und sehen Sie Menschen und KI getrennt gezählt.
+---
+
+A7s zählt die Besucher Ihrer Website in zwei Gruppen: Menschen im Browser und KI-Systeme, die Ihre Seiten lesen. Es zeigt, welche KI-Assistenten Ihnen Besucher schicken, und, wenn Sie Zahlungen melden, was jede Quelle einbringt.
+
+## 1. Konto anlegen
+
+[Registrieren Sie sich](/de/auth/register) mit Google oder mit einem Code, den wir an Ihre E-Mail-Adresse schicken. Für den kostenlosen Tarif brauchen Sie keine Kreditkarte. Zu Ihrem Konto gehört ein Workspace, der Ihre Websites enthält.
+
+## 2. Website hinzufügen
+
+Fügen Sie im Dashboard eine Website mit ihrer Domain hinzu, zum Beispiel `example.com`. Besuche auf ihren Subdomains zählen für dieselbe Website. Wählen Sie die Zeitzone für Ihre Berichte: Ein Tag beginnt um Mitternacht in dieser Zeitzone.
+
+A7s zeigt dann das Skript-Tag für die Website. Der Wert von `data-site` ist der Website-Schlüssel. Der Schlüssel ist öffentlich: Er steht in Ihren Seiten und sagt A7s nur, zu welcher Website ein Ereignis gehört.
+
+## 3. Skript-Tag einfügen
+
+Setzen Sie das Tag auf jeder Seite der Website in den `<head>`:
+
+```html
+<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+```
+
+Ersetzen Sie `SITE_KEY` durch Ihren Schlüssel. Wenn Ihr Code `a7s()` aufruft, während Seiten noch laden, setzen Sie den einzeiligen Platzhalter aus [Das Skript-Tag](/de/docs/script) davor. Meist rendert ein gemeinsames Layout oder Template den `<head>` für alle Seiten; dann gehört das Tag einmal dorthin. [Das Skript-Tag](/de/docs/script) erklärt, was es tut, und [Single-Page-Apps](/de/docs/single-page-apps) zeigt, wohin es in gängigen Frameworks gehört.
+
+Sie können diesen Schritt auch einem Coding-Agenten überlassen: [Installation per Agent](/de/docs/install-with-an-agent) enthält einen Prompt für Claude Code, Codex oder Cursor.
+
+## 4. Prüfen, ob es funktioniert
+
+Deployen Sie die Änderung, öffnen Sie Ihre Website im Browser und dann das Dashboard der Website in A7s. Ihr Besuch ist dort zu sehen.
+
+Das Skript sendet nichts von `localhost` und anderen lokalen Adressen; Seiten von einem Entwicklungsserver werden also nicht gezählt. Um es lokal auszuprobieren, legen Sie eine zweite Website mit der Domain `localhost` an und setzen während der Entwicklung `data-debug` in das Tag. Dann sendet es auch von `localhost` und schreibt jedes Ereignis in die Konsole des Browsers:
+
+```html
+<script defer data-debug data-site="LOCALHOST_SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+```
+
+## 5. KI sehen, die nie JavaScript ausführt
+
+Das Skript zählt Menschen sowie KI-Agenten, die einen Browser bedienen. KI-Crawler und Assistenten, die eine Seite abrufen, um die Frage eines Menschen zu beantworten, laden meist nur das HTML herunter und führen seine Skripte nie aus; kein Skript kann sie sehen. Ihr Server sieht jede Anfrage. [Serverseitige Erfassung](/de/docs/server-side) zeigt, wie Sie diese Anfragen mit ein paar Zeilen Code melden.
+
+## Nächste Schritte
+
+- [Eigene Ereignisse](/de/docs/custom-events): Registrierungen, Downloads und alles andere, was Sie zählen möchten.
+- [Umsatz](/de/docs/revenue): Zahlungen neben der Quelle, die den jeweiligen Käufer gebracht hat.
+- [Integrationen](/de/docs/integrations): Google Search Console, Cloudflare, GA4 und Stripe/Creem/Waffo/Dodo Payments verbinden — manuell oder per KI-Agent.
+- [Tarife und Limits](/de/docs/plans-and-limits): was auf Ihren Tarif angerechnet wird.

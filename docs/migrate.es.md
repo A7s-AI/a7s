@@ -1,0 +1,53 @@
+---
+title: Migrar desde otra herramienta
+description: Guías listas para humanos y agentes para trasladar tu sitio, tus eventos personalizados y tus datos históricos a A7s, con verificación en paralelo mediante API o MCP.
+---
+
+Pasarse a A7s está pensado tanto para personas como para agentes de programación (Claude Code, Cursor, Codex). Cada guía de abajo incluye una tabla de equivalencias de funciones y un prompt listo para pegar que migra tu sitio en **dos fases seguras**:
+
+1. **En paralelo (doble seguimiento).** El agente añade A7s junto a tu herramienta de analítica actual y refleja los eventos interactivos en ambas. Todavía no se elimina nada.
+2. **Verificar y cambiar.** Importa tus datos históricos, compara las cifras durante unos días (manualmente o de forma automática mediante MCP o la API de A7s) y después pide al agente que retire la herramienta antigua.
+
+## Para agentes de IA
+
+Todas las páginas de documentación de A7s están disponibles en Markdown puro añadiendo `.md` (por ejemplo, `https://a7s.ai/docs/migrate/plausible.md`), y el índice completo legible por máquina está en `https://a7s.ai/llms.txt`.
+
+Los agentes también pueden verificar tu migración automáticamente usando acceso de analítica de solo lectura:
+
+- **Servidor MCP (`https://a7s.ai/mcp`)**: Conecta Claude Code, Cursor, VS Code o ChatGPT con OAuth y gestiona los clientes autorizados en **Configuración → Aplicaciones conectadas** (`/settings/connected-apps`). Consulta [Servidor MCP](/es/docs/mcp).
+- **Claves API (`a7s_k_…`)**: Crea, consulta o revoca claves API del espacio de trabajo en **Configuración → Claves API** (`/settings/apikeys`) para scripts, comprobaciones de paridad en CI o clientes MCP sin OAuth. Consulta [API](/es/docs/api).
+
+## Elige tu herramienta actual
+
+- [Plausible](/es/docs/migrate/plausible) *(incluye importación histórica `.zip` / CSV en 1 clic)*
+- [Google Analytics 4](/es/docs/migrate/google-analytics)
+- [Umami](/es/docs/migrate/umami)
+- [DataFast](/es/docs/migrate/datafast)
+- [Vercel Web Analytics](/es/docs/migrate/vercel-analytics)
+- [Cloudflare Web Analytics](/es/docs/migrate/cloudflare-web-analytics)
+- [PostHog](/es/docs/migrate/posthog)
+- [Matomo](/es/docs/migrate/matomo)
+- [Fathom Analytics](/es/docs/migrate/fathom)
+- [Simple Analytics](/es/docs/migrate/simple-analytics)
+- [Microsoft Clarity](/es/docs/migrate/microsoft-clarity)
+- [Baidu Tongji](/es/docs/migrate/baidu-tongji)
+
+## Antes de empezar
+
+Agrega tu sitio en A7s y copia su clave pública del sitio (empieza por `s_`). Cada prompt comienza con `My A7s site key is SITE_KEY.` — sustituye `SITE_KEY` antes de pegarlo en tu agente. Si también activas la [recopilación en el servidor](/es/docs/server-side) para rastreadores de IA o webhooks verificados de ingresos, configura la clave secreta (`a7s_sk_…`) por tu cuenta en el entorno del servidor; nunca la pegues en un prompt ni la subas a git.
+
+## Importar datos históricos
+
+A7s conserva los totales diarios agregados para siempre en todos los planes y permite importar datos históricos directamente desde **Configuración del sitio → Importar historial (ZIP / CSV de Plausible)**:
+
+- **Desde Plausible**: Exporta el archivo `.zip` de tu sitio en Plausible y suéltalo directamente en A7s. Las 8 tablas principales (`visitors`, `pages`, `sources`, `locations`, `devices`, `browsers`, `operating_systems`, `custom_events`) se descomprimen e importan en un solo clic.
+- **Desde GA4, Umami, Fathom, Matomo o cualquier otra herramienta**: Exporta archivos CSV con resúmenes diarios que incluyan una columna `date` (`YYYY-MM-DD`) más `visitors` / `pageviews` (y una columna de dimensión opcional: `page`, `source`, `country`, `device`, `browser`, `operating_system`, o `name` + `events`), y súbelos en la misma página.
+- **Evitar el doble conteo durante el doble seguimiento**: Establece la fecha opcional **Omitir fechas a partir de** en el primer día en que A7s empezó a recopilar tráfico en vivo. Si vuelves a subir exactamente el mismo archivo, ClickHouse lo deduplica automáticamente.
+
+## Cuenta con pequeñas diferencias durante el doble seguimiento
+
+Dos herramientas de analítica rara vez coinciden hasta el último visitante:
+
+- **Personas vs. IA**: A7s separa a los visitantes humanos de los rastreadores, lectores, agentes de IA y bots. Otras herramientas descartan por completo el tráfico de IA o mezclan navegadores headless en las cifras de personas.
+- **Visitantes únicos en 7–30 días**: Las herramientas sin cookies (como Plausible) reinician los hashes de visitantes cada día a medianoche. A7s utiliza por defecto un identificador aleatorio de origen propio para deduplicar a los visitantes recurrentes entre varios días (las cifras de un mismo día son muy parecidas; los visitantes únicos a 30 días en A7s suelen ser algo menores, salvo que actives el [modo sin cookies](/es/docs/privacy-options)).
+- **Paridad en la tasa de rebote**: Nunca reflejes eventos pasivos de impresión o viewport en A7s si tu herramienta anterior los omitía: los eventos personalizados interactivos cuentan como interacción tanto en Plausible como en A7s.

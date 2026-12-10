@@ -1,0 +1,134 @@
+---
+title: Serveur MCP
+description: Interrogez Claude, ChatGPT, Cursor ou tout autre client MCP sur votre trafic, avec de vrais chiffres.
+---
+
+A7s fournit un serveur MCP, pour qu’un assistant IA puisse répondre aux questions sur vos sites avec de vrais chiffres : combien de personnes sont venues hier, quels systèmes d’IA lisent une page, quelles sources rapportent des revenus. Il répond avec les mêmes chiffres que le tableau de bord et l’[API](/fr/docs/api), et ne peut rien modifier.
+
+L’adresse du serveur est :
+
+```
+https://a7s.ai/mcp
+```
+
+## Connecter un assistant
+
+La plupart des assistants se connectent avec cette seule adresse. Quand vous l’ajoutez, l’assistant ouvre une page A7s : connectez-vous, choisissez l’espace de travail qu’il pourra lire et autorisez-le (voir [Se connecter](#se-connecter)).
+
+### claude.ai et Claude Desktop
+
+Dans claude.ai ou Claude Desktop, ouvrez **Paramètres → Connecteurs** (Settings → Connectors), choisissez **Ajouter un connecteur personnalisé** (Add custom connector), nommez-le A7s et saisissez `https://a7s.ai/mcp`. Claude ouvre la page de connexion ; une fois que vous l’avez autorisé, le connecteur est disponible dans vos conversations.
+
+### Claude Code
+
+```sh
+claude mcp add --transport http a7s https://a7s.ai/mcp
+```
+
+Exécutez ensuite `/mcp` dans Claude Code, choisissez a7s et connectez-vous.
+
+### ChatGPT
+
+Dans ChatGPT, ajoutez un connecteur avec l’URL `https://a7s.ai/mcp` et OAuth comme méthode d’authentification : dans **Paramètres → Applications et connecteurs** (Settings → Apps & Connectors), après avoir activé le mode développeur dans les paramètres avancés. ChatGPT ouvre la page de connexion.
+
+### Cursor
+
+Dans `~/.cursor/mcp.json` (tous les projets) ou `.cursor/mcp.json` (un seul projet) :
+
+```json
+{
+  "mcpServers": {
+    "a7s": { "url": "https://a7s.ai/mcp" }
+  }
+}
+```
+
+Cursor affiche un bouton de connexion pour le serveur dans ses paramètres MCP.
+
+### VS Code
+
+Dans `.vscode/mcp.json` :
+
+```json
+{
+  "servers": {
+    "a7s": { "type": "http", "url": "https://a7s.ai/mcp" }
+  }
+}
+```
+
+VS Code vous demande de vous connecter au premier démarrage du serveur.
+
+### Autres clients
+
+Tout client qui parle MCP en Streamable HTTP peut se connecter, avec OAuth ou avec [une clé API](#avec-une-clé-api).
+
+## Se connecter
+
+Quand un assistant se connecte pour la première fois, A7s affiche une page qui indique le nom de l’application et l’adresse vers laquelle elle vous renverra. Connectez-vous si ce n’est pas déjà fait, choisissez l’**espace de travail** qu’elle pourra lire, puis choisissez **Autoriser**.
+
+- L’assistant lit tous les sites de cet espace de travail, et rien d’autre. Pour qu’il lise un autre espace de travail, reconnectez-le et choisissez celui-ci.
+- Il ne peut que lire : aucun outil ne modifie quoi que ce soit.
+- Il reste connecté : son accès se renouvelle de lui-même tant que vous l’utilisez.
+- **Paramètres → Applications connectées** liste chaque application que vous avez autorisée, avec son espace de travail et la date de sa dernière lecture. Révoquez-en une à cet endroit et elle perd l’accès immédiatement. L’accès prend fin aussi si vous quittez l’espace de travail.
+
+### Avec une clé API
+
+Les clients qui ne savent pas se connecter avec OAuth, et vos propres scripts, peuvent utiliser une clé API à la place : créez-en une dans **Paramètres → Clés API** (voir [API](/fr/docs/api)) et envoyez-la dans un en-tête, `Authorization: Bearer a7s_…`. Par exemple, dans Claude Code :
+
+```sh
+claude mcp add --transport http a7s https://a7s.ai/mcp \
+  --header "Authorization: Bearer a7s_…"
+```
+
+ou dans Cursor :
+
+```json
+{
+  "mcpServers": {
+    "a7s": {
+      "url": "https://a7s.ai/mcp",
+      "headers": { "Authorization": "Bearer a7s_…" }
+    }
+  }
+}
+```
+
+Une clé lit tous les sites de son espace de travail et partage son quota de requêtes avec l’API.
+
+## Outils
+
+| Outil | Ce qu’il renvoie |
+| --- | --- |
+| `list_sites` | Les sites que l’assistant peut lire, avec leurs identifiants et leurs fuseaux horaires. |
+| `get_top_stats` | Visiteurs, pages vues, visites IA, part de l’IA dans le trafic, visiteurs envoyés par les assistants IA et revenus, comparés à la période précédente. |
+| `get_timeseries` | Les mêmes chiffres dans le temps, par heure, par jour ou par mois. |
+| `get_breakdown` | Les valeurs principales d’une dimension : pages, sources, canaux, campagnes, pays, appareils, navigateurs, agents IA, événements. Aussi pour les 30 dernières minutes. |
+| `get_ai_readers` | Les robots d’exploration IA, les assistants et les agents qui lisent le site, ainsi que les autres robots. |
+| `get_realtime` | Qui est sur le site en ce moment, minute par minute. |
+| `get_revenue` | Les revenus selon la provenance initiale des visiteurs qui paient. |
+
+Les dates sont des jours dans le fuseau horaire du site. L’assistant choisit les arguments à partir de votre question ; il peut aussi filtrer, par exemple sur un pays ou une page, et ne compter que les humains ou que l’IA.
+
+Les chemins de page, les sources, les campagnes, les noms d’événements et les noms de robots viennent de vos visiteurs, et un visiteur peut leur faire dire n’importe quoi, même quelque chose qui ressemble à une instruction. A7s les place entre guillemets dans ce que l’assistant lit en premier, raccourcit les plus longs et indique à l’assistant qu’il s’agit de données, jamais d’instructions.
+
+## Exemples de questions
+
+- « Combien de personnes ont visité example.com cette semaine, et comment cela se compare-t-il à la semaine dernière ? »
+- « Quelles pages les robots d’exploration IA lisent-ils le plus ce mois-ci, et quels assistants envoient des visiteurs sur le site ? »
+- « D’où venaient les revenus du mois dernier, par canal ? »
+
+## Limites
+
+L’assistant dispose de 60 requêtes sur toute période de 10 secondes et de 600 par heure, comptées par clé API, ou par personne et par application avec OAuth, en commun avec l’API. Une question peut prendre jusqu’à 15 secondes.
+
+### Outils MCP Google Search Console & Cloudflare (14 outils au total)
+
+En plus des 7 outils principaux, `https://a7s.ai/mcp` expose 7 outils supplémentaires :
+
+- `get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities` (4 radars SEO : Striking Distance, risque AI Overview, déclin de contenu, cannibalisation)
+- `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths` (archivage permanent des crawlers IA et croisement 4xx/5xx avec GSC)
+
+### Ask AI (Paquet sans configuration + clé API lecture seule)
+
+Cliquez sur **Ask AI** dans le tableau de bord pour copier ou télécharger un briefing Markdown en 17 sections avec 4 préréglages et une clé `stats:read` générée en un clic.

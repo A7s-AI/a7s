@@ -1,0 +1,30 @@
+name: Validate Documentation
+
+# Validates Markdown frontmatter, locale suffixes, media links, and HTML safety
+# on pull requests and pushes. Production deployment is NEVER triggered automatically;
+# a maintainer triggers the sync & release workflow manually after reviewing changes.
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Markdown & Media
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+
+      - name: Run documentation & media validator
+        run: node scripts/validate-docs.mjs
