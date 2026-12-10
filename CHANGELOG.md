@@ -2,6 +2,14 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.10.24 (2026-12-10)
+
+### Highlights & Improvements
+- Add **Feedback & support** documentation across all 8 locales (`/docs/feedback-and-support`, `/zh/docs/feedback-and-support`, etc.) and link directly from Getting Started.
+- Upgrade the documentation community footer to separate **Edit on GitHub**, **Report a bug** (auto-prefilling the live release version), and **Request a feature**.
+- Add a `## Support & community` section to `/llms.txt` so AI coding agents can discover the public docs repository, issue templates, changelog, and support email directly.
+- Add **Feedback & issues** and **Changelog** shortcuts to the signed-in dashboard account menu, `⌘K` command palette, and the About page.
+
 ## v2026.12.10.21 (2026-12-10)
 
 ### Highlights & Improvements
