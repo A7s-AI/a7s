@@ -17,6 +17,8 @@
   <a href="https://a7s.ai/docs"><img src="https://img.shields.io/badge/Docs-a7s.ai%2Fdocs-141112?style=for-the-badge" alt="Docs" /></a>
   <a href="https://github.com/A7s-AI/a7s/issues/new/choose"><img src="https://img.shields.io/badge/Feedback-Open_an_Issue-A8423F?style=for-the-badge" alt="Open an Issue" /></a>
 </p>
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/a7s-ai-docs-mcp-d97058ec/badge.svg)](https://www.tensorblock.co/mcp/servers/a7s-ai-docs-mcp-d97058ec)
+
 
 <p>
   <a href="#english"><strong>English</strong></a> &nbsp;·&nbsp; <a href="#chinese"><strong>中文说明</strong></a> &nbsp;·&nbsp; <a href="./CHANGELOG.md"><strong>Changelog / 更新日志</strong></a> &nbsp;·&nbsp; <a href="./CONTRIBUTING.md"><strong>Contributing Guide / 文档贡献指南</strong></a> &nbsp;·&nbsp; <a href="#connect"><strong>WeChat &amp; X / 关注公众号</strong></a>
