@@ -5,7 +5,7 @@ description: A two-stage human- and agent-executable playbook to move from Profo
 
 ## 1. Upgrade from Profound to first-party AI telemetry
 
-Switching from Profound's enterprise demo-gated suite to self-serve A7s takes under 2 minutes: install our 1.95 KB tag (plus optional edge middleware for headless AI bots) and get instant first-party AI crawler logs, AI referral attribution, and Stripe/Paddle/Creem revenue for $0–$19/mo.
+Switching from Profound's enterprise demo-gated suite to self-serve A7s takes under 2 minutes: install our 1.95 KB tag (plus optional edge middleware for headless AI bots) and get instant first-party AI crawler logs, AI referral attribution, and Stripe/Creem/Waffo revenue for $0–$19/mo.
 
 ## 2. How Profound maps to A7s
 

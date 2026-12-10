@@ -13,7 +13,7 @@ Amplitude loads a `34.69 KB` gzip (`129.2 KB` raw) browser SDK — **17.8× heav
 | --- | --- |
 | `@amplitude/analytics-browser` (`34.69 KB` gzip) | A7s script (`1.95 KB` gzip — 17.8× lighter, zero synthetic MTUs) |
 | `amplitude.track('CTA Click', { placement })` | `a7s('CTA Click', { placement })` |
-| `amplitude.revenue(event)` | `a7s('revenue', { amount, currency, orderId })` or native Stripe/Paddle/Creem webhook |
+| `amplitude.revenue(event)` | `a7s('revenue', { amount, currency, orderId })` or native Stripe/Creem/Waffo webhook |
 | `amplitude.setUserId()` / `amplitude.identify()` | Skip PII — keep public pages cookieless |
 
 브라우저 저장소 없는 추적이 필요하신가요? [개인정보 옵션](/ko/docs/privacy-options)과 전체 비교 [A7s vs Amplitude](/ko/vs/amplitude)을 확인하세요.

@@ -16,7 +16,7 @@ Mixpanel 浏览器 SDK 实测高达 `40.92 KB` gzip（`128.6 KB` 源码）——
 | `mixpanel-browser` / `mixpanel-2-latest.min.js` (`40.92 KB` gzip) | A7s script (`1.95 KB` gzip — 21× lighter, cookieless) |
 | `mixpanel.track('Signup', { plan })` | `a7s('Signup', { plan })` |
 | `mixpanel.track_pageview()` | Automatic on page load & History API route changes |
-| `mixpanel.identify()` / `mixpanel.people.set()` | Skip PII — keep A7s GDPR-banner free & use Stripe/Paddle/Creem webhooks |
+| `mixpanel.identify()` / `mixpanel.people.set()` | Skip PII — keep A7s GDPR-banner free & use Stripe/Creem/Waffo webhooks |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Mixpanel](/zh/vs/mixpanel)。
 

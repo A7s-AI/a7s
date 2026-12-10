@@ -5,7 +5,7 @@ description: A two-stage human- and agent-executable playbook to move from Peec 
 
 ## 1. Upgrade from Peec AI to first-party AI telemetry
 
-Peec AI runs outside your website via synthetic prompt polling and has no first-party site history to export. Adding A7s takes 60 seconds and immediately starts recording **real** `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, and `PerplexityBot` crawls (free, unbilled) alongside actual AI referral clicks and Stripe/Paddle/Creem revenue.
+Peec AI runs outside your website via synthetic prompt polling and has no first-party site history to export. Adding A7s takes 60 seconds and immediately starts recording **real** `GPTBot`, `OAI-SearchBot`, `ClaudeBot`, and `PerplexityBot` crawls (free, unbilled) alongside actual AI referral clicks and Stripe/Creem/Waffo revenue.
 
 ## 2. How Peec AI maps to A7s
 
@@ -15,7 +15,7 @@ Peec AI has no tracking script on your site. A7s adds one `1.95 KB` gzip tag (pl
 | --- | --- |
 | External synthetic prompt checks ($95–$495/mo) | A7s 1st-party AI crawler + referral + revenue dashboard ($0–$19/mo) |
 | No real AI crawler access logs | 25+ AI bots tracked automatically (GPTBot, ClaudeBot, PerplexityBot — unbilled) |
-| No real ChatGPT/Perplexity click & Stripe attribution | Native AI referrals → Stripe / Paddle / Creem revenue funnel |
+| No real ChatGPT/Perplexity click & Stripe attribution | Native AI referrals → Stripe / Creem / Waffo revenue funnel |
 | No developer coding-agent MCP | 41 native MCP tools for Claude Code, Cursor & Codex |
 
 Need zero browser storage? See [privacy options](/docs/privacy-options). See also our full live-tested [A7s vs Peec AI comparison](/vs/peec-ai).

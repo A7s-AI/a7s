@@ -14,7 +14,7 @@ Rybbit loads `script.js` from `app.rybbit.io/api/script.js` (`11.53 KB` gzip mea
 | `app.rybbit.io/api/script.js` (`data-site-id`) | A7s script (`1.95 KB` gzip — 5.9× lighter, `data-site`) |
 | `window.rybbit.event('Signup', { plan })` | `a7s('Signup', { plan })` |
 | `window.rybbit.pageview()` | Automatic on History API route changes |
-| `window.rybbit.identify(userId)` | Skip PII — keep A7s cookieless & attach Stripe/Paddle/Creem webhooks |
+| `window.rybbit.identify(userId)` | Skip PII — keep A7s cookieless & attach Stripe/Creem/Waffo webhooks |
 
 ¿Prefieres cero almacenamiento en el navegador? Consulta [opciones de privacidad](/es/docs/privacy-options) y la comparativa completa [A7s vs Rybbit](/es/vs/rybbit).
 

@@ -14,7 +14,7 @@ Vemetric loads `main.js` from `cdn.vemetric.com` (`2.57 KB` gzip measured) and t
 | Vemetric script (`cdn.vemetric.com/main.js`, `data-token`) | A7s script (`1.95 KB` gzip, `data-site`) |
 | `vmtr.trackEvent('Signup', { eventData: { plan } })` | `a7s('Signup', { plan })` |
 | `data-vmtrc="cta_click"` | `data-a7s-event="cta_click"` |
-| `vmtr.identify(...)` | Skip PII — attribute payments natively via Stripe/Paddle/Creem |
+| `vmtr.identify(...)` | Skip PII — attribute payments natively via Stripe/Creem/Waffo |
 
 Precisa de zero armazenamento no navegador? Veja [opções de privacidade](/pt/docs/privacy-options) e o comparativo completo [A7s vs Vemetric](/pt/vs/vemetric).
 

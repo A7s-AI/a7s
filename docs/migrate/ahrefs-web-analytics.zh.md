@@ -15,7 +15,7 @@ Ahrefs Web Analytics 从 `analytics.ahrefs.com` 加载 `analytics.js`（实测 `
 | --- | --- |
 | `analytics.ahrefs.com/analytics.js` (`data-key`) | A7s script (`1.95 KB` gzip, no $129/mo SEO upsell past 1M) |
 | `AhrefsAnalytics.sendEvent('Signup', props)` | `a7s('Signup', props)` |
-| No payment attribution | A7s native Stripe / Paddle / Creem revenue webhooks + 41 MCP tools |
+| No payment attribution | A7s native Stripe / Creem / Waffo revenue webhooks + 41 MCP tools |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Ahrefs Web Analytics](/zh/vs/ahrefs-web-analytics)。
 

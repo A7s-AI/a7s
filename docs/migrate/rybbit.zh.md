@@ -16,7 +16,7 @@ Rybbit 从 `app.rybbit.io/api/script.js` 加载脚本（实测 `11.53 KB` gzip�
 | `app.rybbit.io/api/script.js` (`data-site-id`) | A7s script (`1.95 KB` gzip — 5.9× lighter, `data-site`) |
 | `window.rybbit.event('Signup', { plan })` | `a7s('Signup', { plan })` |
 | `window.rybbit.pageview()` | Automatic on History API route changes |
-| `window.rybbit.identify(userId)` | Skip PII — keep A7s cookieless & attach Stripe/Paddle/Creem webhooks |
+| `window.rybbit.identify(userId)` | Skip PII — keep A7s cookieless & attach Stripe/Creem/Waffo webhooks |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Rybbit](/zh/vs/rybbit)。
 

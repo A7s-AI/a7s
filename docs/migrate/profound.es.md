@@ -5,7 +5,7 @@ description: Guía y prompt en dos pasos para migrar de Profound a A7s sin perde
 
 ## Importar datos históricos y migración
 
-Profound funciona de forma externa sin datos first-party de tu web. Instala el script de `1.95 KB` de A7s y mide al instante bots de IA reales (sin coste), clics desde LLMs e ingresos de Stripe/Paddle/Creem.
+Profound funciona de forma externa sin datos first-party de tu web. Instala el script de `1.95 KB` de A7s y mide al instante bots de IA reales (sin coste), clics desde LLMs e ingresos de Stripe/Creem/Waffo.
 
 Profound requires enterprise CDN log integrations and sales contracts. A7s gives you turnkey `1.95 KB` web + AI + revenue analytics plus lightweight edge middleware.
 

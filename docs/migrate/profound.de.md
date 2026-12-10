@@ -5,7 +5,7 @@ description: Zweistufiger Migrations-Prompt für den sauberen Wechsel von Profou
 
 ## Historische Daten & Umstieg
 
-Profound arbeitet extern ohne First-Party-Website-Daten. Mit dem `1,95 KB` A7s-Skript erfasst du sofort echte AI-Crawler (GPTBot, ClaudeBot, PerplexityBot — kostenlos), echte AI-Referrals und Stripe/Paddle/Creem-Umsätze.
+Profound arbeitet extern ohne First-Party-Website-Daten. Mit dem `1,95 KB` A7s-Skript erfasst du sofort echte AI-Crawler (GPTBot, ClaudeBot, PerplexityBot — kostenlos), echte AI-Referrals und Stripe/Creem/Waffo-Umsätze.
 
 Profound requires enterprise CDN log integrations and sales contracts. A7s gives you turnkey `1.95 KB` web + AI + revenue analytics plus lightweight edge middleware.
 

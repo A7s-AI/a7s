@@ -16,7 +16,7 @@ Vemetric 从 `cdn.vemetric.com` 加载 `main.js`（实测 `2.57 KB` gzip），�
 | Vemetric script (`cdn.vemetric.com/main.js`, `data-token`) | A7s script (`1.95 KB` gzip, `data-site`) |
 | `vmtr.trackEvent('Signup', { eventData: { plan } })` | `a7s('Signup', { plan })` |
 | `data-vmtrc="cta_click"` | `data-a7s-event="cta_click"` |
-| `vmtr.identify(...)` | Skip PII — attribute payments natively via Stripe/Paddle/Creem |
+| `vmtr.identify(...)` | Skip PII — attribute payments natively via Stripe/Creem/Waffo |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Vemetric](/zh/vs/vemetric)。
 

@@ -5,7 +5,7 @@ description: Zweistufiger Migrations-Prompt für den sauberen Wechsel von Peec A
 
 ## Historische Daten & Umstieg
 
-Peec AI arbeitet extern ohne First-Party-Website-Daten. Mit dem `1,95 KB` A7s-Skript erfasst du sofort echte AI-Crawler (GPTBot, ClaudeBot, PerplexityBot — kostenlos), echte AI-Referrals und Stripe/Paddle/Creem-Umsätze.
+Peec AI arbeitet extern ohne First-Party-Website-Daten. Mit dem `1,95 KB` A7s-Skript erfasst du sofort echte AI-Crawler (GPTBot, ClaudeBot, PerplexityBot — kostenlos), echte AI-Referrals und Stripe/Creem/Waffo-Umsätze.
 
 Peec AI has no tracking script on your site. A7s adds one `1.95 KB` gzip tag (plus optional Server-Side middleware for edge AI bots) to turn synthetic GEO guesses into first-party traffic and revenue proof.
 
@@ -13,7 +13,7 @@ Peec AI has no tracking script on your site. A7s adds one `1.95 KB` gzip tag (pl
 | --- | --- |
 | External synthetic prompt checks ($95–$495/mo) | A7s 1st-party AI crawler + referral + revenue dashboard ($0–$19/mo) |
 | No real AI crawler access logs | 25+ AI bots tracked automatically (GPTBot, ClaudeBot, PerplexityBot — unbilled) |
-| No real ChatGPT/Perplexity click & Stripe attribution | Native AI referrals → Stripe / Paddle / Creem revenue funnel |
+| No real ChatGPT/Perplexity click & Stripe attribution | Native AI referrals → Stripe / Creem / Waffo revenue funnel |
 | No developer coding-agent MCP | 41 native MCP tools for Claude Code, Cursor & Codex |
 
 Kein Browser-Speicher gewünscht? Siehe [Datenschutz-Optionen](/de/docs/privacy-options). Siehe auch den ausführlichen Vergleich [A7s vs Peec AI](/de/vs/peec-ai).

@@ -15,7 +15,7 @@ Semrush 只提供外部估算和模拟 Prompt；A7s 通过 `1.95 KB` 第一方�
 | --- | --- |
 | $99/mo PER DOMAIN AI Visibility (25 prompts) | A7s $0 Free / $9 (10 sites) / $19/mo (unlimited sites) |
 | Estimated third-party traffic guesses | 100% real unsampled human sessions & 25+ unbilled AI crawlers |
-| Zero revenue attribution | Native Stripe, Paddle & Creem webhook attribution |
+| Zero revenue attribution | Native Stripe, Creem & Waffo webhook attribution |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Semrush AI Visibility](/zh/vs/semrush)。
 

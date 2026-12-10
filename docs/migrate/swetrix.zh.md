@@ -13,7 +13,7 @@ Swetrix 从 `swetrix.org` 加载 `swetrix.js`（实测 `6.54 KB` gzip，A7s 的 
 
 | Swetrix | A7s |
 | --- | --- |
-| `swetrix.org/swetrix.js` + `swetrix.init(PID)` | A7s single tag (`1.95 KB` gzip, zero init boilerplate) |
+| `swetrix.org/swetrix.js` + `swetrix.init(PID)` | A7s single tag (`1.95 KB` gzip, zero init setup) |
 | `swetrix.track({ ev: 'Signup', meta })` | `a7s('Signup', meta)` |
 | `swetrix.trackViews()` | Automatic on page load & SPA routes |
 | `swetrix.trackErrors()` | Keep separate dedicated error tracker (e.g. Sentry) if needed |

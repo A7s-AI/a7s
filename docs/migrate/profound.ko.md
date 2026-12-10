@@ -5,7 +5,7 @@ description: Profound에서 A7s로 안전하게 2단계 마이그레이션하는
 
 ## 과거 데이터 가져오기 및 마이그레이션
 
-Profound은 외부 시뮬레이션 도구로 실제 사이트 데이터가 없습니다. `1.95 KB` A7s 스크립트를 설치하면 실제 AI 크롤러(무료·할당량 미차감), AI 유입, Stripe/Paddle/Creem 매출을 즉시 추적합니다.
+Profound은 외부 시뮬레이션 도구로 실제 사이트 데이터가 없습니다. `1.95 KB` A7s 스크립트를 설치하면 실제 AI 크롤러(무료·할당량 미차감), AI 유입, Stripe/Creem/Waffo 매출을 즉시 추적합니다.
 
 Profound requires enterprise CDN log integrations and sales contracts. A7s gives you turnkey `1.95 KB` web + AI + revenue analytics plus lightweight edge middleware.
 

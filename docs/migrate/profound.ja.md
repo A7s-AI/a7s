@@ -5,7 +5,7 @@ description: Profound から A7s へ安全に二段階移行するためのエ�
 
 ## 履歴データのインポートと移行
 
-Profound は外部の疑似プロンプト計測のみで実アクセスデータを持ちません。`1.95 KB` の A7s タグを設置するだけで、実 AI クローラー（無料・枠消費なし）、LLM 流入、Stripe/Paddle/Creem 売上を即計測できます。
+Profound は外部の疑似プロンプト計測のみで実アクセスデータを持ちません。`1.95 KB` の A7s タグを設置するだけで、実 AI クローラー（無料・枠消費なし）、LLM 流入、Stripe/Creem/Waffo 売上を即計測できます。
 
 Profound requires enterprise CDN log integrations and sales contracts. A7s gives you turnkey `1.95 KB` web + AI + revenue analytics plus lightweight edge middleware.
 

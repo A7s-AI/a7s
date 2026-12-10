@@ -5,7 +5,7 @@ description: Guide et prompt en deux étapes pour migrer de Semrush AI Visibilit
 
 ## Importer l’historique et migrer
 
-Semrush AI Visibility fonctionne en externe sans données first-party. Ajoutez la balise A7s de `1,95 Ko` pour suivre immédiatement les vrais robots IA (gratuits), les visites issues des LLM et vos revenus Stripe/Paddle/Creem.
+Semrush AI Visibility fonctionne en externe sans données first-party. Ajoutez la balise A7s de `1,95 Ko` pour suivre immédiatement les vrais robots IA (gratuits), les visites issues des LLM et vos revenus Stripe/Creem/Waffo.
 
 Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` first-party tracker + optional edge AI crawler forwarder + 41 MCP tools.
 
@@ -13,7 +13,7 @@ Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` 
 | --- | --- |
 | $99/mo PER DOMAIN AI Visibility (25 prompts) | A7s $0 Free / $9 (10 sites) / $19/mo (unlimited sites) |
 | Estimated third-party traffic guesses | 100% real unsampled human sessions & 25+ unbilled AI crawlers |
-| Zero revenue attribution | Native Stripe, Paddle & Creem webhook attribution |
+| Zero revenue attribution | Native Stripe, Creem & Waffo webhook attribution |
 
 Besoin de zéro stockage navigateur ? Voir les [options de confidentialité](/fr/docs/privacy-options) et le comparatif complet [A7s vs Semrush AI Visibility](/fr/vs/semrush).
 

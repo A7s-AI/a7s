@@ -15,7 +15,7 @@ Otterly.AI 不装站内代码且把 API/MCP 锁在 $189/月档；A7s 只需一�
 | --- | --- |
 | 16–400 synthetic prompts ($29 → $189 → $489/mo) | A7s 1st-party web + AI crawlers + AI referrals ($0–$19/mo) |
 | API/MCP gated at $189/mo Standard | 41 native MCP tools included on every plan (even $0 Free) |
-| Cannot measure real AI clicks or dollars | Real ChatGPT / Perplexity / Claude → Stripe / Paddle / Creem revenue |
+| Cannot measure real AI clicks or dollars | Real ChatGPT / Perplexity / Claude → Stripe / Creem / Waffo revenue |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Otterly.AI](/zh/vs/otterly-ai)。
 

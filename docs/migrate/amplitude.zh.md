@@ -15,7 +15,7 @@ Amplitude 浏览器 SDK 实测高达 `34.69 KB` gzip（`129.2 KB` 源码）—�
 | --- | --- |
 | `@amplitude/analytics-browser` (`34.69 KB` gzip) | A7s script (`1.95 KB` gzip — 17.8× lighter, zero synthetic MTUs) |
 | `amplitude.track('CTA Click', { placement })` | `a7s('CTA Click', { placement })` |
-| `amplitude.revenue(event)` | `a7s('revenue', { amount, currency, orderId })` or native Stripe/Paddle/Creem webhook |
+| `amplitude.revenue(event)` | `a7s('revenue', { amount, currency, orderId })` or native Stripe/Creem/Waffo webhook |
 | `amplitude.setUserId()` / `amplitude.identify()` | Skip PII — keep public pages cookieless |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Amplitude](/zh/vs/amplitude)。

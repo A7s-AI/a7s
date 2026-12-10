@@ -5,7 +5,7 @@ description: Peec AI から A7s へ安全に二段階移行するためのエー
 
 ## 履歴データのインポートと移行
 
-Peec AI は外部の疑似プロンプト計測のみで実アクセスデータを持ちません。`1.95 KB` の A7s タグを設置するだけで、実 AI クローラー（無料・枠消費なし）、LLM 流入、Stripe/Paddle/Creem 売上を即計測できます。
+Peec AI は外部の疑似プロンプト計測のみで実アクセスデータを持ちません。`1.95 KB` の A7s タグを設置するだけで、実 AI クローラー（無料・枠消費なし）、LLM 流入、Stripe/Creem/Waffo 売上を即計測できます。
 
 Peec AI has no tracking script on your site. A7s adds one `1.95 KB` gzip tag (plus optional Server-Side middleware for edge AI bots) to turn synthetic GEO guesses into first-party traffic and revenue proof.
 
@@ -13,7 +13,7 @@ Peec AI has no tracking script on your site. A7s adds one `1.95 KB` gzip tag (pl
 | --- | --- |
 | External synthetic prompt checks ($95–$495/mo) | A7s 1st-party AI crawler + referral + revenue dashboard ($0–$19/mo) |
 | No real AI crawler access logs | 25+ AI bots tracked automatically (GPTBot, ClaudeBot, PerplexityBot — unbilled) |
-| No real ChatGPT/Perplexity click & Stripe attribution | Native AI referrals → Stripe / Paddle / Creem revenue funnel |
+| No real ChatGPT/Perplexity click & Stripe attribution | Native AI referrals → Stripe / Creem / Waffo revenue funnel |
 | No developer coding-agent MCP | 41 native MCP tools for Claude Code, Cursor & Codex |
 
 ブラウザ保存ゼロが必要ですか？[プライバシー設定](/ja/docs/privacy-options)および詳細比較 [A7s vs Peec AI](/ja/vs/peec-ai) もご覧ください。

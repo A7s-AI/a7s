@@ -5,7 +5,7 @@ description: 分两阶段把网站统计从 Peec AI 零丢数迁移到 A7s 的�
 
 ## 1. 从 Peec AI 升级到第一方真实 AI 统计
 
-Peec AI 是在站外模拟发问的外部工具，没有第一方网站历史数据可导出。花 60 秒装上 A7s，立刻开始记录真实的 `GPTBot`/`OAI-SearchBot`/`ClaudeBot`/`PerplexityBot` 抓取日志（永久免费不计配额）、真实 AI 推荐访客与 Stripe/Paddle/Creem 成交金额。
+Peec AI 是在站外模拟发问的外部工具，没有第一方网站历史数据可导出。花 60 秒装上 A7s，立刻开始记录真实的 `GPTBot`/`OAI-SearchBot`/`ClaudeBot`/`PerplexityBot` 抓取日志（永久免费不计配额）、真实 AI 推荐访客与 Stripe/Creem/Waffo 成交金额。
 
 ## 2. Peec AI 与 A7s 能力对照
 
@@ -15,7 +15,7 @@ Peec AI 在你网站上没有任何统计代码。接入一行仅 `1.95 KB` gzip
 | --- | --- |
 | External synthetic prompt checks ($95–$495/mo) | A7s 1st-party AI crawler + referral + revenue dashboard ($0–$19/mo) |
 | No real AI crawler access logs | 25+ AI bots tracked automatically (GPTBot, ClaudeBot, PerplexityBot — unbilled) |
-| No real ChatGPT/Perplexity click & Stripe attribution | Native AI referrals → Stripe / Paddle / Creem revenue funnel |
+| No real ChatGPT/Perplexity click & Stripe attribution | Native AI referrals → Stripe / Creem / Waffo revenue funnel |
 | No developer coding-agent MCP | 41 native MCP tools for Claude Code, Cursor & Codex |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Peec AI](/zh/vs/peec-ai)。

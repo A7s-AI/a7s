@@ -14,7 +14,7 @@ Seline loads `seline.js` from `cdn.seline.com` (`1.88 KB` gzip measured) and tra
 | Seline script (`cdn.seline.com/seline.js`, `data-token`) | A7s script (`https://a7s.ai/js/a7s.js`, `data-site`) |
 | `seline.track('Signup', { tier: 'pro' })` | `a7s('Signup', { tier: 'pro' })` |
 | `data-sln-event="upgrade"` | `data-a7s-event="upgrade"` |
-| `seline.setUser(...)` (PII) | Skip PII — connect Stripe/Paddle/Creem webhooks natively in A7s |
+| `seline.setUser(...)` (PII) | Skip PII — connect Stripe/Creem/Waffo webhooks natively in A7s |
 
 브라우저 저장소 없는 추적이 필요하신가요? [개인정보 옵션](/ko/docs/privacy-options)과 전체 비교 [A7s vs Seline](/ko/vs/seline)을 확인하세요.
 
@@ -30,7 +30,7 @@ Step 1, side by side:
   The script counts page views by itself, route changes included. Add no page view calls.
 - Mirror every `seline.track(name, props)` call to `window.a7s?.(name, props)` (strip any email/name PII from props).
 - Beside `data-sln-event` attributes, add `data-a7s-event`.
-- Do NOT mirror `seline.setUser()` with emails or personal data — A7s stays cookieless and attributes revenue natively via Stripe/Paddle/Creem webhooks.
+- Do NOT mirror `seline.setUser()` with emails or personal data — A7s stays cookieless and attributes revenue natively via Stripe/Creem/Waffo webhooks.
 - Do not send email addresses, names or other personal data to A7s.
 - At the end, list every event you mapped and every one you could not.
 

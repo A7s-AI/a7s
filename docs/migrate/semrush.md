@@ -5,7 +5,7 @@ description: A two-stage human- and agent-executable playbook to move from Semru
 
 ## 1. Upgrade from Semrush AI Visibility to first-party AI telemetry
 
-Semrush's $99/mo-per-domain AI Visibility Toolkit estimates brand mentions externally without installing a site tag. Add A7s in 60 seconds across all your domains (10 sites on $9/mo, unlimited on $19/mo) to capture 100% real AI crawlers, real AI referrals, and real Stripe/Paddle/Creem revenue.
+Semrush's $99/mo-per-domain AI Visibility Toolkit estimates brand mentions externally without installing a site tag. Add A7s in 60 seconds across all your domains (10 sites on $9/mo, unlimited on $19/mo) to capture 100% real AI crawlers, real AI referrals, and real Stripe/Creem/Waffo revenue.
 
 ## 2. How Semrush AI Visibility maps to A7s
 
@@ -15,7 +15,7 @@ Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` 
 | --- | --- |
 | $99/mo PER DOMAIN AI Visibility (25 prompts) | A7s $0 Free / $9 (10 sites) / $19/mo (unlimited sites) |
 | Estimated third-party traffic guesses | 100% real unsampled human sessions & 25+ unbilled AI crawlers |
-| Zero revenue attribution | Native Stripe, Paddle & Creem webhook attribution |
+| Zero revenue attribution | Native Stripe, Creem & Waffo webhook attribution |
 
 Need zero browser storage? See [privacy options](/docs/privacy-options). See also our full live-tested [A7s vs Semrush AI Visibility comparison](/vs/semrush).
 

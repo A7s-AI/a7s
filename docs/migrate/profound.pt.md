@@ -5,7 +5,7 @@ description: Guia e prompt em duas etapas para migrar do Profound para o A7s com
 
 ## Importar dados históricos e migração
 
-O Profound opera externamente sem dados first-party do seu site. Adicione o script de `1.95 KB` do A7s e monitore imediatamente crawlers de IA reais (grátis), visitas de LLMs e receita Stripe/Paddle/Creem.
+O Profound opera externamente sem dados first-party do seu site. Adicione o script de `1.95 KB` do A7s e monitore imediatamente crawlers de IA reais (grátis), visitas de LLMs e receita Stripe/Creem/Waffo.
 
 Profound requires enterprise CDN log integrations and sales contracts. A7s gives you turnkey `1.95 KB` web + AI + revenue analytics plus lightweight edge middleware.
 

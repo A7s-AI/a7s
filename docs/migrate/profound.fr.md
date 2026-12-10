@@ -5,7 +5,7 @@ description: Guide et prompt en deux étapes pour migrer de Profound vers A7s av
 
 ## Importer l’historique et migrer
 
-Profound fonctionne en externe sans données first-party. Ajoutez la balise A7s de `1,95 Ko` pour suivre immédiatement les vrais robots IA (gratuits), les visites issues des LLM et vos revenus Stripe/Paddle/Creem.
+Profound fonctionne en externe sans données first-party. Ajoutez la balise A7s de `1,95 Ko` pour suivre immédiatement les vrais robots IA (gratuits), les visites issues des LLM et vos revenus Stripe/Creem/Waffo.
 
 Profound requires enterprise CDN log integrations and sales contracts. A7s gives you turnkey `1.95 KB` web + AI + revenue analytics plus lightweight edge middleware.
 

@@ -5,7 +5,7 @@ description: A two-stage human- and agent-executable playbook to move from Otter
 
 ## 1. Upgrade from Otterly.AI to first-party AI telemetry
 
-Otterly.AI operates externally via prompt credits and collects no first-party website sessions. Installing A7s takes one tag and immediately reveals real AI crawler visits (unbilled), actual LLM referral traffic, and Stripe/Paddle/Creem revenue—plus 41 MCP tools included even on Free.
+Otterly.AI operates externally via prompt credits and collects no first-party website sessions. Installing A7s takes one tag and immediately reveals real AI crawler visits (unbilled), actual LLM referral traffic, and Stripe/Creem/Waffo revenue—plus 41 MCP tools included even on Free.
 
 ## 2. How Otterly.AI maps to A7s
 
@@ -15,7 +15,7 @@ Otterly.AI installs no site script and locks API/MCP behind $189/mo Standard. A7
 | --- | --- |
 | 16–400 synthetic prompts ($29 → $189 → $489/mo) | A7s 1st-party web + AI crawlers + AI referrals ($0–$19/mo) |
 | API/MCP gated at $189/mo Standard | 41 native MCP tools included on every plan (even $0 Free) |
-| Cannot measure real AI clicks or dollars | Real ChatGPT / Perplexity / Claude → Stripe / Paddle / Creem revenue |
+| Cannot measure real AI clicks or dollars | Real ChatGPT / Perplexity / Claude → Stripe / Creem / Waffo revenue |
 
 Need zero browser storage? See [privacy options](/docs/privacy-options). See also our full live-tested [A7s vs Otterly.AI comparison](/vs/otterly-ai).
 

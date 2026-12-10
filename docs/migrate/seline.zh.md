@@ -16,7 +16,7 @@ Seline 从 `cdn.seline.com` 加载 `seline.js`（实测 `1.88 KB` gzip），通�
 | Seline script (`cdn.seline.com/seline.js`, `data-token`) | A7s script (`https://a7s.ai/js/a7s.js`, `data-site`) |
 | `seline.track('Signup', { tier: 'pro' })` | `a7s('Signup', { tier: 'pro' })` |
 | `data-sln-event="upgrade"` | `data-a7s-event="upgrade"` |
-| `seline.setUser(...)` (PII) | Skip PII — connect Stripe/Paddle/Creem webhooks natively in A7s |
+| `seline.setUser(...)` (PII) | Skip PII — connect Stripe/Creem/Waffo webhooks natively in A7s |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Seline](/zh/vs/seline)。
 
@@ -34,7 +34,7 @@ Seline 从 `cdn.seline.com` 加载 `seline.js`（实测 `1.88 KB` gzip），通�
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在每个 `seline.track(name, props)` 旁补一行 `window.a7s?.(name, props)`（过滤掉邮箱/姓名等 PII）。
 - 在带有 `data-sln-event` 的元素上同步加上 `data-a7s-event`。
-- 不要把 `seline.setUser()` 中的邮箱或个人资料发给 A7s——营收归因直接在 A7s 后台一键接 Stripe/Paddle/Creem Webhook。
+- 不要把 `seline.setUser()` 中的邮箱或个人资料发给 A7s——营收归因直接在 A7s 后台一键接 Stripe/Creem/Waffo Webhook。
 - 绝不要把邮箱、姓名或其他个人隐私信息发给 A7s。
 - 跑完项目类型检查/测试，列出改动文件、已映射事件与未映射事件。
 
