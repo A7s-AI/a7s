@@ -142,18 +142,36 @@ if (mdFiles.length === 0) {
   errors.push('docs/: no Markdown files found');
 }
 
+const mdFileSet = new Set(mdFiles);
+/** @type {Record<string, number>} */
+const localeCounts = { en: 0, zh: 0, de: 0, es: 0, pt: 0, fr: 0, ja: 0, ko: 0 };
+
 for (const rel of mdFiles) {
   const full = path.join(DOCS_DIR, rel);
   const raw = readFileSync(full, 'utf8');
 
-  // Check locale suffix if present
+  // Check locale suffix if present & verify every translation has an English base page
+  const dirPart = path.dirname(rel);
   const baseName = path.basename(rel, '.md');
   const dotParts = baseName.split('.');
+  let fileLocale = 'en';
   if (dotParts.length > 2) {
     errors.push(`docs/${rel}: unexpected multiple dots in filename`);
-  } else if (dotParts.length === 2 && !ALLOWED_LOCALES.has(dotParts[1])) {
-    errors.push(`docs/${rel}: unsupported locale suffix ".${dotParts[1]}.md"`);
+  } else if (dotParts.length === 2) {
+    if (!ALLOWED_LOCALES.has(dotParts[1])) {
+      errors.push(`docs/${rel}: unsupported locale suffix ".${dotParts[1]}.md"`);
+    } else {
+      fileLocale = dotParts[1];
+      const baseSlugFile =
+        dirPart === '.' ? `${dotParts[0]}.md` : `${dirPart}/${dotParts[0]}.md`;
+      if (!mdFileSet.has(baseSlugFile)) {
+        errors.push(
+          `docs/${rel}: translated page has no English base file "docs/${baseSlugFile}"`
+        );
+      }
+    }
   }
+  if (fileLocale in localeCounts) localeCounts[fileLocale]++;
 
   const parsed = parseFrontmatter(raw);
   if (!parsed) {
@@ -176,6 +194,19 @@ for (const rel of mdFiles) {
   }
   if (FORBIDDEN_URI.test(prose)) {
     errors.push(`docs/${rel}: contains forbidden javascript:/data: URI`);
+  }
+
+  // In translated pages (`zh`, `de`, ...), internal site links `](/...)` must keep
+  // the locale prefix (`/${fileLocale}/...`) so readers are not dropped back into English.
+  if (fileLocale !== 'en') {
+    for (const linkMatch of prose.matchAll(/(?<!!)\]\((\/[^)\s]*)\)/g)) {
+      const href = linkMatch[1];
+      if (!href.startsWith(`/${fileLocale}/`)) {
+        errors.push(
+          `docs/${rel}: internal link "${href}" is missing locale prefix "/${fileLocale}/"`
+        );
+      }
+    }
   }
 
   // Verify media references resolve to existing files in docs/media/
@@ -215,6 +246,10 @@ if (errors.length > 0) {
   process.exit(1);
 }
 
+const localeSummary = Object.entries(localeCounts)
+  .map(([loc, count]) => `${loc}:${count}`)
+  .join(', ');
+
 console.log(
-  `Docs validation passed: ${mdFiles.length} Markdown files and ${mediaFiles.filter((f) => f !== '.gitkeep').length} media asset(s) verified.`
+  `Docs validation passed: ${mdFiles.length} Markdown files (${localeSummary}) and ${mediaFiles.filter((f) => f !== '.gitkeep').length} media asset(s) verified.`
 );

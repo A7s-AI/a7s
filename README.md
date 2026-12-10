@@ -59,18 +59,22 @@ The A7s core platform (`a7s.ai`) is proprietary software, while **all official d
 └── CONTRIBUTING.md        # How to edit docs and embed images/videos
 ```
 
-### Supported Languages
+### Supported Languages (8 Locales)
 
-Every documentation slug has an English source file (`<slug>.md`) alongside translations in 7 languages:
-- `zh` — Simplified Chinese (简体中文): `<slug>.zh.md`
-- `de` — German: `<slug>.de.md`
-- `es` — Spanish: `<slug>.es.md`
-- `pt` — Portuguese: `<slug>.pt.md`
-- `fr` — French: `<slug>.fr.md`
-- `ja` — Japanese: `<slug>.ja.md`
-- `ko` — Korean: `<slug>.ko.md`
+Every documentation slug has an English base file (`docs/<slug>.md`) alongside full native translations in 7 languages:
 
-See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for full instructions on editing pages and embedding screenshots or `.mp4` / `.webm` walkthrough videos.
+| Locale | Language | File Pattern in `docs/` | Live Documentation URL | Agent Markdown URL |
+| :--- | :--- | :--- | :--- | :--- |
+| `en` | English (Base) | `<slug>.md` | [`a7s.ai/docs`](https://a7s.ai/docs) | [`a7s.ai/docs.md`](https://a7s.ai/docs.md) |
+| `zh` | 简体中文 (Simplified Chinese) | `<slug>.zh.md` | [`a7s.ai/zh/docs`](https://a7s.ai/zh/docs) | [`a7s.ai/zh/docs.md`](https://a7s.ai/zh/docs.md) |
+| `de` | Deutsch (German) | `<slug>.de.md` | [`a7s.ai/de/docs`](https://a7s.ai/de/docs) | [`a7s.ai/de/docs.md`](https://a7s.ai/de/docs.md) |
+| `es` | Español (Spanish) | `<slug>.es.md` | [`a7s.ai/es/docs`](https://a7s.ai/es/docs) | [`a7s.ai/es/docs.md`](https://a7s.ai/es/docs.md) |
+| `pt` | Português (Portuguese) | `<slug>.pt.md` | [`a7s.ai/pt/docs`](https://a7s.ai/pt/docs) | [`a7s.ai/pt/docs.md`](https://a7s.ai/pt/docs.md) |
+| `fr` | Français (French) | `<slug>.fr.md` | [`a7s.ai/fr/docs`](https://a7s.ai/fr/docs) | [`a7s.ai/fr/docs.md`](https://a7s.ai/fr/docs.md) |
+| `ja` | 日本語 (Japanese) | `<slug>.ja.md` | [`a7s.ai/ja/docs`](https://a7s.ai/ja/docs) | [`a7s.ai/ja/docs.md`](https://a7s.ai/ja/docs.md) |
+| `ko` | 한국어 (Korean) | `<slug>.ko.md` | [`a7s.ai/ko/docs`](https://a7s.ai/ko/docs) | [`a7s.ai/ko/docs.md`](https://a7s.ai/ko/docs.md) |
+
+Every live documentation page includes an **Edit on GitHub** link localized to the exact language file currently being viewed. See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for full instructions on editing multi-language pages and embedding screenshots or `.mp4` / `.webm` walkthrough videos.
 
 ---
 

@@ -1,5 +1,5 @@
-name: Documentation / 文档补充与纠错
-description: Suggest missing docs, clearer examples, screenshots/videos, or translation fixes / 补充文档、截图视频或修正翻译
+name: Documentation / 文档补充与纠错 (8 Languages)
+description: Suggest missing docs, clearer examples, screenshots/videos, or translation fixes across 8 languages / 补充多语言文档、截图视频或修正翻译
 title: "[Docs] "
 labels: ["documentation"]
 body:
@@ -7,6 +7,22 @@ body:
     attributes:
       value: |
         Spotted something unclear or missing in [`a7s.ai/docs`](https://a7s.ai/docs)? Let us know — or open a Pull Request directly against [`docs/`](https://github.com/A7s-AI/a7s/tree/main/docs)!
+  - type: dropdown
+    id: language
+    attributes:
+      label: Language / 文档语种
+      options:
+        - All languages / 多语种通用
+        - 简体中文 (zh — docs/*.zh.md)
+        - English (en — docs/*.md)
+        - 日本語 (ja — docs/*.ja.md)
+        - 한국어 (ko — docs/*.ko.md)
+        - Deutsch (de — docs/*.de.md)
+        - Français (fr — docs/*.fr.md)
+        - Español (es — docs/*.es.md)
+        - Português (pt — docs/*.pt.md)
+    validations:
+      required: true
   - type: input
     id: page
     attributes:
