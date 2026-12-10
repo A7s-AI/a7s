@@ -1,0 +1,38 @@
+---
+title: Hotjar (Contentsquare)
+description: Zweistufiger Migrations-Prompt für den sauberen Wechsel von Hotjar (Contentsquare) zu A7s — inklusive Events, AI-Crawlern und Umsatz-Attribution.
+---
+
+## Historische Daten & Umstieg
+
+Exportiere deine Tages-CSVs aus Hotjar (Contentsquare) und lade sie direkt unter **Website-Einstellungen → `#import-history`** hoch. A7s erkennt Spaltennamen und Datumsformate automatisch, schützt den Stichtag vor Doppelzählung und dedupliziert per SHA-256.
+
+Hotjar / Contentsquare injects heavy `~35–55 KB+` cookie-based replay tags (`static.hotjar.com` / `t.contentsquare.net`) and triggers events via `hj('event', name)`.
+
+| Hotjar (Contentsquare) | A7s |
+| --- | --- |
+| Hotjar / Contentsquare tag (`~38 KB+` gzip, cookies) | A7s script (`1.95 KB` gzip — 20× lighter, zero cookie banner) |
+| `hj('event', 'pricing_cta')` | `a7s('pricing_cta')` |
+| `hj('stateChange', path)` | Automatic on History API route changes |
+| `hj('identify', ...)` | Skip PII — zero personal data sent to A7s |
+
+Kein Browser-Speicher gewünscht? Siehe [Datenschutz-Optionen](/de/docs/privacy-options). Siehe auch den ausführlichen Vergleich [A7s vs Hotjar (Contentsquare)](/de/vs/hotjar).
+
+## Der Prompt
+
+```text
+My A7s site key is SITE_KEY. Move this project's analytics from Hotjar (Contentsquare) to A7s in two steps. Do step 1 now, then stop.
+
+Step 1, side by side:
+- Add these two lines, in this order, inside <head> on every page, once:
+  <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
+  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  The script counts page views by itself, route changes included. Add no page view calls.
+- Add the A7s snippet alongside the existing Hotjar / Contentsquare tag without deleting Hotjar yet.
+- Mirror every `hj('event', name)` call to `window.a7s?.(name)`.
+- Skip `hj('stateChange')` (A7s tracks SPA routes automatically) and never mirror `hj('identify')`.
+- Do not send email addresses, names or other personal data to A7s.
+- At the end, list every event you mapped and every one you could not.
+
+Step 2, only when I ask: remove `static.hotjar.com` / `t.contentsquare.net` snippets, `@hotjar/browser` packages, and all `hj()` calls.
+```

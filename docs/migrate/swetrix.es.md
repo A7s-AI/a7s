@@ -1,0 +1,38 @@
+---
+title: Swetrix
+description: Guía y prompt en dos pasos para migrar de Swetrix a A7s sin perder datos, con eventos, crawlers de IA e ingresos.
+---
+
+## Importar datos históricos y migración
+
+Exporta tus CSV diarios desde Swetrix y súbelos directamente en **Configuración del sitio → `#import-history`**. A7s detecta columnas automáticamente, protege la fecha de corte y evita duplicados con SHA-256.
+
+Swetrix loads `swetrix.js` from `swetrix.org` (`6.54 KB` gzip measured — 3.4× heavier than A7s) and tracks events via `swetrix.track({ ev, meta })`.
+
+| Swetrix | A7s |
+| --- | --- |
+| `swetrix.org/swetrix.js` + `swetrix.init(PID)` | A7s single tag (`1.95 KB` gzip, zero init boilerplate) |
+| `swetrix.track({ ev: 'Signup', meta })` | `a7s('Signup', meta)` |
+| `swetrix.trackViews()` | Automatic on page load & SPA routes |
+| `swetrix.trackErrors()` | Keep separate dedicated error tracker (e.g. Sentry) if needed |
+
+¿Prefieres cero almacenamiento en el navegador? Consulta [opciones de privacidad](/es/docs/privacy-options) y la comparativa completa [A7s vs Swetrix](/es/vs/swetrix).
+
+## El prompt para tu agente
+
+```text
+My A7s site key is SITE_KEY. Move this project's analytics from Swetrix to A7s in two steps. Do step 1 now, then stop.
+
+Step 1, side by side:
+- Add these two lines, in this order, inside <head> on every page, once:
+  <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
+  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  The script counts page views by itself, route changes included. Add no page view calls.
+- Mirror every `swetrix.track({ ev, meta })` call to `window.a7s?.(ev, meta)` (exclude PII).
+- Skip `swetrix.trackViews()` (A7s tracks pageviews and SPA transitions automatically).
+- Note any `swetrix.trackErrors()` usage so I know whether to keep a separate error logger before Stage 2.
+- Do not send email addresses, names or other personal data to A7s.
+- At the end, list every event you mapped and every one you could not.
+
+Step 2, only when I ask: remove `swetrix.org/swetrix.js`, `swetrix` npm package, `swetrix.init()`, and all `swetrix.track*()` calls.
+```

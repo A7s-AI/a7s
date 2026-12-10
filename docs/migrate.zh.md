@@ -62,6 +62,44 @@ A7s 每一篇文档在末尾加 `.md` 都是纯 Markdown（例如 `https://a7s.a
 - [Microsoft Clarity](/zh/docs/migrate/microsoft-clarity)
 - [百度统计（Baidu Tongji）](/zh/docs/migrate/baidu-tongji)
 
+
+### 更多工具（2026 实测对比与迁移指南）
+
+**轻量与隐私统计**
+
+- [Pirsch Analytics](/zh/docs/migrate/pirsch) · [实测对比](/zh/vs/pirsch)
+- [Swetrix](/zh/docs/migrate/swetrix) · [实测对比](/zh/vs/swetrix)
+- [Cabin Analytics](/zh/docs/migrate/cabin) · [实测对比](/zh/vs/cabin)
+- [GoatCounter](/zh/docs/migrate/goatcounter) · [实测对比](/zh/vs/goatcounter)
+- [Clicky](/zh/docs/migrate/clicky) · [实测对比](/zh/vs/clicky)
+- [Statcounter](/zh/docs/migrate/statcounter) · [实测对比](/zh/vs/statcounter)
+- [Ahrefs Web Analytics](/zh/docs/migrate/ahrefs-web-analytics) · [实测对比](/zh/vs/ahrefs-web-analytics)
+
+**独立开发者与营收统计**
+
+- [Seline](/zh/docs/migrate/seline) · [实测对比](/zh/vs/seline)
+- [OpenPanel](/zh/docs/migrate/openpanel) · [实测对比](/zh/vs/openpanel)
+- [Vemetric](/zh/docs/migrate/vemetric) · [实测对比](/zh/vs/vemetric)
+- [Rybbit](/zh/docs/migrate/rybbit) · [实测对比](/zh/vs/rybbit)
+
+**产品分析、企业级与热力图录屏**
+
+- [Mixpanel](/zh/docs/migrate/mixpanel) · [实测对比](/zh/vs/mixpanel)
+- [Amplitude](/zh/docs/migrate/amplitude) · [实测对比](/zh/vs/amplitude)
+- [Hotjar (Contentsquare)](/zh/docs/migrate/hotjar) · [实测对比](/zh/vs/hotjar)
+- [Piwik PRO](/zh/docs/migrate/piwik-pro) · [实测对比](/zh/vs/piwik-pro)
+
+**AI 搜索可见度与 GEO 监控**
+
+- [Peec AI](/zh/docs/migrate/peec-ai) · [实测对比](/zh/vs/peec-ai)
+- [Otterly.AI](/zh/docs/migrate/otterly-ai) · [实测对比](/zh/vs/otterly-ai)
+- [Profound](/zh/docs/migrate/profound) · [实测对比](/zh/vs/profound)
+- [Semrush AI Visibility](/zh/docs/migrate/semrush) · [实测对比](/zh/vs/semrush)
+
+**中文与国内统计**
+
+- [51.la 统计](/zh/docs/migrate/51la) · [实测对比](/zh/vs/51la)
+
 ## 双计期间为什么数字不会 100% 相等
 
 - **真人与 AI 分开计数**：A7s 把真人访客与 AI 爬虫、实时抓取、AI Agent 和普通机器人拆开统计，而旧工具可能混计或全部过滤。

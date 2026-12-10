@@ -1,0 +1,40 @@
+---
+title: GoatCounter
+description: 分两阶段把网站统计从 GoatCounter 零丢数迁移到 A7s 的人机可执行指南（含实测脚本对比、AI 爬虫与原生营收归因）。
+---
+
+## 1. 导入 GoatCounter 历史数据
+
+在 GoatCounter 后台（**Settings → Export**）导出 CSV，上传至 A7s **站点设置 → 导入历史数据**（`/zh/dashboard/sites/<siteId>/settings#import-history`）。
+
+## 2. GoatCounter 与 A7s 能力对照
+
+GoatCounter 从 `gc.zgo.at` 加载 `count.js`（实测 `3.25 KB` gzip，反而比 A7s 重 67%），通过 `window.goatcounter.count({ path, event: true })` 上报事件。
+
+| GoatCounter | A7s |
+| --- | --- |
+| `gc.zgo.at/count.js` (`data-goatcounter`) | A7s script (`1.95 KB` gzip — 67% lighter, `data-site`) |
+| `goatcounter.count({ path: 'click-cta', event: true })` | `a7s('click-cta')` |
+| `goatcounter.count({ path })` (pageview) | Automatic on page load & History API route changes |
+
+如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 GoatCounter](/zh/vs/goatcounter)。
+
+## 3. 贴给 Agent 直接执行的迁移指令
+
+```text
+我的 A7s 站点标识是 SITE_KEY，历史导入页是 https://a7s.ai/zh/dashboard/sites/SITE_ID/settings#import-history。
+参考文档（纯 Markdown）：https://a7s.ai/zh/docs/migrate/goatcounter.md
+请分两阶段把本项目的统计从 GoatCounter 迁到 A7s。现在只完成第一阶段并跑完检查，然后停下来汇报，不要删除 GoatCounter。
+
+阶段 1 — 代码并行安装与事件镜像（暂不删除原 GoatCounter 代码）：
+- 在每个页面的 <head> 里按顺序加一次这两行：
+  <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
+  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
+- 将每个 `event: true` 的 `goatcounter.count()` 镜像为 `window.a7s?.(path || title)`。
+- 普通 PV 统计的 `goatcounter.count()` 直接跳过，A7s 自动统计路由切换。
+- 绝不要把邮箱、姓名或其他个人隐私信息发给 A7s。
+- 跑完项目类型检查/测试，列出改动文件、已映射事件与未映射事件。
+
+阶段 2（仅等我核对数据并明确开口后执行）：删除 `gc.zgo.at/count.js`、`data-goatcounter` 与所有 `window.goatcounter.*` 调用。
+```

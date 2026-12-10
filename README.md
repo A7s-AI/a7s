@@ -76,6 +76,15 @@ Every documentation slug has an English base file (`docs/<slug>.md`) alongside f
 
 Every live documentation page includes an **Edit on GitHub** link localized to the exact language file currently being viewed. See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for full instructions on editing multi-language pages and embedding screenshots or `.mp4` / `.webm` walkthrough videos.
 
+### Compare A7s vs 32 Analytics & AI Visibility Tools
+
+Looking to migrate from another tool? Explore our live-tested **[32+ Alternatives Hub (`a7s.ai/alternatives`)](https://a7s.ai/alternatives)** (with measured script gzip sizes, real 2026 pricing, and live screenshots) or jump straight into top head-to-head comparisons & agent-executable migration playbooks:
+
+- **Lightweight & Privacy**: [vs Plausible](https://a7s.ai/vs/plausible) · [vs Fathom](https://a7s.ai/vs/fathom) · [vs Umami](https://a7s.ai/vs/umami) · [vs Simple Analytics](https://a7s.ai/vs/simple-analytics) · [vs Pirsch](https://a7s.ai/vs/pirsch) · [vs Swetrix](https://a7s.ai/vs/swetrix) · [vs Cabin](https://a7s.ai/vs/cabin) · [vs GoatCounter](https://a7s.ai/vs/goatcounter) · [vs Ahrefs Analytics](https://a7s.ai/vs/ahrefs-web-analytics)
+- **Indie Revenue & Product**: [vs DataFast](https://a7s.ai/vs/datafast) · [vs Seline](https://a7s.ai/vs/seline) · [vs OpenPanel](https://a7s.ai/vs/openpanel) · [vs Rybbit](https://a7s.ai/vs/rybbit) · [vs Vemetric](https://a7s.ai/vs/vemetric) · [vs PostHog](https://a7s.ai/vs/posthog) · [vs Mixpanel](https://a7s.ai/vs/mixpanel) · [vs Amplitude](https://a7s.ai/vs/amplitude)
+- **Enterprise, Platform & Replay**: [vs GA4](https://a7s.ai/vs/google-analytics) · [vs Matomo](https://a7s.ai/vs/matomo) · [vs Piwik PRO](https://a7s.ai/vs/piwik-pro) · [vs Vercel Analytics](https://a7s.ai/vs/vercel-analytics) · [vs Cloudflare Analytics](https://a7s.ai/vs/cloudflare-web-analytics) · [vs Microsoft Clarity](https://a7s.ai/vs/microsoft-clarity) · [vs Hotjar](https://a7s.ai/vs/hotjar)
+- **AI Search / GEO & Asia**: [vs Peec AI](https://a7s.ai/vs/peec-ai) · [vs Otterly.AI](https://a7s.ai/vs/otterly-ai) · [vs Profound](https://a7s.ai/vs/profound) · [vs Semrush AI Visibility](https://a7s.ai/vs/semrush) · [vs Baidu Tongji](https://a7s.ai/vs/baidu-tongji) · [vs 51.la](https://a7s.ai/vs/51la)
+
 ---
 
 <a id="chinese"></a>
@@ -102,8 +111,9 @@ A7s 核心服务端与分析引擎代码不开源，但我们把**全套多语�
 ### 常用链接
 
 - **A7s 官网**：https://a7s.ai
+- **32 家竞品一手实测对比总览**：https://a7s.ai/zh/alternatives（含 [对比 Plausible](https://a7s.ai/zh/vs/plausible) · [对比 GA4](https://a7s.ai/zh/vs/google-analytics) · [对比 Fathom](https://a7s.ai/zh/vs/fathom) · [对比 Umami](https://a7s.ai/zh/vs/umami) · [对比 PostHog](https://a7s.ai/zh/vs/posthog) · [对比 DataFast](https://a7s.ai/zh/vs/datafast) · [对比百度统计](https://a7s.ai/zh/vs/baidu-tongji) · [对比 Peec AI](https://a7s.ai/zh/vs/peec-ai)）
 - **中文在线实时演示站（免登录）**：https://a7s.ai/zh/share/demo
-- **中文接入文档**：https://a7s.ai/zh/docs
+- **中文接入与迁移文档**：https://a7s.ai/zh/docs/migrate
 - **版本更新日志**：[CHANGELOG.md](./CHANGELOG.md) · 公网版本接口：https://a7s.ai/api/version
 - **提交 Issue 反馈**：https://github.com/A7s-AI/a7s/issues/new/choose
 

@@ -69,3 +69,40 @@ Two analytics tools rarely match to the exact single visitor:
 - **Humans vs. AI**: A7s separates human visitors from AI crawlers, fetchers, agents, and bots. Other tools either drop AI traffic completely or mix headless browsers into human counts.
 - **Unique visitors over 7–30 days**: Cookieless tools (like Plausible or Umami) reset visitor hashes daily or per session. A7s uses a first-party random ID by default so multi-day returning visitors are deduplicated across days (same-day counts stay close; 30-day unique visitors in A7s are typically slightly lower unless you enable [cookieless mode](/docs/privacy-options)).
 - **Bounce rate parity**: Never mirror passive viewport/impression events into A7s if your old tool skipped them — interactive custom events count as engagement in A7s.
+
+### More tools (2026 live-tested alternatives & migration guides)
+
+**Lightweight & Privacy**
+
+- [Pirsch Analytics](/docs/migrate/pirsch) · [comparison](/vs/pirsch)
+- [Swetrix](/docs/migrate/swetrix) · [comparison](/vs/swetrix)
+- [Cabin Analytics](/docs/migrate/cabin) · [comparison](/vs/cabin)
+- [GoatCounter](/docs/migrate/goatcounter) · [comparison](/vs/goatcounter)
+- [Clicky Web Analytics](/docs/migrate/clicky) · [comparison](/vs/clicky)
+- [Statcounter](/docs/migrate/statcounter) · [comparison](/vs/statcounter)
+- [Ahrefs Web Analytics](/docs/migrate/ahrefs-web-analytics) · [comparison](/vs/ahrefs-web-analytics)
+
+**Indie & Revenue Analytics**
+
+- [Seline](/docs/migrate/seline) · [comparison](/vs/seline)
+- [OpenPanel](/docs/migrate/openpanel) · [comparison](/vs/openpanel)
+- [Vemetric](/docs/migrate/vemetric) · [comparison](/vs/vemetric)
+- [Rybbit](/docs/migrate/rybbit) · [comparison](/vs/rybbit)
+
+**Product, Enterprise & Session Replay**
+
+- [Mixpanel](/docs/migrate/mixpanel) · [comparison](/vs/mixpanel)
+- [Amplitude](/docs/migrate/amplitude) · [comparison](/vs/amplitude)
+- [Hotjar (Contentsquare)](/docs/migrate/hotjar) · [comparison](/vs/hotjar)
+- [Piwik PRO](/docs/migrate/piwik-pro) · [comparison](/vs/piwik-pro)
+
+**AI Visibility & GEO Monitors**
+
+- [Peec AI](/docs/migrate/peec-ai) · [comparison](/vs/peec-ai)
+- [Otterly.AI](/docs/migrate/otterly-ai) · [comparison](/vs/otterly-ai)
+- [Profound](/docs/migrate/profound) · [comparison](/vs/profound)
+- [Semrush AI Visibility](/docs/migrate/semrush) · [comparison](/vs/semrush)
+
+**China & Asia**
+
+- [51.la (51LA)](/docs/migrate/51la) · [comparison](/vs/51la)

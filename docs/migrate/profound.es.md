@@ -1,0 +1,36 @@
+---
+title: Profound
+description: Guía y prompt en dos pasos para migrar de Profound a A7s sin perder datos, con eventos, crawlers de IA e ingresos.
+---
+
+## Importar datos históricos y migración
+
+Profound funciona de forma externa sin datos first-party de tu web. Instala el script de `1.95 KB` de A7s y mide al instante bots de IA reales (sin coste), clics desde LLMs e ingresos de Stripe/Paddle/Creem.
+
+Profound requires enterprise CDN log integrations and sales contracts. A7s gives you turnkey `1.95 KB` web + AI + revenue analytics plus lightweight edge middleware.
+
+| Profound | A7s |
+| --- | --- |
+| Enterprise demo & $399+/workspace contracts | Self-serve $0 Free / $9 Starter / $19 Pro (2M PV) |
+| Separate web analytics still required | Human traffic, 25+ AI crawlers & revenue unified in one dashboard |
+| No $0 developer MCP | 41 native MCP tools wired into Claude Code, Cursor & Codex |
+
+¿Prefieres cero almacenamiento en el navegador? Consulta [opciones de privacidad](/es/docs/privacy-options) y la comparativa completa [A7s vs Profound](/es/vs/profound).
+
+## El prompt para tu agente
+
+```text
+My A7s site key is SITE_KEY. Move this project's analytics from Profound to A7s in two steps. Do step 1 now, then stop.
+
+Step 1, side by side:
+- Add these two lines, in this order, inside <head> on every page, once:
+  <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
+  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  The script counts page views by itself, route changes included. Add no page view calls.
+- Add the two A7s script lines inside `<head>` on every page for instant first-party web and AI referral analytics.
+- Check if any Profound CDN log-forwarding worker or webhook exists in this repo; keep it untouched in Stage 1 and propose adding A7s's lightweight server-side AI crawler forwarder (https://a7s.ai/docs/server-side.md).
+- Do not send email addresses, names or other personal data to A7s.
+- At the end, list every event you mapped and every one you could not.
+
+Step 2, only when I ask: remove any Profound log-drain workers/endpoints and cancel your enterprise contract once verified.
+```

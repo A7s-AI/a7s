@@ -67,3 +67,40 @@ A7s はすべてのプランで日次集計データを無期限に保持して�
 2. **Phase 1A**：`/ja/dashboard/sites/<siteId>/settings#ga4-import`（GA4）または `#import-history`（Plausible/Umami/Fathom/Simple Analytics/Matomo）から履歴を取り込む（ログイン・2FA・CAPTCHA 時は即座に一時停止）。
 3. **Phase 1B**：旧ツールを残したまま A7s スクリプトを併設し、インタラクティブイベントを `try/catch` でミラーリング（PII 厳禁）、テスト実行後に報告して**停止**する。
 4. **Phase 2（明示承認後のみ）**：24〜72 時間後に A7s MCP（`https://a7s.ai/mcp`）で突合し、旧ツールを削除する。
+
+### その他のツール（2026年実測比較＆移行ガイド）
+
+**Lightweight & Privacy**
+
+- [Pirsch Analytics](/ja/docs/migrate/pirsch) · [詳細比較](/ja/vs/pirsch)
+- [Swetrix](/ja/docs/migrate/swetrix) · [詳細比較](/ja/vs/swetrix)
+- [Cabin Analytics](/ja/docs/migrate/cabin) · [詳細比較](/ja/vs/cabin)
+- [GoatCounter](/ja/docs/migrate/goatcounter) · [詳細比較](/ja/vs/goatcounter)
+- [Clicky Web Analytics](/ja/docs/migrate/clicky) · [詳細比較](/ja/vs/clicky)
+- [Statcounter](/ja/docs/migrate/statcounter) · [詳細比較](/ja/vs/statcounter)
+- [Ahrefs Web Analytics](/ja/docs/migrate/ahrefs-web-analytics) · [詳細比較](/ja/vs/ahrefs-web-analytics)
+
+**Indie & Revenue Analytics**
+
+- [Seline](/ja/docs/migrate/seline) · [詳細比較](/ja/vs/seline)
+- [OpenPanel](/ja/docs/migrate/openpanel) · [詳細比較](/ja/vs/openpanel)
+- [Vemetric](/ja/docs/migrate/vemetric) · [詳細比較](/ja/vs/vemetric)
+- [Rybbit](/ja/docs/migrate/rybbit) · [詳細比較](/ja/vs/rybbit)
+
+**Product, Enterprise & Session Replay**
+
+- [Mixpanel](/ja/docs/migrate/mixpanel) · [詳細比較](/ja/vs/mixpanel)
+- [Amplitude](/ja/docs/migrate/amplitude) · [詳細比較](/ja/vs/amplitude)
+- [Hotjar (Contentsquare)](/ja/docs/migrate/hotjar) · [詳細比較](/ja/vs/hotjar)
+- [Piwik PRO](/ja/docs/migrate/piwik-pro) · [詳細比較](/ja/vs/piwik-pro)
+
+**AI Visibility & GEO Monitors**
+
+- [Peec AI](/ja/docs/migrate/peec-ai) · [詳細比較](/ja/vs/peec-ai)
+- [Otterly.AI](/ja/docs/migrate/otterly-ai) · [詳細比較](/ja/vs/otterly-ai)
+- [Profound](/ja/docs/migrate/profound) · [詳細比較](/ja/vs/profound)
+- [Semrush AI Visibility](/ja/docs/migrate/semrush) · [詳細比較](/ja/vs/semrush)
+
+**China & Asia**
+
+- [51.la (51LA)](/ja/docs/migrate/51la) · [詳細比較](/ja/vs/51la)

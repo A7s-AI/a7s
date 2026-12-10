@@ -1,0 +1,38 @@
+---
+title: Piwik PRO
+description: Guía y prompt en dos pasos para migrar de Piwik PRO a A7s sin perder datos, con eventos, crawlers de IA e ingresos.
+---
+
+## Importar datos históricos y migración
+
+Exporta tus CSV diarios desde Piwik PRO y súbelos directamente en **Configuración del sitio → `#import-history`**. A7s detecta columnas automáticamente, protege la fecha de corte y evita duplicados con SHA-256.
+
+Piwik PRO loads Tag Manager + Consent Manager + Analytics containers from `*.containers.piwik.pro` and tracks events via `_paq.push(['trackEvent', ...])`.
+
+| Piwik PRO | A7s |
+| --- | --- |
+| Piwik PRO container + Consent Manager (`18–35 KB+`) | A7s script (`1.95 KB` gzip, cookieless — zero consent banner needed) |
+| `_paq.push(['trackEvent', cat, action, name])` | `a7s(action, { category: cat, label: name })` |
+| `_paq.push(['trackPageView'])` | Automatic on page load & History API route changes |
+| Action-metered CMP banner loads | Eliminated completely with cookieless A7s |
+
+¿Prefieres cero almacenamiento en el navegador? Consulta [opciones de privacidad](/es/docs/privacy-options) y la comparativa completa [A7s vs Piwik PRO](/es/vs/piwik-pro).
+
+## El prompt para tu agente
+
+```text
+My A7s site key is SITE_KEY. Move this project's analytics from Piwik PRO to A7s in two steps. Do step 1 now, then stop.
+
+Step 1, side by side:
+- Add these two lines, in this order, inside <head> on every page, once:
+  <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
+  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  The script counts page views by itself, route changes included. Add no page view calls.
+- Add the A7s snippet beside the Piwik PRO container without removing Piwik PRO yet.
+- Mirror every `_paq.push(['trackEvent', category, action, name])` call to `window.a7s?.(action, { category, label: name })`.
+- Skip `trackPageView` and `setUserId` (no PII).
+- Do not send email addresses, names or other personal data to A7s.
+- At the end, list every event you mapped and every one you could not.
+
+Step 2, only when I ask: remove `*.containers.piwik.pro` tags, Piwik PRO Consent Manager scripts, and all `_paq.push()` calls.
+```

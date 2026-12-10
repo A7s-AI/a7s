@@ -1,0 +1,36 @@
+---
+title: Ahrefs Web Analytics
+description: Ahrefs Web Analytics から A7s へ安全に二段階移行するためのエージェント実行プロンプト（イベント・AI クローラー・収益計測対応）。
+---
+
+## 履歴データのインポートと移行
+
+Ahrefs Web Analytics から日次 CSV をエクスポートし、**サイト設定 → `#import-history`** にアップロードしてください。A7s は列名を自動認識し、切替日の二重計測防止と SHA-256 重複排除を自動適用します。
+
+Ahrefs Web Analytics loads `analytics.js` from `analytics.ahrefs.com` (`2.81 KB` gzip measured — 44% heavier than A7s) with a `data-key` attribute and `window.AhrefsAnalytics.sendEvent(name, props)`.
+
+| Ahrefs Web Analytics | A7s |
+| --- | --- |
+| `analytics.ahrefs.com/analytics.js` (`data-key`) | A7s script (`1.95 KB` gzip, no $129/mo SEO upsell past 1M) |
+| `AhrefsAnalytics.sendEvent('Signup', props)` | `a7s('Signup', props)` |
+| No payment attribution | A7s native Stripe / Paddle / Creem revenue webhooks + 41 MCP tools |
+
+ブラウザ保存ゼロが必要ですか？[プライバシー設定](/ja/docs/privacy-options)および詳細比較 [A7s vs Ahrefs Web Analytics](/ja/vs/ahrefs-web-analytics) もご覧ください。
+
+## エージェント用プロンプト
+
+```text
+My A7s site key is SITE_KEY. Move this project's analytics from Ahrefs Web Analytics to A7s in two steps. Do step 1 now, then stop.
+
+Step 1, side by side:
+- Add these two lines, in this order, inside <head> on every page, once:
+  <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
+  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  The script counts page views by itself, route changes included. Add no page view calls.
+- Add the A7s snippet alongside `analytics.ahrefs.com/analytics.js` without deleting Ahrefs yet.
+- Mirror every `AhrefsAnalytics.sendEvent(name, props)` call to `window.a7s?.(name, props)`.
+- Do not send email addresses, names or other personal data to A7s.
+- At the end, list every event you mapped and every one you could not.
+
+Step 2, only when I ask: remove `analytics.ahrefs.com/analytics.js`, `data-key`, and any `AhrefsAnalytics.*` calls.
+```

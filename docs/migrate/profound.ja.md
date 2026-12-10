@@ -1,0 +1,36 @@
+---
+title: Profound
+description: Profound から A7s へ安全に二段階移行するためのエージェント実行プロンプト（イベント・AI クローラー・収益計測対応）。
+---
+
+## 履歴データのインポートと移行
+
+Profound は外部の疑似プロンプト計測のみで実アクセスデータを持ちません。`1.95 KB` の A7s タグを設置するだけで、実 AI クローラー（無料・枠消費なし）、LLM 流入、Stripe/Paddle/Creem 売上を即計測できます。
+
+Profound requires enterprise CDN log integrations and sales contracts. A7s gives you turnkey `1.95 KB` web + AI + revenue analytics plus lightweight edge middleware.
+
+| Profound | A7s |
+| --- | --- |
+| Enterprise demo & $399+/workspace contracts | Self-serve $0 Free / $9 Starter / $19 Pro (2M PV) |
+| Separate web analytics still required | Human traffic, 25+ AI crawlers & revenue unified in one dashboard |
+| No $0 developer MCP | 41 native MCP tools wired into Claude Code, Cursor & Codex |
+
+ブラウザ保存ゼロが必要ですか？[プライバシー設定](/ja/docs/privacy-options)および詳細比較 [A7s vs Profound](/ja/vs/profound) もご覧ください。
+
+## エージェント用プロンプト
+
+```text
+My A7s site key is SITE_KEY. Move this project's analytics from Profound to A7s in two steps. Do step 1 now, then stop.
+
+Step 1, side by side:
+- Add these two lines, in this order, inside <head> on every page, once:
+  <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
+  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  The script counts page views by itself, route changes included. Add no page view calls.
+- Add the two A7s script lines inside `<head>` on every page for instant first-party web and AI referral analytics.
+- Check if any Profound CDN log-forwarding worker or webhook exists in this repo; keep it untouched in Stage 1 and propose adding A7s's lightweight server-side AI crawler forwarder (https://a7s.ai/docs/server-side.md).
+- Do not send email addresses, names or other personal data to A7s.
+- At the end, list every event you mapped and every one you could not.
+
+Step 2, only when I ask: remove any Profound log-drain workers/endpoints and cancel your enterprise contract once verified.
+```

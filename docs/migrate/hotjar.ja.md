@@ -1,0 +1,38 @@
+---
+title: Hotjar (Contentsquare)
+description: Hotjar (Contentsquare) から A7s へ安全に二段階移行するためのエージェント実行プロンプト（イベント・AI クローラー・収益計測対応）。
+---
+
+## 履歴データのインポートと移行
+
+Hotjar (Contentsquare) から日次 CSV をエクスポートし、**サイト設定 → `#import-history`** にアップロードしてください。A7s は列名を自動認識し、切替日の二重計測防止と SHA-256 重複排除を自動適用します。
+
+Hotjar / Contentsquare injects heavy `~35–55 KB+` cookie-based replay tags (`static.hotjar.com` / `t.contentsquare.net`) and triggers events via `hj('event', name)`.
+
+| Hotjar (Contentsquare) | A7s |
+| --- | --- |
+| Hotjar / Contentsquare tag (`~38 KB+` gzip, cookies) | A7s script (`1.95 KB` gzip — 20× lighter, zero cookie banner) |
+| `hj('event', 'pricing_cta')` | `a7s('pricing_cta')` |
+| `hj('stateChange', path)` | Automatic on History API route changes |
+| `hj('identify', ...)` | Skip PII — zero personal data sent to A7s |
+
+ブラウザ保存ゼロが必要ですか？[プライバシー設定](/ja/docs/privacy-options)および詳細比較 [A7s vs Hotjar (Contentsquare)](/ja/vs/hotjar) もご覧ください。
+
+## エージェント用プロンプト
+
+```text
+My A7s site key is SITE_KEY. Move this project's analytics from Hotjar (Contentsquare) to A7s in two steps. Do step 1 now, then stop.
+
+Step 1, side by side:
+- Add these two lines, in this order, inside <head> on every page, once:
+  <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
+  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  The script counts page views by itself, route changes included. Add no page view calls.
+- Add the A7s snippet alongside the existing Hotjar / Contentsquare tag without deleting Hotjar yet.
+- Mirror every `hj('event', name)` call to `window.a7s?.(name)`.
+- Skip `hj('stateChange')` (A7s tracks SPA routes automatically) and never mirror `hj('identify')`.
+- Do not send email addresses, names or other personal data to A7s.
+- At the end, list every event you mapped and every one you could not.
+
+Step 2, only when I ask: remove `static.hotjar.com` / `t.contentsquare.net` snippets, `@hotjar/browser` packages, and all `hj()` calls.
+```

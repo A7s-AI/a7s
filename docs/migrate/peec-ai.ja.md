@@ -1,0 +1,38 @@
+---
+title: Peec AI
+description: Peec AI から A7s へ安全に二段階移行するためのエージェント実行プロンプト（イベント・AI クローラー・収益計測対応）。
+---
+
+## 履歴データのインポートと移行
+
+Peec AI は外部の疑似プロンプト計測のみで実アクセスデータを持ちません。`1.95 KB` の A7s タグを設置するだけで、実 AI クローラー（無料・枠消費なし）、LLM 流入、Stripe/Paddle/Creem 売上を即計測できます。
+
+Peec AI has no tracking script on your site. A7s adds one `1.95 KB` gzip tag (plus optional Server-Side middleware for edge AI bots) to turn synthetic GEO guesses into first-party traffic and revenue proof.
+
+| Peec AI | A7s |
+| --- | --- |
+| External synthetic prompt checks ($95–$495/mo) | A7s 1st-party AI crawler + referral + revenue dashboard ($0–$19/mo) |
+| No real AI crawler access logs | 25+ AI bots tracked automatically (GPTBot, ClaudeBot, PerplexityBot — unbilled) |
+| No real ChatGPT/Perplexity click & Stripe attribution | Native AI referrals → Stripe / Paddle / Creem revenue funnel |
+| No developer coding-agent MCP | 41 native MCP tools for Claude Code, Cursor & Codex |
+
+ブラウザ保存ゼロが必要ですか？[プライバシー設定](/ja/docs/privacy-options)および詳細比較 [A7s vs Peec AI](/ja/vs/peec-ai) もご覧ください。
+
+## エージェント用プロンプト
+
+```text
+My A7s site key is SITE_KEY. Move this project's analytics from Peec AI to A7s in two steps. Do step 1 now, then stop.
+
+Step 1, side by side:
+- Add these two lines, in this order, inside <head> on every page, once:
+  <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
+  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  The script counts page views by itself, route changes included. Add no page view calls.
+- Add the two A7s script lines inside `<head>` on every page to start tracking real human visitors, AI referrals (ChatGPT, Perplexity, Claude, Gemini), and conversions immediately.
+- If this repo has a server middleware / edge proxy (Next.js, Cloudflare Workers, TanStack Start, Express), check https://a7s.ai/docs/server-side.md and suggest adding the lightweight AI-crawler forwarder so non-JS bots like GPTBot and ClaudeBot are captured with 100% precision.
+- Do NOT remove any existing analytics yet; report modified files and verify the tag loads cleanly.
+- Do not send email addresses, names or other personal data to A7s.
+- At the end, list every event you mapped and every one you could not.
+
+Step 2, only when I ask: cancel your $95–$495/mo Peec AI subscription once A7s first-party AI crawler & revenue numbers are flowing.
+```

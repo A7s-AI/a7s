@@ -1,0 +1,37 @@
+---
+title: OpenPanel
+description: Guide et prompt en deux étapes pour migrer de OpenPanel vers A7s avec événements, robots IA et attribution de revenus.
+---
+
+## Importer l’historique et migrer
+
+Exportez vos CSV quotidiens depuis OpenPanel et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et déduplique par SHA-256.
+
+OpenPanel loads `op1.js` from `openpanel.dev` (`3.58 KB` gzip measured — 1.8× heavier than A7s) or `@openpanel/web` and tracks events via `op.track(name, props)`.
+
+| OpenPanel | A7s |
+| --- | --- |
+| `openpanel.dev/op1.js` or `<OpenPanelComponent />` | A7s script (`1.95 KB` gzip, zero React bundle weight) |
+| `op.track('checkout_started', { plan })` | `a7s('checkout_started', { plan })` |
+| `op.screenView()` | Automatic on History API route changes |
+| `op.identify({ email })` | Skip PII — keep A7s cookieless & GDPR-banner free |
+
+Besoin de zéro stockage navigateur ? Voir les [options de confidentialité](/fr/docs/privacy-options) et le comparatif complet [A7s vs OpenPanel](/fr/vs/openpanel).
+
+## Le prompt pour votre agent
+
+```text
+My A7s site key is SITE_KEY. Move this project's analytics from OpenPanel to A7s in two steps. Do step 1 now, then stop.
+
+Step 1, side by side:
+- Add these two lines, in this order, inside <head> on every page, once:
+  <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
+  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  The script counts page views by itself, route changes included. Add no page view calls.
+- Mirror every `op.track(name, props)` or `window.op('track', name, props)` call to `window.a7s?.(name, props)` (omit any PII fields).
+- Skip `op.screenView()` (A7s tracks SPA routes automatically) and skip `op.identify()` / `op.setGlobalProperties()` containing personal data.
+- Do not send email addresses, names or other personal data to A7s.
+- At the end, list every event you mapped and every one you could not.
+
+Step 2, only when I ask: remove `openpanel.dev/op1.js`, `@openpanel/web` / `@openpanel/nextjs` packages, all `op.*()` calls, and OpenPanel client IDs.
+```

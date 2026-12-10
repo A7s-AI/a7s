@@ -44,6 +44,44 @@ A7s는 모든 요금제에서 일별 합계 데이터를 영구 보관하며 **�
 - **GA4, Umami, Fathom, Matomo 및 기타 도구에서**: `date`(`YYYY-MM-DD`) 열과 `visitors` / `pageviews` 열(및 선택적 차원 열 `page`, `source`, `country`, `device`, `browser`, `operating_system`, 또는 `name` + `events`)이 포함된 일별 요약 CSV를 내보내 같은 페이지에 업로드하세요.
 - **병행 추적 중 중복 집계 방지**: 선택 항목인 **지정일 이후 건너뛰기** 날짜를 A7s가 실시간 트래픽 수집을 시작한 첫날로 설정하세요. 동일한 파일을 다시 업로드해도 ClickHouse가 자동으로 중복을 제거합니다.
 
+
+### 추가 도구 (2026 실측 비교 및 마이그레이션 가이드)
+
+**Lightweight & Privacy**
+
+- [Pirsch Analytics](/ko/docs/migrate/pirsch) · [상세 비교](/ko/vs/pirsch)
+- [Swetrix](/ko/docs/migrate/swetrix) · [상세 비교](/ko/vs/swetrix)
+- [Cabin Analytics](/ko/docs/migrate/cabin) · [상세 비교](/ko/vs/cabin)
+- [GoatCounter](/ko/docs/migrate/goatcounter) · [상세 비교](/ko/vs/goatcounter)
+- [Clicky Web Analytics](/ko/docs/migrate/clicky) · [상세 비교](/ko/vs/clicky)
+- [Statcounter](/ko/docs/migrate/statcounter) · [상세 비교](/ko/vs/statcounter)
+- [Ahrefs Web Analytics](/ko/docs/migrate/ahrefs-web-analytics) · [상세 비교](/ko/vs/ahrefs-web-analytics)
+
+**Indie & Revenue Analytics**
+
+- [Seline](/ko/docs/migrate/seline) · [상세 비교](/ko/vs/seline)
+- [OpenPanel](/ko/docs/migrate/openpanel) · [상세 비교](/ko/vs/openpanel)
+- [Vemetric](/ko/docs/migrate/vemetric) · [상세 비교](/ko/vs/vemetric)
+- [Rybbit](/ko/docs/migrate/rybbit) · [상세 비교](/ko/vs/rybbit)
+
+**Product, Enterprise & Session Replay**
+
+- [Mixpanel](/ko/docs/migrate/mixpanel) · [상세 비교](/ko/vs/mixpanel)
+- [Amplitude](/ko/docs/migrate/amplitude) · [상세 비교](/ko/vs/amplitude)
+- [Hotjar (Contentsquare)](/ko/docs/migrate/hotjar) · [상세 비교](/ko/vs/hotjar)
+- [Piwik PRO](/ko/docs/migrate/piwik-pro) · [상세 비교](/ko/vs/piwik-pro)
+
+**AI Visibility & GEO Monitors**
+
+- [Peec AI](/ko/docs/migrate/peec-ai) · [상세 비교](/ko/vs/peec-ai)
+- [Otterly.AI](/ko/docs/migrate/otterly-ai) · [상세 비교](/ko/vs/otterly-ai)
+- [Profound](/ko/docs/migrate/profound) · [상세 비교](/ko/vs/profound)
+- [Semrush AI Visibility](/ko/docs/migrate/semrush) · [상세 비교](/ko/vs/semrush)
+
+**China & Asia**
+
+- [51.la (51LA)](/ko/docs/migrate/51la) · [상세 비교](/ko/vs/51la)
+
 ## 병행 추적 중 소폭 차이는 자연스럽습니다
 
 두 분석 도구의 수치가 방문자 1명 단위까지 정확히 일치하는 경우는 드뭅니다.

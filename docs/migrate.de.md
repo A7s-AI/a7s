@@ -67,3 +67,40 @@ Unter **Website-Einstellungen** (`#ga4-import` und `#import-history`) übernimmt
 2. **Phase 1A**: Importiere zuerst den Verlauf über `/de/dashboard/sites/<siteId>/settings#ga4-import` (GA4) oder `#import-history` (Plausible/Umami/Fathom/Simple Analytics/Matomo) — pausiere sofort bei Login, 2FA oder CAPTCHA.
 3. **Phase 1B**: Füge das A7s-Skript parallel zum bestehenden Tool hinzu, spiegle interaktive Events per `try/catch` (ohne PII), führe Tests aus und **stoppe vor dem Entfernen des alten Tools**.
 4. **Phase 2 (erst nach Freigabe)**: Vergleiche nach 24–72 h über A7s MCP (`https://a7s.ai/mcp`) und entferne das alte Tool.
+
+### Weitere Tools (2026 getestete Alternativen & Migrationsguides)
+
+**Lightweight & Privacy**
+
+- [Pirsch Analytics](/de/docs/migrate/pirsch) · [Vergleich](/de/vs/pirsch)
+- [Swetrix](/de/docs/migrate/swetrix) · [Vergleich](/de/vs/swetrix)
+- [Cabin Analytics](/de/docs/migrate/cabin) · [Vergleich](/de/vs/cabin)
+- [GoatCounter](/de/docs/migrate/goatcounter) · [Vergleich](/de/vs/goatcounter)
+- [Clicky Web Analytics](/de/docs/migrate/clicky) · [Vergleich](/de/vs/clicky)
+- [Statcounter](/de/docs/migrate/statcounter) · [Vergleich](/de/vs/statcounter)
+- [Ahrefs Web Analytics](/de/docs/migrate/ahrefs-web-analytics) · [Vergleich](/de/vs/ahrefs-web-analytics)
+
+**Indie & Revenue Analytics**
+
+- [Seline](/de/docs/migrate/seline) · [Vergleich](/de/vs/seline)
+- [OpenPanel](/de/docs/migrate/openpanel) · [Vergleich](/de/vs/openpanel)
+- [Vemetric](/de/docs/migrate/vemetric) · [Vergleich](/de/vs/vemetric)
+- [Rybbit](/de/docs/migrate/rybbit) · [Vergleich](/de/vs/rybbit)
+
+**Product, Enterprise & Session Replay**
+
+- [Mixpanel](/de/docs/migrate/mixpanel) · [Vergleich](/de/vs/mixpanel)
+- [Amplitude](/de/docs/migrate/amplitude) · [Vergleich](/de/vs/amplitude)
+- [Hotjar (Contentsquare)](/de/docs/migrate/hotjar) · [Vergleich](/de/vs/hotjar)
+- [Piwik PRO](/de/docs/migrate/piwik-pro) · [Vergleich](/de/vs/piwik-pro)
+
+**AI Visibility & GEO Monitors**
+
+- [Peec AI](/de/docs/migrate/peec-ai) · [Vergleich](/de/vs/peec-ai)
+- [Otterly.AI](/de/docs/migrate/otterly-ai) · [Vergleich](/de/vs/otterly-ai)
+- [Profound](/de/docs/migrate/profound) · [Vergleich](/de/vs/profound)
+- [Semrush AI Visibility](/de/docs/migrate/semrush) · [Vergleich](/de/vs/semrush)
+
+**China & Asia**
+
+- [51.la (51LA)](/de/docs/migrate/51la) · [Vergleich](/de/vs/51la)
