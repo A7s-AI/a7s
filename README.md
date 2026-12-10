@@ -19,7 +19,7 @@
 </p>
 
 <p>
-  <a href="#english"><strong>English</strong></a> &nbsp;·&nbsp; <a href="#chinese"><strong>中文说明</strong></a> &nbsp;·&nbsp; <a href="./CONTRIBUTING.md"><strong>Contributing Guide / 文档贡献指南</strong></a>
+  <a href="#english"><strong>English</strong></a> &nbsp;·&nbsp; <a href="#chinese"><strong>中文说明</strong></a> &nbsp;·&nbsp; <a href="./CONTRIBUTING.md"><strong>Contributing Guide / 文档贡献指南</strong></a> &nbsp;·&nbsp; <a href="#connect"><strong>WeChat &amp; X / 关注公众号</strong></a>
 </p>
 
 <br/>
@@ -104,8 +104,42 @@ A7s 核心服务端与分析引擎代码不开源，但我们把**全套多语�
 - **A7s 官网**：https://a7s.ai
 - **中文在线实时演示站（免登录）**：https://a7s.ai/zh/share/demo
 - **中文接入文档**：https://a7s.ai/zh/docs
-- **作者 X (Twitter)**：[@bourneliu66](https://x.com/bourneliu66)
-- **微信公众号**：**刘小排r**
+- **提交 Issue 反馈**：https://github.com/A7s-AI/a7s/issues/new/choose
+
+---
+
+<a id="connect"></a>
+
+## About the Maker &amp; Connect · 关于作者与关注方式
+
+<table>
+  <tr>
+    <td width="64%" valign="middle">
+      <h3>刘小排 (Liu Xiaopai)</h3>
+      <p>
+        Indie founder &amp; builder of <strong>Raphael AI</strong> and <strong>A7s</strong> (<strong>RAPHAEL AI PTE. LTD.</strong>).<br/>
+        Sharing hands-on notes on AI products, global indie hacking, SEO growth, and agent workflows.
+      </p>
+      <p>
+        <strong>Raphael AI</strong> &amp; <strong>A7s</strong> 创始人，专注出海 AI 产品、SEO 增长与 AI Agent 工程实践。
+      </p>
+      <ul>
+        <li><strong>Website / 官网</strong>：<a href="https://a7s.ai">https://a7s.ai</a></li>
+        <li><strong>Live Demo / 实时演示</strong>：<a href="https://a7s.ai/zh/share/demo">https://a7s.ai/zh/share/demo</a></li>
+        <li><strong>Docs / 在线文档</strong>：<a href="https://a7s.ai/zh/docs">https://a7s.ai/zh/docs</a></li>
+        <li><strong>X (Twitter)</strong>：<a href="https://x.com/bourneliu66">@bourneliu66</a></li>
+        <li><strong>WeChat Official Account / 微信公众号</strong>：<strong>刘小排r</strong>（右侧扫码关注 →）</li>
+        <li><strong>Contact / 联系邮箱</strong>：<a href="mailto:support@a7s.ai">support@a7s.ai</a></li>
+      </ul>
+    </td>
+    <td width="36%" align="center" valign="middle">
+      <img src="https://raw.githubusercontent.com/A7s-AI/.github/main/assets/wechat-qrcode.jpg" alt="微信公众号：刘小排r 二维码" width="190" />
+      <br/>
+      <strong>微信公众号：刘小排r</strong><br/>
+      <sub>Scan to follow on WeChat</sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
