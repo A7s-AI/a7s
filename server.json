@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "ai.a7s/a7s",
+  "title": "A7s",
+  "description": "Web & AI traffic analytics, revenue attribution, GSC SEO radars, and 41 MCP tools for AI agents.",
+  "websiteUrl": "https://a7s.ai",
+  "repository": {
+    "url": "https://github.com/A7s-AI/a7s",
+    "source": "github",
+    "id": "1491247026"
+  },
+  "version": "1.0.0",
+  "icons": [
+    {
+      "src": "https://a7s.ai/android-chrome-192x192.png",
+      "mimeType": "image/png",
+      "sizes": ["192x192"]
+    },
+    {
+      "src": "https://a7s.ai/android-chrome-512x512.png",
+      "mimeType": "image/png",
+      "sizes": ["512x512"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://a7s.ai/mcp"
+    }
+  ]
+}
