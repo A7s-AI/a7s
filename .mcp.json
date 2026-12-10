@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "a7s": {
+      "type": "http",
+      "url": "https://a7s.ai/mcp"
+    }
+  }
+}

@@ -4,11 +4,11 @@
   <img src="https://raw.githubusercontent.com/A7s-AI/.github/main/assets/logo.png" alt="A7s Logo" width="68" height="68" />
 </a>
 
-<h1>A7s — Official Documentation &amp; Community Issues</h1>
+<h1>A7s — Official Agent Skill, Docs &amp; Community Issues</h1>
 
 <p>
   <strong>Web analytics built for the AI agent era — humans, AI, and revenue on one clean page.</strong><br/>
-  Official documentation repository (Markdown, images &amp; videos across 8 languages) and public issue tracker for <a href="https://a7s.ai"><strong>a7s.ai</strong></a>.
+  Official MIT-licensed Agent Skill &amp; Plugin (<a href="./skills/a7s-analytics/SKILL.md"><code>a7s-analytics</code></a>), documentation repository (8 languages), and public issue tracker for <a href="https://a7s.ai"><strong>a7s.ai</strong></a>.
 </p>
 
 <p>
@@ -40,15 +40,48 @@
 
 ## About This Repository
 
-The A7s core platform (`a7s.ai`) is proprietary software, while **all official documentation and community issue tracking live publicly right here**:
+The A7s core platform (`a7s.ai`) is proprietary software, while **our official Agent Skill &amp; MCP Plugin, all 8-language documentation, and community issue tracking live publicly right here**:
 
-1. **Report Bugs & Request Features**: Found an edge case, integration request, or dashboard bug? [Open an Issue](https://github.com/A7s-AI/a7s/issues/new/choose).
-2. **Contribute Documentation (Text, Images & Videos)**: Every page under [`https://a7s.ai/docs`](https://a7s.ai/docs) (and its agent-readable `.md` endpoints + [`/llms.txt`](https://a7s.ai/llms.txt)) is synced from the [`docs/`](./docs) folder in this repository.
+1. **Install the Official Agent Skill &amp; Plugin (`MIT`)**: Teach Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, or OpenCode to install `< 2 KB` `a7s.js`, run safe two-stage migrations (GA4 / Plausible / Umami / Fathom / Matomo), and audit traffic, AI crawlers, GSC SEO radars, Cloudflare `4xx`/`5xx`, and revenue via our **41-tool remote MCP server** (`https://a7s.ai/mcp`, Official MCP Registry `ai.a7s/a7s`).
+2. **Report Bugs & Request Features**: Found an edge case, integration request, or dashboard bug? [Open an Issue](https://github.com/A7s-AI/a7s/issues/new/choose).
+3. **Contribute Documentation (Text, Images & Videos)**: Every page under [`https://a7s.ai/docs`](https://a7s.ai/docs) (and its agent-readable `.md` endpoints + [`/llms.txt`](https://a7s.ai/llms.txt)) is synced from the [`docs/`](./docs) folder in this repository.
+
+### Quick Install: Agent Skill &amp; MCP Plugin
+
+```bash
+# 1. Universal Agent Skill CLI (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, etc.)
+npx skills add A7s-AI/a7s
+
+# 2. Claude Code — add the remote MCP server directly (OAuth 2.1, 41 tools)
+claude mcp add --transport http a7s https://a7s.ai/mcp
+
+# 3. Claude Code — install as a plugin (includes SKILL.md + .mcp.json)
+/plugin marketplace add A7s-AI/a7s
+/plugin install a7s-analytics@a7s
+```
+
+For **Cursor**, **OpenCode**, or any Streamable HTTP MCP client (`mcp.json`):
+
+```json
+{
+  "mcpServers": {
+    "a7s": { "url": "https://a7s.ai/mcp" }
+  }
+}
+```
+
+See [`skills/a7s-analytics/SKILL.md`](./skills/a7s-analytics/SKILL.md) and [`https://a7s.ai/docs/mcp`](https://a7s.ai/docs/mcp) for the full 41-tool reference and permission guardrails (`stats:read`, `site:write`, `intelligence:spend`).
 
 ### Repository Layout
 
 ```text
 .
+├── skills/
+│   └── a7s-analytics/     # Official MIT-licensed Agent Skill (SKILL.md + LICENSE)
+├── .claude-plugin/        # Claude Code plugin & marketplace manifests
+├── plugin.json            # Cross-client Agent Plugin manifest (Copilot / Codex / Cursor)
+├── .mcp.json              # Remote Streamable HTTP MCP config (https://a7s.ai/mcp)
+├── server.json            # Official MCP Registry manifest (ai.a7s/a7s)
 ├── docs/                  # All documentation pages across 8 languages
 │   ├── index.md           # English (/docs)
 │   ├── index.zh.md        # Simplified Chinese (/zh/docs)
@@ -89,14 +122,23 @@ Looking to migrate from another tool? Explore our live-tested **[32+ Alternative
 
 <a id="chinese"></a>
 
-## 中文说明 · A7s 官方文档与社区 Issue 仓库
+## 中文说明 · A7s 官方 Agent Skill、文档与社区 Issue 仓库
 
-欢迎来到 **[A7s](https://a7s.ai)**（为 AI Agent 时代而生的网站统计工具）的公开文档与社区反馈仓库！
+欢迎来到 **[A7s](https://a7s.ai)**（为 AI Agent 时代而生的网站统计工具）的公开仓库！
 
-A7s 核心服务端与分析引擎代码不开源，但我们把**全套多语言官方文档（含图文与视频资源）以及产品 Issue 反馈入口**全部公开放在这里：
+A7s 核心服务端与分析引擎代码不开源，但我们把 **MIT 开源的官方 Agent Skill 与多客户端插件（[`skills/a7s-analytics/`](./skills/a7s-analytics)）、全套 8 语种官方文档（含图文与视频资源）以及产品 Issue 反馈入口** 全部公开放在这里：
 
-1. **提 Issue 反馈问题或建议**：不管是用着不顺手的地方、新收款渠道/框架接入需求，还是 Bug 反馈，直接点击 **[新建 Issue](https://github.com/A7s-AI/a7s/issues/new/choose)** 提交即可。
-2. **补充与完善文档（支持图文与视频）**：[`https://a7s.ai/zh/docs`](https://a7s.ai/zh/docs) 上的每一篇文档（包括给 AI Agent 直接读取的 `.md` 纯文本接口和 [`/llms.txt`](https://a7s.ai/llms.txt)）都源自本仓库的 [`docs/`](./docs) 目录。
+1. **一键安装官方 Agent Skill & MCP 插件（MIT 开源）**：
+   ```bash
+   # 通用 Skills CLI（支持 Claude Code / Codex / Cursor / Gemini CLI / OpenCode）
+   npx skills add A7s-AI/a7s
+
+   # Claude Code 一行接入官方远程 MCP（41 个实时工具，OAuth 2.1）
+   claude mcp add --transport http a7s https://a7s.ai/mcp
+   ```
+   装完后直接让你的 Agent 安装 `< 2 KB` 统计代码、从 GA4 / Plausible / Umami / Fathom / Matomo 两阶段安全迁移并导入历史数据，或直接查询实时流量、AI 爬虫、GSC SEO 机会雷达、Cloudflare `4xx`/`5xx` 与收入归因，结合代码库闭环修复。
+2. **提 Issue 反馈问题或建议**：不管是用着不顺手的地方、新收款渠道/框架接入需求，还是 Bug 反馈，直接点击 **[新建 Issue](https://github.com/A7s-AI/a7s/issues/new/choose)** 提交即可。
+3. **补充与完善文档（支持图文与视频）**：[`https://a7s.ai/zh/docs`](https://a7s.ai/zh/docs) 上的每一篇文档（包括给 AI Agent 直接读取的 `.md` 纯文本接口和 [`/llms.txt`](https://a7s.ai/llms.txt)）都源自本仓库的 [`docs/`](./docs) 目录。
 
 ### 如何提交文档修改（含图片与视频）
 
@@ -156,4 +198,7 @@ A7s 核心服务端与分析引擎代码不开源，但我们把**全套多语�
 
 ## License
 
-Documentation content in [`docs/`](./docs) is licensed under [CC-BY-4.0](./LICENSE). © 2026 RAPHAEL AI PTE. LTD.
+- **Agent Skill &amp; Plugin manifests** ([`skills/a7s-analytics/`](./skills/a7s-analytics), [`.claude-plugin/`](./.claude-plugin), [`plugin.json`](./plugin.json), [`.mcp.json`](./.mcp.json)): licensed under the [MIT License](./skills/a7s-analytics/LICENSE).
+- **Documentation content** in [`docs/`](./docs): licensed under [CC-BY-4.0](./LICENSE).
+
+© 2026 RAPHAEL AI PTE. LTD.
