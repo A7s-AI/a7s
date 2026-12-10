@@ -1,6 +1,6 @@
 {
   "name": "a7s-analytics",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Install A7s (<2 KB web & AI analytics), migrate history from GA4/Plausible/Umami/Fathom/Matomo, and audit traffic, AI crawlers, GSC SEO radars, Cloudflare 4xx/5xx, and revenue via A7s remote MCP (41 tools).",
   "author": {
     "name": "A7s (RAPHAEL AI PTE. LTD.)",
@@ -21,5 +21,5 @@
     "revenue-attribution"
   ],
   "skills": "./skills/a7s-analytics",
-  "mcpServers": "./.mcp.json"
+  "mcpServers": "./mcp.json"
 }

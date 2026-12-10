@@ -55,7 +55,7 @@ npx skills add A7s-AI/a7s
 # 2. Claude Code — add the remote MCP server directly (OAuth 2.1, 41 tools)
 claude mcp add --transport http a7s https://a7s.ai/mcp
 
-# 3. Claude Code — install as a plugin (includes SKILL.md + .mcp.json)
+# 3. Claude Code — install as a plugin (includes SKILL.md + mcp.json)
 /plugin marketplace add A7s-AI/a7s
 /plugin install a7s-analytics@a7s
 ```
@@ -79,8 +79,8 @@ See [`skills/a7s-analytics/SKILL.md`](./skills/a7s-analytics/SKILL.md) and [`htt
 ├── skills/
 │   └── a7s-analytics/     # Official MIT-licensed Agent Skill (SKILL.md + LICENSE)
 ├── .claude-plugin/        # Claude Code plugin & marketplace manifests
-├── plugin.json            # Cross-client Agent Plugin manifest (Copilot / Codex / Cursor)
-├── .mcp.json              # Remote Streamable HTTP MCP config (https://a7s.ai/mcp)
+├── plugin.json            # Cross-client Agent Plugin manifest (Agent Plugins v1.0.0)
+├── mcp.json               # Remote Streamable HTTP MCP config (https://a7s.ai/mcp)
 ├── server.json            # Official MCP Registry manifest (ai.a7s/a7s)
 ├── docs/                  # All documentation pages across 8 languages
 │   ├── index.md           # English (/docs)
@@ -198,7 +198,7 @@ A7s 核心服务端与分析引擎代码不开源，但我们把 **MIT 开源的
 
 ## License
 
-- **Agent Skill &amp; Plugin manifests** ([`skills/a7s-analytics/`](./skills/a7s-analytics), [`.claude-plugin/`](./.claude-plugin), [`plugin.json`](./plugin.json), [`.mcp.json`](./.mcp.json)): licensed under the [MIT License](./skills/a7s-analytics/LICENSE).
+- **Agent Skill &amp; Plugin manifests** ([`skills/a7s-analytics/`](./skills/a7s-analytics), [`.claude-plugin/`](./.claude-plugin), [`plugin.json`](./plugin.json), [`mcp.json`](./mcp.json)): licensed under the [MIT License](./skills/a7s-analytics/LICENSE).
 - **Documentation content** in [`docs/`](./docs): licensed under [CC-BY-4.0](./LICENSE).
 
 © 2026 RAPHAEL AI PTE. LTD.
