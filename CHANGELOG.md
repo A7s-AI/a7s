@@ -2,12 +2,17 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
-## v2026.12.10.20 (2026-12-10)
+## v2026.12.10.21 (2026-12-10)
 
 ### Highlights & Improvements
 - Expand one-click historical data import to support **Umami** (auto-splitting raw `website_event` CSV exports into up to 8 daily rollup tables + summary CSVs), **GA4 CSV** (handling `#` comments, `YYYYMMDD` dates, and country names alongside 1-click Google OAuth import), **Fathom**, **Simple Analytics**, and semicolon-delimited **Matomo** exports in addition to **Plausible** `.zip` / CSV archives.
 - Expose public unauthenticated version endpoint `GET /api/version` (`vYYYY.MM.DD.N`), display the active release version in the site footer, and automatically prefill the latest version when reporting issues.
 - Update all 8-locale documentation and UI metadata to reflect all **41 native MCP tools** (18 core analytics/GSC/Cloudflare/annotation tools + 23 SEO & AI Growth Intelligence tools), **19 Ask AI packet sections**, and agent-executable migration playbooks.
+
+## v2026.12.10.20 (2026-12-10)
+
+### Fixes
+- Unify keyword cannibalization threshold (`>= 15%` share and clicks across `>= 2` pages) and de-noise multi-page badges in Search Console SEO radar.
 
 ## v2026.12.10.19 (2026-12-10)
 
