@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "a7s-analytics",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Install A7s (<2 KB web & AI analytics), migrate historical data from GA4/Plausible/Umami/Fathom/Matomo, and audit live traffic, AI crawlers, GSC SEO radars, Cloudflare edge errors, and revenue via the remote A7s MCP server (41 tools).",
   "author": {
     "name": "A7s (RAPHAEL AI PTE. LTD.)",

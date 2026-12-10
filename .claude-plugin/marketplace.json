@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Official A7s agent skill and remote MCP plugin for web & AI traffic analytics, SEO/GEO audits, and revenue attribution.",
-    "version": "1.0.1"
+    "version": "1.0.2"
   },
   "plugins": [
     {
       "name": "a7s-analytics",
       "source": "./",
       "description": "Install A7s (<2 KB web & AI analytics), migrate history from GA4/Plausible/Umami/Fathom/Matomo, and audit live traffic, AI crawlers, GSC SEO radars, Cloudflare edge errors, and revenue via A7s MCP (41 tools).",
-      "version": "1.0.1",
+      "version": "1.0.2",
       "license": "MIT",
       "keywords": [
         "analytics",

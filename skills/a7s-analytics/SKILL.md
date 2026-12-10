@@ -72,11 +72,22 @@ Follow A7s's **two-stage safety protocol** (full reference: `https://a7s.ai/docs
   ```sh
   claude mcp add --transport http a7s https://a7s.ai/mcp
   ```
-- **Cursor / OpenCode / Generic Streamable HTTP MCP**:
+- **Cursor (`.cursor/mcp.json`)**:
   ```json
   {
     "mcpServers": {
       "a7s": { "url": "https://a7s.ai/mcp" }
+    }
+  }
+  ```
+- **OpenCode (`opencode.json`)**:
+  ```json
+  {
+    "mcp": {
+      "a7s": {
+        "type": "remote",
+        "url": "https://a7s.ai/mcp"
+      }
     }
   }
   ```

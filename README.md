@@ -60,12 +60,25 @@ claude mcp add --transport http a7s https://a7s.ai/mcp
 /plugin install a7s-analytics@a7s
 ```
 
-For **Cursor**, **OpenCode**, or any Streamable HTTP MCP client (`mcp.json`):
+For **Cursor** (`.cursor/mcp.json`) or **OpenCode** (`opencode.json`):
 
 ```json
+// .cursor/mcp.json
 {
   "mcpServers": {
     "a7s": { "url": "https://a7s.ai/mcp" }
+  }
+}
+```
+
+```json
+// opencode.json
+{
+  "mcp": {
+    "a7s": {
+      "type": "remote",
+      "url": "https://a7s.ai/mcp"
+    }
   }
 }
 ```
