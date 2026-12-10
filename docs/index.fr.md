@@ -49,3 +49,4 @@ Le script compte les humains, ainsi que les agents IA qui pilotent un navigateur
 - [Revenus](/fr/docs/revenue) : les paiements, rattachés à la source qui a amené chaque acheteur.
 - [Intégrations](/fr/docs/integrations) : connectez Google Search Console, Cloudflare, GA4 et Stripe/Creem/Waffo/Dodo Payments — manuellement ou via un agent IA.
 - [Offres et limites](/fr/docs/plans-and-limits) : ce qui est décompté de votre offre.
+- [Retours et assistance](/fr/docs/feedback-and-support) : signaler un bug, proposer une fonctionnalité ou améliorer cette documentation sur GitHub.

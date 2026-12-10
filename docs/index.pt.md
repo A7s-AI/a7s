@@ -49,3 +49,4 @@ O script conta pessoas e agentes de IA que operam um navegador. Rastreadores de 
 - [Receita](/pt/docs/revenue): pagamentos ao lado da origem que trouxe cada comprador.
 - [Integrações](/pt/docs/integrations): conecte Google Search Console, Cloudflare, GA4 e Stripe/Creem/Waffo/Dodo Payments, manualmente ou com um agente de IA.
 - [Planos e limites](/pt/docs/plans-and-limits): o que conta para o seu plano.
+- [Feedback e suporte](/pt/docs/feedback-and-support): relate bugs, sugira recursos ou melhore esta documentação no GitHub.

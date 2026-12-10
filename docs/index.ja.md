@@ -49,3 +49,4 @@ Google アカウントか、メールで届くコードを使って[新規登録
 - [収益](/ja/docs/revenue)：支払いを、それぞれの購入者を連れてきた流入元と並べて表示します。
 - [連携](/ja/docs/integrations)：Google Search Console・Cloudflare・GA4・Stripe / Creem / Waffo を手動または AI エージェントで連携します。
 - [プランと上限](/ja/docs/plans-and-limits)：プランの使用量にカウントされるもの。
+- [フィードバックとサポート](/ja/docs/feedback-and-support)：GitHub でのバグ報告、機能リクエスト、ドキュメントの改善方法。

@@ -49,3 +49,4 @@ Das Skript zählt Menschen sowie KI-Agenten, die einen Browser bedienen. KI-Craw
 - [Umsatz](/de/docs/revenue): Zahlungen neben der Quelle, die den jeweiligen Käufer gebracht hat.
 - [Integrationen](/de/docs/integrations): Google Search Console, Cloudflare, GA4 und Stripe/Creem/Waffo/Dodo Payments verbinden — manuell oder per KI-Agent.
 - [Tarife und Limits](/de/docs/plans-and-limits): was auf Ihren Tarif angerechnet wird.
+- [Feedback und Support](/de/docs/feedback-and-support): Fehler melden, Funktionen vorschlagen oder diese Dokumentation auf GitHub verbessern.

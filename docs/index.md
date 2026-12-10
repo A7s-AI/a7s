@@ -51,3 +51,4 @@ The script counts people, and AI agents that operate a browser. AI crawlers, and
 - [MCP & Ask AI](/docs/mcp): query all 41 native MCP tools (18 core traffic, workspace, session, AI crawler, Search Console, Cloudflare, revenue & annotation tools + 23 SEO & AI Growth Intelligence tools) from Claude/Cursor/Codex/OpenClaw or export a 19-section Ask AI packet with a 1-click read-only API key.
 - [Migrate from another tool](/docs/migrate): import historical data in one click from GA4 (OAuth or CSV), Plausible (`.zip` / CSV), Umami (raw event or summary CSV), Fathom, Simple Analytics, or Matomo, and run agent-executable dual-tracking.
 - [Plans and limits](/docs/plans-and-limits): what counts toward your plan.
+- [Feedback and support](/docs/feedback-and-support): report bugs, request features, or edit these docs on GitHub.

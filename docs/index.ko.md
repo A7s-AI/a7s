@@ -49,3 +49,4 @@ Google 계정이나 이메일로 받은 코드로 [회원가입](/ko/auth/regist
 - [매출](/ko/docs/revenue): 구매자를 데려온 유입 경로 옆에 결제를 표시합니다.
 - [연동](/ko/docs/integrations): Google Search Console, Cloudflare, GA4 및 Stripe·Creem·Waffo를 직접 또는 AI 에이전트로 연결합니다.
 - [요금제와 한도](/ko/docs/plans-and-limits): 요금제 사용량에 포함되는 것.
+- [피드백 및 지원](/ko/docs/feedback-and-support): GitHub에서 버그 제보, 기능 제안, 문서 개선하기.
