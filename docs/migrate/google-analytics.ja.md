@@ -5,7 +5,7 @@ description: GA4 から A7s へサイトを移行するプロンプト。イベ�
 
 ## GA4 履歴のワンクリックインポート（OAuth または CSV）
 
-**サイト設定 → `#ga4-import`** から読み取り専用 Google OAuth（`analytics.readonly`）で接続し、最大 **2 年分**の日次データ（ページ・流入元・チャネル・国・デバイス・ブラウザ・OS・イベント）を切替日保護付きで取り込めます。`#import-history` への GA4 CSV 直接アップロードにも対応しています。
+**サイト設定 → `#ga4-import`** から読み取り専用 Google OAuth（`analytics.readonly` に加え、接続した Google アカウントの識別・表示のみに使う `openid`・`email`。GA4 への書き込み・管理権限は要求しません）で接続し、最大 **2 年分**の日次データ（ページ・流入元・チャネル・国・デバイス・ブラウザ・OS・イベント）を切替日保護付きで取り込めます。`#import-history` への GA4 CSV 直接アップロードにも対応しています。
 
 GA4 は、`gtag.js` のスニペット（`googletagmanager.com/gtag/js?id=G-…`）か Google Tag Manager で読み込まれます。イベントは `gtag('event', …)` で送信され、購入は `value`、`currency`、`transaction_id` を持つ `purchase` イベントです。
 

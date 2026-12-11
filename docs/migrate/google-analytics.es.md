@@ -5,7 +5,7 @@ description: Unas instrucciones que pasan un sitio de GA4 a A7s, eventos y compr
 
 ## Importar historial de GA4 en un clic (OAuth o CSV)
 
-Abre **Ajustes del sitio → `#ga4-import`**, conecta Google Analytics 4 con OAuth de solo lectura (`analytics.readonly`) e importa hasta **2 años** de datos diarios (páginas, fuentes, canales, países, dispositivos, navegadores, SO y eventos) con protección automática de fecha de corte. También puedes subir archivos CSV de GA4 en `#import-history`.
+Abre **Ajustes del sitio → `#ga4-import`**, conecta Google Analytics 4 con OAuth de solo lectura (`analytics.readonly`, más `openid` y `email` únicamente para identificar y mostrar la cuenta de Google conectada; sin permisos de escritura ni administración de GA4) e importa hasta **2 años** de datos diarios (páginas, fuentes, canales, países, dispositivos, navegadores, SO y eventos) con protección automática de fecha de corte. También puedes subir archivos CSV de GA4 en `#import-history`.
 
 GA4 se carga con el fragmento `gtag.js` (`googletagmanager.com/gtag/js?id=G-…`) o mediante Google Tag Manager. Los eventos se envían con `gtag('event', …)`, y las compras son el evento `purchase` con `value`, `currency` y `transaction_id`.
 

@@ -11,7 +11,7 @@ Before touching your codebase, bring your existing GA4 history into A7s so 30-da
 
 ### Option A: 1-click Google OAuth direct import (recommended)
 
-1. Open **Settings → Integrations** (or your site's **Site Settings → `#ga4-import`**) and click **Connect Google Analytics 4** to sign in with strictly read-only Google OAuth (`analytics.readonly`).
+1. Open **Settings → Integrations** (or your site's **Site Settings → `#ga4-import`**) and click **Connect Google Analytics 4** to sign in with read-only Google OAuth (`analytics.readonly`, plus `openid` and `email` solely to identify and display the connected Google account — no GA4 write or management permissions).
 2. Select your auto-matched GA4 property and click **Import GA4 history**.
 3. A7s automatically clamps the import end date before your first live A7s event (preventing any cutover-day double counting) and syncs up to **2 years** of daily totals, pages, sources, channels, countries, devices, browsers, OS, and events idempotently into ClickHouse.
 
