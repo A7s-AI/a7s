@@ -22,6 +22,16 @@ My A7s site key is SITE_KEY. Add A7s web analytics to this project.
 7. When you are done, list the files you changed and tell me how to check that it works.
 ```
 
+## The whole setup from one address
+
+The prompt above stops at the tag and revenue. For everything else, hand your agent the playbook, with your site key:
+
+```text
+Read https://a7s.ai/agent.md?site=SITE_KEY and follow it to set up A7s in this project.
+```
+
+`https://a7s.ai/agent.md` is written for coding agents. It takes them through the tag, AI crawlers from your server, custom events for the actions that matter in your product (the agent proposes them and waits for your approval), revenue, funnels (you get a link per funnel and confirm it in A7s with one click), importing history from the tool you used before, and the MCP server. The install page of each site in A7s copies a prompt that already points to it.
+
 ## Check the result
 
 - The stub and the tag are in the `<head>` of every page, once. A page that loads the tag twice counts each view twice.

@@ -126,13 +126,14 @@ Caminhos de páginas, origens, campanhas, nomes de eventos e nomes de bots vêm 
 
 O assistente tem 60 requisições em quaisquer 10 segundos e 600 por hora, contadas por chave de API ou, com OAuth, por pessoa e aplicativo, junto com a API. Uma pergunta pode levar até 15 segundos.
 
-### Todas as 41 ferramentas MCP nativas (18 de analítica + 23 de SEO e IA)
+### Todas as 46 ferramentas MCP nativas (23 de analítica + 23 de SEO e IA)
 
 ![Diálogo Ask AI do A7s com 4 presets, pacote de 19 seções e chave API somente leitura](./media/ask-ai-dialog-en.png)
 
-Além das 7 ferramentas básicas acima, `https://a7s.ai/mcp` oferece todas as **41 ferramentas nativas** com 3 níveis de permissão (`stats:read` por padrão; `site:write` e `intelligence:spend` com limite diário de créditos opcionais por chave API):
+Além das 7 ferramentas básicas acima, `https://a7s.ai/mcp` oferece todas as **46 ferramentas nativas** com 3 níveis de permissão (`stats:read` por padrão; `site:write` e `intelligence:spend` com limite diário de créditos opcionais por chave API):
 
 - **Workspace, sessões e anotações (4)**: `get_workspace_overview`, `get_session_stats`, `list_annotations`, `create_annotation`
+- **Configuração do site e funis (5 ferramentas)**: `create_site`, `get_install_status`, `list_funnels`, `create_funnel`, `get_funnel_report` — Para o agente de programação que instala o A7s.
 - **Google Search Console e 4 radares de SEO (4)**: `get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities`
 - **Cloudflare Edge e arquivo de crawlers de IA (3)**: `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
 - **Growth Intelligence SEO e IA (23)**: `get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`

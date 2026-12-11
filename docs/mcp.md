@@ -1,11 +1,11 @@
 ---
 title: MCP server & Ask AI
-description: Ask Claude, ChatGPT, Cursor, Codex, or OpenClaw about your traffic, AI crawlers, Search Console SEO radars, Cloudflare edge errors, payment revenue, and SEO & AI Growth Intelligence — via 41 native MCP tools or 1-click Ask AI.
+description: Ask Claude, ChatGPT, Cursor, Codex, or OpenClaw about your traffic, AI crawlers, Search Console SEO radars, Cloudflare edge errors, payment revenue, and SEO & AI Growth Intelligence — via 46 native MCP tools or 1-click Ask AI.
 ---
 
 A7s gives your AI assistant **two native ways** to read live telemetry and run SEO & AI growth checks:
 
-1. **MCP server (`https://a7s.ai/mcp`)** — **41 live tools** over OAuth 2.1 or a workspace API key (**18** core analytics, workspace overview, session quality, GSC, Cloudflare & annotation tools + **23** Growth Intelligence SEO & AI tools), ready for Claude Code, Cursor, Codex, VS Code, Claude Desktop, OpenClaw, and ChatGPT.
+1. **MCP server (`https://a7s.ai/mcp`)** — **46 live tools** over OAuth 2.1 or a workspace API key (**23** core analytics, site setup & funnel, workspace overview, session quality, GSC, Cloudflare & annotation tools + **23** Growth Intelligence SEO & AI tools), ready for Claude Code, Cursor, Codex, VS Code, Claude Desktop, OpenClaw, and ChatGPT.
 2. **Ask AI (zero-setup dashboard packet)** — click **Ask AI** in any site bar to chat with the built-in Copilot or copy/download a **19-section** live Markdown brief (with 4 analysis presets) and optionally mint & embed a read-only `stats:read` API key inside a `curl` playbook.
 
 ![A7s Ask AI dialog with 4 analysis presets, 19-section packet export, and read-only API key](./media/ask-ai-dialog-en.png)
@@ -92,7 +92,7 @@ A7s enforces **3-tier MCP permission scopes** so agents never modify data or spe
 | Scope | Default | What it allows |
 | --- | --- | --- |
 | `stats:read` | Always on | Read traffic, session quality, AI readers, revenue (if allowed), GSC, Cloudflare, annotations, cached AEO audits, saved keywords, rank tracking, and reports (`0` credits). |
-| `site:write` | Opt-in on API keys | Create timeline annotations (`create_annotation`), update site context memory (`update_site_context`), save reports (`save_report`), manage saved/tracked keywords, and trigger zero-credit checks (`run_aeo_audit`, `submit_indexnow_urls`). |
+| `site:write` | Opt-in on API keys | Add sites (`create_site`, OAuth only) and funnels (`create_funnel`), create timeline annotations (`create_annotation`), update site context memory (`update_site_context`), save reports (`save_report`), manage saved/tracked keywords, and trigger zero-credit checks (`run_aeo_audit`, `submit_indexnow_urls`). |
 | `intelligence:spend` | Opt-in + daily credit cap | Run credit-billed SEO & AI research tools (`check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_ai_visibility_check`, `explore_ai_prompt`, `run_page_lighthouse`, `run_rank_check`). Always bounded by your workspace's daily MCP credit limit. |
 
 Manage OAuth grants anytime under **Settings → Connected apps** and API key scopes/credit guardrails under **Settings → API Keys**.
@@ -117,7 +117,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 }
 ```
 
-## All 41 MCP tools
+## All 46 MCP tools
 
 ### Web traffic, workspaces, AI readers & revenue (9 tools)
 
@@ -157,6 +157,18 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 | `list_annotations` | List timeline annotations (launches, migrations, incidents) for a site and date range. |
 | `create_annotation` | Record a release, campaign, or incident marker on the site's analytics timeline (`site:write`). |
 
+### Site setup & funnels (5 tools)
+
+For the coding agent that installs A7s ([the playbook](/docs/install-with-an-agent) leads it through them). None of these counts toward the monthly query allowance except `get_funnel_report`.
+
+| Tool | What it does |
+| --- | --- |
+| `create_site` | Adds a website to the workspace and returns its site key and script tag; the same domain again returns the existing site. Needs an OAuth sign-in with `site:write` by someone who may add sites. The server key is never returned. |
+| `get_install_status` | Whether events arrive: the first and last event, and how many in the last 24 hours. |
+| `list_funnels` | The funnels saved for a site, with their steps and time windows. |
+| `create_funnel` | Saves a funnel of 2 to 8 page or event steps (`site:write`); a funnel with the same name is returned instead of made twice. |
+| `get_funnel_report` | How many visitors reached each step in a period, and where they dropped out. |
+
 ### Growth Intelligence — SEO & AI (23 tools)
 
 Read-only tools cost `0` credits; paid research, SERP, rank-checking, AI Visibility, and audit actions deduct A7s Credits only when explicitly invoked with `intelligence:spend` enabled (and respect your workspace's daily MCP credit cap).
@@ -178,6 +190,8 @@ Dates are local days in the site's time zone. Untrusted visitor-controlled strin
 
 ## Agent quick-start checklist
 
+Setting a site up: call `list_sites`, then `create_site` if the project's domain is not there; put the returned script tag in the project; after the deploy, `get_install_status` confirms that events arrive; then `create_funnel` for the funnels the user agreed to.
+
 When an AI agent starts an audit via A7s MCP:
 
 1. Call `list_sites` (free, does not count against quota) to resolve `siteId`, domain, and timezone.
@@ -194,4 +208,4 @@ When an AI agent starts an audit via A7s MCP:
 ## Limits
 
 - **Burst / hourly safety limit**: 60 requests per 10 seconds and 600 per hour per API key or OAuth grant (15-second query timeout).
-- **Monthly workspace allowance**: shared between MCP tool calls (except `list_sites`) and HTTP Stats API queries — 100/mo on Free, 1,000/mo on Indie, and 10,000–500,000/mo on Pro (see [Plans and limits](/docs/plans-and-limits)).
+- **Monthly workspace allowance**: shared between MCP tool calls (except `list_sites` and the setup tools other than `get_funnel_report`) and HTTP Stats API queries — 100/mo on Free, 1,000/mo on Indie, and 10,000–500,000/mo on Pro (see [Plans and limits](/docs/plans-and-limits)).

@@ -48,7 +48,7 @@ The script counts people, and AI agents that operate a browser. AI crawlers, and
 - [Custom events](/docs/custom-events): sign-ups, downloads, anything else you want counted.
 - [Revenue](/docs/revenue): connect Stripe, Creem, Waffo, or Dodo Payments with 365-day backfill, or report orders via API.
 - [Integrations](/docs/integrations): connect Google Search Console (16-mo + 4 SEO radars), Cloudflare edge/AI crawlers, GA4 history import, and payments — by hand or with an AI agent.
-- [MCP & Ask AI](/docs/mcp): query all 41 native MCP tools (18 core traffic, workspace, session, AI crawler, Search Console, Cloudflare, revenue & annotation tools + 23 SEO & AI Growth Intelligence tools) from Claude/Cursor/Codex/OpenClaw or export a 19-section Ask AI packet with a 1-click read-only API key.
+- [MCP & Ask AI](/docs/mcp): query all 46 native MCP tools (23 core traffic, workspace, session, AI crawler, Search Console, Cloudflare, revenue & annotation tools + 23 SEO & AI Growth Intelligence tools) from Claude/Cursor/Codex/OpenClaw or export a 19-section Ask AI packet with a 1-click read-only API key.
 - [Migrate from another tool](/docs/migrate): import historical data in one click from GA4 (OAuth or CSV), Plausible (`.zip` / CSV), Umami (raw event or summary CSV), Fathom, Simple Analytics, or Matomo, and run agent-executable dual-tracking.
 - [Plans and limits](/docs/plans-and-limits): what counts toward your plan.
 - [Feedback and support](/docs/feedback-and-support): report bugs, request features, or edit these docs on GitHub.

@@ -22,6 +22,16 @@ Mein A7s-Website-Schlüssel ist SITE_KEY. Binde die Webanalyse von A7s in dieses
 7. Wenn du fertig bist, liste die geänderten Dateien auf und sag mir, wie ich prüfen kann, ob es funktioniert.
 ```
 
+## Die ganze Einrichtung über eine Adresse
+
+Der Prompt oben endet bei Tag und Umsatz. Für alles Weitere geben Sie Ihrem Agenten das Playbook, zusammen mit Ihrem Site-Key:
+
+```text
+Read https://a7s.ai/agent.md?site=SITE_KEY and follow it to set up A7s in this project.
+```
+
+`https://a7s.ai/agent.md` ist für Coding-Agenten geschrieben. Es führt sie durch das Tag, KI-Crawler von Ihrem Server, eigene Ereignisse für die wichtigen Aktionen Ihres Produkts (der Agent schlägt sie vor und wartet auf Ihre Freigabe), Umsatz, Funnels (Sie erhalten je Funnel einen Link und bestätigen ihn in A7s mit einem Klick), den Import des Verlaufs aus Ihrem bisherigen Tool und den MCP-Server. Die Installationsseite jeder Website in A7s kopiert einen Prompt, der bereits darauf verweist.
+
 ## Ergebnis prüfen
 
 - Platzhalter und Tag stehen genau einmal im `<head>` jeder Seite. Eine Seite, die das Tag zweimal lädt, zählt jeden Aufruf doppelt.

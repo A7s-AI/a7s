@@ -22,6 +22,16 @@ La clave de mi sitio en A7s es SITE_KEY. Agrega la analítica web de A7s a este 
 7. Cuando termines, haz una lista de los archivos que cambiaste y dime cómo comprobar que funciona.
 ```
 
+## Toda la configuración desde una sola dirección
+
+El prompt de arriba termina en la etiqueta y los ingresos. Para todo lo demás, dale a tu agente el manual, junto con la clave de tu sitio:
+
+```text
+Read https://a7s.ai/agent.md?site=SITE_KEY and follow it to set up A7s in this project.
+```
+
+`https://a7s.ai/agent.md` está escrito para agentes de programación. Los guía por la etiqueta, los rastreadores de IA desde tu servidor, los eventos personalizados para las acciones que importan en tu producto (el agente los propone y espera tu aprobación), los ingresos, los embudos (recibes un enlace por embudo y lo confirmas en A7s con un clic), la importación del historial de tu herramienta anterior y el servidor MCP. La página de instalación de cada sitio en A7s copia un prompt que ya apunta a él.
+
 ## Comprueba el resultado
 
 - El código auxiliar y la etiqueta están en el `<head>` de todas las páginas, una sola vez. Una página que carga la etiqueta dos veces cuenta cada vista dos veces.

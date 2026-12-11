@@ -1,11 +1,11 @@
 ---
 title: MCP 服务与 Ask AI
-description: 通过 41 个原生 MCP 工具或一键 Ask AI 情报包，让 Claude Code、Cursor、Codex、OpenClaw 与 ChatGPT 直接读取你的流量、AI 爬虫、GSC SEO 雷达、Cloudflare 边缘、支付收入并调用 SEO & AI 增长智能工具。
+description: 通过 46 个原生 MCP 工具或一键 Ask AI 情报包，让 Claude Code、Cursor、Codex、OpenClaw 与 ChatGPT 直接读取你的流量、AI 爬虫、GSC SEO 雷达、Cloudflare 边缘、支付收入并调用 SEO & AI 增长智能工具。
 ---
 
 A7s 为你的 AI 助手提供**两条原生接入通路**：
 
-1. **原生 MCP 服务（`https://a7s.ai/mcp`）**：内置 **41 个实时工具**（**18** 个核心流量、多站总览、会话质量、GSC、Cloudflare 与标注工具 + **23** 个 SEO & AI 增长智能工具），支持 OAuth 2.1 一键授权或工作区 API 密钥，开箱适配 Claude Code、Cursor、Codex、VS Code、Claude Desktop、OpenClaw 与 ChatGPT。
+1. **原生 MCP 服务（`https://a7s.ai/mcp`）**：内置 **46 个实时工具**（**23** 个核心流量、站点接入与漏斗、多站总览、会话质量、GSC、Cloudflare 与标注工具 + **23** 个 SEO & AI 增长智能工具），支持 OAuth 2.1 一键授权或工作区 API 密钥，开箱适配 Claude Code、Cursor、Codex、VS Code、Claude Desktop、OpenClaw 与 ChatGPT。
 2. **Ask AI（免配置全量数据包 + 内置 Copilot）**：在任意站点看板右上角点 **Ask AI**，既可以直接与内置 Copilot 对话，也能一键复制或下载包含 **19 个实时数据模块**的 Markdown 情报包（4 套分析预设），并可选一键生成只读 `stats:read` 密钥直接写入 `curl` 自主钻取手册。
 
 ![A7s Ask AI 弹窗：4 套分析预设、19 模块 Markdown 情报包与只读密钥内嵌](./media/ask-ai-dialog-zh.png)
@@ -88,7 +88,7 @@ A7s 对 MCP 实施 **三级权限分级**，确保 Agent 绝不会在你不知�
 | 权限级别 | 默认状态 | 允许调用范围 |
 | --- | --- | --- |
 | `stats:read` | 默认开启 | 读取全部流量、多站总览、会话质量、AI 读者、收入（若成员有权限）、GSC、Cloudflare、时间线标注、已缓存 AEO 体检、已保存关键词、排名追踪与报告（全部 `0` 积分）。 |
-| `site:write` | API 密钥手动开启 | 新增时间线标注（`create_annotation`）、更新站点上下文记忆（`update_site_context`）、保存报告（`save_report`）、维护追踪关键词，以及发起 0 积分检查（`run_aeo_audit`、`submit_indexnow_urls`）。 |
+| `site:write` | API 密钥手动开启 | 添加站点（`create_site`，仅限 OAuth）和漏斗（`create_funnel`）、新增时间线标注（`create_annotation`）、更新站点上下文记忆（`update_site_context`）、保存报告（`save_report`）、维护追踪关键词，以及发起 0 积分检查（`run_aeo_audit`、`submit_indexnow_urls`）。 |
 | `intelligence:spend` | 手动开启 + 日积分上限 | 调用按积分计费的深度 SEO & AI 词研、SERP、排名检查、AI 可见度与 Lighthouse 工具；严格受工作区每日 MCP 积分上限保护。 |
 
 可随时在 **设置 → 已连接的应用** 撤销 OAuth 客户端，或在 **设置 → API 密钥** 调整密钥权限与每日积分防线。
@@ -113,7 +113,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 }
 ```
 
-## 全部 41 个 MCP 工具
+## 全部 46 个 MCP 工具
 
 ### 网站流量、工作区总览、AI 爬虫与支付收入（9 个工具）
 
@@ -153,6 +153,18 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 | `list_annotations` | 查询站点在指定时间范围内的发布、改版或故障时间线标注。 |
 | `create_annotation` | 在站点数据曲线上新增一条版本上线、投放活动或事故标注（需 `site:write`）。 |
 
+### 站点接入与漏斗（5 个工具）
+
+供接入 A7s 的编程 Agent 使用（[接入手册](/zh/docs/install-with-an-agent)会带它逐个调用）。除 `get_funnel_report` 外，都不计入每月查询额度。
+
+| 工具 | 作用 |
+| --- | --- |
+| `create_site` | 往工作区添加一个网站，返回站点 key 和脚本标签；同一个域名再调用会返回已有站点。需要有权添加站点的人通过 OAuth 授权并开启 `site:write`。绝不返回服务端密钥。 |
+| `get_install_status` | 是否已收到事件：第一条和最近一条事件的时间，以及近 24 小时的事件数。 |
+| `list_funnels` | 站点已保存的漏斗，包括步骤和时间窗口。 |
+| `create_funnel` | 保存一个由 2–8 个页面或事件步骤组成的漏斗（`site:write`）；同名漏斗会直接返回，不会重复创建。 |
+| `get_funnel_report` | 指定时间段内每一步到达的访客数，以及在哪一步流失。 |
+
 ### SEO & AI 增长智能（23 个工具）
 
 只读类工具消耗 `0` 积分；付费词研、SERP、排名检查、AI 可见度与审计工具仅在开启 `intelligence:spend` 且显式调用时消耗 A7s 积分，并严格受工作区每日 MCP 积分上限保护。
@@ -176,6 +188,8 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 
 Agent 连上 A7s MCP 执行巡检时，推荐按这个顺序调工具：
 
+接入一个站点：先调 `list_sites`，项目的域名不在列表里就调 `create_site`；把返回的脚本标签放进项目；部署后用 `get_install_status` 确认事件已到达；再用 `create_funnel` 建好用户同意的漏斗。
+
 1. 先调 `list_sites`（免费不扣月度配额）拿 `siteId`、域名和时区；
 2. 调 `get_top_stats` + `get_session_stats`（配 `compare: "dow"` 按同星期对比）定性大盘，再按需下钻 `get_breakdown` 或 `get_revenue`；
 3. 做 SEO / GEO 排障时，组合调用 `get_seo_opportunities` + `get_cloudflare_edge_paths`（`error_4xx`）+ `get_ai_readers`；
@@ -190,4 +204,4 @@ Agent 连上 A7s MCP 执行巡检时，推荐按这个顺序调工具：
 ## 配额与限流
 
 - **突发/小时保护**：每个 API 密钥或 OAuth 授权每 10 秒最多 60 次、每小时最多 600 次，单次超时 15 秒。
-- **工作区月度额度**：MCP 调用（`list_sites` 除外）与 HTTP API 共享额度——免费版 100 次/月、Indie 1,000 次/月、Pro 10,000–500,000 次/月（详见 [套餐与限额](/zh/docs/plans-and-limits)）。
+- **工作区月度额度**：MCP 调用（`list_sites` 和除 `get_funnel_report` 外的接入工具除外）与 HTTP API 共享额度——免费版 100 次/月、Indie 1,000 次/月、Pro 10,000–500,000 次/月（详见 [套餐与限额](/zh/docs/plans-and-limits)）。

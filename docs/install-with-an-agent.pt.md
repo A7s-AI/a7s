@@ -22,6 +22,16 @@ A chave do meu site no A7s é SITE_KEY. Adicione a análise web do A7s a este pr
 7. Ao terminar, liste os arquivos que você alterou e me diga como verificar se está funcionando.
 ```
 
+## Toda a configuração a partir de um endereço
+
+O prompt acima termina na tag e na receita. Para todo o resto, entregue ao seu agente o manual, junto com a chave do seu site:
+
+```text
+Read https://a7s.ai/agent.md?site=SITE_KEY and follow it to set up A7s in this project.
+```
+
+`https://a7s.ai/agent.md` foi escrito para agentes de programação. Ele os conduz pela tag, pelos crawlers de IA a partir do seu servidor, pelos eventos personalizados das ações que importam no seu produto (o agente propõe e aguarda a sua aprovação), pela receita, pelos funis (você recebe um link por funil e confirma no A7s com um clique), pela importação do histórico da ferramenta anterior e pelo servidor MCP. A página de instalação de cada site no A7s copia um prompt que já aponta para ele.
+
 ## Confira o resultado
 
 - O stub e a tag estão no `<head>` de todas as páginas, uma única vez. Uma página que carrega a tag duas vezes conta cada visualização duas vezes.

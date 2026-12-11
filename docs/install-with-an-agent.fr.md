@@ -22,6 +22,16 @@ Ma clé de site A7s est SITE_KEY. Ajoutez la mesure d'audience A7s à ce projet.
 7. Une fois terminé, listez les fichiers que vous avez modifiés et expliquez-moi comment vérifier que tout fonctionne.
 ```
 
+## Toute la mise en place depuis une seule adresse
+
+Le prompt ci-dessus s’arrête à la balise et aux revenus. Pour tout le reste, confiez à votre agent le guide, avec la clé de votre site :
+
+```text
+Read https://a7s.ai/agent.md?site=SITE_KEY and follow it to set up A7s in this project.
+```
+
+`https://a7s.ai/agent.md` est écrit pour les agents de code. Il les conduit à travers la balise, les robots IA depuis votre serveur, les événements personnalisés pour les actions qui comptent dans votre produit (l’agent les propose et attend votre accord), les revenus, les entonnoirs (vous recevez un lien par entonnoir et le confirmez dans A7s en un clic), l’import de l’historique de votre ancien outil et le serveur MCP. La page d’installation de chaque site dans A7s copie un prompt qui y renvoie déjà.
+
 ## Vérifier le résultat
 
 - L’amorce et la balise figurent dans le `<head>` de chaque page, une seule fois. Une page qui charge la balise deux fois compte chaque vue deux fois.

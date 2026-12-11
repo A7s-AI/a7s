@@ -22,6 +22,16 @@ description: 一段贴给 Claude Code、Codex 或 Cursor 的话，让它把 A7s 
 7. 完成后，列出你改动的文件，并告诉我怎么确认已经生效。
 ```
 
+## 一个地址，完成全部接入
+
+上面的提示词只做到脚本标签和收入。其余的事，把这份手册连同你的站点标识一起交给 Agent：
+
+```text
+Read https://a7s.ai/agent.md?site=SITE_KEY and follow it to set up A7s in this project.
+```
+
+`https://a7s.ai/agent.md` 是写给编程 Agent 的。它会带着 Agent 依次完成：脚本标签、服务端上报 AI 爬虫、为产品里的关键行为埋点（Agent 先给方案，等你确认后再动手）、收入、漏斗（每个漏斗给你一个链接，在 A7s 里点一下确认即可）、从原来的统计工具导入历史数据，以及接入 MCP。A7s 里每个站点的安装页复制出来的提示词，已经指向这份手册。
+
 ## 装完后检查
 
 - 每个页面的 `<head>` 里有且只有一份占位代码和标签。标签加载两次的页面，每次浏览会被数成两次。

@@ -126,13 +126,14 @@ Cursor では次のとおりです。
 
 アシスタントが送れるリクエストは、任意の 10 秒間に 60 回、1 時間に 600 回です。API キーごと、OAuth の場合は人とアプリケーションの組み合わせごとに、API と合わせて数えます。1 回の問い合わせには最大 15 秒かかることがあります。
 
-### 全 41 のネイティブ MCP ツール（コア 18 種 + SEO & AI 成長インテリジェンス 23 種）
+### 全 46 のネイティブ MCP ツール（コア 23 種 + SEO & AI 成長インテリジェンス 23 種）
 
 ![4 つの分析プリセットと 19 セクション診断パケット・読取専用キーを備えた A7s Ask AI 画面](./media/ask-ai-dialog-en.png)
 
-上記の基本 7 ツールに加え、`https://a7s.ai/mcp` は 3 段階の権限スコープ（既定は読み取り専用の `stats:read`、オプションで `site:write` と日次クレジット上限付きの `intelligence:spend`）のもと **41 ツール**すべてを提供します：
+上記の基本 7 ツールに加え、`https://a7s.ai/mcp` は 3 段階の権限スコープ（既定は読み取り専用の `stats:read`、オプションで `site:write` と日次クレジット上限付きの `intelligence:spend`）のもと **46 ツール**すべてを提供します：
 
 - **ワークスペース・セッション品質・注釈（4 種）**：`get_workspace_overview`, `get_session_stats`, `list_annotations`, `create_annotation`
+- **サイト設定とファネル（5 種）**: `create_site`, `get_install_status`, `list_funnels`, `create_funnel`, `get_funnel_report` — A7s を導入するコーディングエージェント向け。
 - **Google Search Console & 4 大 SEO レーダー（4 種）**：`get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities`
 - **Cloudflare エッジ & AI クローラー（3 種）**：`get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
 - **SEO & AI 成長インテリジェンス（23 種）**：`get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`
