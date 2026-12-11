@@ -22,34 +22,34 @@ Audit a local web codebase for instrumentation bugs and privacy leaks before the
 Execute the zero-dependency Node.js script bundled with this skill from the target repository root (it reads source/config files only and never executes project code):
 
 ```bash
-node scripts/audit-telemetry.mjs .
+node scripts/audit-telemetry.js .
 ```
 
 Pass `--json` when you need machine-readable findings to cross-reference with other checks or CI annotations:
 
 ```bash
-node scripts/audit-telemetry.mjs . --json
+node scripts/audit-telemetry.js . --json
 ```
 
 ### 2. Triage findings by rule
 
-Review every finding reported by `scripts/audit-telemetry.mjs` directly in the referenced `file:line`:
+Review every finding reported by `scripts/audit-telemetry.js` directly in the referenced `file:line`:
 
 | Rule | Severity | What went wrong | Safe fix pattern |
 | :--- | :---: | :--- | :--- |
 | `DOUBLE_MOUNT` | High / Med | Script tag mounted multiple times in one layout or nested route layouts, or manual `pageview` calls added on top of an auto-SPA tracker. | Consolidate into a single shared root `<head>` / layout and remove redundant manual `pageview` listeners. |
 | `PII_IN_EVENT` | High | Emails, phone numbers, names, or raw user IDs passed into analytics properties. | Remove PII fields completely or bucket non-identifying attributes (e.g., `plan: "pro"` instead of `email`). |
-| `SECRET_EXPOSURE` | High | Hardcoded secret key or bearer token committed to source, or exposed via a client-bundled env prefix (`NEXT_PUBLIC_*`, `VITE_*`). | Move secret keys to server-only env vars (`process.env.*`), remove the literal, and advise rotating any committed key. |
+| `SECRET_EXPOSURE` | High | Hardcoded secret key or bearer token committed to source, or exposed via a client-bundled env prefix (`NEXT_PUBLIC_*`, `VITE_*`). | Move secret keys to server-only environment variables, remove the literal, and advise rotating any committed key. |
 | `PASSIVE_BOUNCE_TRAP` | Med / Low | Viewport, scroll, or impression listeners firing custom events, causing session-based analytics tools to treat single-page bounces as engaged visits. | Keep custom events strictly for deliberate user actions (clicks, form submits, checkouts); rely on built-in scroll/engagement metrics for passive views. |
-| `PROXY_CSP_IP_NOTICE` | Med / Info | CSP header omits the analytics host without a same-origin proxy, or a same-origin proxy forwards requests without verifying `User-Agent` / client-IP forwarding behavior. | Align `script-src` and `connect-src` with the analytics endpoint (or same-origin proxy), preserve `User-Agent`, and document any IP/country trade-off of the proxy chain. |
+| `PROXY_CSP_IP_NOTICE` | Med / Info | CSP header omits the analytics host without a same-origin proxy, or a same-origin proxy forwards analytics events without verifying `User-Agent` / client-IP forwarding behavior. | Align `script-src` and `connect-src` with the analytics endpoint (or same-origin proxy), preserve `User-Agent`, and document any IP/country trade-off of the proxy chain. |
 
 ### 3. Propose minimal patches & re-verify
 
 1. Inspect surrounding component or middleware context before editing (confirm whether multi-file script mounts are actually mutually exclusive route groups).
 2. Present concrete diffs for user confirmation before applying destructive edits or secret rotations.
-3. Re-run `node scripts/audit-telemetry.mjs .` after applying fixes and verify that all high/medium findings are resolved alongside the project's own typecheck/build.
+3. Re-run `node scripts/audit-telemetry.js .` after applying fixes and verify that all high/medium findings are resolved alongside the project's own typecheck/build.
 
 ## Limitations
 
-- Static pattern matching inspects source files up to 512 KB and skips test/fixture directories; dynamically assembled strings or third-party tag manager containers configured only in a web UI are outside static visibility.
+- Static pattern matching inspects source and web config files up to 512 KB, skips test/fixture directories, and never reads local credential files; dynamically assembled strings or third-party tag manager containers configured only in a web UI are outside static visibility.
 - Verify runtime network payloads in browser DevTools after deployment for tag-manager-injected scripts.

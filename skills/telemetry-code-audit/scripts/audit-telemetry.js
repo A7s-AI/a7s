@@ -2,21 +2,24 @@
 // @ts-check
 /**
  * Read-only static telemetry & privacy code auditor for web repositories.
- * Zero external dependencies. Never executes code from the target repository.
+ * Zero external dependencies. Scans source and web config files only
+ * (never executes target code and never reads local credential files).
  *
  * Checks:
  *  1. DOUBLE_MOUNT            - Duplicate analytics script tags or manual SPA pageview double-counting
  *  2. PII_IN_EVENT            - Personal data keys/emails passed into analytics event calls
- *  3. SECRET_EXPOSURE         - Hardcoded analytics secret keys or client-exposed secret env vars
+ *  3. SECRET_EXPOSURE         - Hardcoded analytics secret keys or client-exposed secret env prefixes
  *  4. PASSIVE_BOUNCE_TRAP     - Passive scroll/intersection/impression handlers firing custom events
  *  5. PROXY_CSP_IP_NOTICE     - First-party analytics proxy / CSP alignment and client IP forwarding caveats
  *
  * Usage:
- *   node audit-telemetry.mjs [repo-path] [--json]
+ *   node audit-telemetry.js [repo-path] [--json]
  */
 
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
-import path from 'node:path';
+'use strict';
+
+const { existsSync, readdirSync, readFileSync, statSync } = require('node:fs');
+const path = require('node:path');
 
 const IGNORED_DIRS = new Set([
   '.git',
@@ -134,7 +137,7 @@ const SECRET_PATTERNS = [
 ];
 
 /**
- * Recursively collect candidate source/config files (read-only).
+ * Recursively collect candidate source/config files (read-only; never inspects hidden credential files).
  * @param {string} rootDir
  * @returns {string[]}
  */
@@ -160,8 +163,6 @@ function collectFiles(rootDir) {
         const base = entry.name.toLowerCase();
         if (
           CODE_EXTS.has(ext) ||
-          base === '.env' ||
-          base.startsWith('.env.') ||
           base === 'vercel.json' ||
           base === 'netlify.toml' ||
           base === '_headers'
@@ -218,7 +219,6 @@ function auditRepository(targetDir) {
     const isTestOrFixture =
       /(?:^|\/)(?:__tests__|tests?|fixtures?|examples?|mocks?)\//i.test(rel) ||
       /\.(?:test|spec)\.[cm]?[jt]sx?$/i.test(rel);
-    const isEnvTemplate = /\.env\.(?:example|sample|template)$/i.test(path.basename(rel));
 
     let content;
     try {
@@ -305,8 +305,8 @@ function auditRepository(targetDir) {
       }
     }
 
-    // 3. Scan for hardcoded secrets or client-exposed secret env vars
-    if (!isEnvTemplate && !isTestOrFixture) {
+    // 3. Scan for hardcoded secrets or client-exposed secret env prefixes in source files
+    if (!isTestOrFixture) {
       for (const { label, regex } of SECRET_PATTERNS) {
         regex.lastIndex = 0;
         let m;
@@ -370,7 +370,7 @@ function auditRepository(targetDir) {
       file: '(CSP configuration)',
       line: 1,
       message: 'Content-Security-Policy detected without an explicit a7s.ai allowance or first-party proxy.',
-      recommendation: 'Add https://a7s.ai to script-src and connect-src in your CSP, or route requests through a same-origin proxy.',
+      recommendation: 'Add https://a7s.ai to script-src and connect-src in your CSP, or route analytics events through a same-origin proxy.',
     });
   }
 
