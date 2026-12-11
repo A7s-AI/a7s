@@ -7,11 +7,11 @@ A7s menghitung dua kelompok pengunjung secara terpisah: orang yang membuka situs
 
 ## 1. Buat akun
 
-[Daftar](/id/auth/register) menggunakan Google atau dengan kode yang dikirim ke alamat email Anda. Paket gratis tidak memerlukan kartu. Akun Anda dilengkapi dengan ruang kerja, yang menyimpan situs-situs Anda.
+[Daftar](/id/auth/register) dengan akun Google atau kode yang dikirim ke email Anda. Paket gratis tidak memerlukan kartu pembayaran. Akun Anda memiliki ruang kerja untuk menyimpan daftar situs.
 
 ## 2. Tambahkan situs Anda
 
-Di dasbor, tambahkan situs dengan domainnya, misalnya `example.com`. Kunjungan ke subdomainnya dihitung untuk situs yang sama. Pilih zona waktu yang akan digunakan untuk laporan Anda: hari dimulai pada tengah malam di zona tersebut.
+Di dasbor, tambahkan situs menggunakan nama domainnya, misalnya `example.com`. Kunjungan ke subdomain juga dihitung untuk situs yang sama. Pilih zona waktu laporan. Setiap hari laporan dimulai pada tengah malam di zona waktu tersebut.
 
 A7s lalu menampilkan tag skrip untuk situs Anda. Nilai `data-site` adalah kunci situs. Kunci ini boleh terlihat di halaman publik karena fungsinya hanya untuk memberi tahu A7s situs mana yang terkait dengan suatu peristiwa.
 
@@ -29,7 +29,7 @@ Anda juga dapat menyerahkan langkah ini kepada agen pengkodean: [Instal dengan a
 
 ## 4. Periksa apakah berfungsi
 
-Sebarkan, buka situs Anda di browser, lalu buka dasbor situs di A7s. Kunjungan Anda ada di sana.
+Setelah perubahan diterapkan, buka situs Anda di peramban. Lalu buka dasbor situs tersebut di A7s dan periksa apakah kunjungan Anda muncul.
 
 ![Dasbor A7s langsung yang menampilkan pengunjung manusia, crawler AI, sumber, dan pendapatan di satu layar](./media/dashboard-overview-en.png)
 
