@@ -18,6 +18,10 @@ MCP 服务地址：
 https://a7s.ai/mcp
 ```
 
+已通过 [Glama MCP Connectors 目录](https://glama.ai/mcp/connectors/ai.a7s/a7s) 官方认领与健康监测：
+
+[![A7s.ai (A7s Analytics) MCP connector](https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a7s/a7s)
+
 ## 连接 MCP
 
 绝大多数支持远程 MCP 的客户端只需填这个地址。添加后会自动打开 A7s 授权页：登录、选择允许读取的工作区、点**允许**即可。

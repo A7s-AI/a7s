@@ -11,6 +11,10 @@ A7s は MCP サーバーを提供しています。AI アシスタントが、�
 https://a7s.ai/mcp
 ```
 
+[Glama MCP Connectors ディレクトリ](https://glama.ai/mcp/connectors/ai.a7s/a7s) で公式認証・稼働監視されています：
+
+[![A7s.ai (A7s Analytics) MCP connector](https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a7s/a7s)
+
 ## 接続する
 
 ほとんどのアシスタントは、このアドレスだけで接続できます。追加すると、アシスタントが A7s のページを開きます。ログインして、読み取りを許可するワークスペースを選び、許可してください（[ログインと許可](#ログインと許可)を参照）。

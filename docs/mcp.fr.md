@@ -11,6 +11,10 @@ L’adresse du serveur est :
 https://a7s.ai/mcp
 ```
 
+Vérifié dans le [répertoire Glama MCP Connectors](https://glama.ai/mcp/connectors/ai.a7s/a7s) :
+
+[![A7s.ai (A7s Analytics) MCP connector](https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a7s/a7s)
+
 ## Connecter un assistant
 
 La plupart des assistants se connectent avec cette seule adresse. Quand vous l’ajoutez, l’assistant ouvre une page A7s : connectez-vous, choisissez l’espace de travail qu’il pourra lire et autorisez-le (voir [Se connecter](#se-connecter)).

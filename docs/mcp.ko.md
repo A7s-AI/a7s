@@ -11,6 +11,10 @@ A7s는 MCP 서버를 운영합니다. 그래서 AI 어시스턴트가 사이트�
 https://a7s.ai/mcp
 ```
 
+[Glama MCP Connectors 디렉터리](https://glama.ai/mcp/connectors/ai.a7s/a7s)에서 공식 인증 및 상태 모니터링 중입니다:
+
+[![A7s.ai (A7s Analytics) MCP connector](https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a7s/a7s)
+
 ## 연결하기
 
 대부분의 어시스턴트는 이 주소만으로 연결됩니다. 주소를 추가하면 어시스턴트가 A7s 페이지를 엽니다. 로그인하고, 어시스턴트가 읽을 워크스페이스를 고른 뒤 허용하세요([로그인과 허용](#로그인과-허용) 참고).

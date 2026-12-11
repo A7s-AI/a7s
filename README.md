@@ -15,6 +15,7 @@
   <a href="https://a7s.ai"><img src="https://img.shields.io/badge/Website-a7s.ai-141112?style=for-the-badge" alt="Website" /></a>
   <a href="https://a7s.ai/share/demo"><img src="https://img.shields.io/badge/Live_Demo-Explore-A8423F?style=for-the-badge" alt="Live Demo" /></a>
   <a href="https://a7s.ai/docs"><img src="https://img.shields.io/badge/Docs-a7s.ai%2Fdocs-141112?style=for-the-badge" alt="Docs" /></a>
+  <a href="https://glama.ai/mcp/connectors/ai.a7s/a7s"><img src="https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg" alt="A7s.ai (A7s Analytics) MCP connector on Glama" height="28" /></a>
   <a href="https://github.com/A7s-AI/a7s/issues/new/choose"><img src="https://img.shields.io/badge/Feedback-Open_an_Issue-A8423F?style=for-the-badge" alt="Open an Issue" /></a>
 </p>
 

@@ -18,6 +18,10 @@ The MCP server address is:
 https://a7s.ai/mcp
 ```
 
+Verified on the [Glama MCP Connectors directory](https://glama.ai/mcp/connectors/ai.a7s/a7s):
+
+[![A7s.ai (A7s Analytics) MCP connector](https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a7s/a7s)
+
 ## Connect MCP
 
 Most assistants connect by that address alone. When you add it, the assistant opens an A7s consent page: sign in, choose the workspace it may read, and click **Allow** (see [Signing in & permission scopes](#signing-in--permission-scopes)).
