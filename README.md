@@ -120,7 +120,7 @@ Every documentation slug has an English base file (`docs/<slug>.md`) alongside f
 | `ja` | 日本語 (Japanese) | `<slug>.ja.md` | [`a7s.ai/ja/docs`](https://a7s.ai/ja/docs) | [`a7s.ai/ja/docs.md`](https://a7s.ai/ja/docs.md) |
 | `ko` | 한국어 (Korean) | `<slug>.ko.md` | [`a7s.ai/ko/docs`](https://a7s.ai/ko/docs) | [`a7s.ai/ko/docs.md`](https://a7s.ai/ko/docs.md) |
 
-Additional document sources are available for [繁體中文](./docs/index.zh-Hant.md), [Bahasa Indonesia](./docs/index.id.md), [Tiếng Việt](./docs/index.vi.md), [ไทย](./docs/index.th.md), and [हिन्दी](./docs/index.hi.md). Their [Asia map labels](./i18n/asia/) are keyed by country or territory code. Production routes and dashboard support require a separate release.
+Additional document sources are available for [繁體中文](./docs/index.zh-Hant.md), [Bahasa Indonesia](./docs/index.id.md), [Tiếng Việt](./docs/index.vi.md), [ไทย](./docs/index.th.md), and [हिन्दी](./docs/index.hi.md). Read the [translation scope and review notes](./ASIAN_LOCALES.md) before publishing these new sources. Their [Asia map labels](./i18n/asia/) are keyed by country or territory code. Production routes and dashboard support require a separate release.
 
 Every live documentation page includes an **Edit on GitHub** link localized to the exact language file currently being viewed. See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for full instructions on editing multi-language pages and embedding screenshots or `.mp4` / `.webm` walkthrough videos.
 

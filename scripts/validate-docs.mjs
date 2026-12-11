@@ -253,3 +253,6 @@ const localeSummary = Object.entries(localeCounts)
 console.log(
   `Docs validation passed: ${mdFiles.length} Markdown files (${localeSummary}) and ${mediaFiles.filter((f) => f !== '.gitkeep').length} media asset(s) verified.`
 );
+
+// Validate contributed locale coverage and code integrity in the existing CI entry point.
+await import('./check-asia-locales.mjs');
