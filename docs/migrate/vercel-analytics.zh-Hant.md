@@ -14,7 +14,7 @@ Vercel Web Analytics 來自 `@vercel/analytics` 包：根佈局裡的 `<Analytic
 
 Speed Insights（`@vercel/speed-insights`）衡量的是效能，A7s 不做這件事；如果你在用，請保留它。
 
-Vercel Web Analytics 不在瀏覽器裡儲存任何東西。A7s 預設會儲存一個隨機標識；如果你想保持這一點，請使用[無 Cookie 模式](/zh-Hant/docs/privacy-options)。
+Vercel Web Analytics不在瀏覽器裡儲存任何東西。A7s 預設會儲存一個隨機識別碼；如果你想維持不在瀏覽器儲存資料的行為，請使用[無 Cookie 模式](/zh-Hant/docs/privacy-options)。
 
 如果網站部署在 Vercel 上，[伺服器端採集](/zh-Hant/docs/server-side)裡的 Next.js 示例可以統計那些不執行 JavaScript 的 AI 爬蟲。
 

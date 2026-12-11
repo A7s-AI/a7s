@@ -17,11 +17,11 @@ Sebelum mengubah kode, impor riwayat GA4 ke A7s agar grafik 30 hari, 12 bulan, d
 
 ### Opsi B: Unggah file CSV hasil ekspor GA4 secara langsung
 
-Jika Anda tidak dapat memberikan akses OAuth (atau hanya memiliki spreadsheet yang telah diekspor), buka **Pengaturan Situs → `#import-history`** dan unggah file CSV GA4 Anda secara langsung. A7s secara otomatis melewati baris komentar metadata pertama dari GA4, mengonversi `#` tanggal, memetakan nama negara (seperti `YYYYMMDD`, `United States`, `Germany`) ke kode ISO-2, dan mengenali `Taiwan`, `Active users`, `Views`, `Page path`, `Session source`, `Device category`, dan `Event name`.
+Jika tidak dapat memberi akses OAuth (atau hanya memiliki spreadsheet hasil ekspor), buka **Pengaturan Situs → `#import-history`** dan unggah CSV GA4. A7s melewati baris komentar metadata berawalan `#`, mengonversi tanggal `YYYYMMDD`, memetakan nama negara (misalnya `United States`, `Germany`, `Taiwan`) ke kode ISO-2, dan mengenali `Active users`, `Views`, `Page path`, `Session source`, `Device category`, serta `Event name`.
 
 Lihat [Integrasi](/id/docs/integrations#google-analytics-4) untuk detail lengkap dan pemecahan masalah.
 
-## 2. Bagaimana GA4 berhubungan dengan A7s
+## 2. Padanan fitur GA4 di A7s
 
 GA4 dimuat melalui `gtag.js` (`googletagmanager.com/gtag/js?id=G-…`) atau Google Tag Manager.
 
@@ -29,12 +29,12 @@ GA4 dimuat melalui `gtag.js` (`googletagmanager.com/gtag/js?id=G-…`) atau Goog
 | --- | --- |
 | Cuplikan `gtag.js` (~50 KB) | Tag skrip A7s (`< 2 KB` setelah kompresi gzip) |
 | jumlah tampilan halaman secara otomatis & perubahan riwayat SPA | tampilan halaman otomatis & perubahan rute SPA |
-| pengukuran yang ditingkatkan (klik ke luar, unduhan file, kedalaman gulir, pengiriman formulir) | Atribut HTML untuk pendaftaran: `data-outbound-links`, `data-file-downloads`, `data-scroll-depth`, `data-form-submissions` |
+| pengukuran yang ditingkatkan (klik ke luar, unduhan file, kedalaman gulir, pengiriman formulir) | Atribut HTML yang diaktifkan sesuai kebutuhan: `data-outbound-links`, `data-file-downloads`, `data-scroll-depth`, `data-form-submissions` |
 | `gtag('event', 'sign_up', { method: 'email' })` | `a7s('sign_up', { method: 'email' })` |
 | `gtag('event', 'purchase', { value, currency, transaction_id })` | asli [Stripe / Creem / Waffo / Dodo Payments connector](/id/docs/revenue) (disarankan), atau `a7s('revenue', { amount: value, currency, orderId: transaction_id })` |
-| ID pengguna dan properti pengguna | dihilangkan secara sengaja — Kamera A7s tidak pernah mencatat informasi identitas pribadi. |
+| User-ID dan properti pengguna | sengaja tidak dikumpulkan; A7s tidak melacak identitas pribadi |
 
-## 3. Instruksi migrasi untuk agen AI
+## 3. Prompt migrasi yang dapat dijalankan agen
 
 Tempelkan kode ini ke dalam Claude Code, Codex, Cursor, atau OpenClaw (ganti `SITE_KEY` dan `SITE_ID`):
 

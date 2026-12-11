@@ -19,7 +19,7 @@ Content-Type: application/json
 
 | Bidang | Makna |
 | --- | --- |
-| `t` | Ketika permintaan diterima, dalam hitungan detik sejak tahun 1970 (waktu Unix). Saat ini, permintaan tersebut tidak aktif; paling lama 7 hari. |
+| `t` | Waktu permintaan diterima, dalam detik sejak 1970 (waktu Unix). Jika tidak diisi, gunakan waktu saat ini; maksimal 7 hari yang lalu. |
 | `u` | Alamat lengkap yang diminta. |
 | `ua` | Header `User-Agent`. |
 | `ip` | Alamat IP dari klien. |
@@ -27,7 +27,7 @@ Content-Type: application/json
 | `st` | Status respons. Kirim `0`, atau biarkan kosong, ketika kode Anda berjalan sebelum respons diterima. |
 | `sa` | Header permintaan opsional `Signature-Agent` (hingga 256 karakter, tanpa karakter kontrol; `signatureAgent` juga diterima) untuk membantu klasifikasi agen AI. |
 
-Satu permintaan dapat membawa hingga 500 kejadian dan maksimal 256 KB. A7s menjawab `202` dengan apa yang disimpan, misalnya `{"accepted": 3, "dropped": 0}`. Lebih dari 600 permintaan per menit untuk satu situs web dijawab `429`, dengan header `Retry-After`, dari mana pun asalnya, sehingga sebuah server yang alamatnya dibagikan oleh pelanggan lain (seperti Cloudflare Worker, fungsi tanpa server) memiliki batas sendiri. Permintaan dengan kunci rahasia yang salah dijawab `401`, dan `429` jika satu alamat mengirimkan lebih dari 60 permintaan dalam satu menit.
+Satu permintaan dapat membawa hingga 500 kejadian dan maksimal 256 KB. A7s menjawab `202` dengan apa yang disimpan, misalnya `{"accepted": 3, "dropped": 0}`. Lebih dari 600 permintaan per menit untuk satu situs web dijawab `429`, dengan header `Retry-After`, dari mana pun asalnya, sehingga sebuah server yang alamatnya dibagikan oleh pelanggan lain (seperti Cloudflare Worker, fungsi tanpa server) memiliki batas sendiri. Permintaan dengan kunci rahasia yang salah dijawab `401`, dan `429` jika satu alamat mengirimkan lebih dari 60 permintaan dengan kunci salah dalam satu menit.
 
 Titik akhir yang sama digunakan untuk menerima pembayaran, perpanjangan, dan pengembalian dana, dalam satu permintaan, jika Anda mau; lihat [Pendapatan](/id/docs/revenue).
 
@@ -41,7 +41,7 @@ Header `Authorization` berisi kunci rahasia situs, yang dimulai dengan `a7s_sk_`
 
 Semua contoh di bawah menggunakan dua pola yang sama. `AUTOMATED` mencocokkan agen pengguna yang layak untuk dikirim dan bukan browser biasa; A7s mengklasifikasikan apa yang diterima dengan daftar sendiri yang lebih panjang. `ASSET` melewati gambar, skrip, dan gaya, tetapi tidak `robots.txt`, peta situs, atau `llms.txt`, yang dibaca oleh crawler AI.
 
-Setiap contoh mengirimkan setelah permintaan diproses, berhenti setelah 5 detik, dan mengabaikan kesalahan. Oleh karena itu, jika ada perangkat A7s yang lambat atau tidak terhubung, hal tersebut tidak akan memperlambat atau merusak situs Anda.
+Setiap contoh mengirimkan setelah permintaan diproses, berhenti setelah 5 detik, dan mengabaikan kesalahan. Oleh karena itu, jika ada layanan A7s yang lambat atau tidak terhubung, hal tersebut tidak akan memperlambat atau merusak situs Anda.
 
 ## Next.js
 
@@ -88,7 +88,7 @@ export const config = {
 };
 ```
 
-## Menyatakan
+## Express
 
 ```js
 // a7s.js
@@ -186,9 +186,9 @@ const app = new Hono();
 app.use(a7s());
 ```
 
-## Pekerja Cloudflare
+## Cloudflare Worker
 
-Seorang pekerja di rute yang berada di depan lokasi Anda (misalnya `example.com/*`) akan meneruskan setiap permintaan ke origin Anda dan melaporkan permintaan yang otomatis. Jika situs Anda sendiri adalah seorang pekerja, tambahkan baris yang sama ke handler `fetch`-nya.
+Worker pada rute di depan situs Anda (misalnya `example.com/*`) meneruskan setiap permintaan ke server asal dan melaporkan permintaan otomatis. Jika situs Anda sendiri berjalan sebagai Worker, tambahkan baris yang sama ke handler `fetch`-nya.
 
 ```js
 const AUTOMATED =

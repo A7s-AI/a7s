@@ -13,9 +13,9 @@ Semrush 只提供外部估算和模擬 Prompt；A7s 透過 `1.95 KB` 第一方�
 
 | Semrush AI Visibility | A7s |
 | --- | --- |
-| $99/mo PER DOMAIN AI Visibility (25 prompts) | A7s $0 Free / $9 (10 sites) / $19/mo (unlimited sites) |
-| Estimated third-party traffic guesses | 100% real unsampled human sessions & 25+ unbilled AI crawlers |
-| Zero revenue attribution | Native Stripe, Creem & Waffo webhook attribution |
+| 每個網域每月 $99 的 AI Visibility（25 個提示詞） | A7s 免費版 $0 / $9（10 個網站）/ 每月 $19（無限網站） |
+| 第三方流量估算 | 100% 真實、不抽樣的真人工作階段，以及 25 種以上不計費的 AI 爬蟲 |
+| 沒有收入歸因 | 原生 Stripe、Creem 及 Waffo webhook 收入歸因 |
 
 如需不在瀏覽器儲存任何資料，見[隱私選項](/zh-Hant/docs/privacy-options)。也可檢視完整一手實測的 [A7s 對比 Semrush AI Visibility](/zh-Hant/vs/semrush)。
 
@@ -26,7 +26,7 @@ Semrush 只提供外部估算和模擬 Prompt；A7s 透過 `1.95 KB` 第一方�
 參考文件（純 Markdown）：https://a7s.ai/zh-Hant/docs/migrate/semrush.md
 請分兩階段把本專案的統計從 Semrush AI Visibility 遷到 A7s。現在只完成第一階段並跑完檢查，然後停下來彙報，不要刪除 Semrush AI Visibility。
 
-階段 1 — 程式碼並行安裝與事件映象（暫不刪除原 Semrush AI Visibility 程式碼）：
+階段 1 — 程式碼並行安裝與事件同步（暫不刪除原 Semrush AI Visibility 程式碼）：
 - 在每個頁面的 <head> 裡按順序加一次這兩行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>

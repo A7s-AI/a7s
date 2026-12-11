@@ -13,9 +13,9 @@ Ahrefs Web Analytics 從 `analytics.ahrefs.com` 載入 `analytics.js`（實測 `
 
 | Ahrefs Web Analytics | A7s |
 | --- | --- |
-| `analytics.ahrefs.com/analytics.js` (`data-key`) | A7s script (`1.95 KB` gzip, no $129/mo SEO upsell past 1M) |
+| `analytics.ahrefs.com/analytics.js` (`data-key`) | A7s 指令碼（`1.95 KB` gzip，超過 100 萬時無須升級每月 $129 的 SEO 套餐） |
 | `AhrefsAnalytics.sendEvent('Signup', props)` | `a7s('Signup', props)` |
-| No payment attribution | A7s native Stripe / Creem / Waffo revenue webhooks + 41 MCP tools |
+| 沒有支付歸因 | A7s 原生 Stripe / Creem / Waffo 收入 webhook，另有 41 個 MCP 工具 |
 
 如需不在瀏覽器儲存任何資料，見[隱私選項](/zh-Hant/docs/privacy-options)。也可檢視完整一手實測的 [A7s 對比 Ahrefs Web Analytics](/zh-Hant/vs/ahrefs-web-analytics)。
 
@@ -26,7 +26,7 @@ Ahrefs Web Analytics 從 `analytics.ahrefs.com` 載入 `analytics.js`（實測 `
 參考文件（純 Markdown）：https://a7s.ai/zh-Hant/docs/migrate/ahrefs-web-analytics.md
 請分兩階段把本專案的統計從 Ahrefs Web Analytics 遷到 A7s。現在只完成第一階段並跑完檢查，然後停下來彙報，不要刪除 Ahrefs Web Analytics。
 
-階段 1 — 程式碼並行安裝與事件映象（暫不刪除原 Ahrefs Web Analytics 程式碼）：
+階段 1 — 程式碼並行安裝與事件同步（暫不刪除原 Ahrefs Web Analytics 程式碼）：
 - 在每個頁面的 <head> 裡按順序加一次這兩行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>

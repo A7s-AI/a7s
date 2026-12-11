@@ -16,7 +16,7 @@ Kunci situs A7s saya adalah SITE_KEY. Tambahkan analitik web A7s ke proyek ini.
    window.a7s('revenue', { amount: 19.99, currency: 'EUR', orderId: 'ORDER_ID' })
    dengan jumlah sebenarnya dalam satuan mata uang (bukan sen), kode mata uang ISO, dan ID pesanan.
 3. Jika pembayaran dikonfirmasi di server (melalui webhook pembayaran), ambil ID pengunjung window.a7s('visitor', (id) => ...) saat proses pembayaran dimulai, masukkan ke dalam proses pembayaran (misalnya dalam metadata pembayaran), dan pastikan webhook melaporkan setiap pembayaran, perpanjangan, dan pengembalian dana seperti yang dijelaskan pada https://a7s.ai/id/docs/revenue, dengan ID pesanan yang sama.
-4. Jika situs memiliki server atau kode sisi (middleware atau proxy Next.js, Express, Hono, Cloudflare Worker), laporkan permintaan dari klien otomatis seperti yang dijelaskan pada https://a7s.ai/id/docs/server-side.
+4. Jika situs memiliki kode server atau edge sendiri (middleware atau proxy Next.js, Express, Hono, atau Cloudflare Worker), laporkan permintaan dari klien otomatis seperti yang dijelaskan di https://a7s.ai/id/docs/server-side.
 5. Baca kunci rahasia dari variabel lingkungan A7S_SECRET_KEY. Jangan memasukkannya ke dalam kode klien atau ke dalam repositori; saya akan mengatur variabel tersebut.
 6. Jangan mengirim nama, alamat email, atau ID pengguna ke A7s, dan jangan menghapus alat analitik lainnya.
 7. Setelah selesai, daftarkan file yang telah Anda ubah dan beri tahu saya bagaimana cara memeriksa apakah semuanya berfungsi.

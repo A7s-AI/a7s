@@ -13,29 +13,29 @@ OpenPanel sedang dimuat `op1.js` dari `openpanel.dev` (`3.58 KB` gzip diukur —
 
 | OpenPanel | A7s |
 | --- | --- |
-| `openpanel.dev/op1.js` atau `<OpenPanelComponent />` | Skrip A7s`1.95 KB` gzip, tanpa menambah ukuran bundel React) |
+| `openpanel.dev/op1.js` atau `<OpenPanelComponent />` | Skrip A7s (`1.95 KB` gzip, tanpa menambah ukuran bundel React) |
 | `op.track('checkout_started', { plan })` | `a7s('checkout_started', { plan })` |
-| `op.screenView()` | Otomatis saat perubahan rute melalui API History |
+| `op.screenView()` | Otomatis saat rute berubah melalui History API |
 | `op.identify({ email })` | Lewati data pribadi (PII) — tetap gunakan A7s tanpa cookie dan tanpa banner GDPR |
 
-Apakah Anda membutuhkan penyimpanan browser yang minimal? Lihat [opsi privasi](/id/docs/privacy-options). Lihat juga perbandingan lengkap kami antara [A7s vs OpenPanel](/id/vs/openpanel) yang telah diuji secara langsung.
+Perlu tanpa penyimpanan apa pun di browser? Lihat [opsi privasi](/id/docs/privacy-options). Lihat juga perbandingan lengkap kami antara [A7s vs OpenPanel](/id/vs/openpanel) yang telah diuji secara langsung.
 
-## 3. Instruksi migrasi untuk agen AI
+## 3. Prompt migrasi yang dapat dijalankan agen
 
 ```text
-Kunci situs A7s saya adalah SITE_KEY dan URL impor riwayat A7s saya adalah https://a7s.ai/id/dashboard/sites/SITE_ID/settings#import-history.
+Kunci situs A7s saya adalah SITE_KEY dan URL impor riwayat A7s saya adalah https://a7s.ai/dashboard/sites/SITE_ID/settings#import-history.
 Dokumentasi rujukan (Markdown): https://a7s.ai/id/docs/migrate/openpanel.md
 Pindahkan analitik proyek ini dari OpenPanel ke A7s dalam dua tahap. Sekarang selesaikan Tahap 1 dan jalankan pemeriksaan. BERHENTI sebelum menghapus OpenPanel.
 
 Tahap 1 — Pasang kedua alat berdampingan dan kirim peristiwa ke keduanya. JANGAN hapus OpenPanel dahulu:
-- Tambahkan kedua baris berikut satu kali, dalam urutan ini, di dalam <head> setiap halaman:
+- Tambahkan dua baris berikut sesuai urutannya ke dalam <head> setiap halaman, masing-masing satu kali:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
-  Skrip otomatis menghitung tayangan halaman dan perpindahan rute SPA. Jangan tambahkan panggilan untuk mencatat tayangan halaman secara manual.
+  Skrip menghitung tampilan halaman dan perpindahan rute SPA secara otomatis. Jangan tambahkan pemanggilan pageview manual.
 - Salin setiap panggilan `op.track(name, props)` atau `window.op('track', name, props)` ke `window.a7s?.(name, props)` (hilangkan semua bidang PII).
 - Lewati `op.screenView()` (aplikasi secara otomatis melacak rute SPA) dan lewati `op.identify()` / `op.setGlobalProperties()` yang berisi data pribadi.
-- Jangan kirim alamat email, nama, atau data pribadi lain ke A7s.
-- Jalankan pemeriksaan tipe dan pengujian proyek. Cantumkan berkas yang diubah serta semua peristiwa yang dipetakan atau dilewati.
+- Jangan kirim alamat email, nama, atau data pribadi lainnya ke A7s.
+- Jalankan pemeriksaan tipe/pengujian proyek, lalu cantumkan file yang diubah serta setiap peristiwa yang dipetakan atau dilewati.
 
-Tahap 2, HANYA ketika saya secara eksplisit mengkonfirmasi setelah memverifikasi kesamaan: menghapus paket `openpanel.dev/op1.js`, `@openpanel/web` / `@openpanel/nextjs`, semua panggilan `op.*()`, dan ID klien OpenPanel.
+Tahap 2, HANYA setelah saya memeriksa kesesuaian data dan memberi konfirmasi tegas: menghapus paket `openpanel.dev/op1.js`, `@openpanel/web` / `@openpanel/nextjs`, semua panggilan `op.*()`, dan ID klien OpenPanel.
 ```

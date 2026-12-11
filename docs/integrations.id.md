@@ -10,16 +10,16 @@ Hubungkan sumber data eksternal sekali di **Pengaturan → Integrasi** (`/settin
 | [Google Search Console](#google-search-console) | Google OAuth (`webmasters.readonly`) | Klik, tayangan, CTR, posisi, kueri & halaman teratas, peluang SEO | 30 hari dalam detik; pengisian ulang otomatis 16 bulan dalam waktu ~2–3 menit; pembaruan harian (keterlambatan Google 24–48 jam) |
 | [Cloudflare](#cloudflare) | Token API baca-saja (`Zone:Read`, `Analytics:Read`) | Lalu lintas tepi, persentase hit cache, jalur 4xx/5xx, crawler & agen AI yang diverifikasi | Sinkronisasi setiap 6 jam; arsip gratis 24 jam crawler / 30 hari lalu lintas tepi secara permanen; pengisian ulang berbayar hingga 365 hari tepi + 7 hari crawler |
 | [Google Analytics 4](#google-analytics-4) | Google OAuth (`analytics.readonly`) | Pengunjung sejarah, jumlah tampilan halaman, sumber, negara, perangkat, dan halaman utama | Impor satu klik dengan tanggal transisi otomatis, sehingga data A7s yang aktif tidak akan dihitung dua kali. |
-| [Waffo, Stripe, Creem, Dodo Payments](#waffo-stripe-creem-dodo-payments) | Webhook yang terverifikasi + kunci API langsung (RSA tanpa rahasia untuk Waffo; webhook otomatis untuk Waffo & Dodo) | Pendapatan bersih, penjualan baru dibandingkan dengan penjualan perpanjangan, pengembalian dana, dan pendapatan yang dikaitkan dengan sumber | Webhook waktu nyata + Inspektur Pengiriman Langsung + Pengisian kembali 365 hari & rekonsiliasi 6 jam |
+| [Waffo, Stripe, Creem, Dodo Payments](#waffo-stripe-creem-dodo-payments) | Webhook yang terverifikasi + kunci API langsung (RSA tanpa rahasia untuk Waffo; webhook otomatis untuk Waffo & Dodo) | Pendapatan bersih, penjualan baru dibandingkan dengan penjualan perpanjangan, pengembalian dana, dan pendapatan yang dikaitkan dengan sumber | Webhook waktu nyata + Inspektur Pengiriman Langsung + Pengisian kembali 365 hari & rekonsiliasi setiap 6 jam |
 
-> **Untuk agen AI:** Halaman ini juga disajikan dalam format Markdown sederhana pada `https://a7s.ai/id/docs/integrations.md` dan diindeks pada `https://a7s.ai/llms.txt`. Di dalam aplikasi A7s, `/settings/integrations` juga memiliki kotak **Prompt Agen Salin** yang sudah diisi dengan domain situs dan URL pengaturan dari ruang kerja Anda.
+> **Untuk agen AI:** Halaman ini juga disajikan dalam format Markdown sederhana pada `https://a7s.ai/id/docs/integrations.md` dan diindeks pada `https://a7s.ai/llms.txt`. Di dalam aplikasi A7s, `/settings/integrations` juga memiliki kotak **Salin Prompt Agen** yang sudah diisi dengan domain situs dan URL pengaturan dari ruang kerja Anda.
 
 ## Terhubung secara otomatis dengan agen AI
 
 Jika Anda menggunakan **Claude Code (dengan Chrome DevTools / browser MCP)**, **OpenClaw**, **Cursor**, **Codex**, atau agen AI lainnya yang dapat mengoperasikan browser, Anda dapat menyerahkan seluruh pengaturan hanya dengan satu perintah. Salin perintah di bawah ini, tempel ke dalam agen Anda, dan hanya lakukan jika browser Anda meminta Anda untuk masuk atau menyelesaikan verifikasi dua faktor (2FA).
 
 ```text
-Bantu saya untuk mengintegrasikan aplikasi A7s saya di browser.
+Bantu saya menghubungkan integrasi ruang kerja A7s melalui browser.
 
 Dokumen referensi (Markdown hanya untuk membaca): https://a7s.ai/id/docs/integrations.md
 Pusat Integrasi Ruang Kerja: https://a7s.ai/settings/integrations
@@ -29,10 +29,10 @@ Alur Kerja:
 2. Google Search Console:
    - Klik "Hubungkan Google Search Console".
    - Jika Google meminta untuk memilih akun, masuk, atau menyelesaikan verifikasi dua faktor (2FA), mohon tunda dan biarkan saya yang melakukannya.
-   - Otorisasi izin "Read-only" untuk Search Console. Ketika kembali ke A7s, secara otomatis akan mengaitkan situs-situs tempat kerja yang sesuai dan memulai proses pengisian data selama 16 bulan.
+   - Setujui izin Search Console hanya-baca. Setelah kembali ke A7s, situs ruang kerja yang cocok otomatis ditautkan dan impor riwayat 16 bulan dimulai.
    - Periksa tabel "Situs Workspace": jika ada situs yang masih memerlukan pemilihan properti secara manual, pilih properti yang sesuai dan terapkan.
 3. Cloudflare (Crawler Edge & AI):
-   - Buka templat token API yang sudah diisi sebelumnya dari Cloudflare (Zona:Baca + Analitik:Baca, untuk semua zona):
+   - Buka templat token API hanya-baca Cloudflare yang sudah diisi (Zone:Read + Analytics:Read, semua zona):
      https://dash.cloudflare.com/profile/api-tokens?permissionGroupKeys=%5B%7B%22key%22%3A%22zone%22%2C%22type%22%3A%22read%22%7D%2C%7B%22key%22%3A%22analytics%22%2C%22type%22%3A%22read%22%7D%5D&name=A7s%20Analytics%20(Read-Only)&accountId=*&zoneId=all
    - Jika Cloudflare meminta Anda untuk masuk atau menyelesaikan verifikasi keamanan, mohon berhenti sejenak dan biarkan saya menyelesaikannya.
    - Klik "Lanjutkan ke ringkasan" -> "Buat Token", salin token yang dihasilkan, tempel ke kolom token Cloudflare di A7s pada /settings/integrations (atau langsung di /dashboard/sites/<siteId>/settings#cloudflare jika situs tersebut milik akun Cloudflare kedua), dan kirim.
@@ -43,7 +43,7 @@ Alur Kerja:
 5. Pendapatan dari Pembayaran (Waffo Pancake / Stripe / Creem / Dodo Payments):
    - Untuk Waffo Pancake: pada /settings/integrations#payments, klik "Tambahkan akun Waffo" dan masukkan ID Penjual Anda + Kunci Privat Produksi sekali untuk mencocokkan semua toko Waffo di seluruh ruang kerja Anda secara otomatis, mendaftarkan webhook secara otomatis, dan mengisi kembali riwayat pendapatan selama 365 hari; atau untuk mode webhook hanya dengan kunci nol, buka tab /dashboard/sites/<siteId>/settings#payments -> Waffo di setiap situs, klik "Aktifkan webhook Waffo (tidak diperlukan kunci rahasia)" (A7s memverifikasi tanda tangan dengan kunci publik RSA bawaan Waffo), dan daftarkan URL tersebut di Waffo untuk `order.completed`, `subscription.payment_succeeded`, dan `refund.succeeded`.
    - Untuk Dodo Payments: buka tab /dashboard/sites/<siteId>/settings#payments -> Dodo Payments di setiap situs, tempelkan kunci API Live Anda dan simpan — A7s secara otomatis mendaftarkan webhook, menyimpan rahasia tanda tangan untuk Webhooks Standar `whsec_`, dan mengisi riwayat selama 365 hari (atau gunakan mode hanya webhook dengan `payment.succeeded` dan `refund.succeeded`).
-   - Untuk Stripe / Creem: buka setiap situs /dashboard/sites/<siteId>/settings#payments, tempelkan kunci API Live Anda (template baca-saja yang sudah diisi oleh Stripe: https://dashboard.stripe.com/apikeys/create?name=A7s%20Analytics%20(Read-Only&izin[]=rak_charge_read&permissions[]=rak_refund_read&permissions[]=rak_invoice_read&permissions[]=rak_checkout_session_read) untuk pengisian data otomatis selama 365 hari dan sinkronisasi 6 jam, serta mendaftarkan URL webhook yang dihasilkan + rahasia tanda tangan untuk pembaruan secara *real-time*.
+   - Untuk Stripe / Creem: buka /dashboard/sites/<siteId>/settings#payments untuk setiap situs dan tempel Live API Key (templat Stripe hanya-baca: https://dashboard.stripe.com/apikeys/create?name=A7s%20Analytics%20(Read-Only)&permissions[]=rak_charge_read&permissions[]=rak_refund_read&permissions[]=rak_invoice_read&permissions[]=rak_checkout_session_read) untuk langsung mengimpor riwayat 365 hari dan menyinkronkan setiap 6 jam. Daftarkan URL webhook yang dihasilkan beserta kunci penandatanganannya untuk pembaruan real-time.
    - Jika kode aplikasi saya terbuka dalam sesi ini, juga berikan nilai `metadata: { a7s_visitor_id: window.a7s?.('visitor') ?? '' }` saat membuat transaksi (dan izinkan penggunaan daftar putih `a7s_visitor_id` dalam setiap pembersih metadata backend) sehingga pendapatan dapat dikaitkan dengan sumber setiap pengunjung.
 6. Verifikasi data secara langsung:
    - Buka dasbor setiap situs yang terhubung. Ubah pilihan tanggal menjadi "7 hari terakhir" atau "30 hari terakhir" saat memeriksa Google Search Console (Google menunda data GSC selama 24–48 jam).
@@ -56,7 +56,7 @@ Aturan keselamatan yang ketat:
 
 ## Google Search Console
 
-Menghubungkan Google Search Console memungkinkan Anda melihat jumlah klik organik, tayangan, rata-rata CTR, posisi rata-rata, kueri teratas, halaman tujuan teratas, serta empat indikator peluang SEO (**Tayangan tinggi / CTR rendah**, **Keuntungan cepat**, **Kueri menurun**, dan **Persaingan**) secara langsung di dasbor setiap situs.
+Menghubungkan Google Search Console memungkinkan Anda melihat jumlah klik organik, tayangan, rata-rata CTR, posisi rata-rata, kueri teratas, halaman tujuan teratas, serta empat indikator peluang SEO (**Tayangan tinggi / CTR rendah**, **Keuntungan cepat**, **Kueri menurun**, dan **Kanibalisasi kata kunci**) secara langsung di dasbor setiap situs.
 
 ### Pengaturan manual
 
@@ -66,9 +66,9 @@ Menghubungkan Google Search Console memungkinkan Anda melihat jumlah klik organi
 4. Ketika Anda kembali ke A7s, setiap situs yang sesuai di lingkungan kerja Anda (termasuk situs yang dikonfigurasi dengan domain **Alias**) akan terhubung secara otomatis dan mulai disinkronkan segera.
 5. Jika sebuah situs beroperasi di bawah akun Google kedua, klik **Hubungkan akun Google lainnya**. Anda juga dapat mengklik **Impor situs yang belum ditambahkan** untuk membuat situs A7s secara langsung dari properti Search Console yang telah diverifikasi.
 
-### Rentang waktu & pengisian kembali
+### Rentang waktu dan impor riwayat
 
-- **Data pencarian Google yang tertunda 24–48 jam:** Google Search Console tidak mempublikasikan data pencarian harian. Memilih **Hari Ini** pada dasbor biasanya hanya akan menampilkan tidak ada baris dari Google Search Console; beralih ke **7 hari terakhir**, **30 hari terakhir**, atau periode yang lebih lama.
+- **Data pencarian Google yang tertunda 24–48 jam:** Google Search Console tidak mempublikasikan data pencarian pada hari yang sama. Memilih **Hari Ini** pada dasbor biasanya hanya akan menampilkan tidak ada baris dari Google Search Console; beralih ke **7 hari terakhir**, **30 hari terakhir**, atau periode yang lebih lama.
 - **Pengisian otomatis selama 16 bulan:** Proses awal akan mengambil 30 hari terakhir dalam hitungan detik, kemudian secara otomatis mengisi riwayat yang tersisa (hingga jendela penyimpanan 16 bulan yang ditetapkan oleh Google) di latar belakang selama 2–3 menit berikutnya.
 - **Sinkronisasi berkelanjutan:** Situs yang terhubung akan diperbarui secara otomatis sesuai jadwal harian, atau setiap kali Anda mengklik **Sinkronkan sekarang**.
 
@@ -91,7 +91,7 @@ Menghubungkan Cloudflare memberikan A7s visibilitas tingkat edge terhadap lalu l
 ### Rentang waktu & batasan rencana Cloudflare
 
 - **Zona gratis:** API GraphQL dari Cloudflare menyimpan log crawler/kesalahan adaptif selama **24 jam** dan ringkasan harian selama **30 hari** pada paket gratis. Snapshot A7s setiap 6 jam dan menyimpan semua data secara permanen di ClickHouse, sehingga rentang jangka panjang terisi secara berkelanjutan mulai dari hari Anda terhubung.
-- **Zona Khusus / Zona Bisnis / Zona Perusahaan:** A7s secara otomatis mengisi kembali hingga **365 hari** terkait lalu lintas di tepi jalan dan hingga **7 hari** dari crawler AI adaptif & `4xx`/`5xx` penyelesaian jalur pada Connect, kemudian melanjutkan penyimpanan data setiap 6 jam.
+- **Zona Pro / Business / Enterprise:** Saat terhubung, A7s otomatis mengimpor hingga **365 hari** lalu lintas edge dan hingga **7 hari** rincian crawler AI adaptif serta jalur `4xx`/`5xx`, lalu terus mengarsipkan setiap 6 jam.
 
 ## Google Analytics 4
 
@@ -111,16 +111,16 @@ Juga untuk menggantikan `gtag.js` dengan menyertakan kode A7s di kode situs Anda
 
 ## Waffo, Stripe, Creem, Dodo Payments
 
-Hubungkan penyedia pembayaran Anda secara langsung sehingga A7s mencatat pembayaran yang diverifikasi, perpanjangan langganan, dan pengembalian dana secara otomatis — tidak diperlukan kode webhook server khusus. Setiap konektor mendukung **pengisian data historis selama 365 hari**, **penyelesaian otomatis dalam 6 jam**, **perlindungan kunci dalam mode pengujian**, dan **Inspektur Pengiriman Webhook Langsung** dalam pengaturan situs.
+Hubungkan penyedia pembayaran Anda secara langsung sehingga A7s mencatat pembayaran yang diverifikasi, perpanjangan langganan, dan pengembalian dana secara otomatis — tidak diperlukan kode webhook server khusus. Setiap konektor mendukung **pengisian data historis selama 365 hari**, **rekonsiliasi otomatis setiap 6 jam**, **perlindungan kunci dalam mode pengujian**, dan **Inspektur Pengiriman Webhook Langsung** dalam pengaturan situs.
 
 ### Pengaturan Waffo Pancake yang cepat (disarankan)
 
 Waffo Pancake mendukung dua mode pengaturan:
 
-- **Opsi 1 · Sinkronisasi multi-toko untuk ruang kerja (sinkronisasi otomatis + pengisian data selama 365 hari):**
+- **Opsi 1 · Sinkronisasi banyak toko dalam ruang kerja (webhook otomatis + impor riwayat 365 hari):**
   1. Buka `/settings/integrations#payments` dan klik **Tambahkan akun Waffo**.
   2. Masukkan **ID Penjual** (`MER_…`) dan **Kunci Privat API Produksi** (yang dienkripsi dengan AES-256-GCM saat tidak digunakan; digunakan untuk mengisi data GraphQL hanya untuk membaca dan pendaftaran webhook).
-  3. A7s dapat menemukan setiap toko di bawah pedagang tersebut, secara otomatis mencocokkan situs di ruang kerja Anda, mendaftarkan webhook produksi secara otomatis, dan mengisi kembali hingga **365 hari** pembayaran yang berhasil (dibagi secara akurat antara pembayaran baru dan perpanjangan melalui `periodNumber`), serta pengembalian dana, serta sinkronisasi rekonsiliasi selama 6 jam.
+  3. A7s dapat menemukan setiap toko di bawah pedagang tersebut, secara otomatis mencocokkan situs di ruang kerja Anda, mendaftarkan webhook produksi secara otomatis, dan mengisi kembali hingga **365 hari** pembayaran yang berhasil (dibagi secara akurat antara pembayaran baru dan perpanjangan melalui `periodNumber`), serta pengembalian dana, serta sinkronisasi rekonsiliasi setiap 6 jam.
 - **Opsi 2 · Mode hanya menggunakan webhook tanpa rahasia (tanpa memerlukan kunci pribadi):**
   1. Buka situs `/dashboard/sites/<siteId>/settings#payments` dan pilih tab **Waffo**.
   2. Klik **Aktifkan webhook Waffo (tidak diperlukan kunci rahasia)** — A7s memverifikasi `X-Waffo-Signature: t=...,v1=...` secara otomatis menggunakan kunci publik RSA produksi resmi dari Waffo.
@@ -130,14 +130,14 @@ Waffo Pancake mendukung dua mode pengaturan:
 
 1. Buka `/dashboard/sites/<siteId>/settings#payments` dan pilih **Dodo Payments**.
 2. Tempelkan **Kunci API Langsung** Anda (dari Dasbor Dodo Payments → Pengembang → Kunci API) dan klik **Simpan & Terhubung**.
-3. A7s secara otomatis mendaftarkan titik akhir webhook-nya di Dodo Payments untuk `payment.succeeded` dan `refund.succeeded`, mengambil dan mengenkripsi rahasia tanda tangan **Webhook Standar** (`whsec_…`), dan memulai **penyelesaian historis selama 365 hari** + rekonsiliasi selama 6 jam.
+3. A7s secara otomatis mendaftarkan titik akhir webhook-nya di Dodo Payments untuk `payment.succeeded` dan `refund.succeeded`, mengambil dan mengenkripsi rahasia tanda tangan **Webhook Standar** (`whsec_…`), dan memulai **impor riwayat 365 hari** + rekonsiliasi setiap 6 jam.
 4. *(Mode khusus hanya menggunakan webhook)* Klik **Hasilkan URL webhook**, daftarkan di Dodo Payments untuk `payment.succeeded` dan `refund.succeeded`, dan tempel `whsec_…` menandatangani rahasia ke A7s.
 
 ### Pengaturan Stripe & Creem
 
 1. Buka bagian **Pengaturan → Pendapatan Pembayaran** di `/dashboard/sites/<siteId>/settings#payments`.
 2. Pilih **Stripe** atau **Creem**.
-3. Tempel **Kunci API langsung** segera **Pengisian data historis selama 365 hari** & Rekonsiliasi selama 6 jam (untuk Stripe, gunakan tautan kunci yang telah diisi sebelumnya dan hanya untuk membaca, lihat di bawah; jika kunci Stripe Anda juga mencakup `webhook_write`, A7s secara otomatis mendaftarkan titik akhir webhook dan menyimpan rahasia tanda tangannya secara otomatis):
+3. Tempel **Live API Key** untuk langsung mengimpor **riwayat 365 hari** dan merekonsiliasi setiap 6 jam (untuk Stripe, gunakan tautan kunci terbatas hanya-baca yang sudah diisi di bawah; jika kunci Stripe juga memiliki `webhook_write`, A7s otomatis mendaftarkan endpoint webhook dan menyimpan kunci penandatanganannya):
    ```text
    https://dashboard.stripe.com/apikeys/create?name=A7s%20Analytics%20(Read-Only)&permissions[]=rak_charge_read&permissions[]=rak_refund_read&permissions[]=rak_invoice_read&permissions[]=rak_checkout_session_read
    ```
@@ -145,14 +145,14 @@ Waffo Pancake mendukung dua mode pengaturan:
    ```text
    https://a7s.ai/api/integrations/payments/webhook/<token>
    ```
-   Daftarkan acara-acara di bawah ini di dasbor penyedia, dan simpan rahasia tanda tangan di A7s.
+   Daftarkan URL itu di dasbor penyedia untuk peristiwa di bawah, lalu simpan kunci penandatanganan di A7s:
 
-| Penyedia | Acara yang dapat diikuti | Verifikasi tanda tangan | Pengisian Data API |
+| Penyedia | Peristiwa yang dilanggan | Verifikasi tanda tangan | Impor riwayat lewat API |
 | --- | --- | --- | --- |
-| **Pancake Waffo** | `order.completed`, `subscription.payment_succeeded`, `refund.succeeded` | **Tidak diperlukan** (kunci publik RSA resmi bawaan) | 365 hari + sinkronisasi otomatis (sinkronisasi otomatis melalui Workspace Hub) |
-| **Stripe** | `invoice.paid`, `charge.succeeded`, `charge.refunded` | Rahasia tanda tangan webhook `whsec_…` | 365 hari + sinkronisasi otomatis 6 jam melalui Kunci Terbatas (Live Restricted Key) |
-| **Creem** | `checkout.completed`, `subscription.paid`, `refund.created` | Rahasia tanda tangan webhook (`whsec_…`, `creem-signature`) | 365 hari + sinkronisasi otomatis 6 jam melalui Kunci API Langsung |
-| **Dodo Payments** | `payment.succeeded`, `refund.succeeded` | Webhook Standar`whsec_…`, otomatis disimpan dengan menggunakan kunci API | 365 hari + sinkronisasi otomatis (sinkronisasi otomatis melalui Live API Key) |
+| **Waffo Pancake** | `order.completed`, `subscription.payment_succeeded`, `refund.succeeded` | **Tidak diperlukan** (kunci publik RSA resmi bawaan) | 365 hari + sinkronisasi otomatis setiap 6 jam (sinkronisasi otomatis melalui Workspace Hub) |
+| **Stripe** | `invoice.paid`, `charge.succeeded`, `charge.refunded` | Rahasia tanda tangan webhook `whsec_…` | 365 hari + sinkronisasi otomatis setiap 6 jam melalui Kunci Terbatas (Live Restricted Key) |
+| **Creem** | `checkout.completed`, `subscription.paid`, `refund.created` | Rahasia tanda tangan webhook (`whsec_…`, `creem-signature`) | 365 hari + sinkronisasi otomatis setiap 6 jam melalui Kunci API Langsung |
+| **Dodo Payments** | `payment.succeeded`, `refund.succeeded` | Standard Webhooks (`whsec_…`, otomatis disimpan dengan menggunakan kunci API) | 365 hari + sinkronisasi otomatis setiap 6 jam (sinkronisasi otomatis melalui Live API Key) |
 
 5. Periksa bagian **Pengiriman webhook terbaru** yang terletak tepat di bawah pengaturan konektor untuk memverifikasi pemeriksaan tanda tangan secara langsung, jumlah yang tercatat, dan pencatatan atribusi secara *real-time*.
 

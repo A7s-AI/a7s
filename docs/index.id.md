@@ -50,5 +50,5 @@ Skrip mencatat kunjungan orang dan agen AI yang menggunakan peramban. Perayap AI
 - [Integrasi](/id/docs/integrations): hubungkan Google Search Console (riwayat 16 bulan dan 4 radar SEO), data edge Cloudflare dan perayap AI, impor riwayat GA4, serta layanan pembayaran. Anda dapat melakukannya sendiri atau dengan agen AI.
 - [MCP dan Ask AI](/id/docs/mcp): akses 41 alat MCP dari Claude, Cursor, Codex, atau OpenClaw. Ada 18 alat untuk lalu lintas, ruang kerja, sesi, perayap AI, Search Console, Cloudflare, pendapatan, dan anotasi, serta 23 alat analisis SEO dan pertumbuhan berbasis AI. Anda juga bisa mengekspor paket Ask AI berisi 19 bagian dan menyertakan kunci API baca-saja dengan satu klik.
 - [Migrasi dari alat lain](/id/docs/migrate): impor data historis dengan 1 klik dari GA4 (OAuth atau CSV), Plausible (`.zip` / CSV), Umami (peristiwa mentah atau CSV ringkasan), Fathom, Simple Analytics, atau Matomo, dan jalankan pelacakan ganda yang dapat dijalankan oleh agen.
-- [Rencana dan batasan](/id/docs/plans-and-limits): apa yang termasuk dalam rencana Anda.
+- [Paket dan batas penggunaan](/id/docs/plans-and-limits) menjelaskan penggunaan yang dihitung terhadap kuota paket Anda.
 - [Umpan balik dan dukungan](/id/docs/feedback-and-support): laporkan bug, minta fitur, atau edit dokumen ini di GitHub.

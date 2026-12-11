@@ -3,10 +3,10 @@ title: 交給 Agent 安裝
 description: 一段貼給 Claude Code、Codex 或 Cursor 的話，讓它把 A7s 裝進你的專案。
 ---
 
-讓程式設計 Agent 來裝，往往比你自己去找該改哪個佈局檔案還快。把下面這段話貼給 Claude Code、Codex、Cursor，或者任何在你的程式碼倉庫裡幹活的 Agent。貼之前，先把第一行的 `SITE_KEY` 換成你的網站標識，新增網站時 A7s 會顯示它。
+讓程式設計 Agent 來安裝，往往比你自己去找該改哪個佈局檔案還快。把下面這段話貼給 Claude Code、Codex、Cursor，或者任何在你的程式碼倉庫裡工作的 Agent。貼之前，先把第一行的 `SITE_KEY` 換成你的網站識別碼，新增網站時 A7s 會顯示它。
 
 ```text
-我的 A7s 網站標識是 SITE_KEY。請給這個專案接入 A7s 網站統計。
+我的 A7s 網站識別碼是 SITE_KEY。請給這個專案接入 A7s 網站統計。
 
 1. 找到渲染所有頁面 <head> 的地方（比如 Next.js 的 app/layout.tsx、Vite 專案的 index.html、伺服器端渲染網站的基礎模板），在 <head> 裡按順序加一次這兩行：
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
@@ -25,7 +25,7 @@ description: 一段貼給 Claude Code、Codex 或 Cursor 的話，讓它把 A7s 
 ## 裝完後檢查
 
 - 每個頁面的 `<head>` 裡有且只有一份佔位程式碼和標籤。標籤載入兩次的頁面，每次瀏覽會被數成兩次。
-- 標籤裡的網站標識，和 A7s 為這個網站顯示的一致。
+- 標籤裡的網站識別碼，和 A7s 為這個網站顯示的一致。
 - 金鑰只出現在你的環境變數配置裡，沒有出現在 Agent 改過的任何檔案裡。
 - 部署後用瀏覽器開啟網站，儀表板裡能看到這次造訪。
 

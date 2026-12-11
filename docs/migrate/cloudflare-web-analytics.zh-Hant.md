@@ -13,7 +13,7 @@ Cloudflare Web Analytics 是一個信標指令碼：`static.cloudflareinsights.c
 
 Cloudflare 後臺裡網域名稱本身的流量數字會把每個請求都算進去：真人、爬蟲、靜態資源都在裡面。A7s 用指令碼統計真人，用[伺服器端採集](/zh-Hant/docs/server-side)統計 AI。如果你的網站在 Cloudflare 上，那裡的 Worker 示例可以直接在邊緣統計 AI 爬蟲。
 
-這個信標不在瀏覽器裡儲存任何東西。A7s 預設會儲存一個隨機標識；如果你想保持這一點，請使用[無 Cookie 模式](/zh-Hant/docs/privacy-options)。
+這個信標不在瀏覽器裡儲存任何東西。A7s 預設會儲存一個隨機識別碼；如果你想維持不在瀏覽器儲存資料的行為，請使用[無 Cookie 模式](/zh-Hant/docs/privacy-options)。
 
 ## 貼給 Agent 的話
 

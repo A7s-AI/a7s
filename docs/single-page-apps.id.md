@@ -1,6 +1,6 @@
 ---
 title: Aplikasi satu halaman
-description: Perubahan rute dihitung secara terpisah. Di mana tag tersebut digunakan dalam kerangka kerja yang umum.
+description: Perubahan rute dihitung otomatis. Pelajari tempat memasang tag pada framework yang umum.
 ---
 
 Skrip ini menghitung pemuatan halaman pertama dan setiap perubahan jalur selanjutnya yang dibuat melalui API History: navigasi router (`history.pushState`), dan tombol "Kembali" dan "Maju" di browser. Anda tidak perlu memanggil fungsi apa pun ketika jalur berubah, dan Anda tidak boleh: tampilan halaman yang dikirim secara manual akan dihitung dua kali.

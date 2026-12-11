@@ -3,7 +3,7 @@ title: Google Analytics 4
 description: นำเข้าประวัติ GA4 ของคุณได้ในคลิกเดียวผ่าน Google OAuth (หรือไฟล์ CSV ของ GA4) และให้ตัวโปรแกรมของคุณทำการย้าย `gtag.js` ไปยัง A7s ได้อย่างราบรื่น
 ---
 
-การเปลี่ยนจาก Google Analytics 4 ไปยัง A7s มีสองขั้นตอน: **การนำเข้าข้อมูลรายวันของ Google Analytics 4 ที่คุณมีอยู่ เพียงแค่คลิกเดียว** และ **การเปลี่ยนโค้ด `gtag.js` เป็นสคริปต์ A7s `< 2 KB` (โดยการเปรียบเทียบก่อน เพื่อให้คุณตรวจสอบตัวเลขก่อนที่จะลบ Google Analytics 4)**
+การย้ายจาก Google Analytics 4 ไป A7s มีสองส่วน: **นำเข้าข้อมูล GA4 รายวันย้อนหลังในคลิกเดียว** และ **เปลี่ยน `gtag.js` เป็นสคริปต์ A7s ขนาด `< 2 KB`** โดยเริ่มจากใช้งานคู่กันเพื่อตรวจสอบตัวเลขก่อนลบ GA4
 
 ## 1. นำเข้าประวัติข้อมูล GA4 ได้ด้วยการคลิกเดียว (โดยไม่มีการสูญเสียข้อมูล)
 
@@ -21,7 +21,7 @@ description: นำเข้าประวัติ GA4 ของคุณไ�
 
 ดูรายละเอียดเพิ่มเติมและวิธีการแก้ไขปัญหาในส่วน [การทำงานร่วมกัน](/th/docs/integrations#google-analytics-4)
 
-## 2. GA4 เกี่ยวข้องกับ A7s อย่างไร
+## 2. เปรียบเทียบฟีเจอร์ของ GA4 กับ A7s
 
 GA4 จะถูกโหลดผ่าน `gtag.js` (`googletagmanager.com/gtag/js?id=G-…`) หรือ Google Tag Manager
 
@@ -29,12 +29,12 @@ GA4 จะถูกโหลดผ่าน `gtag.js` (`googletagmanager.com/gta
 | --- | --- |
 | โค้ด `gtag.js` (~50 KB) | แท็กสคริปต์ A7s (`< 2 KB` เมื่อบีบอัดด้วย gzip) |
 | การแสดงผลหน้าอัตโนมัติและบันทึกประวัติ SPA | การแสดงผลหน้าอัตโนมัติและการเปลี่ยนแปลงเส้นทาง SPA |
-| การวัดผลที่ละเอียดขึ้น (การคลิกออก, การดาวน์โหลดไฟล์, ความลึกในการเลื่อน, การส่งแบบฟอร์ม) | คุณสมบัติ HTML สำหรับการสมัคร: `data-outbound-links`, `data-file-downloads`, `data-scroll-depth`, `data-form-submissions` |
+| การวัดผลที่ละเอียดขึ้น (การคลิกออก, การดาวน์โหลดไฟล์, ความลึกในการเลื่อน, การส่งแบบฟอร์ม) | แอตทริบิวต์ HTML ที่เลือกเปิดใช้ได้: `data-outbound-links`, `data-file-downloads`, `data-scroll-depth`, `data-form-submissions` |
 | `gtag('event', 'sign_up', { method: 'email' })` | `a7s('sign_up', { method: 'email' })` |
-| `gtag('event', 'purchase', { value, currency, transaction_id })` | แบบดั้งเดิม [ตัวเชื่อมต่อ Stripe / Creem / Waffo / Dodo Payments](/th/docs/revenue) (แนะนำ) หรือ `a7s('revenue', { amount: value, currency, orderId: transaction_id })`] |
-| รหัสผู้ใช้และคุณสมบัติของผู้ใช้ | ถูกตัดออกตามการออกแบบ — กล้อง A7s ไม่ได้เก็บข้อมูลประจำตัว |
+| `gtag('event', 'purchase', { value, currency, transaction_id })` | แบบในตัว [ตัวเชื่อมต่อ Stripe / Creem / Waffo / Dodo Payments](/th/docs/revenue) (แนะนำ) หรือ `a7s('revenue', { amount: value, currency, orderId: transaction_id })` |
+| User-ID และคุณสมบัติผู้ใช้ | ไม่เก็บโดยการออกแบบ เพราะ A7s ไม่ติดตามตัวตนบุคคล |
 
-## 3. คำสั่งสำหรับให้เอเจนต์ AI ย้ายระบบ
+## 3. พรอมต์ย้ายระบบสำหรับเอเจนต์
 
 คัดลอกข้อความนี้ลงใน Claude Code, Codex, Cursor หรือ OpenClaw (แทนที่ `SITE_KEY` และ `SITE_ID`):
 
@@ -52,14 +52,14 @@ GA4 จะถูกโหลดผ่าน `gtag.js` (`googletagmanager.com/gta
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-outbound-links data-file-downloads data-scroll-depth src="https://a7s.ai/js/a7s.js"></script>
   สคริปต์จะนับจำนวนการเข้าชมหน้าเว็บ และการเปลี่ยนแปลงเส้นทาง SPA โดยอัตโนมัติ ไม่จำเป็นต้องมีการเรียกใช้ฟังก์ชันนับจำนวนการเข้าชมหน้าเว็บด้วยตนเอง
-- ข้างในแต่ละการเรียกใช้ gtag('event', name, params) ให้เพิ่ม window.a7s?.(name, props) ภายในส่วน try/catch โดยสามารถเก็บค่าพารามิเตอร์จำนวนเต็มได้สูงสุด 16 ค่า (เช่น ข้อความ, ตัวเลข, หรือค่า boolean) และยังคงการเรียกใช้ gtag ไว้ตามเดิม
+- เพิ่ม window.a7s?.(name, props) ภายใน try/catch ข้างการเรียก gtag('event', name, params) ทุกจุด โดยเก็บพารามิเตอร์แบบสเกลาร์ได้สูงสุด 16 รายการ ซึ่งเป็นสตริง ตัวเลข หรือบูลีน และคงการเรียก gtag เดิมไว้
 - ข้างๆ gtag('event', 'purchase', ...) ให้เพิ่ม window.a7s?.('revenue', { amount: value, currency, orderId: transaction_id }) — หรือบันทึกว่าการชำระเงินจะถูกซิงค์โดยตรงผ่านตัวเชื่อมต่อ Stripe/Creem/Waffo/Dodo ของ A7s
 - ห้ามส่งข้อมูลผู้ใช้ เช่น `user_id`, ที่อยู่อีเมล, ชื่อ หรือข้อมูลส่วนบุคคลอื่น ๆ ไปยัง A7s และห้ามพิมพ์หรือเปิดเผยข้อมูลลับ
-- หากคุณใช้ GA4 ผ่าน Google Tag Manager ไม่จำเป็นต้องแก้ไขคอนเทนเนอร์ GTM ให้ระบุรายการแท็กและตัวกระตุ้นที่ควรตรวจสอบแทน
+- หาก GA4 ทำงานผ่าน Google Tag Manager ห้ามแก้ไขคอนเทนเนอร์ GTM ให้ระบุแท็กและทริกเกอร์ที่ฉันควรตรวจสอบแทน
 - ดำเนินการตรวจสอบและทดสอบ รวมถึงรายงานไฟล์ที่เปลี่ยนแปลง, เหตุการณ์ที่จับคู่/ไม่จับคู่, และช่วงวันที่และจำนวนแถวที่นำเข้าจาก GA4
 
 ขั้นตอนที่ 2 — การกำจัดอย่างสมบูรณ์ (เฉพาะเมื่อฉันขออย่างชัดเจนหลังจากตรวจสอบความสมบูรณ์เป็นเวลา 24–72 ชั่วโมง):
-ลบ gtag.js และ ID การวัดผลของ GA4 ออก gtag() โทรหา และระบุแพ็กเกจ GA4 และตัวแปรสภาพแวดล้อมทั้งหมด
+ลบ gtag.js, measurement ID ของ GA4, การเรียก gtag() ทุกจุด และแพ็กเกจกับตัวแปรสภาพแวดล้อมของ GA4
 ```
 
 ## หลังจากเปลี่ยน

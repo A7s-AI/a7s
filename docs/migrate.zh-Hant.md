@@ -14,7 +14,7 @@ A7s 在所有方案（含永久免費版）下都**永久保留按日彙總歷�
 
 | 你當前使用的工具 | A7s 內建匯入入口 | 自動識別與匯入能力 |
 | --- | --- | --- |
-| **Google Analytics 4（GA4）** | **Google OAuth 一鍵直連匯入**（`#ga4-import`）或 **GA4 CSV 上傳**（`#import-history`） | OAuth 一次拉回最多 **2 年、7 大維度**（總訪客/PV、頁面、來源、渠道、國家、裝置、瀏覽器、系統與事件）；直接上傳 GA4 匯出的 CSV 也原生自動跳過 `#` 註釋頭、識別 `YYYYMMDD` 日期與英文國家全名。 |
+| **Google Analytics 4（GA4）** | **Google OAuth 一鍵直連匯入**（`#ga4-import`）或 **GA4 CSV 上傳**（`#import-history`） | OAuth 一次拉回最多 **2 年的多維度資料**（總訪客/PV、頁面、來源、渠道、國家、裝置、瀏覽器、系統與事件）；直接上傳 GA4 匯出的 CSV 也原生自動跳過 `#` 註釋頭、識別 `YYYYMMDD` 日期與英文國家全名。 |
 | **Plausible（雲版或自建 CE）** | **整包 `.zip` 直接拖入**（`#import-history`） | 無需手動解壓，直接上傳整份 `.zip` 一鍵匯入全部 8 張核心表（`visitors`、`pages`、`sources`、`locations`、`devices`、`browsers`、`operating_systems`、`custom_events`），輔助表自動跳過。 |
 | **Umami（雲版或自建）** | **原始事件 CSV 或彙總 CSV 直接上傳**（`#import-history`） | 直接上傳 Umami 匯出的 `website_event` 原始事件表（`created_at`、`session_id`、`url_path`、`referrer_domain`、`country`、`device`、`browser`、`os`、`event_type`、`event_name`），瀏覽器端**自動聚合並拆解為最多 8 張按日彙總表**一鍵入庫；也支援按日彙總 CSV。 |
 | **Fathom Analytics** | **CSV 直接上傳**（`#import-history`） | 原生識別 `uniques`、`pathname`、`referrer_hostname`，自動清洗網域名稱與引數。 |

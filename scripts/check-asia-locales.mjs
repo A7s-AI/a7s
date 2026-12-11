@@ -12,6 +12,15 @@ function walk(dir) {
     return entry.isDirectory() ? walk(path) : [path];
   });
 }
+// Preserve destinations even in natural-language prompts, where Markdown/inline-code
+// validation alone cannot detect a translated query parameter or method name.
+function urls(text) {
+  return [...text.matchAll(/https?:\/\/[^\s"'`<>()[\]，。；）（]+/g)]
+    .map(match => match[0].replace(/[.,;:]+$/, ''));
+}
+function canonicalUrl(value) {
+  return value.replace(/\/(?:zh|zh-Hant|id|vi|th|hi)\/(docs|dashboard|share)(?=[/#.?]|$)/g, '/$1');
+}
 const files = walk('docs');
 const base = files.filter(path => /\/[^/.]+\.md$/.test(path)).sort();
 for (const locale of locales) {
@@ -44,12 +53,47 @@ for (const locale of locales) {
         assert.equal(after, before, `${targetPath}:${i + 1}: executable example changed`);
         continue;
       }
+      for (const url of urls(before)) {
+        assert.ok(urls(after).some(candidate => canonicalUrl(candidate) === canonicalUrl(url)),
+          `${targetPath}:${i + 1}: missing URL ${url}`);
+      }
+      const linkCount = line => [...line.matchAll(/\]\([^\s]+\)/g)].length;
+      assert.ok(linkCount(after) >= linkCount(before), `${targetPath}:${i + 1}: broken Markdown link`);
+      for (const match of before.matchAll(/\b[A-Za-z_$][\w$]*(?:\.[A-Za-z_$][\w$]*|\?\.)+\s*\(/g)) {
+        assert.ok(after.includes(match[0]), `${targetPath}:${i + 1}: missing method ${match[0]}`);
+      }
       for (const match of before.matchAll(/`([^`\n]+)`/g)) {
         assert.ok(after.includes(normalize(match[1])), `${targetPath}:${i + 1}: missing inline code ${match[1]}`);
       }
       for (const match of before.matchAll(/<script\b[^\n]*?<\/script>/g)) {
         assert.ok(after.includes(match[0]), `${targetPath}:${i + 1}: embedded script changed`);
       }
+    }
+  }
+  // GitHub-style heading slugs retain Unicode letters, marks and numbers.
+  const headingSlug = text => text.toLowerCase().replace(/[^\p{L}\p{M}\p{N}_ -]/gu, '').replaceAll(' ', '-');
+  const headings = path => {
+    let fence = false;
+    return new Set(readFileSync(path, 'utf8').split('\n').flatMap(line => {
+      if (line.trimStart().startsWith('```')) { fence = !fence; return []; }
+      const match = !fence && line.match(/^#{1,6} +(.+)$/);
+      return match ? [headingSlug(match[1])] : [];
+    }));
+  };
+  const targets = new Map(pages.map(path => {
+    const translated = path.replace(/\.md$/, suffix);
+    return [translated, headings(translated)];
+  }));
+  for (const [path] of targets) {
+    for (const match of readFileSync(path, 'utf8').matchAll(/\]\(([^\s)]*)#([^\s)]+)\)/g)) {
+      const [, destination, fragment] = match;
+      let target = path;
+      if (destination) {
+        const local = destination.match(new RegExp(`^(?:https://a7s\\.ai)?/${locale}/docs(?:/(.*))?$`));
+        if (!local) continue;
+        target = `docs/${local[1] || 'index'}${suffix}`;
+      }
+      assert.ok(targets.get(target)?.has(decodeURIComponent(fragment)), `${path}: missing heading anchor ${fragment}`);
     }
   }
   const labels = JSON.parse(readFileSync(`i18n/asia/${locale}.json`, 'utf8'));

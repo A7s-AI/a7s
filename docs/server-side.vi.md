@@ -1,13 +1,13 @@
 ---
 title: Thu thập dữ liệu phía máy chủ
-description: Đếm số lượng trình duyệt và trợ lý AI không chạy JavaScript, từ máy chủ hoặc điểm cuối của bạn.
+description: Ghi nhận trình thu thập dữ liệu và trợ lý AI không chạy JavaScript từ máy chủ hoặc edge của bạn.
 ---
 
-Các trình duyệt từ các công ty AI, và các trợ lý có chức năng tải một trang để trả lời câu hỏi của ai đó, sẽ tải xuống HTML của bạn và kết thúc. Chúng không bao giờ thực thi script A7s. Máy chủ của bạn, hoặc thiết bị ở phía trước nó, vẫn nhận được tất cả các yêu cầu đó, và một vài dòng mã có thể báo cáo chúng cho A7s.
+Các trình thu thập dữ liệu từ các công ty AI, và các trợ lý có chức năng tải một trang để trả lời câu hỏi của ai đó, sẽ tải xuống HTML của bạn và kết thúc. Chúng không bao giờ thực thi script A7s. Máy chủ của bạn, hoặc edge ở phía trước máy chủ, vẫn nhận được tất cả các yêu cầu đó, và một vài dòng mã có thể báo cáo chúng cho A7s.
 
 ## Cách hoạt động
 
-Mã của bạn kiểm tra mọi yêu cầu. Khi trình duyệt tự động, nó sẽ gửi một bản ghi ngắn đến A7s:
+Mã của bạn kiểm tra từng yêu cầu. Khi User-Agent có dấu hiệu là máy khách tự động, mã sẽ gửi một bản ghi ngắn đến A7s:
 
 ```http
 POST https://a7s.ai/api/collect
@@ -17,9 +17,9 @@ Content-Type: application/json
 { "events": [ { "t": 1796720000, "u": "https://example.com/docs/api", "ua": "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)", "ip": "20.171.207.1", "r": "", "st": 200 } ] }
 ```
 
-| Lĩnh vực | Ý nghĩa |
+| Trường | Ý nghĩa |
 | --- | --- |
-| `t` | Khi yêu cầu đến, trong vòng vài giây kể từ năm 1970 (thời gian Unix). Hiện tại, nếu không có phản hồi, thời gian tối đa là 7 ngày. |
+| `t` | Thời điểm nhận yêu cầu, tính bằng số giây kể từ năm 1970 (thời gian Unix). Nếu bỏ qua thì dùng hiện tại; tối đa 7 ngày trước. |
 | `u` | Địa chỉ đầy đủ mà đã được yêu cầu. |
 | `ua` | Tiêu đề `User-Agent`. |
 | `ip` | Địa chỉ IP của khách hàng. |
@@ -27,11 +27,11 @@ Content-Type: application/json
 | `st` | Trạng thái phản hồi. Gửi `0` hoặc bỏ qua khi mã của bạn chạy trước khi phản hồi được nhận. |
 | `sa` | Tiêu đề yêu cầu tùy chọn `Signature-Agent` (tối đa 256 ký tự, không bao gồm các ký tự điều khiển; `signatureAgent` cũng được chấp nhận) để hỗ trợ phân loại các tác nhân trí tuệ nhân tạo. |
 
-Một yêu cầu có thể chứa tối đa 500 sự kiện và dung lượng tối đa là 256 KB. A7s trả lời `202` bằng những gì nó lưu trữ, ví dụ `{"accepted": 3, "dropped": 0}`. Hơn 600 yêu cầu mỗi phút cho một trang web được trả lời `429`, với tiêu đề `Retry-After`, từ bất kỳ nguồn nào, vì vậy một máy chủ mà địa chỉ được chia sẻ bởi các khách hàng khác (ví dụ: Cloudflare Worker, hàm không máy chủ) sẽ có giới hạn riêng. Các yêu cầu với khóa bí mật sai sẽ được trả lời `401`, và `429` nếu một địa chỉ gửi hơn 60 yêu cầu trong một phút.
+Một yêu cầu có thể chứa tối đa 500 sự kiện và dung lượng tối đa là 256 KB. A7s trả lời `202` bằng những gì nó lưu trữ, ví dụ `{"accepted": 3, "dropped": 0}`. Hơn 600 yêu cầu mỗi phút cho một trang web được trả lời `429`, với tiêu đề `Retry-After`, từ bất kỳ nguồn nào, vì vậy một máy chủ mà địa chỉ được chia sẻ bởi các khách hàng khác (ví dụ: Cloudflare Worker, hàm không máy chủ) sẽ có giới hạn riêng. Các yêu cầu với khóa bí mật sai sẽ được trả lời `401`, và `429` nếu một địa chỉ gửi hơn 60 yêu cầu dùng khóa sai trong một phút.
 
 Cùng một điểm cuối (endpoint) có thể xử lý thanh toán, gia hạn và hoàn tiền, tất cả trong cùng một yêu cầu, nếu bạn muốn. Xem [Doanh thu](/vi/docs/revenue).
 
-A7s xác định từng khách hàng thuộc loại nào: trình duyệt AI, trợ lý AI lấy thông tin từ trang web theo thời gian thực, đại lý AI hoặc một bot khác. Các yêu cầu đến từ người dùng sẽ bị bỏ qua, vì script đã tự động nhận diện người dùng. Địa chỉ IP giúp phân biệt các khách hàng và không được lưu trữ.
+A7s xác định từng máy khách là trình thu thập dữ liệu AI, trợ lý AI lấy trang theo thời gian thực, tác tử AI hay bot khác. Yêu cầu từ người thật bị bỏ qua vì script đã đếm người thật. Địa chỉ IP giúp phân biệt các máy khách và không được lưu.
 
 ## Khóa bí mật
 
@@ -39,9 +39,9 @@ Tiêu đề `Authorization` chứa khóa bí mật của trang web, bắt đầu
 
 ## Những ví dụ này gửi đi điều gì
 
-Tất cả các ví dụ sau đều sử dụng cùng hai mẫu. `AUTOMATED` khớp với các trình duyệt và ứng dụng, nhưng không phải các trình duyệt thông thường; A7s phân loại các nội dung mà nó nhận được, với danh sách dài hơn. `ASSET` bỏ qua hình ảnh, script và kiểu, nhưng không phải `robots.txt`, bản đồ trang web hoặc `llms.txt`, mà các trình duyệt AI đọc.
+Các ví dụ dưới đây đều dùng hai biểu thức mẫu. `AUTOMATED` khớp với User-Agent cần báo cáo, không khớp trình duyệt thông thường; A7s phân loại yêu cầu nhận được bằng danh sách riêng đầy đủ hơn. `ASSET` bỏ qua ảnh, script và tệp định kiểu, nhưng không bỏ qua `robots.txt`, sitemap hay `llms.txt` mà trình thu thập dữ liệu AI đọc.
 
-Mỗi ví dụ sẽ gửi sau khi yêu cầu được xử lý, bỏ qua sau 5 giây và bỏ qua lỗi, do đó, một thiết bị A7s chậm hoặc không kết nối sẽ không làm chậm hoặc gây ra sự cố cho trang web của bạn.
+Mỗi ví dụ sẽ gửi sau khi yêu cầu được xử lý, bỏ qua sau 5 giây và bỏ qua lỗi, do đó, một dịch vụ A7s chậm hoặc không kết nối sẽ không làm chậm hoặc gây ra sự cố cho trang web của bạn.
 
 ## Next.js
 
@@ -88,7 +88,7 @@ export const config = {
 };
 ```
 
-## Diễn đạt
+## Express
 
 ```js
 // a7s.js
@@ -186,9 +186,9 @@ const app = new Hono();
 app.use(a7s());
 ```
 
-## Người dùng trên Cloudflare
+## Cloudflare Worker
 
-Một người làm việc trên một tuyến đường phía trước địa điểm của bạn (ví dụ: `example.com/*`) sẽ chuyển tất cả các yêu cầu đến nguồn gốc và báo cáo các yêu cầu tự động. Nếu trang web của bạn cũng là một người làm việc, hãy thêm các dòng tương tự vào trình xử lý `fetch` của nó.
+Worker chạy trên một tuyến trước trang web của bạn (ví dụ `example.com/*`) chuyển tiếp mọi yêu cầu đến máy chủ gốc và báo cáo các yêu cầu tự động. Nếu trang web của bạn cũng chạy bằng Worker, thêm các dòng tương tự vào hàm xử lý `fetch` của nó.
 
 ```js
 const AUTOMATED =
@@ -233,7 +233,7 @@ Lưu khóa dưới dạng bí mật của Worker, ví dụ như với `wrangler 
 
 ## Kiểm tra
 
-Sau khi bạn triển khai, hãy yêu cầu một trang hiển thị thông tin trình duyệt của trình thu thập dữ liệu (crawler).
+Sau khi triển khai, gửi yêu cầu lấy một trang với User-Agent của trình thu thập dữ liệu:
 
 ```sh
 curl -A "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)" https://example.com/

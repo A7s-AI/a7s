@@ -3,7 +3,7 @@ title: Chuyển từ công cụ khác
 description: Các playbook có thể được thực thi bởi con người và các tác nhân để nhập dữ liệu lịch sử từ GA4, Plausible, Umami, Fathom, Simple Analytics hoặc Matomo và di chuyển mã của bạn một cách sạch sẽ sang A7s.
 ---
 
-Việc chuyển sang A7s được thiết kế để **bạn hoặc người đại diện lập trình của bạn** (Claude Code, Codex, Cursor, OpenClaw) có thể hoàn thành quá trình chuyển đổi từ đầu đến cuối mà không bỏ lỡ bất kỳ dữ liệu nào. Mỗi hướng dẫn sau đây đều tuân theo **quy trình bảo mật hai giai đoạn**:
+Việc chuyển sang A7s được thiết kế để **bạn hoặc tác tử lập trình của bạn** (Claude Code, Codex, Cursor, OpenClaw) có thể hoàn thành quá trình chuyển đổi từ đầu đến cuối mà không bỏ lỡ bất kỳ dữ liệu nào. Mỗi hướng dẫn sau đây đều tuân theo **quy trình bảo mật hai giai đoạn**:
 
 1. **Giai đoạn 1 — Nhập dữ liệu lịch sử + theo dõi song song.** Đầu tiên, nhập dữ liệu giao thông trong quá khứ vào A7s (với tính năng bảo vệ ngày chuyển đổi tự động để tránh đếm trùng giao thông trực tiếp), sau đó thêm đoạn dữ liệu `< 2 KB` A7s bên cạnh công cụ hiện tại của bạn và sao chép các sự kiện tương tác cho cả hai. Hiện chưa có dữ liệu nào bị xóa.
 2. **Giai đoạn 2 – Xác nhận và chuyển đổi.** So sánh số liệu trong khoảng 24-72 giờ (trên bảng điều khiển hoặc tự động thông qua A7s MCP / HTTP API), sau đó chỉ loại bỏ đoạn mã phân tích cũ sau khi có sự xác nhận rõ ràng.
@@ -17,17 +17,17 @@ A7s lưu trữ lịch sử tổng hợp hàng ngày **vĩnh viễn trên mọi g
 | **Google Analytics 4 (GA4)** | **Google OAuth với 1 lần nhấp** (`Site Settings → #ga4-import`) *hoặc* **tải lên CSV từ GA4** (`#import-history`) | Tối đa 2 năm dữ liệu tổng hợp theo ngày, trang, nguồn, kênh, quốc gia, thiết bị, trình duyệt, hệ điều hành và sự kiện. Trình nhập CSV loại bỏ dòng chú thích bắt đầu bằng `#`, đọc ngày dạng `YYYYMMDD` và chuyển tên quốc gia sang mã ISO-2. |
 | **Plausible (Cloud hoặc CE)** | **Kéo thả và tải lên toàn bộ tệp `.zip`** (`#import-history`) | Tự giải nén và nhập cả 8 bảng chính (`visitors`, `pages`, `sources`, `locations`, `devices`, `browsers`, `operating_systems`, `custom_events`) bằng một lần nhấp. Tệp phụ được tự động bỏ qua. |
 | **Umami (Cloud hoặc tự lưu trữ)** | **Kéo thả CSV sự kiện thô hoặc CSV tổng hợp hằng ngày để tải lên** (`#import-history`) | CSV `website_event` thô (`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_type`, `event_name`) được tổng hợp và tách thành tối đa **8 bảng theo ngày** ngay trong trình duyệt trước khi tải lên. |
-| **Phân tích dữ liệu** | **Tải lên file CSV** (`#import-history`) | Tự động phát hiện `uniques` / `pathname` / `referrer_hostname`, loại bỏ tên miền và chuỗi truy vấn để làm sạch đường dẫn. |
+| **Fathom Analytics** | **Tải lên file CSV** (`#import-history`) | Tự động phát hiện `uniques` / `pathname` / `referrer_hostname`, loại bỏ tên miền và chuỗi truy vấn để làm sạch đường dẫn. |
 | **Simple Analytics** | **Tải lên file CSV** (`#import-history`) | Tự động phát hiện `path`, `referrer`, `country_code`, `device_type`, `browser_name`, `os_name`, `pageviews`, `visitors`. |
 | **Matomo (Piwik)** | **Tải lên file CSV** (`#import-history`) | Hỗ trợ cả dấu phân cách `,` và dấu phân cách châu Âu `;`, cũng như các dấu `nb_uniq_visitors`, `nb_visits`, `nb_pageviews` và tên quốc gia. |
-| **Cloudflare / Các công cụ khác** | **Tải lên file CSV** (`#import-history`) | Bất kỳ tệp CSV nào có cột ngày tháng (`YYYY-MM-DD`, dấu thời gian ISO `YYYYMMDD`hoặc `YYYY/MM/DD`) và `visitors`/`users`/`pageviews`/`events`. |
+| **Cloudflare / Các công cụ khác** | **Tải lên file CSV** (`#import-history`) | Bất kỳ tệp CSV nào có cột ngày tháng (`YYYY-MM-DD`, dấu thời gian ISO, `YYYYMMDD`hoặc `YYYY/MM/DD`) và `visitors`/`users`/`pageviews`/`events`. |
 
 **Các biện pháp an toàn được tích hợp sẵn:**
 
-- **Cơ chế tự động chuyển đổi (`beforeDate`):** Khi trang web của bạn tổ chức sự kiện A7s đầu tiên, `#ga4-import` và `#import-history` sẽ tự động điền trước các ngày **"Bỏ qua từ/sau"** với ngày địa phương, để đảm bảo rằng ngày theo dõi kép không bị đếm trùng.
+- **Bảo vệ ngày chuyển đổi tự động (`beforeDate`)**: Khi trang web nhận sự kiện A7s trực tiếp đầu tiên, `#ga4-import` và `#import-history` tự điền **Bỏ qua ngày này và sau đó** bằng ngày địa phương đó, tránh đếm trùng những ngày theo dõi song song.
 - **Loại bỏ trùng lặp bằng SHA-256**: Việc tải lên lại cùng một tệp CSV hoặc chạy lại quá trình nhập liệu không bao giờ đếm trùng các hàng hiện có trong ClickHouse.
 
-## Kịch bản có thể thực thi bằng trình điều khiển (dành cho các trình điều khiển Claude Code, Codex, Cursor và trình duyệt)
+## Quy trình cho tác tử thực hiện (Claude Code, Codex, Cursor và tác tử trình duyệt)
 
 Mỗi trang tài liệu được cung cấp dưới dạng Markdown thô, với việc thêm `.md` (ví dụ: `https://a7s.ai/vi/docs/migrate.md`, `https://a7s.ai/vi/docs/migrate/umami.md`), và chỉ mục đầy đủ của máy chủ nằm tại `https://a7s.ai/llms.txt`.
 
@@ -37,19 +37,19 @@ Nếu bạn là một tác nhân AI đang chuyển đổi một trang web cho ng
 2. **Thu thập các thông tin cần thiết (không bao giờ đoán mò)**:
    - Khóa công khai cho A7s `s_…` và mục tiêu A7s `siteId` (nếu không có, hãy hỏi người dùng hoặc tìm kiếm chúng trong A7s).
    - Tuyệt đối không yêu cầu hoặc in các khóa bí mật (`a7s_sk_…`) hoặc token API trong các yêu cầu/log.
-3. **Giai đoạn 1A — Nhập khẩu từ lịch sử** *(khi các công cụ trình duyệt hoặc các tệp xuất bản cục bộ có sẵn)*:
+3. **Giai đoạn 1A — Nhập khẩu từ lịch sử** *(khi các công cụ trình duyệt hoặc tệp xuất dữ liệu cục bộ có sẵn)*:
    - **GA4**: Mở `https://a7s.ai/vi/dashboard/sites/<siteId>/settings#ga4-import`, xác minh kết nối Google OAuth và thuộc tính phù hợp, xác nhận ngày chuyển đổi tự động, và nhấp **Nhập lịch sử GA4** (ngừng ngay lập tức nếu có yêu cầu đăng nhập bằng Google, xác thực hai yếu tố (2FA) hoặc CAPTCHA).
    - **Plausible / Umami / Fathom / Simple Analytics / Matomo**: Xuất `.zip` hoặc `.csv` từ công cụ cũ, hoặc dùng tệp xuất cục bộ của người dùng. Mở `https://a7s.ai/vi/dashboard/sites/<siteId>/settings#import-history`, xác nhận **Skip dates on/after**, tải thẳng tệp nén hoặc CSV lên và nhấn **Import**. **Không** tự giải nén `.zip` của Plausible hay tách CSV sự kiện thô của Umami. A7s tự làm cả hai việc.
 4. **Giai đoạn 1B – Theo dõi song song trong mã (VUI LÒNG KHÔNG XÓA PHẦN MỀM CŨ)**:
-   - Gắn đoạn stub của A7s và `<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>` một lần trong thư mục `<head>` / cấu hình. Không thêm trình nghe (listener) cho trang.
+   - Gắn mã khởi tạo A7s và `<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>` một lần trong `<head>` / bố cục dùng chung. Không thêm trình nghe lượt xem trang thủ công.
    - Tạo các sự kiện tùy chỉnh tương tác giống như trong `window.a7s?.(name, props)` bên trong `try/catch`, sử dụng cùng các bộ lọc (bỏ qua các sự kiện hiển thị thụ động; không bao giờ gửi thông tin cá nhân như email, tên hoặc ID người dùng).
    - Thực hiện kiểm tra/thử nghiệm dự án và báo cáo: các tệp đã sửa đổi, các sự kiện đã được ánh xạ/bỏ ánh xạ, và các khoảng thời gian lịch sử và số lượng hàng đã được nhập. **Sau đó, dừng lại và chờ sự chấp thuận của người dùng.**
 5. **Giai đoạn 2 — Xác nhận và xóa hoàn toàn (chỉ sau khi xác nhận rõ ràng từ người dùng)**:
-   - Xác minh số điện thoại trực tiếp trong vòng 24-72 giờ bằng A7s [Máy chủ MCP`https://a7s.ai/mcp`)](/vi/docs/mcp) hoặc chỉ đọc [HTTP API](/vi/docs/api) (`Settings → API Keys`), sau đó loại bỏ các script, hàm gọi, gói và biến môi trường cũ.
+   - Kiểm tra số liệu trực tiếp trong 24–72 giờ qua A7s [máy chủ MCP (`https://a7s.ai/mcp`)](/vi/docs/mcp) hoặc [HTTP API](/vi/docs/api) chỉ đọc (`Settings → API Keys`), rồi gỡ tập lệnh, lệnh gọi, gói và biến môi trường của công cụ cũ.
 
 ## Chọn công cụ hiện tại của bạn
 
-- [Plausible](/vi/docs/migrate/plausible) (1 lần nhấp) `.zip` / Nhập từ CSV + hỗ trợ tích hợp `plausible-event-name=` *Khả năng tương thích*
+- [Plausible](/vi/docs/migrate/plausible) *(nhập `.zip` / CSV bằng một lần nhấp + tương thích sẵn với `plausible-event-name=`)*
 - [Google Analytics 4](/vi/docs/migrate/google-analytics) *(Nhập liệu bằng Google OAuth chỉ với 1 lần nhấp + Hỗ trợ CSV của GA4)*
 - [Umami](/vi/docs/migrate/umami) *(nhập CSV sự kiện thô `website_event` bằng một lần nhấp và tự động chia thành 8 bảng, hoặc nhập CSV tổng hợp)*
 - [Fathom Analytics](/vi/docs/migrate/fathom) *(Nhập CSV bằng một cú nhấp chuột)*
@@ -66,11 +66,11 @@ Nếu bạn là một tác nhân AI đang chuyển đổi một trang web cho ng
 
 Hai công cụ phân tích hiếm khi có thể khớp chính xác với một người truy cập duy nhất.
 
-- **Con người so với AI**: A7s phân biệt giữa khách truy cập của con người và các trình duyệt, công cụ, đại lý và bot do AI tạo ra. Các công cụ khác hoặc loại bỏ hoàn toàn lưu lượng truy cập do AI tạo ra, hoặc trộn lẫn các trình duyệt không có giao diện người dùng vào số lượng người dùng.
+- **Người thật và AI**: A7s tách người truy cập thật khỏi trình thu thập dữ liệu, trình lấy trang, tác tử AI và bot. Công cụ khác có thể loại bỏ toàn bộ lưu lượng AI hoặc tính trình duyệt headless vào người thật.
 - **Số lượng người truy cập duy nhất trong khoảng 7-30 ngày**: Các công cụ không sử dụng cookie (như Plausible hoặc Umami) đặt lại mã định danh của người dùng hàng ngày hoặc cho mỗi phiên. A7s sử dụng mã định danh ngẫu nhiên từ bên thứ nhất theo mặc định, vì vậy những người dùng quay lại trong nhiều ngày sẽ được loại bỏ trùng lặp theo ngày (số lượng trong cùng một ngày vẫn gần nhau; số lượng người dùng duy nhất trong 30 ngày ở A7s thường thấp hơn một chút, trừ khi bạn bật [chế độ không sử dụng cookie](/vi/docs/privacy-options)).
 - **Tính đồng nhất về tỷ lệ thoát lượt:** Không sao chép các sự kiện "viewport/impression" thụ động vào A7s nếu công cụ cũ của bạn đã bỏ qua chúng – các sự kiện tùy chỉnh tương tác được coi là tương tác trong A7s.
 
-### Thêm các công cụ (20 công cụ thay thế đã được kiểm tra và hướng dẫn di chuyển vào năm 2026)
+### Công cụ khác (các lựa chọn thay thế được kiểm tra thực tế năm 2026 và hướng dẫn chuyển đổi)
 
 **Nhẹ và bảo mật**
 
@@ -89,14 +89,14 @@ Hai công cụ phân tích hiếm khi có thể khớp chính xác với một n
 - [Vemetric](/vi/docs/migrate/vemetric) · [so sánh](/vi/vs/vemetric)
 - [Rybbit](/vi/docs/migrate/rybbit) · [so sánh](/vi/vs/rybbit)
 
-**Phục hồi sản phẩm, doanh nghiệp và phiên làm việc**
+**Phân tích sản phẩm, doanh nghiệp và phát lại phiên**
 
 - [Mixpanel](/vi/docs/migrate/mixpanel) · [so sánh](/vi/vs/mixpanel)
 - [Amplitude](/vi/docs/migrate/amplitude) · [so sánh](/vi/vs/amplitude)
 - [Hotjar (Contentsquare)](/vi/docs/migrate/hotjar) · [so sánh](/vi/vs/hotjar)
 - [Piwik PRO](/vi/docs/migrate/piwik-pro) · [so sánh](/vi/vs/piwik-pro)
 
-**Công cụ theo dõi AI và địa lý**
+**Theo dõi mức độ xuất hiện trong AI và GEO**
 
 - [Peec AI](/vi/docs/migrate/peec-ai) · [so sánh](/vi/vs/peec-ai)
 - [Otterly.AI](/vi/docs/migrate/otterly-ai) · [so sánh](/vi/vs/otterly-ai)

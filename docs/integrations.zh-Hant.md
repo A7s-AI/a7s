@@ -3,7 +3,7 @@ title: 資料整合（GSC / Cloudflare / GA4 / 支付）
 description: 接入 Google Search Console、Cloudflare、Google Analytics 4 與 Waffo / Stripe / Creem / Dodo Payments —— 支援手動操作，或複製一段提示詞交給 AI Agent 自動操作瀏覽器完成。
 ---
 
-在 **設定 → 資料整合**（`/settings/integrations`）一次性連線外部資料來源，即可自動匹配並同步到工作區下的所有網站。所有聯結器均只申請最小隻讀許可權或使用簽名驗證的 Webhook。
+在 **設定 → 資料整合**（`/settings/integrations`）一次性連線外部資料來源，即可自動匹配並同步到工作區下的所有網站。所有聯結器均只申請最小只讀許可權或使用簽名驗證的 Webhook。
 
 | 整合 | 授權方式 | 解鎖的資料能力 | 同步頻率與歷史範圍 |
 | --- | --- | --- | --- |
@@ -41,7 +41,7 @@ description: 接入 Google Search Console、Cloudflare、Google Analytics 4 與 
    - 在 /settings/integrations#ga4 點選「連線 Google Analytics」並完成只讀授權。
    - 對需要匯入歷史資料的網站，開啟 /dashboard/sites/<siteId>/settings#ga4-import，核對自動匹配的 GA4 屬性和「跳過該日期及之後的資料」切分日期（防止與 A7s 即時資料重複），然後點選「匯入 GA4 歷史資料」。
 5. 接入支付收入（Waffo Pancake / Stripe / Creem / Dodo Payments）：
-   - Waffo Pancake：可在 /settings/integrations#payments 點選「新增 Waffo 帳號」，一次性填入 Merchant ID 和生產環境 Private Key，系統會自動匹配工作區下的全部 Waffo Store、自動註冊 Webhook 並回補 365 天曆史收入；若選擇免金鑰純 Webhook 模式，開啟單站 /dashboard/sites/<siteId>/settings#payments → Waffo 標籤，直接點「啟用 Waffo Webhook（無需金鑰）」（A7s 內建 Waffo 官方 RSA 公鑰自動驗籤），把 URL 粘到 Waffo 後臺並勾選 `order.completed`、`subscription.payment_succeeded`、`refund.succeeded`。
+   - Waffo Pancake：可在 /settings/integrations#payments 點選「新增 Waffo 帳號」，一次性填入 Merchant ID 和生產環境 Private Key，系統會自動匹配工作區下的全部 Waffo Store、自動註冊 Webhook 並回補 365 天曆史收入；若選擇免金鑰純 Webhook 模式，開啟單站 /dashboard/sites/<siteId>/settings#payments → Waffo 標籤，直接點「啟用 Waffo Webhook（無需金鑰）」（A7s 內建 Waffo 官方 RSA 公鑰自動驗籤），把 URL 貼到 Waffo 後臺並勾選 `order.completed`、`subscription.payment_succeeded`、`refund.succeeded`。
    - Dodo Payments：開啟單站 /dashboard/sites/<siteId>/settings#payments → Dodo Payments 標籤，填入生產 Live API Key 儲存即可自動註冊 Webhook、儲存 Standard Webhooks `whsec_` 簽名金鑰並回補 365 天曆史；也可純 Webhook 模式訂閱 `payment.succeeded` 與 `refund.succeeded`。
    - Stripe / Creem：開啟單站 /dashboard/sites/<siteId>/settings#payments，填入生產 API Key（Stripe 預填只讀受限 Key 連結：https://dashboard.stripe.com/apikeys/create?name=A7s%20Analytics%20(Read-Only)&permissions[]=rak_charge_read&permissions[]=rak_refund_read&permissions[]=rak_invoice_read&permissions[]=rak_checkout_session_read）即可自動回補 365 天曆史並每 6 小時同步，同時配置 Webhook URL + 簽名金鑰實現即時入賬。
    - 如果本次會話開啟了我的網站程式碼倉庫，也請在建立結賬會話時補充 `metadata: { a7s_visitor_id: window.a7s?.('visitor') ?? '' }`（若後端有 metadata 白名單，請一併放行 `a7s_visitor_id`），以便按來源渠道歸因收入。

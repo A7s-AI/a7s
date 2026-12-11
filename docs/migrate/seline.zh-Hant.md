@@ -13,10 +13,10 @@ Seline 從 `cdn.seline.com` 載入 `seline.js`（實測 `1.88 KB` gzip），透�
 
 | Seline | A7s |
 | --- | --- |
-| Seline script (`cdn.seline.com/seline.js`, `data-token`) | A7s script (`https://a7s.ai/js/a7s.js`, `data-site`) |
+| Seline 指令碼（`cdn.seline.com/seline.js`、`data-token`） | A7s 指令碼（`https://a7s.ai/js/a7s.js`、`data-site`） |
 | `seline.track('Signup', { tier: 'pro' })` | `a7s('Signup', { tier: 'pro' })` |
 | `data-sln-event="upgrade"` | `data-a7s-event="upgrade"` |
-| `seline.setUser(...)` (PII) | Skip PII — connect Stripe/Creem/Waffo webhooks natively in A7s |
+| `seline.setUser(...)`（個人資料） | 不傳送個人資料；改用 A7s 原生 Stripe/Creem/Waffo webhook 整合 |
 
 如需不在瀏覽器儲存任何資料，見[隱私選項](/zh-Hant/docs/privacy-options)。也可檢視完整一手實測的 [A7s 對比 Seline](/zh-Hant/vs/seline)。
 
@@ -27,7 +27,7 @@ Seline 從 `cdn.seline.com` 載入 `seline.js`（實測 `1.88 KB` gzip），透�
 參考文件（純 Markdown）：https://a7s.ai/zh-Hant/docs/migrate/seline.md
 請分兩階段把本專案的統計從 Seline 遷到 A7s。現在只完成第一階段並跑完檢查，然後停下來彙報，不要刪除 Seline。
 
-階段 1 — 程式碼並行安裝與事件映象（暫不刪除原 Seline 程式碼）：
+階段 1 — 程式碼並行安裝與事件同步（暫不刪除原 Seline 程式碼）：
 - 在每個頁面的 <head> 裡按順序加一次這兩行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>

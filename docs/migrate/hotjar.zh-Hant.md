@@ -13,10 +13,10 @@ Hotjar / Contentsquare 會載入約 `35–55 KB+` 的重型錄屏指令碼（`st
 
 | Hotjar (Contentsquare) | A7s |
 | --- | --- |
-| Hotjar / Contentsquare tag (`~38 KB+` gzip, cookies) | A7s script (`1.95 KB` gzip — 20× lighter, zero cookie banner) |
+| Hotjar / Contentsquare 標籤（`~38 KB+` gzip，使用 Cookie） | A7s 指令碼（`1.95 KB` gzip，體積約為其 1/20，無 Cookie 橫幅） |
 | `hj('event', 'pricing_cta')` | `a7s('pricing_cta')` |
-| `hj('stateChange', path)` | Automatic on History API route changes |
-| `hj('identify', ...)` | Skip PII — zero personal data sent to A7s |
+| `hj('stateChange', path)` | History API 路由變更時自動統計 |
+| `hj('identify', ...)` | 不傳送任何個人資料至 A7s |
 
 如需不在瀏覽器儲存任何資料，見[隱私選項](/zh-Hant/docs/privacy-options)。也可檢視完整一手實測的 [A7s 對比 Hotjar (Contentsquare)](/zh-Hant/vs/hotjar)。
 
@@ -27,7 +27,7 @@ Hotjar / Contentsquare 會載入約 `35–55 KB+` 的重型錄屏指令碼（`st
 參考文件（純 Markdown）：https://a7s.ai/zh-Hant/docs/migrate/hotjar.md
 請分兩階段把本專案的統計從 Hotjar (Contentsquare) 遷到 A7s。現在只完成第一階段並跑完檢查，然後停下來彙報，不要刪除 Hotjar (Contentsquare)。
 
-階段 1 — 程式碼並行安裝與事件映象（暫不刪除原 Hotjar (Contentsquare) 程式碼）：
+階段 1 — 程式碼並行安裝與事件同步（暫不刪除原 Hotjar (Contentsquare) 程式碼）：
 - 在每個頁面的 <head> 裡按順序加一次這兩行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>

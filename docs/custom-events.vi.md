@@ -3,21 +3,21 @@ title: Sự kiện tùy chỉnh
 description: Đếm số lượng đăng ký, tải xuống và các hành động khác bằng hàm a7s().
 ---
 
-Số lượt xem được đếm riêng. Nếu bạn muốn đếm bất kỳ thứ gì khác, hãy cho chúng tôi biết và chúng tôi sẽ thực hiện:
+Lượt xem trang được đếm tự động. Đối với hành động khác cần theo dõi, hãy đặt tên sự kiện và gửi sự kiện đó bằng mã sau.
 
 ```js
 a7s('signup');
 a7s('download', { file: 'report-2026.pdf' });
 ```
 
-Gửi sự kiện khi hành động thành công: sau khi đăng ký đã được chấp nhận, chứ không phải khi nút được nhấn. Các cuộc gọi được thực hiện trước khi script được tải cần tham chiếu đến stub từ [Thẻ `<script>`](/vi/docs/script).
+Gửi sự kiện khi hành động đã thành công, chẳng hạn sau khi máy chủ chấp nhận đăng ký. Nếu gọi hàm trước khi script tải xong, hãy thêm đoạn mã đệm trong [Thẻ script](/vi/docs/script).
 
-## Tên và đặc điểm
+## Tên và thuộc tính
 
 - Một tên có tối đa 64 ký tự; nếu dài hơn, sẽ bị cắt bớt. Sử dụng cùng một tên cho cùng một hành động ở mọi nơi, và giữ nguyên: một sự kiện được đổi tên sẽ bắt đầu một phép đếm mới.
-- Các giá trị `pageview` và `revenue` đã được sử dụng. Thanh toán được thực hiện thông qua [Doanh thu](/vi/docs/revenue).
+- `pageview` và `revenue` là các tên dành riêng. Để ghi nhận thanh toán, xem [Doanh thu](/vi/docs/revenue).
 - Một sự kiện có thể chứa tối đa 16 thuộc tính. Giá trị có thể là chuỗi, số hoặc giá trị boolean; chúng được gửi đi dưới dạng văn bản với độ dài tối đa là 256 ký tự, và các giá trị khác sẽ bị bỏ qua.
-- Tuyệt đối không nhập thông tin cá nhân vào tên hoặc địa chỉ: không có tên, địa chỉ email, số điện thoại hoặc ID tài khoản. Thiết bị A7s không cần những thông tin này, và [các điều khoản](/vi/terms) Vui lòng không cho phép điều đó xảy ra.
+- Không đưa dữ liệu cá nhân vào tên hoặc thuộc tính của sự kiện, bao gồm họ tên, địa chỉ email, số điện thoại và ID tài khoản. A7s không cần các dữ liệu này và [điều khoản](/vi/terms) không cho phép gửi chúng.
 
 Số lượng sự kiện được đếm theo tên, riêng cho người và AI, và mọi báo cáo đều có thể được lọc theo sự kiện.
 
@@ -29,7 +29,7 @@ Một nút trong React:
 <button onClick={() => window.a7s?.('yearly_selected')}>Yearly</button>
 ```
 
-Một biểu mẫu chỉ báo cáo thành công sau khi máy chủ đã nhận được.
+Biểu mẫu chỉ gửi sự kiện thành công sau khi máy chủ chấp nhận dữ liệu.
 
 ```js
 form.addEventListener('submit', async (event) => {
@@ -41,4 +41,4 @@ form.addEventListener('submit', async (event) => {
 
 ## Thanh toán
 
-Các sự kiện tùy chỉnh không được tính vào gói dịch vụ của bạn. Trong mỗi tháng (theo giờ UTC), một không gian làm việc có thể ghi lại tối đa mười lần số lượng lượt xem trang theo gói dịch vụ hàng tháng. Nếu vượt quá giới hạn đó, A7s sẽ không ghi nhận thêm các sự kiện tùy chỉnh cho đến khi bắt đầu tháng tiếp theo hoặc gói dịch vụ lớn hơn tăng giới hạn; lượt xem trang và thanh toán vẫn được ghi nhận. Xem [Các gói dịch vụ và giới hạn](/vi/docs/plans-and-limits).
+Sự kiện tùy chỉnh không tính vào hạn mức lượt xem trang của gói. Trong mỗi tháng dương lịch theo UTC, một không gian làm việc được ghi nhận số sự kiện tùy chỉnh tối đa bằng mười lần hạn mức lượt xem trang hằng tháng. Khi vượt mức này, A7s ngừng lưu sự kiện tùy chỉnh mới cho đến tháng tiếp theo hoặc khi nâng cấp gói để tăng hạn mức. Lượt xem trang và thanh toán vẫn được ghi nhận. Xem [Gói dịch vụ và giới hạn](/vi/docs/plans-and-limits).

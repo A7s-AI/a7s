@@ -13,10 +13,10 @@ Mixpanel 瀏覽器 SDK 實測高達 `40.92 KB` gzip（`128.6 KB` 原始碼）—
 
 | Mixpanel | A7s |
 | --- | --- |
-| `mixpanel-browser` / `mixpanel-2-latest.min.js` (`40.92 KB` gzip) | A7s script (`1.95 KB` gzip — 21× lighter, cookieless) |
+| `mixpanel-browser` / `mixpanel-2-latest.min.js` (`40.92 KB` gzip) | A7s 指令碼（`1.95 KB` gzip，體積為其約 1/21，無 Cookie 模式） |
 | `mixpanel.track('Signup', { plan })` | `a7s('Signup', { plan })` |
-| `mixpanel.track_pageview()` | Automatic on page load & History API route changes |
-| `mixpanel.identify()` / `mixpanel.people.set()` | Skip PII — keep A7s GDPR-banner free & use Stripe/Creem/Waffo webhooks |
+| `mixpanel.track_pageview()` | 頁面載入及 History API 路由變更時自動統計 |
+| `mixpanel.identify()` / `mixpanel.people.set()` | 不傳送個人資料，讓 A7s 無須 GDPR 同意橫幅，並使用 Stripe/Creem/Waffo webhook |
 
 如需不在瀏覽器儲存任何資料，見[隱私選項](/zh-Hant/docs/privacy-options)。也可檢視完整一手實測的 [A7s 對比 Mixpanel](/zh-Hant/vs/mixpanel)。
 
@@ -27,7 +27,7 @@ Mixpanel 瀏覽器 SDK 實測高達 `40.92 KB` gzip（`128.6 KB` 原始碼）—
 參考文件（純 Markdown）：https://a7s.ai/zh-Hant/docs/migrate/mixpanel.md
 請分兩階段把本專案的統計從 Mixpanel 遷到 A7s。現在只完成第一階段並跑完檢查，然後停下來彙報，不要刪除 Mixpanel。
 
-階段 1 — 程式碼並行安裝與事件映象（暫不刪除原 Mixpanel 程式碼）：
+階段 1 — 程式碼並行安裝與事件同步（暫不刪除原 Mixpanel 程式碼）：
 - 在每個頁面的 <head> 裡按順序加一次這兩行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>

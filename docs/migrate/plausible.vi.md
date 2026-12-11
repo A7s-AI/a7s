@@ -11,7 +11,7 @@ A7s được thiết kế để nâng cấp trực tiếp từ Plausible (cả P
 
 | Plausible | A7s |
 | --- | --- |
-| `<script defer data-domain="example.com" src="…/js/script.js">` | `<script defer data-site="s_xxxxxxxx" src="https://a7s.ai/js/a7s.js">` (`< 2 KB` đã được nén bằng gzip |
+| `<script defer data-domain="example.com" src="…/js/script.js">` | `<script defer data-site="s_xxxxxxxx" src="https://a7s.ai/js/a7s.js">` (`< 2 KB` đã được nén bằng gzip) |
 | `plausible('Signup', { props: { plan: 'pro' } })` | `a7s('Signup', { plan: 'pro' })` |
 | `plausible('Purchase', { revenue: { amount: 10.29, currency: 'USD' } })` | `a7s('revenue', { amount: 10.29, currency: 'USD', orderId: '…' })` (hoặc xác minh từ phía máy chủ thông qua `/api/collect`) |
 | `class="plausible-event-name=Signup plausible-event-prop-plan=pro"` | **Hoạt động ngay khi nhận hàng** — `a7s.js` đọc cả `plausible-event-name=` và `plausible-event-prop-*=` tự động |
@@ -22,7 +22,7 @@ A7s được thiết kế để nâng cấp trực tiếp từ Plausible (cả P
 
 > **Lưu ý về tỷ lệ thoát (bounce rate) khi sử dụng nhiều phương thức theo dõi:** Chỉ bật `data-outbound-links` / `data-file-downloads` / `data-form-submissions` nếu script Plausible hiện tại của bạn đã bật chúng; nếu không, các sự kiện tương tác bổ sung sẽ làm giảm tỷ lệ thoát so với Plausible. Các tín hiệu heartbeat thụ động `data-scroll-depth` không ảnh hưởng đến tỷ lệ thoát.
 
-Plausible không lưu trữ bất kỳ dữ liệu nào trong trình duyệt (tự động reset hash hàng ngày). A7s sử dụng ID ngẫu nhiên do chính nó tạo ra theo mặc định, do đó, những người truy cập trở lại sẽ được phân loại riêng theo từng ngày; hãy bật tính năng này. [chế độ không sử dụng cookie](/vi/docs/privacy-options) nếu bạn muốn tính toán số lượng người dùng truy cập hàng ngày theo phương pháp của Plausible.
+Plausible không lưu gì trong trình duyệt và đặt lại hash mỗi ngày. A7s mặc định dùng ID ngẫu nhiên bên thứ nhất để tránh đếm trùng khách quay lại qua nhiều ngày. Bật [chế độ không cookie](/vi/docs/privacy-options) nếu muốn cách tính khách đặt lại hàng ngày như Plausible.
 
 ---
 
@@ -31,7 +31,7 @@ Plausible không lưu trữ bất kỳ dữ liệu nào trong trình duyệt (t�
 Nếu bạn sử dụng **Claude Code (cùng với Chrome DevTools / trình duyệt MCP)**, **OpenClaw**, **Cursor**, hoặc **Codex**, hãy dán hướng dẫn này để tự động **cả** xuất và nhập lịch sử của bạn trong Plausible `.zip` trong trình duyệt **và** thêm A7s song song trong mã nguồn của bạn. Thay thế `SITE_KEY` nếu bạn đã tạo trang web (hoặc để trình agent tạo trang web trong A7s).
 
 ```text
-Giúp tôi chuyển toàn bộ trang web từ Plausible (phiên bản đám mây hoặc phiên bản tự lưu trữ) sang A7s. Thực hiện Giai đoạn 1 ngay bây giờ (xuất/nhập dữ liệu .zip lịch sử + so sánh mã song song), thực hiện kiểm tra và DỪNG lại trước khi xóa Plausible.
+Hãy chuyển trang web từ Plausible (Cloud hoặc CE tự lưu trữ) sang A7s. Thực hiện giai đoạn 1 ngay: xuất/nhập lịch sử .zip và thêm theo dõi song song trong mã; chạy kiểm tra rồi DỪNG trước khi gỡ Plausible.
 
 Hướng dẫn tham khảo (dạng Markdown đơn giản): https://a7s.ai/vi/docs/migrate/plausible.md
 Chìa khóa trang web của A7s của tôi (nếu đã được tạo): SITE_KEY
@@ -46,7 +46,7 @@ Giai đoạn 1B – Theo dõi song song trong mã (VUI LÒNG KHÔNG XÓA Plausib
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
    <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
    (Trong ứng dụng Next.js, hãy đặt <Script id="a7s-analytics" src="https://a7s.ai/js/a7s.js" data-site="SITE_KEY" strategy="afterInteractive" /> ngay bên cạnh Plausible <Script>.)
-   - a7s.js tự động theo dõi lượt xem trang ban đầu và các chuyển đổi SPA (Single Page Application) liên quan đến `pushState` và `popState`. **Tuyệt đối không** thêm các trình nghe (listeners) cho lượt xem trang một cách thủ công.
+   - a7s.js tự động theo dõi lượt xem trang ban đầu và các chuyển đổi SPA (Single Page Application) liên quan đến `pushState` và `popstate`. **Tuyệt đối không** thêm các trình nghe (listeners) cho lượt xem trang một cách thủ công.
    - Chỉ thêm các phần mở rộng hiện có của script Plausible: chỉ thêm các thuộc tính `data-outbound-links`, `data-file-downloads`, hoặc `data-hash-routing` **chỉ khi** URL của script Plausible hiện tại cho phép chúng.
 2. Tìm tất cả các hàm đóng gói hoặc gọi trực tiếp đến plausible(name, { props }):
    - Lặp lại mỗi lần gọi tương tác window.a7s?.(name, props) bên trong một khối try/catch, sử dụng chính cùng một bộ bảo vệ kênh/ bộ lọc mà Plausible sử dụng (không chuyển tiếp các sự kiện "impression" thụ động mà Plausible bỏ qua, để tỷ lệ "bounce" vẫn tương đồng).
@@ -75,7 +75,7 @@ Quy tắc an toàn nghiêm ngặt:
 4. Nhấn vào **Chọn ZIP hoặc CSV** và chọn trực tiếp tệp `.zip` đã tải xuống (không cần giải nén thủ công).
 5. A7s tự động giải nén và nhập tất cả 8 bảng được hỗ trợ vào ClickHouse `daily_stats`:
    - `imported_visitors_*.csv` → Số lượng người truy cập và số lượt xem trang hàng ngày
-   - `imported_pages_*.csv` → trang chủ
+   - `imported_pages_*.csv` → các trang được xem nhiều nhất
    - `imported_sources_*.csv` → Nguồn thu thập (`Direct / None` → `Direct`)
    - `imported_locations_*.csv` → quốc gia (tiêu chuẩn ISO-2)
    - `imported_devices_*.csv` → thiết bị (`Laptop` → `desktop`)
@@ -96,7 +96,7 @@ node scripts/import-plausible.mjs \
   --before auto
 ```
 
-`--before auto` kiểm tra `events` để xác định ngày diễn ra sự kiện trực tiếp đầu tiên tại địa điểm và bỏ qua ngày đó, sau đó tự động thực hiện. Sử dụng `--dry-run` trước để xem trước số lượng hàng.
+`--before auto` kiểm tra `events` để tìm ngày địa phương đầu tiên trang nhận sự kiện trực tiếp, rồi bỏ qua ngày đó và tất cả ngày sau. Dùng `--dry-run` trước để xem số dòng.
 
 ---
 
@@ -110,5 +110,5 @@ Quản lý khóa và kết nối OAuth của bạn trong A7s trong mục **Cài 
 Sau khi đã kết nối với `https://a7s.ai/mcp`, hãy sao chép đoạn hướng dẫn xác minh này và dán vào ứng dụng của bạn sau khoảng 24–72 giờ khi thực hiện theo dõi kép:
 
 ```text
-Sử dụng máy chủ A7s MCP, lấy dữ liệu trong 7 ngày gần nhất cho trang web của tôi (số lượng người truy cập, số lượt xem trang, tỷ lệ thoát, thời gian truy cập, 10 trang phổ biến nhất, 10 nguồn truy cập và 10 sự kiện tùy chỉnh), và so sánh với các số liệu từ Plausible mà tôi cung cấp bên dưới. Đánh dấu bất kỳ chỉ số nào khác biệt hơn 10% và xác định nguyên nhân có thể là sự khác biệt về múi giờ, sự khác biệt giữa cookie và ID người dùng, phân biệt giữa bot/AI, hoặc sự thiếu sót trong việc ánh xạ sự kiện tùy chỉnh.
+Sử dụng máy chủ A7s MCP, lấy dữ liệu trong 7 ngày gần nhất cho trang web của tôi (số lượng người truy cập, số lượt xem trang, tỷ lệ thoát, thời gian truy cập, 10 trang phổ biến nhất, 10 nguồn truy cập và 10 sự kiện tùy chỉnh), và so sánh với các số liệu từ Plausible mà tôi cung cấp bên dưới. Đánh dấu bất kỳ chỉ số nào khác biệt hơn 10% và xác định nguyên nhân có thể là sự khác biệt về múi giờ, sự khác biệt giữa chế độ không cookie và ID khách bên thứ nhất, phân biệt giữa bot/AI, hoặc sự thiếu sót trong việc ánh xạ sự kiện tùy chỉnh.
 ```

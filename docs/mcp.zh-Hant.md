@@ -40,7 +40,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp
 
 ### Cursor
 
-寫入 `~/.cursor/mcp.json`（全域性）或 `.cursor/mcp.json`（單專案）：
+寫入 `~/.cursor/mcp.json`（全域）或 `.cursor/mcp.json`（單專案）：
 
 ```json
 {
@@ -64,7 +64,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp
 
 ### 其他客戶端（Codex、OpenClaw、自訂 Agent）
 
-任何支援 Streamable HTTP 傳輸協議的 MCP 客戶端均可透過 OAuth 2.1 或 [API 金鑰](#使用-api-密钥) 接入。
+任何支援 Streamable HTTP 傳輸協議的 MCP 客戶端均可透過 OAuth 2.1 或 [API 金鑰](#使用-api-金鑰) 接入。
 
 ## Ask AI（免配置資料包 + 一鍵內嵌只讀金鑰）
 

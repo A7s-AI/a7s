@@ -7,7 +7,7 @@ API A7s mengembalikan angka-angka dasbor Anda dalam format JSON: angka-angka uta
 
 ## Dapatkan kunci
 
-Di **Pengaturan → Kunci API**, pilih **Buat Kunci API**, berikan nama, dan salin kunci tersebut. Kunci ini hanya ditampilkan sekali: hanya hash dari kunci tersebut yang disimpan, sehingga kunci yang hilang tidak dapat ditampilkan lagi; batalkan dan buat kunci baru. Pemilik, administrator, dan anggota ruang kerja dapat membuat dan membatalkan kunci; pengguna dapat melihat kunci mana yang ada.
+Di **Pengaturan → Kunci API**, pilih **Buat Kunci API**, berikan nama, dan salin kunci tersebut. Kunci ini hanya ditampilkan sekali: hanya hash dari kunci tersebut yang disimpan, sehingga kunci yang hilang tidak dapat ditampilkan lagi; batalkan dan buat kunci baru. Pemilik, administrator, dan anggota ruang kerja dapat membuat dan membatalkan kunci; penampil dapat melihat kunci mana yang ada.
 
 Kunci tersebut terkait dengan ruang kerja, bukan dengan orang yang membuatnya. Kunci ini membaca semua situs dalam ruang kerja dan tidak ada yang lain, tidak dapat mengubah apa pun, menunjukkan kapan terakhir kali digunakan, dan berhenti berfungsi segera setelah dibatalkan.
 
@@ -34,7 +34,7 @@ curl https://a7s.ai/api/sites \
 }
 ```
 
-Nilai `id` dari sebuah situs adalah apa yang diambil oleh setiap titik akhir statistik. Ada dua cara lain untuk mengaksesnya, yang dijelaskan [di bawah](#public-dashboards-and-share-links): situs dengan dasbor publik dapat diakses tanpa kredensial apa pun, dan tautan berbagi membuka situs-situs yang dicakup.
+Nilai `id` dari sebuah situs adalah apa yang diambil oleh setiap titik akhir statistik. Ada dua cara lain untuk mengaksesnya, yang dijelaskan [di bawah](#dasbor-publik-dan-tautan-berbagi): situs dengan dasbor publik dapat diakses tanpa kredensial apa pun, dan tautan berbagi membuka situs-situs yang dicakup.
 
 ## Statistik
 
@@ -44,7 +44,7 @@ Setiap titik akhir statistik memiliki format berikut:
 GET https://a7s.ai/api/sites/{site_id}/stats/{name}
 ```
 
-dan memberikan jawaban `{ "data": …, "meta": … }`. `meta` menyatakan tanggal-tanggal yang dibaca dan bagaimana (lihat [Jawaban](#answers)).
+dan memberikan jawaban `{ "data": …, "meta": … }`. `meta` menyatakan tanggal-tanggal yang dibaca dan bagaimana (lihat [Jawaban](#jawaban)).
 
 ### Angka-angka utama
 
@@ -81,11 +81,11 @@ curl "https://a7s.ai/api/sites/st_4f9k2m/stats/top?period=7d" \
 
 | Bidang | Makna |
 | --- | --- |
-| `visitors` | Orang unik. |
+| `visitors` | Jumlah pengunjung manusia unik (tanpa duplikasi). |
 | `pageviews` | Jumlah tampilan halaman oleh orang-orang. |
 | `aiVisits` | Permintaan dari crawler AI, asisten AI yang membaca sebuah halaman untuk seseorang, dan agen AI. |
 | `aiShare` | `aiVisits / (pageviews + aiVisits)`, dari 0 hingga 1. |
-| `aiReferredVisitors` | Orang-orang unik yang datang dari asisten AI. |
+| `aiReferredVisitors` | Jumlah pengunjung manusia unik yang datang dari asisten AI. |
 | `revenueUsd` | Pembayaran dan perpanjangan dikurangi dengan pengembalian dana, dalam dolar AS. |
 
 Mesin pencari, alat SEO, dan bot lainnya tidak termasuk dalam angka ini.
@@ -110,7 +110,7 @@ curl "https://a7s.ai/api/sites/st_4f9k2m/stats/breakdown?period=7d&dim=page&lens
   -H "Authorization: Bearer a7s_…"
 ```
 
-`dim` adalah salah satu [dimensi](#filters). `limit` mengambil 1 hingga 1000 baris (100 secara default), `offset` melewati baris untuk halaman berikutnya, `search` menyimpan nilai yang mengandung teks, dan `orderBy` mengurutkan berdasarkan `visitors`, `pageviews`, atau `aiVisits`. Setiap baris memiliki `key`, `visitors`, `pageviews`, `aiVisits`, dan `revenueUsd`; pendapatan dicatat oleh pengunjung pertama yang melakukan pembayaran dan hanya berlaku untuk sumber, saluran, halaman utama, dan negara.
+`dim` adalah salah satu [dimensi](#filter--dimensi). `limit` mengambil 1 hingga 1000 baris (100 secara default), `offset` melewati baris untuk halaman berikutnya, `search` menyimpan nilai yang mengandung teks, dan `orderBy` mengurutkan berdasarkan `visitors`, `pageviews`, atau `aiVisits`. Setiap baris memiliki `key`, `visitors`, `pageviews`, `aiVisits`, dan `revenueUsd`; pendapatan diatribusikan berdasarkan kunjungan pertama pengunjung yang membayar dan hanya berlaku untuk sumber, saluran, halaman arahan, dan negara.
 
 ### Pembaca AI
 
@@ -141,11 +141,11 @@ curl "https://a7s.ai/api/sites/st_4f9k2m/stats/revenue?period=month&by=channel" 
   -H "Authorization: Bearer a7s_…"
 ```
 
-`by` adalah `source` (default), `channel`, `page` (halaman utama), atau `country`. Lihat [Pendapatan](/id/docs/revenue) untuk mengetahui bagaimana pembayaran dilaporkan dan dicatat.
+`by` adalah `source` (default), `channel`, `page` (halaman arahan), atau `country`. Lihat [Pendapatan](/id/docs/revenue) untuk mengetahui bagaimana pembayaran dilaporkan dan dicatat.
 
 ### Sesi
 
-`sessions`: Metrik kualitas sesi manusia selama periode (jumlah kunjungan, jumlah tampilan per kunjungan, tingkat bouncing, durasi kunjungan rata-rata dalam detik, serta kedalaman gulir dan waktu aktif di halaman), dengan `previous` untuk periode perbandingan. Mengembalikan `null` untuk rentang yang berada di luar retensi acara mentah.
+`sessions`: Metrik kualitas sesi manusia selama periode (jumlah kunjungan, jumlah tampilan per kunjungan, tingkat bouncing, durasi kunjungan rata-rata dalam detik, serta kedalaman gulir dan waktu aktif di halaman), dengan `previous` untuk periode perbandingan. Mengembalikan `null` untuk rentang yang berada di luar retensi peristiwa mentah.
 
 ```sh
 curl "https://a7s.ai/api/sites/st_4f9k2m/stats/sessions?period=30d&compare=dow" \
@@ -156,7 +156,7 @@ Pings pasif `engagement` yang dipancarkan oleh `data-scroll-depth` dikecualikan 
 
 ### Google Search Console
 
-`gsc`: Metrik pencarian organik, kueri teratas, halaman utama yang bergabung dengan pengunjung A7s/pembaca AI/pendapatan, dan semua 4 radar peluang SEO otomatis (membutuhkan Google Search Console yang terhubung di [Integrasi](/id/docs/integrations)).
+`gsc`: Metrik pencarian organik, kueri teratas, halaman arahan yang bergabung dengan pengunjung A7s/pembaca AI/pendapatan, dan semua 4 radar peluang SEO otomatis (membutuhkan Google Search Console yang terhubung di [Integrasi](/id/docs/integrations)).
 
 ```sh
 curl "https://a7s.ai/api/sites/st_4f9k2m/stats/gsc?period=30d&view=opportunities" \
@@ -178,7 +178,7 @@ curl "https://a7s.ai/api/sites/st_4f9k2m/stats/cloudflare?period=30d&view=crawle
 
 ## Periode & perbandingan
 
-Tanggal adalah hari dalam zona waktu situs, termasuk kedua ujungnya. Berikan `period` atau `from` yang diberi nama, dan `to`:
+Tanggal dihitung dalam zona waktu situs, termasuk tanggal awal dan akhir. Gunakan nama periode pada `period`, atau tentukan pasangan `from` dan `to`:
 
 | Parameter | Nilai |
 | --- | --- |
@@ -234,10 +234,10 @@ Jawaban dalam format JSON, dan dapat digunakan kembali selama 30 detik. Setiap j
 | --- | --- |
 | `source` | `events` ketika angka berasal dari peristiwa mentah, dengan jumlah unik yang tepat; `daily` ketika mereka berasal dari total harian, dengan jumlah unik yang merupakan perkiraan dalam sekitar setengah persen. |
 | `dailyOnly` | `true` ketika rentang dimulai sebelum peristiwa mentah tertua di situs. Rentang seperti ini hanya dibaca dari total harian: filter, kampanye, dan titik per jam tidak diperbolehkan. |
-| `rawFrom` | Hari pertama dengan data mentah, atau `null` ketika data tersebut disimpan untuk keperluan jangka panjang. |
+| `rawFrom` | Hari pertama dengan peristiwa mentah, atau `null` jika peristiwa mentah disimpan selamanya. |
 | `hasRevenue` | `false` untuk situs yang belum pernah melaporkan pendapatan, sehingga pendapatan dapat dihilangkan daripada ditampilkan sebagai $0. |
 
-Lamanya data mentah disimpan tergantung pada rencana; lihat [Rencana dan batasan](/id/docs/plans-and-limits). Total harian disimpan untuk keperluan jangka panjang pada setiap rencana.
+Lamanya data mentah disimpan tergantung pada rencana; lihat [Rencana dan batasan](/id/docs/plans-and-limits). Total harian disimpan selamanya pada setiap paket.
 
 ## Dasbor publik dan tautan berbagi
 
@@ -280,7 +280,7 @@ Penolakan memiliki satu bentuk:
 { "error": { "code": "invalid_range", "message": "\"to\" must not be earlier than \"from\".", "parameter": "to" } }
 ```
 
-`code` menunjukkan stabilitas, untuk program; `message` untuk manusia; `parameter` menyebutkan parameter yang bermasalah, ketika ada.
+`code` adalah kode yang stabil untuk diproses program; `message` ditujukan untuk manusia; `parameter` menyebut parameter yang salah, jika ada.
 
 | Status | Kode | Saat |
 | --- | --- | --- |
@@ -301,7 +301,7 @@ Parameter yang tidak diketahui ditolak daripada diabaikan, sehingga filter yang 
 | --- | --- |
 | Jumlah permintaan per kunci API | 60 dalam 10 detik dan 600 per jam, dibagikan dengan server MCP |
 | Jumlah permintaan per alamat klien | 600 per menit, dengan atau tanpa kredensial |
-| Kegagalan dengan `search` per alamat klien | 60 per menit, di atas yang disebutkan di atas |
+| Kueri rincian dengan `search` per alamat klien | 60 per menit, sebagai batas tambahan di samping batas di atas |
 | Pertanyaan ke satu dasbor publik atau tautan berbagi | 4 kali sekaligus, beberapa lagi sedang menunggu; di luar itu `429` dengan `Retry-After` |
 | Upaya memasukkan kata sandi pada tautan berbagi | 10 kali dalam 10 menit per alamat, dan 100 kali per jam per tautan |
-| Baris | Hingga 1000 per jawaban atau pendapatan, 500 pembaca AI |
+| Baris | Maksimal 1000 untuk setiap respons breakdown atau pendapatan, 500 untuk pembaca AI |

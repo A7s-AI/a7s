@@ -9,7 +9,7 @@ PostHog juga melakukan analisis produk, pemutaran sesi, fitur flag dan eksperime
 
 | PostHog | A7s |
 | --- | --- |
-| `posthog.init(…)` | tag `<A7s>` |
+| `posthog.init(…)` | tag skrip A7s |
 | `$pageview`, diambil secara otomatis | jumlah tampilan halaman, dikirim secara otomatis, aplikasi satu halaman termasuk |
 | `posthog.capture('signup', { plan: 'pro' })` | `a7s('signup', { plan: 'pro' })` |
 | otomatis mencatat klik dan input | tidak ada fitur otomatis; tambahkan panggilan `a7s()` di tempat yang Anda butuhkan |
@@ -17,20 +17,20 @@ PostHog juga melakukan analisis produk, pemutaran sesi, fitur flag dan eksperime
 | `capture()` dari pustaka server | tidak ada fungsi serupa server: kirimkan peristiwa tersebut dari halaman yang dilihat oleh orang tersebut setelahnya |
 | sebuah acara pembelian dengan jumlah tertentu | `a7s('revenue', { amount, currency, orderId })` |
 
-## Pertanyaan
+## Prompt
 
 ```text
 Kunci situs A7s saya adalah SITE_KEY. Tambahkan A7s di samping PostHog dalam proyek ini, untuk analisis web. Lakukan langkah 1 sekarang, lalu berhenti.
 
-Langkah 1, berdampingan:
-- Tambahkan kedua baris berikut satu kali, dalam urutan ini, di dalam <head> setiap halaman:
+Langkah 1, jalankan berdampingan:
+- Tambahkan dua baris berikut sesuai urutannya ke dalam <head> setiap halaman, masing-masing satu kali:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
-  Skrip ini menghitung jumlah tampilan halaman secara otomatis, termasuk perubahan rute. Jangan menambahkan panggilan untuk menghitung tampilan halaman.
-- Di sebelah setiap fitur yang berjalan di sisi browser posthog.capture(name, properties) meminta untuk acara penting (pendaftaran, pembelian, peningkatan, dan lain-lain), tambahkan window.a7s?.(name, props) dengan hingga 16 properti dari asetnya (string, angka, atau boolean). Lewati peristiwa yang hanya berfungsi untuk analisis produk, dan pertahankan setiap panggilan PostHog.
+  Skrip menghitung tampilan halaman secara otomatis, termasuk perubahan rute. Jangan tambahkan pemanggilan untuk tampilan halaman.
+- Untuk setiap pemanggilan posthog.capture(name, properties) di browser untuk peristiwa penting (pendaftaran, pembelian, peningkatan, dan sejenisnya), tambahkan window.a7s?.(name, props) dengan maksimal 16 properti (string, angka, atau boolean). Lewati peristiwa yang hanya digunakan untuk analitik produk, dan pertahankan semua pemanggilan PostHog.
 - Untuk pembelian, tambahkan window.a7s?.('revenue', { amount, currency, orderId }) beserta jumlah uang yang sebenarnya dalam satuan mata uang dan nomor pesanan.
 - Jangan mengirimkan data identify(), informasi pribadi, alamat email, atau nama kepada A7s.
-- Pada akhirnya, buat daftar semua acara yang Anda rencanakan dan semua acara yang Anda lewatkan.
+- Terakhir, cantumkan setiap peristiwa yang dipetakan dan yang dilewati.
 
-Langkah 2, hanya ketika saya bertanya: hapus fitur pencatatan tampilan halaman PostHog (capture\_pageview) jika saya tetap menggunakan PostHog untuk keperluan lain, atau hapus PostHog sepenuhnya jika saya tidak menggunakannya.
+Langkah 2, hanya ketika saya meminta: nonaktifkan pencatatan tampilan halaman PostHog (capture_pageview) jika saya tetap memakai PostHog untuk keperluan lain; jika tidak, hapus PostHog sepenuhnya.
 ```

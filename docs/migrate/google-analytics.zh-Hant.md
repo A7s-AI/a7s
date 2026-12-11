@@ -27,7 +27,7 @@ description: 一鍵 Google OAuth（或上傳 GA4 CSV）匯入 GA4 歷史資料�
 | --- | --- |
 | `gtag.js`（約 50 KB） | `a7s.js`（gzip 不到 2 KB） |
 | 自動頁面瀏覽與 SPA 路由 | 自動頁面瀏覽與 SPA 路由 |
-| 增強型衡量（出網站選、檔案下載、滾動深度、表單提交） | 原生可選屬性：`data-outbound-links`、`data-file-downloads`、`data-scroll-depth`、`data-form-submissions` |
+| 增強型衡量（出站連結點擊、檔案下載、捲動深度、表單提交） | 原生可選屬性：`data-outbound-links`、`data-file-downloads`、`data-scroll-depth`、`data-form-submissions` |
 | `gtag('event', 'sign_up', { method: 'email' })` | `a7s('sign_up', { method: 'email' })` |
 | `gtag('event', 'purchase', { value, currency, transaction_id })` | 推薦直接接 [Stripe / Creem / Waffo / Dodo 原生聯結器](/zh-Hant/docs/revenue)，或呼叫 `a7s('revenue', { amount: value, currency, orderId: transaction_id })` |
 | User-ID 與個人屬性 | 預設不採集，拒絕追蹤個人身份 |

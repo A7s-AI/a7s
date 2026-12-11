@@ -12,7 +12,7 @@ A7s duy trì tài liệu chính thức (ở tất cả 8 ngôn ngữ) và hệ t
 | Báo cáo lỗi trong bảng điều khiển, script, API hoặc MCP | [Tạo báo cáo lỗi](https://github.com/A7s-AI/a7s/issues/new?template=01-bug-report.yml) |
 | Đề xuất một tính năng mới, tích hợp hoặc công cụ MCP | [Gửi yêu cầu về tính năng](https://github.com/A7s-AI/a7s/issues/new?template=02-feature-request.yml) |
 | Sửa lỗi chính tả, thêm ảnh chụp màn hình/video, hoặc cải thiện bản dịch. | [Tạo một vấn đề trong kho lưu trữ tài liệu](https://github.com/A7s-AI/a7s/issues/new?template=03-documentation.yml) hoặc gửi một yêu cầu hợp nhất |
-| Tài khoản, thanh toán, hoàn tiền, quyền riêng tư, hoặc bảo mật | Gửi email cho [support@a7s.ai](mailto:support@a7s.ai)] |
+| Tài khoản, thanh toán, hoàn tiền, quyền riêng tư, hoặc bảo mật | Gửi email cho [support@a7s.ai](mailto:support@a7s.ai) |
 
 ## Báo cáo lỗi và đề xuất các tính năng trên GitHub.
 
@@ -23,11 +23,11 @@ Bắt đầu bằng cách chọn vấn đề từ [cửa chọn vấn đề](htt
 
 ## Cải thiện tài liệu này trên GitHub
 
-Mỗi trang `a7s.ai/docs` — bao gồm cả thông tin có thể đọc được bởi các đại lý `.md` điểm cuối, ảnh chụp màn hình và video hướng dẫn — được đồng bộ trực tiếp từ [`docs/`](https://github.com/A7s-AI/a7s/tree/main/docs) Danh mục `A7s-AI/a7s`.
+Mỗi trang trong `a7s.ai/docs` — bao gồm điểm cuối `.md` cho tác tử đọc, ảnh chụp màn hình và video hướng dẫn — đều được đồng bộ trực tiếp từ thư mục [`docs/`](https://github.com/A7s-AI/a7s/tree/main/docs) của `A7s-AI/a7s`.
 
 - Nhấn vào **Chỉnh sửa trên GitHub** ở đầu hoặc cuối trang để chuyển trực tiếp đến tệp chính xác đó bằng ngôn ngữ hiện tại của bạn (`docs/<slug>.md` cho tiếng Anh, `docs/<slug>.<locale>.md` cho bản dịch).
 - Hình ảnh (`.png`, `.jpg`, `.webp`, `.gif`, `.svg`, `.avif`) và các video ngắn (`.mp4`, `.webm`, tối đa 50 MB) được lưu trữ trong `docs/media/` và được tham chiếu bằng đường dẫn tương đối, do đó chúng hiển thị cả trên GitHub và trên `a7s.ai`.
-- Trước khi tạo một yêu cầu rút gọn, bạn có thể thực hiện các thao tác sau: `node scripts/validate-docs.mjs` cá nhân. Các hướng dẫn định dạng và dịch thuật đầy đủ có sẵn tại [HƯỚNG DẪN ĐỂ ĐI VÀO VIỆC](https://github.com/A7s-AI/a7s/blob/main/CONTRIBUTING.md).
+- Trước khi mở pull request, bạn có thể chạy `node scripts/validate-docs.mjs` trên máy của mình. Hướng dẫn đầy đủ về định dạng và dịch thuật nằm trong [CONTRIBUTING.md](https://github.com/A7s-AI/a7s/blob/main/CONTRIBUTING.md).
 
 ## Lịch sử thay đổi và phiên bản trực tiếp
 
@@ -38,7 +38,7 @@ Mỗi trang `a7s.ai/docs` — bao gồm cả thông tin có thể đọc đượ
 
 Liên hệ [support@a7s.ai](mailto:support@a7s.ai) để giải quyết mọi vấn đề riêng tư:
 
-- Các câu hỏi liên quan đến hóa đơn, hóa đơn và hoàn trả tiền lần đầu (trong vòng 14 ngày) (xem [Kế hoạch và giới hạn](/vi/docs/plans-and-limits))
+- Câu hỏi về thanh toán, hóa đơn và hoàn tiền cho khoản thanh toán đầu tiên trong vòng 14 ngày (xem [Gói dịch vụ và giới hạn](/vi/docs/plans-and-limits))
 - Yêu cầu chuyển quyền sở hữu không gian làm việc, khôi phục tài khoản hoặc xóa dữ liệu.
 - Các lỗ hổng bảo mật hoặc bất kỳ vấn đề nào liên quan đến dữ liệu cá nhân.
 

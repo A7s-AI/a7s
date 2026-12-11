@@ -13,9 +13,9 @@ Otterly.AI 不裝站內程式碼且把 API/MCP 鎖在 $189/月檔；A7s 只需�
 
 | Otterly.AI | A7s |
 | --- | --- |
-| 16–400 synthetic prompts ($29 → $189 → $489/mo) | A7s 1st-party web + AI crawlers + AI referrals ($0–$19/mo) |
-| API/MCP gated at $189/mo Standard | 41 native MCP tools included on every plan (even $0 Free) |
-| Cannot measure real AI clicks or dollars | Real ChatGPT / Perplexity / Claude → Stripe / Creem / Waffo revenue |
+| 16–400 個模擬提示詞（每月 $29 → $189 → $489） | A7s 第一方網站、AI 爬蟲及 AI 推薦流量統計（每月 $0–$19） |
+| API/MCP 需每月 $189 的 Standard 套餐 | 所有套餐均含 41 個原生 MCP 工具，包括 $0 免費版 |
+| 無法衡量真實 AI 點擊或收入 | 真實 ChatGPT / Perplexity / Claude 引流 → Stripe / Creem / Waffo 收入 |
 
 如需不在瀏覽器儲存任何資料，見[隱私選項](/zh-Hant/docs/privacy-options)。也可檢視完整一手實測的 [A7s 對比 Otterly.AI](/zh-Hant/vs/otterly-ai)。
 
@@ -26,7 +26,7 @@ Otterly.AI 不裝站內程式碼且把 API/MCP 鎖在 $189/月檔；A7s 只需�
 參考文件（純 Markdown）：https://a7s.ai/zh-Hant/docs/migrate/otterly-ai.md
 請分兩階段把本專案的統計從 Otterly.AI 遷到 A7s。現在只完成第一階段並跑完檢查，然後停下來彙報，不要刪除 Otterly.AI。
 
-階段 1 — 程式碼並行安裝與事件映象（暫不刪除原 Otterly.AI 程式碼）：
+階段 1 — 程式碼並行安裝與事件同步（暫不刪除原 Otterly.AI 程式碼）：
 - 在每個頁面的 <head> 裡按順序加一次這兩行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>

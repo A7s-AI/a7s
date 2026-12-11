@@ -1,6 +1,6 @@
 ---
 title: Thẻ script
-description: "`< 2 KB A7s script thực hiện những gì, các thuộc tính mà nó đọc, và hàm `a7s()`."
+description: Chức năng của script A7s nhỏ hơn 2 KB, các thuộc tính được đọc và hàm a7s().
 ---
 
 ```html
@@ -19,19 +19,19 @@ Dòng thứ hai là thẻ (đã nén gzip: `< 2 KB`), hãy đặt nó bên trong
 
 Mỗi sự kiện là một yêu cầu nhỏ, bao gồm địa chỉ của trang, địa chỉ tham chiếu, kích thước cửa sổ, thông tin về việc trình duyệt có tự động hay không, và định danh của người truy cập. Quốc gia, trình duyệt, hệ điều hành và thiết bị, cũng như nguồn truy cập, được xác định trên phía chúng tôi. Địa chỉ IP không được lưu trữ.
 
-## Đặc điểm
+## Thuộc tính
 
 | Thuộc tính | Ý nghĩa |
 | --- | --- |
 | `data-site` | Khóa site. Bắt buộc. |
 | `data-cookieless` | Không lưu trữ bất kỳ thông tin nào trong trình duyệt. Sử dụng kết hợp với cài đặt "Không sử dụng cookie" của trang web; xem [Các tùy chọn bảo mật](/vi/docs/privacy-options). |
 | `data-debug` | Ngoài ra, gửi từ `localhost` và ghi lại từng sự kiện trong bảng điều khiển của trình duyệt. |
-| `data-api` | Thay vì gửi các sự kiện đến địa chỉ này, hãy sử dụng địa chỉ này để tạo một máy chủ proxy trên miền của bạn. Xem hướng dẫn bên dưới. |
+| `data-api` | Gửi sự kiện đến địa chỉ này thay cho địa chỉ mặc định để dùng proxy trên tên miền của bạn. Xem bên dưới. |
 | `data-outbound-links` | Tự động ghi lại các lần nhấp vào các liên kết bên ngoài `http(s)` như `outbound` với `{ url }`. |
 | `data-file-downloads` | Tự động ghi lại các lần nhấp vào liên kết tải xuống các tệp phổ biến (ví dụ: PDF, ZIP, CSV, DMG, v.v.) và ghi lại thông tin tương ứng với `file_download` và `{ url }`. |
-| `data-scroll-depth` | Gửi một sự kiện có giới hạn hiển thị `engagement` (`{ scroll_depth, engagement_time_ms }`) khi người dùng rời hoặc điều hướng. Không được tính vào số lượng lượt thoát. |
+| `data-scroll-depth` | Gửi một sự kiện `engagement` (`{ scroll_depth, engagement_time_ms }`) khi người truy cập rời trang hoặc điều hướng; chỉ tính thời gian tương tác khi trang hiển thị. Không tính vào tỷ lệ thoát. |
 | `data-hash-routing` | Đếm `#` thay đổi định tuyến dựa trên hash như lượt xem trang (cho các ứng dụng web SPA dựa trên hash). |
-| `data-form-submissions` | Tự động ghi lại các bản nhubmit gốc với `<form>` dưới dạng `form_submit`, sử dụng `{ form }` (sử dụng `data-a7s-form`, `id`, `name`, hoặc đường dẫn). |
+| `data-form-submissions` | Tự động ghi nhận lần gửi `<form>` gốc của trình duyệt dưới dạng `form_submit` với `{ form }` (dùng `data-a7s-form`, `id`, `name` hoặc đường dẫn). |
 
 Bạn cũng có thể theo dõi lượt nhấp trực tiếp trong HTML mà không cần viết JavaScript bằng cách sử dụng `data-a7s-event="signup"` (với các thuộc tính tùy chọn `data-a7s-prop-<key>="value"`) – hoặc các lớp hiện có `class="plausible-event-name=Signup plausible-event-prop-plan=pro"`, trong đó `+` trở thành một khoảng trắng.
 
@@ -53,7 +53,7 @@ Nếu không dùng đoạn mã đệm, `a7s` chỉ tồn tại sau khi script đ
 window.addEventListener('load', () => window.a7s?.('signup'));
 ```
 
-Trong TypeScript, bạn có thể khai báo một biến hoặc kiểu dữ liệu một lần, ví dụ như trong `a7s.d.ts`:
+Trong TypeScript, khai báo hàm này một lần, chẳng hạn trong `a7s.d.ts`:
 
 ```ts
 interface A7s {
@@ -65,24 +65,24 @@ interface Window {
 }
 ```
 
-## Các chuyến thăm của bạn
+## Lượt truy cập của chính bạn
 
-Để loại trừ các lượt truy cập của bạn khỏi số liệu thống kê, hãy mở trang web của bạn, sau đó mở trình duyệt và chạy lệnh sau:
+Để loại trừ lượt truy cập của bạn khỏi số liệu, mở trang web, mở bảng điều khiển của trình duyệt (console) rồi chạy:
 
 ```js
 localStorage.setItem('a7s_ignore', 'true');
 ```
 
-Sau đó, trình duyệt sẽ không gửi bất kỳ dữ liệu nào cho trang web. Xóa mục cần đếm lại.
+Từ đó, trình duyệt này không gửi dữ liệu phân tích cho trang web nữa. Xóa mục local storage vừa đặt để lượt truy cập của bạn được tính lại.
 
 ## Một máy chủ proxy thuộc tên miền của bạn
 
-Một số công cụ chặn nội dung có thể ngăn chặn các yêu cầu đến dịch vụ phân tích. Thay vào đó, `data-api`, script sẽ gửi các sự kiện của nó đến một địa chỉ trên miền của bạn, ví dụ `data-api="/a7s/event"`. Địa chỉ này phải chuyển tiếp mỗi yêu cầu đến `https://a7s.ai/api/event` với nội dung không thay đổi và với tiêu đề `User-Agent` của trình duyệt, mà A7s cần để thông báo cho người dùng từ các ứng dụng tự động.
+Một số công cụ chặn nội dung có thể ngăn chặn các yêu cầu đến dịch vụ phân tích. Thay vào đó, `data-api`, script sẽ gửi các sự kiện của nó đến một địa chỉ trên miền của bạn, ví dụ `data-api="/a7s/event"`. Địa chỉ này phải chuyển tiếp mỗi yêu cầu đến `https://a7s.ai/api/event` với nội dung không thay đổi và với tiêu đề `User-Agent` của trình duyệt, mà A7s cần để phân biệt người thật với máy khách tự động.
 
-A7s sẽ hiển thị địa chỉ IP của máy chủ proxy của bạn thay vì địa chỉ của từng người truy cập. Điều này có ba tác động: giới hạn 600 lượt truy cập trong một phút từ một địa chỉ chỉ áp dụng cho tất cả người truy cập của bạn (tức là 1.200 lượt truy cập nếu máy chủ proxy của bạn là Cloudflare Worker, và A7s sẽ đếm lượt truy cập cho mỗi trang web), quốc gia của mỗi lượt truy cập sẽ trống, và việc đếm lượt truy cập không sử dụng cookie không thể phân biệt những người truy cập có trình duyệt gửi cùng một thông tin định danh người dùng, do đó, chúng sẽ được nhóm lại.
+A7s sẽ thấy địa chỉ IP của proxy thay vì của từng người truy cập. Điều này có ba hệ quả: giới hạn 600 sự kiện mỗi phút từ một địa chỉ đến một trang web được dùng chung cho tất cả người truy cập (1.200 mỗi phút nếu proxy là Cloudflare Worker, vì A7s tính địa chỉ Worker riêng theo từng trang web); quốc gia của mỗi lượt truy cập để trống; chế độ không dùng cookie không phân biệt được những người có trình duyệt gửi cùng User-Agent nên gộp họ lại.
 
 ## Những sự kiện nào được giữ lại
 
-Một sự kiện chỉ được ghi nhận khi trang thuộc về một trang web: trang chủ, một trong các trang con, hoặc bất kỳ **tên miền Aliases** đã được cấu hình (trong Cài đặt trang → Chung). Các bản sao của thẻ trên các trang web khác không có giá trị.
+Sự kiện chỉ được lưu khi trang thuộc tên miền chính, một tên miền phụ hoặc **Tên miền bí danh** đã cấu hình của trang web (Cài đặt trang web → Chung). Bản sao thẻ trên tên miền không liên quan sẽ không được tính.
 
-Các trình duyệt có chức năng chặn nội dung có thể ngăn chặn script, và các lượt truy cập này sẽ không được tính. [Thu thập dữ liệu từ máy chủ](/vi/docs/server-side) và [tích hợp Cloudflare](/vi/docs/integrations#cloudflare) không bị ảnh hưởng bởi các bộ chặn, và có thể thu thập các trình duyệt AI tự động và các sự kiện từ máy chủ đã được xác minh một cách sạch sẽ.
+Các trình duyệt có chức năng chặn nội dung có thể ngăn chặn script, và các lượt truy cập này sẽ không được tính. [Thu thập dữ liệu từ máy chủ](/vi/docs/server-side) và [tích hợp Cloudflare](/vi/docs/integrations#cloudflare) không bị ảnh hưởng bởi các bộ chặn, và có thể thu thập các trình thu thập dữ liệu AI tự động và các sự kiện từ máy chủ đã được xác minh một cách sạch sẽ.

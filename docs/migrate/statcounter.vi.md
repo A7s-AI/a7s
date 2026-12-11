@@ -5,7 +5,7 @@ description: Quy trình hai giai đoạn để chuyển từ Statcounter sang A7
 
 ## 1. Nhập dữ liệu lịch sử từ Statcounter
 
-Xuất tệp CSV từ Statcounter và tải lên chúng tại **Cài đặt trang web → Lịch sử nhập** (`/dashboard/sites/<siteId>/settings#import-history`).
+Xuất tệp CSV từ Statcounter và tải lên chúng tại **Cài đặt trang web → Nhập dữ liệu lịch sử** (`/dashboard/sites/<siteId>/settings#import-history`).
 
 ## 2. Đối chiếu các tính năng của Statcounter với A7s
 
@@ -13,28 +13,28 @@ Statcounter tải `counter.js` (`18.65 KB` gzip / `55 KB` dữ liệu thô – n
 
 | Statcounter | A7s |
 | --- | --- |
-| `statcounter.com/counter/counter.js` (`18.65 KB` nén gzip) | Kịch bản A7s`1.95 KB` gzip — nhẹ hơn 9,6 lần, không chứa quảng cáo |
-| Tính năng: Ghi lại lượt xem miễn phí, tối đa 500 lần. | A7s, 100.000 điểm PV/tháng miễn phí vĩnh viễn |
-| Hình ảnh không hỗ trợ JavaScript, độ phân giải pixel | Loại bỏ trong giai đoạn 2; A7s là hệ thống theo dõi không sử dụng cookie hiện đại |
+| `statcounter.com/counter/counter.js` (`18.65 KB` nén gzip) | Script A7s (`1.95 KB` gzip — nhẹ hơn 9,6 lần, không chứa quảng cáo) |
+| Nhật ký miễn phí giới hạn 500 lượt xem trang | A7s miễn phí vĩnh viễn 100.000 lượt xem trang từ người dùng mỗi tháng |
+| Pixel theo dõi ảnh noscript cũ | Gỡ ở giai đoạn 2; A7s dùng công nghệ đo lường hiện đại không cookie |
 
 Cần không gian lưu trữ trong trình duyệt là 0? Hãy xem [tùy chọn bảo mật](/vi/docs/privacy-options). Xem thêm so sánh chi tiết và đã kiểm tra thực tế giữa [A7s và Statcounter](/vi/vs/statcounter).
 
-## 3. Câu lệnh chuyển đổi dành cho tác tử AI
+## 3. Prompt di chuyển dành cho agent
 
 ```text
-Khóa trang A7s của tôi là SITE_KEY và URL nhập dữ liệu lịch sử A7s là https://a7s.ai/vi/dashboard/sites/SITE_ID/settings#import-history.
+Khóa trang web A7s của tôi là SITE_KEY và URL nhập lịch sử A7s là https://a7s.ai/dashboard/sites/SITE_ID/settings#import-history.
 Tài liệu tham khảo (Markdown thuần): https://a7s.ai/vi/docs/migrate/statcounter.md
 Hãy chuyển hệ thống phân tích của dự án từ Statcounter sang A7s theo hai giai đoạn. Bây giờ hãy hoàn tất giai đoạn 1, chạy kiểm tra và DỪNG LẠI trước khi gỡ bỏ Statcounter.
 
 Giai đoạn 1 — Cài đặt song song và gửi sự kiện đến cả hai hệ thống. CHƯA gỡ Statcounter:
-- Thêm hai dòng dưới đây đúng một lần vào <head> trên mỗi trang, theo đúng thứ tự:
+- Thêm hai dòng sau theo đúng thứ tự vào <head> của mỗi trang, đúng một lần:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
-  Script tự động ghi nhận lượt xem trang và thao tác chuyển tuyến của SPA. Không thêm lệnh ghi nhận lượt xem trang thủ công.
+  Script tự động đếm lượt xem trang và chuyển tuyến SPA. Không thêm lệnh gọi pageview thủ công.
 - Thêm đoạn mã A7s bên cạnh khối Statcounter hiện có `sc_project` / `counter.js` mà không cần xóa Statcounter trước.
 - Kiểm tra xem có bất kỳ trình xử lý nhấp chuột Statcounter tùy chỉnh nào không và sao chép chúng vào `window.a7s?.(name)`.
-- Không gửi địa chỉ email, tên hoặc dữ liệu cá nhân khác đến A7s.
-- Chạy kiểm tra kiểu và các bài kiểm thử. Liệt kê tệp đã sửa cùng mọi sự kiện đã ánh xạ hoặc bỏ qua.
+- Không gửi địa chỉ email, tên hoặc dữ liệu cá nhân khác tới A7s.
+- Chạy kiểm tra kiểu dữ liệu/kiểm thử của dự án, rồi liệt kê các tệp đã sửa cùng mọi sự kiện đã ánh xạ hoặc bỏ qua.
 
-Giai đoạn 2, CHỈ khi tôi xác nhận rõ ràng sau khi kiểm tra tính tương đồng: loại bỏ các biến toàn cục `statcounter.com/counter/counter.js`, `sc_project`/`sc_security`/`sc_invisible` và các pixel Statcounter `<noscript>`.
+Giai đoạn 2, CHỈ sau khi tôi đối chiếu dữ liệu hai hệ thống và xác nhận rõ ràng: loại bỏ các biến toàn cục `statcounter.com/counter/counter.js`, `sc_project`/`sc_security`/`sc_invisible` và các pixel Statcounter `<noscript>`.
 ```

@@ -3,7 +3,7 @@ title: Google Analytics 4
 description: Nhập lại lịch sử GA4 của bạn chỉ với một cú nhấp chuột thông qua Google OAuth (hoặc tệp CSV của GA4) và cho phép trình quản lý mã của bạn chuyển `gtag.js` sang A7s một cách dễ dàng.
 ---
 
-Việc chuyển từ Google Analytics 4 sang A7s bao gồm hai bước: **nhập dữ liệu hàng ngày của bạn từ Google Analytics 4 chỉ bằng một thao tác**, và **chuyển đổi đoạn mã `gtag.js` sang đoạn mã `< 2 KB` của A7s** (ban đầu so sánh hai đoạn mã để bạn có thể kiểm tra số liệu trước khi xóa Google Analytics 4).
+Chuyển từ Google Analytics 4 sang A7s gồm **nhập lịch sử dữ liệu GA4 hàng ngày bằng một cú nhấp chuột** và **đổi đoạn mã `gtag.js` sang script A7s `< 2 KB`**. Ban đầu chạy song song để đối chiếu số liệu trước khi gỡ GA4.
 
 ## 1. Nhập lịch sử GA4 chỉ với một cú nhấp chuột (không mất dữ liệu)
 
@@ -21,7 +21,7 @@ Nếu bạn không thể cấp quyền truy cập OAuth (hoặc chỉ có các b
 
 Xem [Thông tin chi tiết và hướng dẫn khắc phục sự cố trong phần Tích hợp](/vi/docs/integrations#google-analytics-4).
 
-## 2. Mối quan hệ giữa GA4 và A7s
+## 2. Đối chiếu các tính năng của GA4 với A7s
 
 GA4 được tải thông qua `gtag.js` (`googletagmanager.com/gtag/js?id=G-…`) hoặc Google Tag Manager.
 
@@ -29,12 +29,12 @@ GA4 được tải thông qua `gtag.js` (`googletagmanager.com/gtag/js?id=G-…`
 | --- | --- |
 | Đoạn mã `gtag.js` (~50 KB) | Thẻ script A7s (`< 2 KB` sau khi nén gzip) |
 | tự động theo dõi lượt xem trang và thay đổi lịch sử SPA | tự động hiển thị trang và thay đổi đường dẫn SPA |
-| đo lường nâng cao (số lượt nhấp ngoài, tải xuống tệp, độ sâu cuộn, gửi biểu mẫu) | thuộc tính HTML để đăng ký: `data-outbound-links`, `data-file-downloads`, `data-scroll-depth`, `data-form-submissions` |
+| đo lường nâng cao (số lượt nhấp ngoài, tải xuống tệp, độ sâu cuộn, gửi biểu mẫu) | thuộc tính HTML để bật khi cần: `data-outbound-links`, `data-file-downloads`, `data-scroll-depth`, `data-form-submissions` |
 | `gtag('event', 'sign_up', { method: 'email' })` | `a7s('sign_up', { method: 'email' })` |
 | `gtag('event', 'purchase', { value, currency, transaction_id })` | tùy chọn: [Kết nối Stripe / Creem / Waffo / Dodo Payments](/vi/docs/revenue) (được khuyến nghị), hoặc `a7s('revenue', { amount: value, currency, orderId: transaction_id })` |
-| ID người dùng và thông tin người dùng | bỏ qua theo thiết kế — Máy ảnh A7s không ghi lại thông tin cá nhân |
+| User-ID và thuộc tính người dùng | chủ động không thu thập; A7s không theo dõi danh tính cá nhân |
 
-## 3. Câu lệnh chuyển đổi dành cho tác tử AI
+## 3. Prompt di chuyển dành cho agent
 
 Dán đoạn mã này vào Claude Code, Codex, Cursor hoặc OpenClaw (thay thế `SITE_KEY` và `SITE_ID`):
 
@@ -59,9 +59,9 @@ Giai đoạn 1B – Theo dõi song song trong mã (VUI LÒNG KHÔNG XÓA GA4):
 - Thực hiện kiểm tra và chạy các bài kiểm tra, đồng thời báo cáo các tệp đã sửa đổi, các sự kiện đã được ánh xạ/bỏ ánh xạ, và các khoảng thời gian và số lượng hàng đã nhập từ GA4.
 
 Giai đoạn 2 – Loại bỏ hoàn toàn (CHỈ khi tôi yêu cầu rõ ràng sau 24-72 giờ kiểm tra sự tương đồng):
-Xóa gtag.js, ID đo lường của GA4, trong gtag() Gọi, cũng như bất kỳ gói GA4 và biến môi trường nào.
+Xóa gtag.js, ID đo lường GA4, mọi lệnh gọi gtag(), các gói GA4 và biến môi trường liên quan.
 ```
 
 ## Sau khi chuyển đổi
 
-So sánh A7s với GA4 trong vài ngày (hoặc yêu cầu trợ lý AI của bạn thông qua [MCP / Hỏi AI](/vi/docs/mcp) để kiểm tra cả hai], các cài đặt chỉ tồn tại trong giao diện của Google, chẳng hạn như liên kết Google Ads hoặc đối tượng quảng cáo, không có bản tương đương trong mã; sau khi hoàn thành giai đoạn 2, hãy xóa GTM nếu nó chỉ được sử dụng để hỗ trợ GA4.
+So sánh số liệu A7s và GA4 trong vài ngày, hoặc nhờ AI kiểm tra cả hai qua [MCP / Ask AI](/vi/docs/mcp). Các cài đặt chỉ có trong giao diện Google, như liên kết Google Ads và đối tượng quảng cáo, không có phần tương đương trong mã. Sau giai đoạn 2, gỡ cả GTM nếu nó chỉ phục vụ GA4.

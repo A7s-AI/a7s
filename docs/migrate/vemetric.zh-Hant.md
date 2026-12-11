@@ -13,10 +13,10 @@ Vemetric 從 `cdn.vemetric.com` 載入 `main.js`（實測 `2.57 KB` gzip），�
 
 | Vemetric | A7s |
 | --- | --- |
-| Vemetric script (`cdn.vemetric.com/main.js`, `data-token`) | A7s script (`1.95 KB` gzip, `data-site`) |
+| Vemetric 指令碼（`cdn.vemetric.com/main.js`、`data-token`） | A7s 指令碼（`1.95 KB` gzip、`data-site`） |
 | `vmtr.trackEvent('Signup', { eventData: { plan } })` | `a7s('Signup', { plan })` |
 | `data-vmtrc="cta_click"` | `data-a7s-event="cta_click"` |
-| `vmtr.identify(...)` | Skip PII — attribute payments natively via Stripe/Creem/Waffo |
+| `vmtr.identify(...)` | 不傳送個人資料；透過原生 Stripe/Creem/Waffo 整合進行支付歸因 |
 
 如需不在瀏覽器儲存任何資料，見[隱私選項](/zh-Hant/docs/privacy-options)。也可檢視完整一手實測的 [A7s 對比 Vemetric](/zh-Hant/vs/vemetric)。
 
@@ -27,7 +27,7 @@ Vemetric 從 `cdn.vemetric.com` 載入 `main.js`（實測 `2.57 KB` gzip），�
 參考文件（純 Markdown）：https://a7s.ai/zh-Hant/docs/migrate/vemetric.md
 請分兩階段把本專案的統計從 Vemetric 遷到 A7s。現在只完成第一階段並跑完檢查，然後停下來彙報，不要刪除 Vemetric。
 
-階段 1 — 程式碼並行安裝與事件映象（暫不刪除原 Vemetric 程式碼）：
+階段 1 — 程式碼並行安裝與事件同步（暫不刪除原 Vemetric 程式碼）：
 - 在每個頁面的 <head> 裡按順序加一次這兩行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>

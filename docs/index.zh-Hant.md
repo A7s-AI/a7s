@@ -13,7 +13,7 @@ A7s 把網站的訪客分成兩類來數：用瀏覽器的真人，和讀你頁�
 
 在儀表板裡新增網站，填上網域名稱，比如 `example.com`。它的子網域名稱也算在同一個網站裡。再選一個時區，報表裡的“一天”從這個時區的零點算起。
 
-新增完成後，A7s 會給出這個網站的指令碼標籤，其中 `data-site` 的值就是網站標識。網站標識是公開的，會出現在你的網頁裡，作用只是告訴 A7s 這條記錄屬於哪個網站。
+新增完成後，A7s 會顯示網站的指令碼標籤，其中 `data-site` 的值就是網站識別碼。這個識別碼會公開出現在網頁中，只用來告訴 A7s 事件屬於哪個網站。
 
 ## 3. 加上指令碼標籤
 
@@ -23,7 +23,7 @@ A7s 把網站的訪客分成兩類來數：用瀏覽器的真人，和讀你頁�
 <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
 ```
 
-把 `SITE_KEY` 換成你的網站標識。如果你的程式碼會在頁面載入過程中呼叫 `a7s()`，請在它前面加上[指令碼標籤](/zh-Hant/docs/script)裡那一行佔位程式碼。通常網站有一個公共的佈局或模板來渲染所有頁面的 `<head>`，在那裡加一次就夠了。[指令碼標籤](/zh-Hant/docs/script)講了它做什麼，[單頁應用](/zh-Hant/docs/single-page-apps)列出了常見框架裡該放在哪兒。
+將 `SITE_KEY` 換成你的網站識別碼。如果程式碼會在頁面載入期間呼叫 `a7s()`，請先加入[指令碼標籤](/zh-Hant/docs/script)中的單行佔位程式碼。通常可在所有頁面共用的版面配置或範本中的 `<head>` 加入一次。[指令碼標籤](/zh-Hant/docs/script)說明其功能，[單頁應用](/zh-Hant/docs/single-page-apps)則介紹各種常見框架的安裝位置。
 
 這一步也可以交給程式設計 Agent：[交給 Agent 安裝](/zh-Hant/docs/install-with-an-agent)裡有一段可以直接貼給 Claude Code、Codex 或 Cursor 的話。
 

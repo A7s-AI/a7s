@@ -13,10 +13,10 @@ Pirsch 從 `api.pirsch.io` 載入 `pa.js`（實測 `3.37 KB` gzip），透過 `p
 
 | Pirsch Analytics | A7s |
 | --- | --- |
-| Pirsch script (`api.pirsch.io/pa.js`, `data-code`) | A7s script (`https://a7s.ai/js/a7s.js`, `data-site`) |
+| Pirsch 指令碼（`api.pirsch.io/pa.js`、`data-code`） | A7s 指令碼（`https://a7s.ai/js/a7s.js`、`data-site`） |
 | `pirsch('Signup', { meta: { plan: 'pro' } })` | `a7s('Signup', { plan: 'pro' })` |
 | `data-pirsch-event="CTA"` | `data-a7s-event="CTA"` |
-| Server-side `pirsch-sdk` middleware hits | Optional A7s Server-Side API (`/docs/server-side`) + 1.95 KB frontend tag |
+| 伺服器端 `pirsch-sdk` 中介軟體統計 | 可選 A7s 伺服器端 API（`/docs/server-side`），搭配 1.95 KB 前端標籤 |
 
 如需不在瀏覽器儲存任何資料，見[隱私選項](/zh-Hant/docs/privacy-options)。也可檢視完整一手實測的 [A7s 對比 Pirsch Analytics](/zh-Hant/vs/pirsch)。
 
@@ -27,7 +27,7 @@ Pirsch 從 `api.pirsch.io` 載入 `pa.js`（實測 `3.37 KB` gzip），透過 `p
 參考文件（純 Markdown）：https://a7s.ai/zh-Hant/docs/migrate/pirsch.md
 請分兩階段把本專案的統計從 Pirsch Analytics 遷到 A7s。現在只完成第一階段並跑完檢查，然後停下來彙報，不要刪除 Pirsch Analytics。
 
-階段 1 — 程式碼並行安裝與事件映象（暫不刪除原 Pirsch Analytics 程式碼）：
+階段 1 — 程式碼並行安裝與事件同步（暫不刪除原 Pirsch Analytics 程式碼）：
 - 在每個頁面的 <head> 裡按順序加一次這兩行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>

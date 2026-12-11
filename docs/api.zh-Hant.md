@@ -3,7 +3,7 @@ title: API
 description: 用 API 金鑰或公開儀表板，以 JSON 讀取統計資料。
 ---
 
-A7s 的 API 以 JSON 返回儀表板上的數字：核心指標、時間序列、熱門頁面和來源、讀過你網站的 AI、此刻正在發生什麼，以及收入。所有介面都是隻讀的。如果想直接問 AI 助手而不是自己寫請求，可以把它連到 [MCP 服務](/zh-Hant/docs/mcp)，它給出的數字和 API 相同。
+A7s 的 API 以 JSON 返回儀表板上的數字：核心指標、時間序列、熱門頁面和來源、讀過你網站的 AI、此刻正在發生什麼，以及收入。所有介面都是只讀的。如果想直接問 AI 助手而不是自己寫請求，可以把它連到 [MCP 服務](/zh-Hant/docs/mcp)，它給出的數字和 API 相同。
 
 ## 建立金鑰
 
@@ -34,7 +34,7 @@ curl https://a7s.ai/api/sites \
 }
 ```
 
-網站的 `id` 就是各個統計介面要用的引數。另外還有兩種造訪方式，見[後文](#公开仪表盘和分享链接)：儀表板公開的網站不需要任何憑據就能讀取，分享連結可以開啟它所覆蓋的網站。
+網站的 `id` 就是各個統計介面要用的引數。另外還有兩種造訪方式，見[後文](#公開儀表板和分享連結)：儀表板公開的網站不需要任何憑據就能讀取，分享連結可以開啟它所覆蓋的網站。
 
 ## 統計介面
 
@@ -44,7 +44,7 @@ curl https://a7s.ai/api/sites \
 GET https://a7s.ai/api/sites/{site_id}/stats/{name}
 ```
 
-返回 `{ "data": …, "meta": … }`。`meta` 說明讀取了哪些日期、資料從哪裡讀取（見[返回結果](#返回结果)）。
+返回 `{ "data": …, "meta": … }`。`meta` 說明讀取了哪些日期、資料從哪裡讀取（見[返回結果](#返回結果)）。
 
 ### 核心指標
 
@@ -99,7 +99,7 @@ curl "https://a7s.ai/api/sites/st_4f9k2m/stats/timeseries?period=30d&metric=page
   -H "Authorization: Bearer a7s_…"
 ```
 
-`metric` 決定真人那一列統計什麼：`visitors`（預設）、`pageviews`、`events`、`aiReferredVisitors` 或 `revenueUsd`。`interval` 可以是 `hour`（最長 31 天）、`day`（最長 1100 天）或 `month`；預設一兩天按小時，一年以內按天，更長按月。每個資料點是 `{ "t": …, "human": …, "ai": … }`。
+`metric` 決定真人那一列統計什麼：`visitors`（預設）、`pageviews`、`events`、`aiReferredVisitors` 或 `revenueUsd`。`interval` 可以是 `hour`（最長 31 天）、`day`（最長 1100 天）、`week` 或 `month`；預設一兩天按小時，92 天以內按天，更長按月。每個資料點是 `{ "t": …, "human": …, "ai": … }`。
 
 ### 熱門取值
 
@@ -110,7 +110,7 @@ curl "https://a7s.ai/api/sites/st_4f9k2m/stats/breakdown?period=7d&dim=page&lens
   -H "Authorization: Bearer a7s_…"
 ```
 
-`dim` 取[維度](#筛选)之一。`limit` 取 1 到 1000 行（預設 100），`offset` 跳過若干行用於翻頁，`search` 只保留包含某段文字的取值，`orderBy` 按 `visitors`、`pageviews` 或 `aiVisits` 排序。每一行有 `key`、`visitors`、`pageviews`、`aiVisits` 和 `revenueUsd`；收入按付款訪客的首次觸達歸屬，只對來源、渠道、落地頁和國家或地區有值。
+`dim` 取[維度](#篩選與全部-21-個維度)之一。`limit` 取 1 到 1000 行（預設 100），`offset` 跳過若干行用於翻頁，`search` 只保留包含某段文字的取值，`orderBy` 按 `visitors`、`pageviews` 或 `aiVisits` 排序。每一行有 `key`、`visitors`、`pageviews`、`aiVisits` 和 `revenueUsd`；收入按付款訪客的首次觸達歸屬，只對來源、渠道、落地頁和國家或地區有值。
 
 ### AI 讀者
 

@@ -23,7 +23,7 @@ description: 不到 2 KB 的 A7s 指令碼做什麼、支援哪些屬性，以�
 
 | 屬性 | 含義 |
 | --- | --- |
-| `data-site` | 網站標識，必填。 |
+| `data-site` | 網站識別碼，必填。 |
 | `data-cookieless` | 不在瀏覽器裡儲存任何東西。請和網站設定裡的無 Cookie 模式一起使用，見[隱私選項](/zh-Hant/docs/privacy-options)。 |
 | `data-debug` | 在 `localhost` 上也傳送，並在瀏覽器主控台裡列印每個事件。 |
 | `data-api` | 改為把事件發到這個地址，用於你自己網域名稱上的代理，見下文。 |

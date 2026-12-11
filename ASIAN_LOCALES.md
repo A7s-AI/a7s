@@ -4,7 +4,7 @@ This contribution adds Traditional Chinese (`zh-Hant`), Indonesian (`id`), Vietn
 
 ## Source and review status
 
-Translations use upstream commit `9512d980cfc1a16146acbd288883c93ab61e348d`. Traditional Chinese is adapted from the existing Simplified Chinese pages with OpenCC conversion and terminology adjustments. The other four locales are machine-assisted translations of the English pages using TranslateGemma 4B, followed by automated structural checks and selected editorial corrections. No native-speaker approval is claimed. Please review the prose before publishing it.
+Translations use upstream commit `9512d980cfc1a16146acbd288883c93ab61e348d`. Traditional Chinese is adapted from the existing Simplified Chinese pages with OpenCC conversion and terminology adjustments. The other four locales are machine-assisted translations of the English pages using TranslateGemma 4B, followed by a source-by-source AI editorial review of all 235 pages on 2026-12-11. Corrections cover technical meaning, negations, units, migration prompts, identifiers, links and inherited untranslated table cells. See the [review coverage](./TRANSLATION_REVIEW.md). No independent native-speaker approval is claimed.
 
 Code examples retain their original syntax, identifiers, parameter names and values. Natural-language agent prompts are translated. Existing English and Simplified Chinese screenshots are reused. No translated screenshots are included. Product limits and migration claims are inherited from the source documents and have not been independently revalidated.
 
@@ -28,4 +28,4 @@ node scripts/check-asia-locales.mjs
 node --test scripts/check-asia-locales.test.mjs
 ```
 
-The first command validates frontmatter, locale prefixes, media references and HTML safety. The second checks documentation and map coverage, unresolved placeholders, code fences, executable samples and inline code. The final command tests that validation rejects missing pages, changed code and mismatched map keys. Structural validation does not establish translation quality.
+The first command validates frontmatter, locale prefixes, media references and HTML safety. The second checks documentation and map coverage, unresolved placeholders, code fences, executable samples inline code, plain-text URLs and method names, and Markdown links. The final command tests that validation rejects missing pages, changed code, altered URL query parameters, corrupted prompt method names, broken Markdown links and mismatched map keys. Structural validation does not establish translation quality.

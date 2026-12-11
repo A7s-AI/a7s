@@ -13,9 +13,9 @@ Statcounter 載入 `counter.js`（實測高達 `18.65 KB` gzip / `55 KB` 原始�
 
 | Statcounter | A7s |
 | --- | --- |
-| `statcounter.com/counter/counter.js` (`18.65 KB` gzip) | A7s script (`1.95 KB` gzip — 9.6× lighter, ad-free) |
-| 500-pageview free log cap | A7s 100K human PV/mo free forever |
-| Legacy noscript image pixel | Remove in Stage 2; A7s is modern cookieless telemetry |
+| `statcounter.com/counter/counter.js` (`18.65 KB` gzip) | A7s 指令碼（`1.95 KB` gzip，體積為其約 1/9.6，無廣告） |
+| 免費記錄上限為 500 次頁面瀏覽 | A7s 永久免費提供每月 10 萬次真人頁面瀏覽 |
+| 舊式 noscript 圖片追蹤像素 | 第二階段移除；A7s 採用現代無 Cookie 統計方式 |
 
 如需不在瀏覽器儲存任何資料，見[隱私選項](/zh-Hant/docs/privacy-options)。也可檢視完整一手實測的 [A7s 對比 Statcounter](/zh-Hant/vs/statcounter)。
 
@@ -26,7 +26,7 @@ Statcounter 載入 `counter.js`（實測高達 `18.65 KB` gzip / `55 KB` 原始�
 參考文件（純 Markdown）：https://a7s.ai/zh-Hant/docs/migrate/statcounter.md
 請分兩階段把本專案的統計從 Statcounter 遷到 A7s。現在只完成第一階段並跑完檢查，然後停下來彙報，不要刪除 Statcounter。
 
-階段 1 — 程式碼並行安裝與事件映象（暫不刪除原 Statcounter 程式碼）：
+階段 1 — 程式碼並行安裝與事件同步（暫不刪除原 Statcounter 程式碼）：
 - 在每個頁面的 <head> 裡按順序加一次這兩行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>

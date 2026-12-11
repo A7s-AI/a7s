@@ -5,7 +5,7 @@ description: Vemetric से A7s पर बिना डेटा खोए ज�
 
 ## 1. Vemetric का पुराना डेटा आयात करें
 
-वेमेट्रिक से उपलब्ध दैनिक CSV डेटा को 1-महीने की मुफ्त उपयोग अवधि समाप्त होने से पहले निर्यात करें, और इसे अपलोड करें। **साइट सेटिंग्स → आयात इतिहास** (`/dashboard/sites/<siteId>/settings#import-history`).
+Vemetric की मुफ़्त योजना में डेटा की एक महीने की संग्रहण अवधि समाप्त होने से पहले उपलब्ध दैनिक CSV निर्यात करें और **साइट सेटिंग्स → इतिहास आयात करें** (`/dashboard/sites/<siteId>/settings#import-history`) पर अपलोड करें।
 
 ## 2. A7s में Vemetric की सुविधाओं के समकक्ष
 
@@ -16,27 +16,27 @@ description: Vemetric से A7s पर बिना डेटा खोए ज�
 | वेमेट्रिक स्क्रिप्ट (`cdn.vemetric.com/main.js`, `data-token`) | A7s स्क्रिप्ट (`1.95 KB` gzip, `data-site`) |
 | `vmtr.trackEvent('Signup', { eventData: { plan } })` | `a7s('Signup', { plan })` |
 | `data-vmtrc="cta_click"` | `data-a7s-event="cta_click"` |
-| `vmtr.identify(...)` | स्ट्राइप/क्रिम/वाफ्ो के माध्यम से PII को छोड़ें - सीधे विशेषताओं के लिए भुगतान करें। |
+| `vmtr.identify(...)` | PII न भेजें — अंतर्निहित Stripe/Creem/Waffo एकीकरण से भुगतान के स्रोत का एट्रिब्यूशन करें |
 
 क्या आपको शून्य ब्राउज़र स्टोरेज की आवश्यकता है? [गोपनीयता विकल्प](/hi/docs/privacy-options) देखें। हमारे पूर्ण, लाइव-परीक्षित [A7s बनाम Vemetric तुलना](/hi/vs/vemetric) को भी देखें।
 
-## 3. माइग्रेशन के लिए AI एजेंट को देने वाला निर्देश
+## 3. एजेंट द्वारा चलाने योग्य माइग्रेशन प्रॉम्प्ट
 
 ```text
-मेरी A7s साइट की कुंजी SITE_KEY है। A7s में पुराना डेटा आयात करने का URL https://a7s.ai/hi/dashboard/sites/SITE_ID/settings#import-history है।
+मेरी A7s साइट कुंजी SITE_KEY है और मेरा A7s इतिहास आयात URL https://a7s.ai/dashboard/sites/SITE_ID/settings#import-history है।
 संदर्भ दस्तावेज़ (Markdown): https://a7s.ai/hi/docs/migrate/vemetric.md
 इस प्रोजेक्ट के एनालिटिक्स को दो चरणों में Vemetric से A7s पर ले जाएँ। अभी चरण 1 पूरा करें, जाँच चलाएँ और Vemetric हटाने से पहले रुक जाएँ।
 
 चरण 1 — दोनों टूल साथ चलाएँ और इवेंट दोनों को भेजें। अभी Vemetric न हटाएँ:
-- हर पेज के <head> में नीचे दी गई दोनों पंक्तियाँ इसी क्रम में सिर्फ़ एक बार जोड़ें:
+- हर पेज के <head> में ये दो पंक्तियाँ इसी क्रम में केवल एक बार जोड़ें:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
-  स्क्रिप्ट पेज व्यू और SPA रूट में बदलाव अपने आप दर्ज करती है। पेज व्यू दर्ज करने के लिए अलग से कोई कॉल न जोड़ें।
+  स्क्रिप्ट पेज व्यू और SPA रूट बदलाव अपने आप गिनती है। मैन्युअल pageview कॉल न जोड़ें।
 - प्रत्येक `vmtr.trackEvent(name, opts)` या `window.vmtr?.('trackEvent', ...)` कॉल को `window.a7s?.(name, opts?.eventData)` में प्रतिबिंबित करें।
 - इसके बगल में `data-vmtrc` विशेषताएं, जोड़ें `data-a7s-event`.
 - कृपया `vmtr.identify()` उपयोगकर्ता के ईमेल/नाम को आगे न भेजें।
-- ईमेल पते, नाम या अन्य व्यक्तिगत डेटा A7s को न भेजें।
-- प्रोजेक्ट की टाइप जाँच और टेस्ट चलाएँ। बदली गई फ़ाइलें और मैप किए गए या छोड़े गए सभी इवेंट सूचीबद्ध करें।
+- A7s को ईमेल पते, नाम या अन्य व्यक्तिगत डेटा न भेजें।
+- प्रोजेक्ट की टाइप जाँच/टेस्ट चलाएँ और बदली गई फ़ाइलों के साथ मैप किए गए या छोड़े गए हर इवेंट की सूची दें।
 
-चरण 2, केवल तभी जब मैं स्पष्ट रूप से पुष्टि करूँ: `cdn.vemetric.com/main.js`, `@vemetric/*`, `vmtr.*()` और `data-vmtrc*` SDK पैकेजों, कॉल और विशेषताओं को हटा दें।
+चरण 2, दोनों प्रणालियों के आँकड़े मिलाने के बाद केवल मेरी स्पष्ट पुष्टि पर: `cdn.vemetric.com/main.js`, `@vemetric/*`, `vmtr.*()` और `data-vmtrc*` SDK पैकेजों, कॉल और विशेषताओं को हटा दें।
 ```

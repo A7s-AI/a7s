@@ -13,9 +13,9 @@ Profound 需要企業級 CDN 日誌管道與定製銷售合同；A7s 提供開�
 
 | Profound | A7s |
 | --- | --- |
-| Enterprise demo & $399+/workspace contracts | Self-serve $0 Free / $9 Starter / $19 Pro (2M PV) |
-| Separate web analytics still required | Human traffic, 25+ AI crawlers & revenue unified in one dashboard |
-| No $0 developer MCP | 41 native MCP tools wired into Claude Code, Cursor & Codex |
+| 企業示範與每個工作區 $399 起的合約 | 自助方案：Free $0 / Starter $9 / Pro $19（200 萬次頁面瀏覽） |
+| 仍需另外搭配網站分析 | 同一儀表板整合真人流量、25 種以上 AI 爬蟲及收入 |
+| 沒有免費開發者 MCP | 41 個原生 MCP 工具，整合 Claude Code、Cursor 及 Codex |
 
 如需不在瀏覽器儲存任何資料，見[隱私選項](/zh-Hant/docs/privacy-options)。也可檢視完整一手實測的 [A7s 對比 Profound](/zh-Hant/vs/profound)。
 
@@ -26,7 +26,7 @@ Profound 需要企業級 CDN 日誌管道與定製銷售合同；A7s 提供開�
 參考文件（純 Markdown）：https://a7s.ai/zh-Hant/docs/migrate/profound.md
 請分兩階段把本專案的統計從 Profound 遷到 A7s。現在只完成第一階段並跑完檢查，然後停下來彙報，不要刪除 Profound。
 
-階段 1 — 程式碼並行安裝與事件映象（暫不刪除原 Profound 程式碼）：
+階段 1 — 程式碼並行安裝與事件同步（暫不刪除原 Profound 程式碼）：
 - 在每個頁面的 <head> 裡按順序加一次這兩行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>

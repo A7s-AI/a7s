@@ -13,10 +13,10 @@ Swetrix 從 `swetrix.org` 載入 `swetrix.js`（實測 `6.54 KB` gzip，A7s 的 
 
 | Swetrix | A7s |
 | --- | --- |
-| `swetrix.org/swetrix.js` + `swetrix.init(PID)` | A7s single tag (`1.95 KB` gzip, zero init setup) |
+| `swetrix.org/swetrix.js` + `swetrix.init(PID)` | A7s 單一標籤（`1.95 KB` gzip，無須 init 設定） |
 | `swetrix.track({ ev: 'Signup', meta })` | `a7s('Signup', meta)` |
-| `swetrix.trackViews()` | Automatic on page load & SPA routes |
-| `swetrix.trackErrors()` | Keep separate dedicated error tracker (e.g. Sentry) if needed |
+| `swetrix.trackViews()` | 頁面載入及 SPA 路由切換時自動統計 |
+| `swetrix.trackErrors()` | 如有需要，保留獨立的錯誤追蹤工具（例如 Sentry） |
 
 如需不在瀏覽器儲存任何資料，見[隱私選項](/zh-Hant/docs/privacy-options)。也可檢視完整一手實測的 [A7s 對比 Swetrix](/zh-Hant/vs/swetrix)。
 
@@ -27,7 +27,7 @@ Swetrix 從 `swetrix.org` 載入 `swetrix.js`（實測 `6.54 KB` gzip，A7s 的 
 參考文件（純 Markdown）：https://a7s.ai/zh-Hant/docs/migrate/swetrix.md
 請分兩階段把本專案的統計從 Swetrix 遷到 A7s。現在只完成第一階段並跑完檢查，然後停下來彙報，不要刪除 Swetrix。
 
-階段 1 — 程式碼並行安裝與事件映象（暫不刪除原 Swetrix 程式碼）：
+階段 1 — 程式碼並行安裝與事件同步（暫不刪除原 Swetrix 程式碼）：
 - 在每個頁面的 <head> 裡按順序加一次這兩行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>

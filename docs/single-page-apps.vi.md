@@ -1,11 +1,11 @@
 ---
 title: Ứng dụng trang đơn
-description: Các thay đổi trong lộ trình được tính riêng. Vị trí của thẻ trong các khung phổ biến.
+description: Tự động ghi nhận thay đổi tuyến và cách đặt thẻ trong các framework phổ biến.
 ---
 
-Script này đếm lần tải trang đầu tiên và mọi thay đổi đường dẫn sau đó được thực hiện thông qua API History: điều hướng của trình duyệt (`history.pushState`) và các nút "Back" và "Forward" của trình duyệt. Bạn không cần phải gọi bất kỳ hàm nào khi đường dẫn thay đổi, và bạn cũng không nên: một lượt xem trang được gửi thủ công sẽ được đếm hai lần.
+Script đếm lần tải trang đầu tiên và mỗi lần thay đổi đường dẫn sau đó qua History API, gồm điều hướng của bộ định tuyến (`history.pushState`) và nút Quay lại, Tiến của trình duyệt. Không cần gọi hàm khi tuyến thay đổi. Nếu gửi lượt xem trang thủ công, lượt đó sẽ bị đếm hai lần.
 
-Việc chỉ thay đổi chuỗi truy vấn, hoặc phần sau `#` trên cùng một đường dẫn, không được coi là một trang mới. Một ứng dụng định tuyến bằng địa chỉ như `/#/settings` do đó được báo cáo là một trang duy nhất. Việc điều hướng thay thế mục trình duyệt hiện tại (`history.replaceState`) cũng không được coi là một trang mới.
+Việc chỉ đổi chuỗi truy vấn hoặc phần sau `#` trên cùng một đường dẫn không tạo ra lượt xem trang mới. Vì vậy, ứng dụng dùng tuyến dạng `/#/settings` được ghi nhận là một trang. Thao tác thay thế mục lịch sử hiện tại (`history.replaceState`) cũng không tạo lượt xem mới.
 
 ## Vị trí đặt thẻ
 
