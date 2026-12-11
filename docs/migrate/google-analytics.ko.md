@@ -5,7 +5,7 @@ description: 이벤트와 구매까지 포함해 사이트를 GA4에서 A7s로 �
 
 ## GA4 과거 데이터 원클릭 가져오기 (OAuth 또는 CSV)
 
-**사이트 설정 → `#ga4-import`**에서 읽기 전용 Google OAuth(`analytics.readonly`)로 연결해 최대 **2년**치 일별 데이터(페이지·출처·채널·국가·기기·브라우저·OS·이벤트)를 기준일 자동 보호와 함께 가져올 수 있습니다. `#import-history`에서 GA4 CSV 직접 업로드도 지원합니다.
+**사이트 설정 → `#ga4-import`**에서 읽기 전용 Google OAuth(`analytics.readonly`와 연결된 Google 계정을 식별·표시하기 위한 `openid`, `email`만 요청하며 GA4 쓰기·관리 권한 없음)로 연결해 최대 **2년**치 일별 데이터(페이지·출처·채널·국가·기기·브라우저·OS·이벤트)를 기준일 자동 보호와 함께 가져올 수 있습니다. `#import-history`에서 GA4 CSV 직접 업로드도 지원합니다.
 
 GA4는 `gtag.js` 스니펫(`googletagmanager.com/gtag/js?id=G-…`)이나 Google Tag Manager로 로드됩니다. 이벤트는 `gtag('event', …)`로 보내며, 구매는 `value`, `currency`, `transaction_id`가 담긴 `purchase` 이벤트입니다.
 

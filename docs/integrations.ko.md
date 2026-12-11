@@ -7,9 +7,9 @@ description: Google Search Console, Cloudflare, Google Analytics 4 및 Waffo, St
 
 | 연동 | 액세스 권한 | 제공하는 데이터 | 동기화 및 보관 범위 |
 | --- | --- | --- | --- |
-| [Google Search Console](#google-search-console) | Google OAuth(`webmasters.readonly`) | 클릭수, 노출수, CTR, 평균 순위, 상위 검색어 및 페이지, SEO 기회 레이더 | 수 초 내 최근 30일 동기화, 약 2–3분 내 16개월 자동 백필, 매일 갱신(Google 24–48시간 지연) |
+| [Google Search Console](#google-search-console) | Google OAuth(`webmasters.readonly`, `openid`, `email`) | 클릭수, 노출수, CTR, 평균 순위, 상위 검색어 및 페이지, SEO 기회 레이더 | 수 초 내 최근 30일 동기화, 약 2–3분 내 16개월 자동 백필, 매일 갱신(Google 24–48시간 지연) |
 | [Cloudflare](#cloudflare) | 읽기 전용 API 토큰(`Zone:Read`, `Analytics:Read`) | 엣지 트래픽, 캐시 적중률, 4xx/5xx 오류 경로, 검증된 AI 크롤러 및 에이전트 히트 | 6시간마다 동기화. Free 요금제는 24시간 크롤러 / 30일 엣지를 영구 아카이브, 유료 요금제는 최대 365일 엣지 + 7일 크롤러 백필 |
-| [Google Analytics 4](#google-analytics-4) | Google OAuth(`analytics.readonly`) | 과거 방문자, 페이지뷰, 유입 경로, 국가, 기기, 랜딩 페이지 | 기준일 자동 감지로 원클릭 가져오기(실시간 A7s 데이터와 중복 집계되지 않음) |
+| [Google Analytics 4](#google-analytics-4) | Google OAuth(`analytics.readonly`, `openid`, `email`) | 과거 방문자, 페이지뷰, 유입 경로, 국가, 기기, 랜딩 페이지 | 기준일 자동 감지로 원클릭 가져오기(실시간 A7s 데이터와 중복 집계되지 않음) |
 | [Waffo, Stripe, Creem, Dodo Payments](#waffo-stripe-creem-dodo-payments) | 검증된 웹훅 + 라이브 API 키(Waffo는 시크릿 불필요 RSA 지원, Waffo 및 Dodo는 웹훅 자동 등록) | 순매출, 신규 대 갱신 매출, 환불, 유입 경로별 매출 귀속 | 실시간 웹훅 + 실시간 전송 검사기 + 365일 백필 및 6시간 주기 대조 동기화 |
 
 > **AI 에이전트용 안내:** 이 페이지는 `https://a7s.ai/docs/integrations.md`에서 순수 Markdown으로도 제공되며 `https://a7s.ai/llms.txt`에 색인되어 있습니다. A7s 앱 안의 `/settings/integrations` 페이지에서도 워크스페이스의 실제 사이트 도메인과 설정 URL이 미리 채워진 **Copy Agent Prompt** 상자를 이용할 수 있습니다.
@@ -62,7 +62,7 @@ Google Search Console을 연동하면 자연 검색 클릭수, 노출수, 평균
 
 1. `/settings/integrations`(또는 특정 사이트의 **설정 → Google Search Console**: `/dashboard/sites/<siteId>/settings#gsc`)를 엽니다.
 2. **Google Search Console 연결**을 클릭합니다.
-3. 인증된 Search Console 속성을 소유한 Google 계정을 선택하고 단일 읽기 전용 범위(`https://www.googleapis.com/auth/webmasters.readonly`)를 승인합니다.
+3. 인증된 Search Console 속성을 소유한 Google 계정을 선택하고 읽기 전용 범위(`https://www.googleapis.com/auth/webmasters.readonly`와 연결된 Google 계정을 식별·표시하기 위한 `openid`, `email`만 요청하며 Search Console 쓰기 또는 관리 권한은 요청하지 않음)를 승인합니다.
 4. A7s로 돌아오면 워크스페이스 내 일치하는 모든 사이트(**별칭 도메인**이 설정된 사이트 포함)가 자동으로 연결되어 즉시 동기화를 시작합니다.
 5. 다른 Google 계정에 속한 사이트가 있다면 **다른 Google 계정 연결**을 클릭하세요. **미추가 사이트 가져오기**를 펼쳐 인증된 Search Console 속성에서 바로 A7s 사이트를 생성할 수도 있습니다.
 
@@ -99,7 +99,7 @@ Google Analytics 4의 과거 트래픽을 가져오면 장기 추세 차트에�
 
 ### 수동 설정
 
-1. `/settings/integrations#ga4`를 열고 **Google Analytics 연결**을 클릭합니다(읽기 전용 범위 `https://www.googleapis.com/auth/analytics.readonly`).
+1. `/settings/integrations#ga4`를 열고 **Google Analytics 연결**을 클릭합니다(읽기 전용 범위 `https://www.googleapis.com/auth/analytics.readonly`와 연결된 Google 계정을 식별·표시하기 위한 `openid`, `email`만 요청하며 GA4 쓰기 또는 관리 권한은 요청하지 않습니다).
 2. 데이터를 가져올 사이트의 `/dashboard/sites/<siteId>/settings#ga4-import`를 엽니다.
 3. 자동으로 매칭된 GA4 속성을 확인합니다(A7s는 기본 도메인과 설정된 **별칭 도메인**을 모두 확인합니다).
 4. 날짜 범위와 **지정일 이후 건너뛰기**를 확인합니다.

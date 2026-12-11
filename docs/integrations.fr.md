@@ -7,9 +7,9 @@ Connectez vos sources de données externes une seule fois dans **Paramètres →
 
 | Intégration | Accès | Ce que cela débloque | Synchronisation et historique |
 | --- | --- | --- | --- |
-| [Google Search Console](#google-search-console) | Google OAuth (`webmasters.readonly`) | Clics, impressions, CTR, position, requêtes et pages principales, radars d’opportunités SEO | 30 jours en quelques secondes ; rattrapage automatique sur 16 mois en ~2 à 3 min ; actualisation quotidienne (délai Google de 24 à 48 h) |
+| [Google Search Console](#google-search-console) | Google OAuth (`webmasters.readonly`, `openid`, `email`) | Clics, impressions, CTR, position, requêtes et pages principales, radars d’opportunités SEO | 30 jours en quelques secondes ; rattrapage automatique sur 16 mois en ~2 à 3 min ; actualisation quotidienne (délai Google de 24 à 48 h) |
 | [Cloudflare](#cloudflare) | Jeton API en lecture seule (`Zone:Read`, `Analytics:Read`) | Trafic edge, taux de cache, chemins 4xx/5xx, visites vérifiées de robots et d’agents IA | Synchronisation toutes les 6 h ; l’offre Free archive définitivement 24 h de robots / 30 j d’edge ; les offres payantes rattrapent jusqu’à 365 j d’edge + 7 j de robots |
-| [Google Analytics 4](#google-analytics-4) | Google OAuth (`analytics.readonly`) | Visiteurs, pages vues, sources, pays, appareils et pages d’atterrissage historiques | Import en un clic avec date de coupure automatique afin de ne jamais compter deux fois les données A7s en direct |
+| [Google Analytics 4](#google-analytics-4) | Google OAuth (`analytics.readonly`, `openid`, `email`) | Visiteurs, pages vues, sources, pays, appareils et pages d’atterrissage historiques | Import en un clic avec date de coupure automatique afin de ne jamais compter deux fois les données A7s en direct |
 | [Waffo, Stripe, Creem, Dodo Payments](#waffo-stripe-creem-dodo-payments) | Webhooks vérifiés + clés API de production (RSA sans secret pour Waffo ; webhook automatique pour Waffo et Dodo) | Revenus nets, nouvelles ventes vs renouvellements, remboursements et revenus attribués par source | Webhooks en temps réel + inspecteur de livraisons en direct + rattrapage sur 365 jours et rapprochement toutes les 6 h |
 
 > **Pour les agents IA :** Cette page est également servie en Markdown brut à l’adresse `https://a7s.ai/docs/integrations.md` et indexée dans `https://a7s.ai/llms.txt`. Dans l’application A7s, `/settings/integrations` propose aussi un encart **Copier le prompt agent** déjà pré-rempli avec les domaines des sites et les URL de paramètres de votre espace de travail.
@@ -62,7 +62,7 @@ La connexion de Google Search Console importe directement dans le tableau de bor
 
 1. Ouvrez `/settings/integrations` (ou **Paramètres → Google Search Console** d’un site précis à `/dashboard/sites/<siteId>/settings#gsc`).
 2. Cliquez sur **Connecter Google Search Console**.
-3. Sélectionnez le compte Google propriétaire de vos propriétés Search Console vérifiées et approuvez l’unique autorisation en lecture seule (`https://www.googleapis.com/auth/webmasters.readonly`).
+3. Sélectionnez le compte Google propriétaire de vos propriétés Search Console vérifiées et approuvez les autorisations en lecture seule (`https://www.googleapis.com/auth/webmasters.readonly`, ainsi que `openid` et `email` uniquement pour identifier et afficher le compte Google connecté — aucun droit d’écriture ou de gestion Search Console n’est demandé).
 4. Dès votre retour dans A7s, tous les sites correspondants de votre espace de travail (y compris ceux configurés avec des **domaines alias**) sont associés automatiquement et démarrent leur synchronisation immédiatement.
 5. Si un site appartient à un second compte Google, cliquez sur **Connecter un autre compte Google**. Vous pouvez également déplier **Importer des sites depuis Search Console** pour créer des sites A7s directement à partir de vos propriétés Search Console vérifiées.
 
@@ -99,7 +99,7 @@ Importez votre historique de trafic depuis Google Analytics 4 afin que vos graph
 
 ### Configuration manuelle
 
-1. Ouvrez `/settings/integrations#ga4` et cliquez sur **Connecter Google Analytics** (autorisation en lecture seule `https://www.googleapis.com/auth/analytics.readonly`).
+1. Ouvrez `/settings/integrations#ga4` et cliquez sur **Connecter Google Analytics** (autorisations en lecture seule : `https://www.googleapis.com/auth/analytics.readonly`, ainsi que `openid` et `email` uniquement pour identifier et afficher le compte Google connecté — aucun droit d’écriture ou de gestion GA4 n’est demandé).
 2. Ouvrez le site dans lequel vous souhaitez importer à l’adresse `/dashboard/sites/<siteId>/settings#ga4-import`.
 3. Confirmez la propriété GA4 associée automatiquement (A7s vérifie à la fois votre domaine principal et les **domaines alias** configurés).
 4. Vérifiez la plage de dates et **Ignorer à partir du** :

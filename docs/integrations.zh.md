@@ -7,9 +7,9 @@ description: 接入 Google Search Console、Cloudflare、Google Analytics 4 与 
 
 | 集成 | 授权方式 | 解锁的数据能力 | 同步频率与历史范围 |
 | --- | --- | --- | --- |
-| [Google Search Console](#google-search-console) | Google OAuth（`webmasters.readonly` 只读） | 搜索点击、展示、CTR、平均排名、热门关键词与页面、4 类 SEO 机会雷达 | 绑定秒级拉取近 30 天；2–3 分钟内自动回补满 16 个月；每日定时更新（Google 延迟 24–48 小时） |
+| [Google Search Console](#google-search-console) | Google OAuth（`webmasters.readonly`、`openid`、`email`，仅只读） | 搜索点击、展示、CTR、平均排名、热门关键词与页面、4 类 SEO 机会雷达 | 绑定秒级拉取近 30 天；2–3 分钟内自动回补满 16 个月；每日定时更新（Google 延迟 24–48 小时） |
 | [Cloudflare](#cloudflare) | 只读 API Token（`Zone:Read`、`Analytics:Read`） | 边缘流量、缓存命中率、4xx/5xx 报错路径、已验证 AI 爬虫与 Agent 抓取 | 每 6 小时自动同步；Free 套餐在 A7s 永久归档 24h 爬虫 / 30 天边缘数据；付费套餐自动回补 365 天边缘 + 7 天爬虫 |
-| [Google Analytics 4](#google-analytics-4) | Google OAuth（`analytics.readonly` 只读） | 历史访客、浏览量、来源渠道、国家/地区、设备与着陆页 | 一键导入，自动识别切分日期避免与 A7s 实时统计重复计数 |
+| [Google Analytics 4](#google-analytics-4) | Google OAuth（`analytics.readonly`、`openid`、`email`，仅只读） | 历史访客、浏览量、来源渠道、国家/地区、设备与着陆页 | 一键导入，自动识别切分日期避免与 A7s 实时统计重复计数 |
 | [Waffo, Stripe, Creem, Dodo Payments](#waffo-stripe-creem-dodo-payments) | 验签 Webhook + 生产 API Key（Waffo 零密钥 RSA；Waffo/Dodo 自动注册 Webhook） | 净收入、新购 vs 续费、退款、多币种分布与分渠道归因收入 | Webhook 实时入账 + 投递诊断面板 + 365 天历史回补与每 6 小时自动对账 |
 
 > **写给 AI Agent：** 本页同时提供纯 Markdown 版本，地址为 `https://a7s.ai/zh/docs/integrations.md`（英文原版 `https://a7s.ai/docs/integrations.md`，均已收录于 `https://a7s.ai/llms.txt`）。在 A7s 后台的 `/settings/integrations` 页面顶部，还提供**已自动填入你当前站点列表与设置直达链接**的一键复制提示词入口。
@@ -29,7 +29,7 @@ description: 接入 Google Search Console、Cloudflare、Google Analytics 4 与 
 2. 接入 Google Search Console：
    - 点击「连接 Google Search Console」。
    - 如果 Google 页面需要选择账号、登录或二次验证，暂停让我操作。
-   - 确认只读授权（webmasters.readonly）。跳回 A7s 后，系统会自动绑定匹配的现有站点并启动 16 个月历史回补。
+   - 确认只读授权（webmasters.readonly、openid、email）。跳回 A7s 后，系统会自动绑定匹配的现有站点并启动 16 个月历史回补。
    - 检查工作区站点列表，若有未自动匹配的站点，帮我选对对应属性并保存。
 3. 接入 Cloudflare（边缘流量与 AI 爬虫）：
    - 打开 Cloudflare 官方预填的只读 API Token 模板链接（仅含 Zone:Read 和 Analytics:Read，覆盖所有站点）：
@@ -62,7 +62,7 @@ description: 接入 Google Search Console、Cloudflare、Google Analytics 4 与 
 
 1. 打开 `/settings/integrations`（或进入单个站点的 **设置 → Google Search Console**，直达锚点 `/dashboard/sites/<siteId>/settings#gsc`）。
 2. 点击 **连接 Google Search Console**。
-3. 选择拥有站点权限的 Google 账号，确认授予仅限只读的 `webmasters.readonly` 权限。
+3. 选择拥有站点权限的 Google 账号，确认授予仅限只读的权限（`https://www.googleapis.com/auth/webmasters.readonly`，以及仅用于识别并展示所连 Google 账号的 `openid` 和 `email`；不申请任何 Search Console 写入或管理权限）。
 4. 跳回 A7s 后，系统会自动匹配工作区内的已有站点（含已填写的**别名域名**），无需额外点击即完成绑定并开始同步。
 5. 如果你的网站分散在多个 Google 账号下，点击 **连接另一个 Google 账号** 即可叠加；也可以展开 **导入未添加的站点**，一键把 GSC 中的已验证域名创建为 A7s 站点。
 
@@ -99,7 +99,7 @@ description: 接入 Google Search Console、Cloudflare、Google Analytics 4 与 
 
 ### 手动配置步骤
 
-1. 在 `/settings/integrations#ga4` 点击 **连接 Google Analytics**（仅申请只读权限 `analytics.readonly`）。
+1. 在 `/settings/integrations#ga4` 点击 **连接 Google Analytics**（仅申请只读权限：`https://www.googleapis.com/auth/analytics.readonly`，以及仅用于识别并展示所连 Google 账号的 `openid` 和 `email`；不申请任何 GA4 写入或管理权限）。
 2. 进入要导入历史数据的站点设置：`/dashboard/sites/<siteId>/settings#ga4-import`。
 3. 确认自动匹配好的 GA4 属性（支持主域名与**别名域名**匹配）。
 4. 核对日期区间与 **跳过该日期及之后的数据**（切分日期）：

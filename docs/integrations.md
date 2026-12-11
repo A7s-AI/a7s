@@ -7,9 +7,9 @@ Connect external data sources once in **Settings → Integrations** (`/settings/
 
 | Integration | Access | What it unlocks | Sync & history |
 | --- | --- | --- | --- |
-| [Google Search Console](#google-search-console) | Google OAuth (`webmasters.readonly`) | Clicks, impressions, CTR, position, top queries & pages, SEO opportunity radars | 30 days in seconds; automatic 16-month backfill in ~2–3 min; daily refresh (24–48h Google lag) |
+| [Google Search Console](#google-search-console) | Google OAuth (`webmasters.readonly`, `openid`, `email`) | Clicks, impressions, CTR, position, top queries & pages, SEO opportunity radars | 30 days in seconds; automatic 16-month backfill in ~2–3 min; daily refresh (24–48h Google lag) |
 | [Cloudflare](#cloudflare) | Read-only API token (`Zone:Read`, `Analytics:Read`) | Edge traffic, cache hit %, 4xx/5xx paths, verified AI crawler & agent hits | Syncs every 6h; Free archives 24h crawlers / 30d edge permanently; Paid backfills up to 365d edge + 7d crawlers |
-| [Google Analytics 4](#google-analytics-4) | Google OAuth (`analytics.readonly`) | Historical visitors, pageviews, sources, countries, devices & landing pages | One-click import with automatic cutover date so live A7s data is never double-counted |
+| [Google Analytics 4](#google-analytics-4) | Google OAuth (`analytics.readonly`, `openid`, `email`) | Historical visitors, pageviews, sources, countries, devices & landing pages | One-click import with automatic cutover date so live A7s data is never double-counted |
 | [Waffo, Stripe, Creem, Dodo Payments](#waffo-stripe-creem-dodo-payments) | Verified webhooks + live API keys (zero-secret RSA for Waffo; auto-webhook for Waffo & Dodo) | Net revenue, new vs. renewal sales, refunds & source-attributed revenue | Real-time webhooks + Live Delivery Inspector + 365-day backfill & 6h reconciliation |
 
 > **For AI agents:** This page is also served as plain Markdown at `https://a7s.ai/docs/integrations.md` and indexed in `https://a7s.ai/llms.txt`. Inside the A7s app, `/settings/integrations` also has a **Copy Agent Prompt** box pre-filled with your workspace's actual site domains and settings URLs.
@@ -62,7 +62,7 @@ Connecting Google Search Console brings organic search clicks, impressions, aver
 
 1. Open `/settings/integrations` (or a specific site's **Settings → Google Search Console** at `/dashboard/sites/<siteId>/settings#gsc`).
 2. Click **Connect Google Search Console**.
-3. Pick the Google account that owns your verified Search Console properties and approve the single read-only scope (`https://www.googleapis.com/auth/webmasters.readonly`).
+3. Pick the Google account that owns your verified Search Console properties and approve the read-only scopes (`https://www.googleapis.com/auth/webmasters.readonly`, plus `openid` and `email` solely to identify and display the connected Google account — no Search Console write or management access is requested).
 4. When you return to A7s, every matching site in your workspace (including sites configured with **Alias domains**) is bound automatically and begins syncing right away.
 5. If a site lives under a second Google account, click **Connect another Google account**. You can also expand **Import unadded sites** to create A7s sites directly from verified Search Console properties.
 
@@ -99,7 +99,7 @@ Import historical traffic from Google Analytics 4 so your long-term charts keep 
 
 ### Manual setup
 
-1. Open `/settings/integrations#ga4` and click **Connect Google Analytics** (read-only scope `https://www.googleapis.com/auth/analytics.readonly`).
+1. Open `/settings/integrations#ga4` and click **Connect Google Analytics** (read-only scopes: `https://www.googleapis.com/auth/analytics.readonly`, plus `openid` and `email` solely to identify and display the connected Google account — no GA4 write or management access is requested).
 2. Open the site you want to import into at `/dashboard/sites/<siteId>/settings#ga4-import`.
 3. Confirm the auto-matched GA4 property (A7s checks both your primary domain and configured **Alias domains**).
 4. Review the date range and **Skip dates on/after**:

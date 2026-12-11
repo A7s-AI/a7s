@@ -11,7 +11,7 @@ description: 一键 Google OAuth（或上传 GA4 CSV）导入 GA4 历史数据�
 
 ### 方式 A：Google OAuth 一键直连导入（推荐）
 
-1. 进入 **设置 → 数据集成**（或当前站点的 **站点设置 → `#ga4-import`**），点击 **连接 Google Analytics 4**，完成严格只读的 Google OAuth 授权（`analytics.readonly`）。
+1. 进入 **设置 → 数据集成**（或当前站点的 **站点设置 → `#ga4-import`**），点击 **连接 Google Analytics 4**，完成只读的 Google OAuth 授权（`analytics.readonly`，以及仅用于识别并展示所连 Google 账号的 `openid` 和 `email`；不含任何 GA4 写入或管理权限）。
 2. 确认自动匹配好的 GA4 媒体资源，点击 **导入 GA4 历史数据**。
 3. A7s 会自动把导入截止日期锁在第一条实时 A7s 事件之前（彻底杜绝切流日重复计算），并把最多 **2 年** 的每日汇总、页面、来源、渠道、国家/地区、设备、浏览器、操作系统与事件幂等写入 ClickHouse。
 

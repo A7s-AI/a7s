@@ -7,9 +7,9 @@ description: Google Search Console、Cloudflare、Google Analytics 4、および
 
 | 連携先 | アクセス権限 | 利用可能になるデータ | 同期と履歴範囲 |
 | --- | --- | --- | --- |
-| [Google Search Console](#google-search-console) | Google OAuth（`webmasters.readonly`） | クリック数、表示回数、CTR、平均掲載順位、上位クエリ・ページ、SEO 機会レーダー | 数秒で直近 30 日を取得、約 2〜3 分で 16 か月分を自動バックフィル、毎日更新（Google 側で 24〜48 時間遅延） |
+| [Google Search Console](#google-search-console) | Google OAuth（`webmasters.readonly`、`openid`、`email`） | クリック数、表示回数、CTR、平均掲載順位、上位クエリ・ページ、SEO 機会レーダー | 数秒で直近 30 日を取得、約 2〜3 分で 16 か月分を自動バックフィル、毎日更新（Google 側で 24〜48 時間遅延） |
 | [Cloudflare](#cloudflare) | 読み取り専用 API トークン（`Zone:Read`、`Analytics:Read`） | エッジトラフィック、キャッシュヒット率、4xx/5xx エラーパス、検証済み AI クローラー・エージェントのヒット数 | 6 時間ごとに同期。Free プランは 24 時間分のクローラー / 30 日分のエッジを永続アーカイブ、有料プランは最大 365 日分のエッジ + 7 日分のクローラーをバックフィル |
-| [Google Analytics 4](#google-analytics-4) | Google OAuth（`analytics.readonly`） | 過去の訪問者数、ページビュー、流入元、国、デバイス、ランディングページ | 切替日を自動判定するワンクリックインポート（A7s のライブデータと二重計上されません） |
+| [Google Analytics 4](#google-analytics-4) | Google OAuth（`analytics.readonly`、`openid`、`email`） | 過去の訪問者数、ページビュー、流入元、国、デバイス、ランディングページ | 切替日を自動判定するワンクリックインポート（A7s のライブデータと二重計上されません） |
 | [Waffo, Stripe, Creem, Dodo Payments](#waffo-stripe-creem-dodo-payments) | 署名検証済み Webhook + 本番 API キー（Waffo はシークレット不要の RSA、Waffo・Dodo は Webhook 自動登録対応） | 純売上、新規と更新の売上内訳、返金、流入元別の売上帰属 | リアルタイム Webhook + ライブ配信インスペクタ + 365 日バックフィルと 6 時間ごとの照合同期 |
 
 > **AI エージェント向け：** このページは `https://a7s.ai/docs/integrations.md` でプレーンな Markdown としても配信されており、`https://a7s.ai/llms.txt` にも収録されています。A7s アプリ内の `/settings/integrations` では、ワークスペースの実際のサイトドメインと設定 URL があらかじめ入力された **Copy Agent Prompt** ボックスも利用できます。
@@ -62,7 +62,7 @@ Google Search Console を接続すると、自然検索のクリック数、表�
 
 1. `/settings/integrations`（または特定サイトの **設定 → Google Search Console**：`/dashboard/sites/<siteId>/settings#gsc`）を開きます。
 2. **Google Search Console を接続** をクリックします。
-3. 確認済みの Search Console プロパティを所有している Google アカウントを選択し、単一の読み取り専用スコープ（`https://www.googleapis.com/auth/webmasters.readonly`）を承認します。
+3. 確認済みの Search Console プロパティを所有している Google アカウントを選択し、読み取り専用スコープ（`https://www.googleapis.com/auth/webmasters.readonly` に加え、接続した Google アカウントの識別・表示のみに使う `openid` と `email`。Search Console への書き込み・管理権限は一切要求しません）を承認します。
 4. A7s に戻ると、ワークスペース内で一致するすべてのサイト（**エイリアスドメイン**を設定しているサイトを含む）が自動的に紐付けられ、すぐに同期が始まります。
 5. 別の Google アカウント配下にサイトがある場合は、**別の Google アカウントを接続** をクリックします。また、**未追加のサイトをインポート** を展開すると、確認済みの Search Console プロパティから直接 A7s サイトを作成できます。
 
@@ -99,7 +99,7 @@ Google Analytics 4 から過去のトラフィック履歴をインポートす�
 
 ### 手動設定
 
-1. `/settings/integrations#ga4` を開き、**Google Analytics を接続** をクリックします（読み取り専用スコープ `https://www.googleapis.com/auth/analytics.readonly`）。
+1. `/settings/integrations#ga4` を開き、**Google Analytics を接続** をクリックします（読み取り専用スコープ `https://www.googleapis.com/auth/analytics.readonly` に加え、接続した Google アカウントの識別・表示のみに使う `openid` と `email` を要求します。GA4 への書き込み・管理権限は一切要求しません）。
 2. インポート先のサイトの設定画面 `/dashboard/sites/<siteId>/settings#ga4-import` を開きます。
 3. 自動マッチした GA4 プロパティを確認します（A7s はプライマリドメインと設定済みの**エイリアスドメイン**の両方を照合します）。
 4. 日付範囲と **指定日以降をスキップ** を確認します。
