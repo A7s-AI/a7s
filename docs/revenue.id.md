@@ -20,7 +20,7 @@ Buka `/dashboard/sites/<siteId>/settings#payments` dan pilih penyedia layanan An
 | Penyedia | Apa saja yang diotomatiskan oleh A7s? | Pengisian kembali berdasarkan catatan sejarah |
 | --- | --- | --- |
 | **Pancake Waffo** | Verifikasi tanda tangan RSA tanpa rahasia + pendaftaran webhook otomatis & rekonsiliasi 6 jam | 365 hari (hingga 25.000 pesanan) |
-| **Pembayaran Dodo** | Tempelkan Kunci API Langsung → secara otomatis mendaftarkan `payment.succeeded` & `refund.succeeded` webhook + menyimpan `whsec_…` | 365 hari + sinkronisasi otomatis 6 jam |
+| **Dodo Payments** | Tempelkan Kunci API Langsung → secara otomatis mendaftarkan `payment.succeeded` & `refund.succeeded` webhook + menyimpan `whsec_…` | 365 hari + sinkronisasi otomatis 6 jam |
 | **Stripe** | Webhook`checkout.session.completed`, `invoice.paid`, `charge.refunded`) + Kunci Terbatas (hanya untuk membaca) | 365 hari + sinkronisasi otomatis 6 jam |
 | **Creem** | Webhook HMAC-SHA256 yang diverifikasi (`checkout.completed`, `subscription.paid`, `refund.created`) + Kunci API opsional | 365 hari + sinkronisasi otomatis 6 jam |
 

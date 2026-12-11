@@ -26,7 +26,7 @@ Pusat Integrasi Ruang Kerja: https://a7s.ai/settings/integrations
 
 Alur Kerja:
 1. Buka https://a7s.ai/settings/integrations di browser. Jika saya belum masuk ke A7s, berhentikan dan minta saya untuk masuk terlebih dahulu. Periksa situs-situs di area kerja dan integrasi mana yang sudah terhubung.
-2. Konsol Pencarian Google:
+2. Google Search Console:
    - Klik "Hubungkan Google Search Console".
    - Jika Google meminta untuk memilih akun, masuk, atau menyelesaikan verifikasi dua faktor (2FA), mohon tunda dan biarkan saya yang melakukannya.
    - Otorisasi izin "Read-only" untuk Search Console. Ketika kembali ke A7s, secara otomatis akan mengaitkan situs-situs tempat kerja yang sesuai dan memulai proses pengisian data selama 16 bulan.
@@ -128,8 +128,8 @@ Waffo Pancake mendukung dua mode pengaturan:
 
 ### Pengaturan cepat Dodo Payments (termasuk webhook otomatis + pengisian data selama 365 hari)
 
-1. Buka `/dashboard/sites/<siteId>/settings#payments` dan pilih **Pembayaran Dodo**.
-2. Tempelkan **Kunci API Langsung** Anda (dari Dasbor Pembayaran Dodo → Pengembang → Kunci API) dan klik **Simpan & Terhubung**.
+1. Buka `/dashboard/sites/<siteId>/settings#payments` dan pilih **Dodo Payments**.
+2. Tempelkan **Kunci API Langsung** Anda (dari Dasbor Dodo Payments → Pengembang → Kunci API) dan klik **Simpan & Terhubung**.
 3. A7s secara otomatis mendaftarkan titik akhir webhook-nya di Dodo Payments untuk `payment.succeeded` dan `refund.succeeded`, mengambil dan mengenkripsi rahasia tanda tangan **Webhook Standar** (`whsec_…`), dan memulai **penyelesaian historis selama 365 hari** + rekonsiliasi selama 6 jam.
 4. *(Mode khusus hanya menggunakan webhook)* Klik **Hasilkan URL webhook**, daftarkan di Dodo Payments untuk `payment.succeeded` dan `refund.succeeded`, dan tempel `whsec_…` menandatangani rahasia ke A7s.
 
@@ -152,7 +152,7 @@ Waffo Pancake mendukung dua mode pengaturan:
 | **Pancake Waffo** | `order.completed`, `subscription.payment_succeeded`, `refund.succeeded` | **Tidak diperlukan** (kunci publik RSA resmi bawaan) | 365 hari + sinkronisasi otomatis (sinkronisasi otomatis melalui Workspace Hub) |
 | **Stripe** | `invoice.paid`, `charge.succeeded`, `charge.refunded` | Rahasia tanda tangan webhook `whsec_…` | 365 hari + sinkronisasi otomatis 6 jam melalui Kunci Terbatas (Live Restricted Key) |
 | **Creem** | `checkout.completed`, `subscription.paid`, `refund.created` | Rahasia tanda tangan webhook (`whsec_…`, `creem-signature`) | 365 hari + sinkronisasi otomatis 6 jam melalui Kunci API Langsung |
-| **Pembayaran Dodo** | `payment.succeeded`, `refund.succeeded` | Webhook Standar`whsec_…`, otomatis disimpan dengan menggunakan kunci API | 365 hari + sinkronisasi otomatis (sinkronisasi otomatis melalui Live API Key) |
+| **Dodo Payments** | `payment.succeeded`, `refund.succeeded` | Webhook Standar`whsec_…`, otomatis disimpan dengan menggunakan kunci API | 365 hari + sinkronisasi otomatis (sinkronisasi otomatis melalui Live API Key) |
 
 5. Periksa bagian **Pengiriman webhook terbaru** yang terletak tepat di bawah pengaturan konektor untuk memverifikasi pemeriksaan tanda tangan secara langsung, jumlah yang tercatat, dan pencatatan atribusi secara *real-time*.
 
@@ -168,7 +168,7 @@ Untuk kejadian pembayaran khusus sisi server atau panggilan pendapatan sisi brow
 
 ## Pemecahan masalah
 
-- **Konsol Pencarian kosong untuk "Hari Ini":** Google merilis metrik Konsol Pencarian dengan penundaan 24–48 jam. Ubah rentang tampilan ke **7 hari terakhir** atau **30 hari terakhir** (status kosong juga menyediakan tombol rentang dengan 1 klik).
+- **Search Console kosong untuk "Hari Ini":** Google merilis metrik Search Console dengan penundaan 24–48 jam. Ubah rentang tampilan ke **7 hari terakhir** atau **30 hari terakhir** (status kosong juga menyediakan tombol rentang dengan 1 klik).
 - **Cloudflare Free hanya menampilkan beberapa hari terakhir:** Tingkat gratis Cloudflare hanya menyimpan log crawler adaptif selama 24 jam di tepi jaringan. Pastikan integrasi tetap terhubung — A7s mencatat setiap 6 jam, sehingga riwayat Anda akan terus bertambah mulai dari tanggal koneksi.
 - **Domain situs tidak cocok secara otomatis:** Tambahkan domain sebelumnya atau domain sekunder di bawah bagian **Pengaturan → Umum → Domain Alias**, atau pilih properti/zona secara manual dari menu dropdown.
 - **Menghapus akses:** Anda dapat mencabut akses ke situs atau memutus koneksi akun kapan saja di `/settings/integrations` (yang secara otomatis menghapus kredensial yang tersimpan di A7s). Anda juga dapat mencabut akses Google OAuth di pengaturan keamanan Akun Google Anda, atau menghapus token API di Cloudflare dan Stripe.

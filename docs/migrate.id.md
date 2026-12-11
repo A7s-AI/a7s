@@ -15,10 +15,10 @@ A7s menyimpan riwayat harian yang digabungkan **selamanya** untuk setiap paket, 
 | Alat saat ini | Metode impor dalam A7s | Apa saja yang diimpor secara otomatis |
 | --- | --- | --- |
 | **Google Analytics 4 (GA4)** | **Unggah CSV ke GA4 dengan 1 klik** (`Site Settings → #ga4-import`) *atau* **Unggah menggunakan Google OAuth** (`#import-history`) | Sampai dengan total harian selama 2 tahun, halaman, sumber, saluran, negara, perangkat, peramban, sistem operasi, dan acara. Fitur unggah CSV juga menghapus komentar di awal `#`, mem-parse tanggal `YYYYMMDD`, dan memetakan nama negara ke ISO-2. |
-| **Kemungkinan (Cloud atau CE)** | **Hapus seluruh arsip `.zip`** (`#import-history`) | Membuka dan mengimpor semua 8 tabel inti (`visitors`, `pages`, `sources`, `locations`, `devices`, `browsers`, `operating_systems`, `custom_events`) hanya dengan satu klik; file-file pendukung akan diabaikan secara otomatis. |
-| **Umami (berbasis cloud atau di-host sendiri)** | **Hapus file CSV data acara mentah atau file CSV ringkasan harian** (`#import-history`) | Saat Anda mengunggah file CSV mentah `website_event` (`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_type`, `event_name`), secara otomatis file tersebut akan digabungkan dan dibagi menjadi hingga **8 tabel ringkasan harian** di browser sebelum diunggah. |
+| **Plausible (Cloud atau CE)** | **Seret dan unggah arsip `.zip` lengkap** (`#import-history`) | A7s mengekstrak dan mengimpor seluruh 8 tabel inti (`visitors`, `pages`, `sources`, `locations`, `devices`, `browsers`, `operating_systems`, `custom_events`) dengan satu klik. Berkas tambahan dilewati otomatis. |
+| **Umami (Cloud atau hosting sendiri)** | **Seret dan unggah CSV peristiwa mentah atau ringkasan harian** (`#import-history`) | CSV mentah `website_event` (`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_type`, `event_name`) diagregasi dan dipecah di peramban menjadi maksimal **8 tabel ringkasan harian** sebelum diunggah. |
 | **Fathom Analytics** | **Unggah file CSV** (`#import-history`) | Otomatis mendeteksi `uniques` / `pathname` / `referrer_hostname`, serta menghapus domain dan string kueri untuk menghasilkan jalur yang bersih. |
-| **Analitik Sederhana** | **Unggah file CSV** (`#import-history`) | Mendeteksi secara otomatis `path`, `referrer`, `country_code`, `device_type`, `browser_name`, `os_name`, `pageviews`, `visitors`. |
+| **Simple Analytics** | **Unggah file CSV** (`#import-history`) | Mendeteksi secara otomatis `path`, `referrer`, `country_code`, `device_type`, `browser_name`, `os_name`, `pageviews`, `visitors`. |
 | **Matomo (Piwik)** | **Unggah file CSV** (`#import-history`) | Mendukung delimiter `,` dan European `;`, serta `nb_uniq_visitors`, `nb_visits`, `nb_pageviews`, dan nama negara. |
 | **Cloudflare / Alat lainnya** | **Unggah file CSV** (`#import-history`) | File CSV apa pun yang memiliki kolom tanggal (tanggal `YYYY-MM-DD`, stempel waktu ISO `YYYYMMDD`, atau `YYYY/MM/DD`) dan `visitors`/`users`/`pageviews`/`events`. |
 
@@ -39,7 +39,7 @@ Jika Anda adalah agen AI yang memindahkan sebuah situs untuk pengguna, ikuti daf
    - Jangan pernah meminta atau mencetak kunci rahasia (`a7s_sk_…`) atau token API dalam perintah/log.
 3. **Tahap 1A — Impor berdasarkan data historis** *(ketika alat browser atau file ekspor lokal tersedia)*:
    - **GA4**: Buka `https://a7s.ai/id/dashboard/sites/<siteId>/settings#ga4-import`, verifikasi koneksi Google OAuth dan properti yang sesuai, konfirmasikan tanggal transisi otomatis, dan klik **Impor riwayat GA4** (hentikan segera jika muncul permintaan login Google, 2FA, atau CAPTCHA).
-   - **Mungkin / Umami / Mudah dipahami / Analitik Sederhana / Matomo**: Ekspor `.zip` atau `.csv` dari alat lama (atau gunakan file ekspor lokal yang dibuat oleh pengguna), buka `https://a7s.ai/id/dashboard/sites/<siteId>/settings#import-history`, konfirmasi **Lewati tanggal mulai/setelah**, unggah arsip/file CSV secara langsung (harus **tidak** membuka arsip Plausible secara manual `.zip` atau bagi secara manual file CSV data peristiwa mentah "Umami" — A7s dapat menangani keduanya secara otomatis), lalu klik **Impor**.
+   - **Plausible / Umami / Fathom / Simple Analytics / Matomo**: Ekspor `.zip` atau `.csv` dari alat lama, atau gunakan berkas ekspor lokal pengguna. Buka `https://a7s.ai/id/dashboard/sites/<siteId>/settings#import-history`, periksa **Skip dates on/after**, lalu unggah arsip atau CSV secara langsung. **Jangan** mengekstrak `.zip` Plausible atau memisahkan CSV peristiwa mentah Umami sendiri. A7s melakukannya otomatis. Klik **Import**.
 4. **Fase 1B — Pelacakan ganda secara berdampingan dalam kode (JANGAN menghapus alat lama terlebih dahulu)**:
    - Pasang stub A7s dan `<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>` sekali di dalam folder `<head>` / tata letak. Jangan menambahkan pendengar halaman secara manual.
    - Cerminkan peristiwa khusus interaktif ke `window.a7s?.(name, props)` di dalam `try/catch` dengan filter yang sama (lewati peristiwa tampilan pasif; jangan pernah mengirimkan data pribadi seperti alamat email, nama, atau ID pengguna).
@@ -53,11 +53,11 @@ Jika Anda adalah agen AI yang memindahkan sebuah situs untuk pengguna, ikuti daf
 - [Google Analytics 4](/id/docs/migrate/google-analytics) *(Impor melalui Google OAuth dengan 1 klik + Dukungan file CSV GA4)*
 - [Umami](/id/docs/migrate/umami) *(otomatis membagi file CSV mentah `website_event` menjadi 8 tabel + file CSV ringkasan dengan 1 klik)*
 - [Fathom Analytics](/id/docs/migrate/fathom) *(Impor CSV dengan 1 klik)*
-- [Analitik Sederhana](/id/docs/migrate/simple-analytics) *(Impor CSV dengan 1 klik)*
+- [Simple Analytics](/id/docs/migrate/simple-analytics) *(Impor CSV dengan 1 klik)*
 - [Matomo](/id/docs/migrate/matomo) *(1 klik `,` / `;` *Impor dari file CSV
 - [DataFast](/id/docs/migrate/datafast)
-- [Analitik Web Vercel](/id/docs/migrate/vercel-analytics)
-- [Analitik Web Cloudflare](/id/docs/migrate/cloudflare-web-analytics)
+- [Vercel Web Analytics](/id/docs/migrate/vercel-analytics)
+- [Cloudflare Web Analytics](/id/docs/migrate/cloudflare-web-analytics)
 - [PostHog](/id/docs/migrate/posthog)
 - [Microsoft Clarity](/id/docs/migrate/microsoft-clarity)
 - [Baidu Tongji](/id/docs/migrate/baidu-tongji)
@@ -74,13 +74,13 @@ Dua alat analisis jarang sekali sesuai dengan satu pengunjung secara persis:
 
 **Ringan dan Privasi**
 
-- [Analisis Pirsch](/id/docs/migrate/pirsch) · [perbandingan](/id/vs/pirsch)
+- [Pirsch Analytics](/id/docs/migrate/pirsch) · [perbandingan](/id/vs/pirsch)
 - [Swetrix](/id/docs/migrate/swetrix) · [perbandingan](/id/vs/swetrix)
-- [Analitik Kabin](/id/docs/migrate/cabin) · [perbandingan](/id/vs/cabin)
-- [Penghitung Kambing](/id/docs/migrate/goatcounter) · [perbandingan](/id/vs/goatcounter)
-- [Analitik Web Clicky](/id/docs/migrate/clicky) · [perbandingan](/id/vs/clicky)
+- [Cabin Analytics](/id/docs/migrate/cabin) · [perbandingan](/id/vs/cabin)
+- [GoatCounter](/id/docs/migrate/goatcounter) · [perbandingan](/id/vs/goatcounter)
+- [Clicky Web Analytics](/id/docs/migrate/clicky) · [perbandingan](/id/vs/clicky)
 - [Statcounter](/id/docs/migrate/statcounter) · [perbandingan](/id/vs/statcounter)
-- [Analitik Web Ahrefs](/id/docs/migrate/ahrefs-web-analytics) · [perbandingan](/id/vs/ahrefs-web-analytics)
+- [Ahrefs Web Analytics](/id/docs/migrate/ahrefs-web-analytics) · [perbandingan](/id/vs/ahrefs-web-analytics)
 
 **Analisis Independen dan Analisis Pendapatan**
 
@@ -92,7 +92,7 @@ Dua alat analisis jarang sekali sesuai dengan satu pengunjung secara persis:
 **Rekaman Produk, Bisnis, dan Sesi**
 
 - [Mixpanel](/id/docs/migrate/mixpanel) · [perbandingan](/id/vs/mixpanel)
-- [Amplitudo](/id/docs/migrate/amplitude) · [perbandingan](/id/vs/amplitude)
+- [Amplitude](/id/docs/migrate/amplitude) · [perbandingan](/id/vs/amplitude)
 - [Hotjar (Contentsquare)](/id/docs/migrate/hotjar) · [perbandingan](/id/vs/hotjar)
 - [Piwik PRO](/id/docs/migrate/piwik-pro) · [perbandingan](/id/vs/piwik-pro)
 
@@ -100,8 +100,8 @@ Dua alat analisis jarang sekali sesuai dengan satu pengunjung secara persis:
 
 - [Peec AI](/id/docs/migrate/peec-ai) · [perbandingan](/id/vs/peec-ai)
 - [Otterly.AI](/id/docs/migrate/otterly-ai) · [perbandingan](/id/vs/otterly-ai)
-- [Pendalaman](/id/docs/migrate/profound) · [perbandingan](/id/vs/profound)
-- [Visibilitas AI Semrush](/id/docs/migrate/semrush) · [perbandingan](/id/vs/semrush)
+- [Profound](/id/docs/migrate/profound) · [perbandingan](/id/vs/profound)
+- [Semrush AI Visibility](/id/docs/migrate/semrush) · [perbandingan](/id/vs/semrush)
 
 **Tiongkok & Asia**
 

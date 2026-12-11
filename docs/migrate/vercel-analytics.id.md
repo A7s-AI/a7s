@@ -3,7 +3,7 @@ title: Vercel Web Analytics
 description: Sebuah perintah yang memindahkan situs dari Vercel Web Analytics ke A7s.
 ---
 
-Analitik Web Vercel berasal dari paket `@vercel/analytics`: sebuah komponen `<Analytics />` dalam tata letak utama, dan `track(name, properties)` untuk acara khusus, baik di browser maupun di server.
+Vercel Web Analytics berasal dari paket `@vercel/analytics`: sebuah komponen `<Analytics />` dalam tata letak utama, dan `track(name, properties)` untuk acara khusus, baik di browser maupun di server.
 
 | Vercel Web Analytics | A7s |
 | --- | --- |

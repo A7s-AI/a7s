@@ -18,7 +18,7 @@ A7s dirancang sebagai peningkatan langsung dari Plausible (baik Plausible Cloud 
 | `script.outbound-links.file-downloads.js` | Tambahkan `data-outbound-links` dan/atau `data-file-downloads` pada tag `<script>` |
 | `script.hash.js` / pengajuan formulir / kedalaman gulir | Tambahkan `data-hash-routing`, `data-form-submissions`, dan/atau `data-scroll-depth` |
 | Tujuan yang dikonfigurasi secara manual dalam pengaturan Plausible. | Tidak diperlukan pengaturan — setiap acara khusus secara otomatis diindeks berdasarkan nama dan propertinya. |
-| Arsip CSV yang mungkin diekspor `.zip` | Impor 1 klik `.zip` di **Pengaturan Situs → Riwayat Impor** (`#import-history`, 8 tabel termasuk `custom_events`) |
+| Arsip `.zip` hasil ekspor CSV Plausible | Impor `.zip` dengan 1 klik di **Site Settings → Import history** (`#import-history`, 8 tabel termasuk `custom_events`) |
 
 > **Catatan tentang tingkat *bounce rate* dengan pelacakan ganda:** Hanya aktifkan `data-outbound-links` / `data-file-downloads` / `data-form-submissions` jika skrip Plausible Anda saat ini sudah mengaktifkannya; jika tidak, peristiwa interaktif tambahan akan menurunkan tingkat *bounce rate* dibandingkan dengan Plausible. Detak jantung pasif `data-scroll-depth` tidak memengaruhi tingkat *bounce rate*.
 

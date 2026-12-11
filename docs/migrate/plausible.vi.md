@@ -18,7 +18,7 @@ A7s được thiết kế để nâng cấp trực tiếp từ Plausible (cả P
 | `script.outbound-links.file-downloads.js` | Thêm `data-outbound-links` và/hoặc `data-file-downloads` vào thẻ `<script>` |
 | `script.hash.js` / Gửi biểu mẫu / Độ sâu cuộn | Thêm `data-hash-routing`, `data-form-submissions`và/hoặc `data-scroll-depth` |
 | Mục tiêu được cấu hình thủ công trong cài đặt của Plausible. | Không cần cài đặt – mọi sự kiện tùy chỉnh đều được lập chỉ mục tự động theo tên và thuộc tính. |
-| Tệp CSV lưu trữ hợp lệ `.zip` | Nhập liệu 1 lần với `.zip` trong **Cài đặt trang web → Lịch sử nhập liệu** (`#import-history`, 8 bảng, bao gồm `custom_events`) |
+| Tệp `.zip` xuất CSV từ Plausible | Nhập `.zip` với 1 lần nhấp ở **Site Settings → Import history** (`#import-history`, 8 bảng gồm `custom_events`) |
 
 > **Lưu ý về tỷ lệ thoát (bounce rate) khi sử dụng nhiều phương thức theo dõi:** Chỉ bật `data-outbound-links` / `data-file-downloads` / `data-form-submissions` nếu script Plausible hiện tại của bạn đã bật chúng; nếu không, các sự kiện tương tác bổ sung sẽ làm giảm tỷ lệ thoát so với Plausible. Các tín hiệu heartbeat thụ động `data-scroll-depth` không ảnh hưởng đến tỷ lệ thoát.
 
