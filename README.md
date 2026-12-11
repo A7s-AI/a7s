@@ -4,11 +4,11 @@
   <img src="https://raw.githubusercontent.com/A7s-AI/.github/main/assets/logo.png" alt="A7s Logo" width="68" height="68" />
 </a>
 
-<h1>A7s — Official Agent Skill, Docs &amp; Community Issues</h1>
+<h1>A7s — Official Agent Skills, Telemetry Auditors &amp; Docs</h1>
 
 <p>
   <strong>Web analytics built for the AI agent era — humans, AI, and revenue on one clean page.</strong><br/>
-  Official MIT-licensed Agent Skill &amp; Plugin (<a href="./skills/a7s-analytics/SKILL.md"><code>a7s-analytics</code></a>), documentation repository (8 languages), and public issue tracker for <a href="https://a7s.ai"><strong>a7s.ai</strong></a>.
+  Official MIT-licensed Agent Skills suite (4 focused skills + zero-dependency offline code auditors), 8-language documentation, and public issue tracker for <a href="https://a7s.ai"><strong>a7s.ai</strong></a>.
 </p>
 
 <p>
@@ -85,24 +85,37 @@ For **Cursor** (`.cursor/mcp.json`) or **OpenCode** (`opencode.json`):
 
 See [`skills/a7s-analytics/SKILL.md`](./skills/a7s-analytics/SKILL.md) and [`https://a7s.ai/docs/mcp`](https://a7s.ai/docs/mcp) for the full 41-tool reference and permission guardrails (`stats:read`, `site:write`, `intelligence:spend`).
 
+### Included Agent Skills (`MIT`, 3 Work Completely Offline)
+
+| Skill | Bundled Engine / Reference | Works Offline? | What It Does |
+| :--- | :--- | :---: | :--- |
+| [`telemetry-code-audit`](./skills/telemetry-code-audit/SKILL.md) | [`audit-telemetry.mjs`](./skills/telemetry-code-audit/scripts/audit-telemetry.mjs) | **Yes (zero deps)** | Static code scan for duplicate script mounts, manual SPA double-counting, PII passed into events, hardcoded secrets, passive bounce-rate traps, and proxy/CSP gaps. |
+| [`ai-crawler-readiness`](./skills/ai-crawler-readiness/SKILL.md) | [`audit-ai-crawlers.mjs`](./skills/ai-crawler-readiness/scripts/audit-ai-crawlers.mjs) | **Yes (zero deps)** | Evaluates `robots.txt` across 10 AI search/citation vs. training user agents, validates `llms.txt` & sitemap/canonical/JSON-LD hygiene, and optionally cross-checks live A7s MCP logs. |
+| [`seo-telemetry-triage`](./skills/seo-telemetry-triage/SKILL.md) | [`triage-decision-tree.md`](./skills/seo-telemetry-triage/references/triage-decision-tree.md) | **Yes (CSV/logs)** | Maps AI Overview CTR drops, Striking Distance / cannibalization, `4xx`/`5xx` broken links, and conversion gaps to ICE-ranked codebase diffs. |
+| [`a7s-analytics`](./skills/a7s-analytics/SKILL.md) | [`inventory-analytics.mjs`](./skills/a7s-analytics/scripts/inventory-analytics.mjs) | **Yes (inventory)** | Scans 11 analytics providers & custom event call sites (`interactive` vs. `passive-skip`) to build a safe two-stage migration plan and optional A7s MCP parity check. |
+
 ### Repository Layout
 
 ```text
 .
 ├── skills/
-│   └── a7s-analytics/     # Official MIT-licensed Agent Skill (SKILL.md + LICENSE)
-├── .claude-plugin/        # Claude Code plugin & marketplace manifests
-├── plugin.json            # Cross-client Agent Plugin manifest (Agent Plugins v1.0.0)
-├── mcp.json               # Remote Streamable HTTP MCP config (https://a7s.ai/mcp)
-├── server.json            # Official MCP Registry manifest (ai.a7s/a7s)
-├── docs/                  # All documentation pages across 8 languages
-│   ├── index.md           # English (/docs)
-│   ├── index.zh.md        # Simplified Chinese (/zh/docs)
-│   ├── migrate/           # Migration guides (/docs/migrate/*)
-│   └── media/             # Images (.png, .jpg, .webp, .gif, .svg) & videos (.mp4, .webm)
+│   ├── telemetry-code-audit/  # Offline static telemetry/PII/secret/CSP auditor (MIT)
+│   ├── ai-crawler-readiness/  # Offline robots.txt (10 AI bots), llms.txt & SEO auditor (MIT)
+│   ├── seo-telemetry-triage/  # 4-quadrant telemetry-to-code triage & ICE workflow (MIT)
+│   └── a7s-analytics/         # 11-provider legacy analytics inventory & migration skill (MIT)
+├── .claude-plugin/            # Claude Code plugin & marketplace manifests
+├── plugin.json                # Cross-client Agent Plugin manifest (Agent Plugins v1.0.0)
+├── mcp.json                   # Remote Streamable HTTP MCP config (https://a7s.ai/mcp)
+├── server.json                # Official MCP Registry manifest (ai.a7s/a7s)
+├── SECURITY.md                # Security disclosure policy
+├── docs/                      # All documentation pages across 8 languages
+│   ├── index.md               # English (/docs)
+│   ├── index.zh.md            # Simplified Chinese (/zh/docs)
+│   ├── migrate/               # Migration guides (/docs/migrate/*)
+│   └── media/                 # Images (.png, .jpg, .webp, .gif, .svg) & videos (.mp4, .webm)
 ├── scripts/
-│   └── validate-docs.mjs  # Frontmatter, media link & XSS safety validator
-└── CONTRIBUTING.md        # How to edit docs and embed images/videos
+│   └── validate-docs.mjs      # Frontmatter, media link & XSS safety validator
+└── CONTRIBUTING.md            # How to edit docs and embed images/videos
 ```
 
 ### Supported Languages (8 Locales)
@@ -211,7 +224,7 @@ A7s 核心服务端与分析引擎代码不开源，但我们把 **MIT 开源的
 
 ## License
 
-- **Agent Skill &amp; Plugin manifests** ([`skills/a7s-analytics/`](./skills/a7s-analytics), [`.claude-plugin/`](./.claude-plugin), [`plugin.json`](./plugin.json), [`mcp.json`](./mcp.json)): licensed under the [MIT License](./skills/a7s-analytics/LICENSE).
+- **Agent Skills, Scripts &amp; Plugin manifests** ([`skills/`](./skills), [`.claude-plugin/`](./.claude-plugin), [`plugin.json`](./plugin.json), [`mcp.json`](./mcp.json)): licensed under the [MIT License](./skills/a7s-analytics/LICENSE).
 - **Documentation content** in [`docs/`](./docs): licensed under [CC-BY-4.0](./LICENSE).
 
 © 2026 RAPHAEL AI PTE. LTD.

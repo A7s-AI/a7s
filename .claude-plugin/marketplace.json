@@ -2,27 +2,28 @@
   "name": "a7s",
   "owner": {
     "name": "A7s (RAPHAEL AI PTE. LTD.)",
-    "url": "https://a7s.ai"
+    "url": "https://github.com/A7s-AI"
   },
   "metadata": {
-    "description": "Official A7s agent skill and remote MCP plugin for web & AI traffic analytics, SEO/GEO audits, and revenue attribution.",
-    "version": "1.0.2"
+    "description": "Official A7s offline web telemetry auditors, AI crawler readiness tools, migration inventory planner, and remote MCP plugin.",
+    "version": "1.1.0"
   },
   "plugins": [
     {
       "name": "a7s-analytics",
       "source": "./",
-      "description": "Install A7s (<2 KB web & AI analytics), migrate history from GA4/Plausible/Umami/Fathom/Matomo, and audit live traffic, AI crawlers, GSC SEO radars, Cloudflare edge errors, and revenue via A7s MCP (41 tools).",
-      "version": "1.0.2",
+      "description": "Offline static code auditors for web telemetry bugs, AI crawler readiness (robots.txt/llms.txt), legacy analytics migration inventories, and 4-quadrant SEO/edge/revenue triage — standalone or paired with A7s remote MCP.",
+      "version": "1.1.0",
       "license": "MIT",
       "keywords": [
         "analytics",
-        "mcp",
+        "telemetry-audit",
+        "robots-txt",
+        "llms-txt",
+        "ai-crawlers",
         "seo",
         "geo",
-        "aeo",
-        "ai-crawlers",
-        "revenue-attribution"
+        "mcp"
       ]
     }
   ]

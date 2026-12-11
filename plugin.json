@@ -1,24 +1,24 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "a7s-analytics",
-  "version": "1.0.2",
-  "description": "Install A7s (<2 KB web & AI analytics), migrate historical data from GA4/Plausible/Umami/Fathom/Matomo, and audit live traffic, AI crawlers, GSC SEO radars, Cloudflare edge errors, and revenue via the remote A7s MCP server (41 tools).",
+  "version": "1.1.0",
+  "description": "Offline static code auditors for web telemetry bugs (double-counting, PII leaks, secret exposure), AI crawler readiness (robots.txt/llms.txt/SEO metadata), legacy analytics migration inventories, and 4-quadrant SEO/edge/revenue triage — works locally without an account or paired with the A7s remote MCP server.",
   "author": {
     "name": "A7s (RAPHAEL AI PTE. LTD.)",
-    "url": "https://a7s.ai"
+    "url": "https://github.com/A7s-AI"
   },
-  "homepage": "https://a7s.ai/docs/mcp",
+  "homepage": "https://github.com/A7s-AI/a7s",
   "repository": "https://github.com/A7s-AI/a7s",
   "license": "MIT",
   "keywords": [
     "analytics",
-    "mcp",
+    "telemetry-audit",
+    "robots-txt",
+    "llms-txt",
+    "ai-crawlers",
     "seo",
     "geo",
     "aeo",
-    "ai-crawlers",
-    "google-search-console",
-    "cloudflare",
-    "revenue-attribution"
+    "mcp"
   ]
 }
