@@ -15,7 +15,7 @@ Cabin 从 `scripts.withcabin.com` 加载 `hello.js`（实测 `1.93 KB` gzip）�
 | --- | --- |
 | `scripts.withcabin.com/hello.js` | A7s script (`1.95 KB` gzip, 10× bigger free tier) |
 | `cabin.event('Newsletter Signup')` | `a7s('Newsletter Signup')` |
-| Basic hits only | A7s adds 25+ AI crawlers, Stripe/Creem/Waffo revenue & 41 MCP tools |
+| Basic hits only | A7s adds 25+ AI crawlers, Stripe/Creem/Waffo revenue & 46 MCP tools |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Cabin Analytics](/zh/vs/cabin)。
 

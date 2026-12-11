@@ -7,12 +7,12 @@ description: Guía y prompt en dos pasos para migrar de Otterly.AI a A7s sin per
 
 Otterly.AI funciona de forma externa sin datos first-party de tu web. Instala el script de `1.95 KB` de A7s y mide al instante bots de IA reales (sin coste), clics desde LLMs e ingresos de Stripe/Creem/Waffo.
 
-Otterly.AI installs no site script and locks API/MCP behind $189/mo Standard. A7s gives you a `1.95 KB` cookieless tag + 41 MCP tools from `$0`.
+Otterly.AI installs no site script and locks API/MCP behind $189/mo Standard. A7s gives you a `1.95 KB` cookieless tag + 46 MCP tools from `$0`.
 
 | Otterly.AI | A7s |
 | --- | --- |
 | 16–400 synthetic prompts ($29 → $189 → $489/mo) | A7s 1st-party web + AI crawlers + AI referrals ($0–$19/mo) |
-| API/MCP gated at $189/mo Standard | 41 native MCP tools included on every plan (even $0 Free) |
+| API/MCP gated at $189/mo Standard | 46 native MCP tools included on every plan (even $0 Free) |
 | Cannot measure real AI clicks or dollars | Real ChatGPT / Perplexity / Claude → Stripe / Creem / Waffo revenue |
 
 ¿Prefieres cero almacenamiento en el navegador? Consulta [opciones de privacidad](/es/docs/privacy-options) y la comparativa completa [A7s vs Otterly.AI](/es/vs/otterly-ai).

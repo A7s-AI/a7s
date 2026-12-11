@@ -9,7 +9,7 @@ Semrush 单域名 $99/月的 AI Visibility 插件仅做站外估算，不装站�
 
 ## 2. Semrush AI Visibility 与 A7s 能力对照
 
-Semrush 只提供外部估算和模拟 Prompt；A7s 通过 `1.95 KB` 第一方脚本 + 可选边缘 AI 爬虫转发 + 41 个 MCP 工具给你真实业务账本。
+Semrush 只提供外部估算和模拟 Prompt；A7s 通过 `1.95 KB` 第一方脚本 + 可选边缘 AI 爬虫转发 + 46 个 MCP 工具给你真实业务账本。
 
 | Semrush AI Visibility | A7s |
 | --- | --- |

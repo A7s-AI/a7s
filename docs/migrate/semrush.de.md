@@ -7,7 +7,7 @@ description: Zweistufiger Migrations-Prompt für den sauberen Wechsel von Semrus
 
 Semrush AI Visibility arbeitet extern ohne First-Party-Website-Daten. Mit dem `1,95 KB` A7s-Skript erfasst du sofort echte AI-Crawler (GPTBot, ClaudeBot, PerplexityBot — kostenlos), echte AI-Referrals und Stripe/Creem/Waffo-Umsätze.
 
-Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` first-party tracker + optional edge AI crawler forwarder + 41 MCP tools.
+Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` first-party tracker + optional edge AI crawler forwarder + 46 MCP tools.
 
 | Semrush AI Visibility | A7s |
 | --- | --- |

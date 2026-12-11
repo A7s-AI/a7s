@@ -7,7 +7,7 @@ description: Guia e prompt em duas etapas para migrar do Semrush AI Visibility p
 
 O Semrush AI Visibility opera externamente sem dados first-party do seu site. Adicione o script de `1.95 KB` do A7s e monitore imediatamente crawlers de IA reais (grátis), visitas de LLMs e receita Stripe/Creem/Waffo.
 
-Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` first-party tracker + optional edge AI crawler forwarder + 41 MCP tools.
+Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` first-party tracker + optional edge AI crawler forwarder + 46 MCP tools.
 
 | Semrush AI Visibility | A7s |
 | --- | --- |

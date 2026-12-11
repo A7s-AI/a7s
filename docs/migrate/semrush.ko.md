@@ -7,7 +7,7 @@ description: Semrush AI Visibility에서 A7s로 안전하게 2단계 마이그�
 
 Semrush AI Visibility은 외부 시뮬레이션 도구로 실제 사이트 데이터가 없습니다. `1.95 KB` A7s 스크립트를 설치하면 실제 AI 크롤러(무료·할당량 미차감), AI 유입, Stripe/Creem/Waffo 매출을 즉시 추적합니다.
 
-Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` first-party tracker + optional edge AI crawler forwarder + 41 MCP tools.
+Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` first-party tracker + optional edge AI crawler forwarder + 46 MCP tools.
 
 | Semrush AI Visibility | A7s |
 | --- | --- |

@@ -15,7 +15,7 @@ Profound 需要企业级 CDN 日志管道与定制销售合同；A7s 提供开�
 | --- | --- |
 | Enterprise demo & $399+/workspace contracts | Self-serve $0 Free / $9 Starter / $19 Pro (2M PV) |
 | Separate web analytics still required | Human traffic, 25+ AI crawlers & revenue unified in one dashboard |
-| No $0 developer MCP | 41 native MCP tools wired into Claude Code, Cursor & Codex |
+| No $0 developer MCP | 46 native MCP tools wired into Claude Code, Cursor & Codex |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Profound](/zh/vs/profound)。
 

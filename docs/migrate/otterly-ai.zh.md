@@ -5,16 +5,16 @@ description: 分两阶段把网站统计从 Otterly.AI 零丢数迁移到 A7s �
 
 ## 1. 从 Otterly.AI 升级到第一方真实 AI 统计
 
-Otterly.AI 通过站外点数模拟查询，不掌握你的站内真实流量。装上一行 A7s 即可立刻看清 25+ 真实 AI 爬虫（免费）、真实大模型引流点击和支付成交，且免费版就送 41 个 MCP 工具（无需交 $189/月解锁）。
+Otterly.AI 通过站外点数模拟查询，不掌握你的站内真实流量。装上一行 A7s 即可立刻看清 25+ 真实 AI 爬虫（免费）、真实大模型引流点击和支付成交，且免费版就送 46 个 MCP 工具（无需交 $189/月解锁）。
 
 ## 2. Otterly.AI 与 A7s 能力对照
 
-Otterly.AI 不装站内代码且把 API/MCP 锁在 $189/月档；A7s 只需一行 `1.95 KB` 脚本即可从 `$0` 免费版解锁 41 个 MCP 工具与真实 AI 归因。
+Otterly.AI 不装站内代码且把 API/MCP 锁在 $189/月档；A7s 只需一行 `1.95 KB` 脚本即可从 `$0` 免费版解锁 46 个 MCP 工具与真实 AI 归因。
 
 | Otterly.AI | A7s |
 | --- | --- |
 | 16–400 synthetic prompts ($29 → $189 → $489/mo) | A7s 1st-party web + AI crawlers + AI referrals ($0–$19/mo) |
-| API/MCP gated at $189/mo Standard | 41 native MCP tools included on every plan (even $0 Free) |
+| API/MCP gated at $189/mo Standard | 46 native MCP tools included on every plan (even $0 Free) |
 | Cannot measure real AI clicks or dollars | Real ChatGPT / Perplexity / Claude → Stripe / Creem / Waffo revenue |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Otterly.AI](/zh/vs/otterly-ai)。
