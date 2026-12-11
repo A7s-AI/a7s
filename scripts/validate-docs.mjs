@@ -8,7 +8,7 @@ import path from 'node:path';
  *
  * Verifies:
  * 1. Every `.md` file has valid YAML frontmatter with non-empty `title` and `description`.
- * 2. Filenames use supported locales (`en` base without suffix, or `.zh`, `.de`, `.es`, `.pt`, `.fr`, `.ja`, `.ko`).
+ * 2. Filenames use supported locales (`en` base without suffix, or a suffix in ALLOWED_LOCALES).
  * 3. No dangerous HTML tags (`<script>`, `<iframe>`, `<object>`, `<embed>`, `<form>`, `<style>`, `<meta>`, `<base>`),
  *    inline event handlers (`onload=`, `onerror=`, `onclick=`, ...), or `javascript:` / `data:text/html` URIs exist.
  * 4. Every file inside `docs/media/` uses an allowed image or video extension, is <= 50 MB,
@@ -20,7 +20,7 @@ const ROOT = process.cwd();
 const DOCS_DIR = path.join(ROOT, 'docs');
 const MEDIA_DIR = path.join(DOCS_DIR, 'media');
 
-const ALLOWED_LOCALES = new Set(['zh', 'de', 'es', 'pt', 'fr', 'ja', 'ko']);
+const ALLOWED_LOCALES = new Set(['zh', 'de', 'es', 'pt', 'fr', 'ja', 'ko', 'zh-Hant', 'id', 'vi', 'th', 'hi']);
 const ALLOWED_MEDIA_EXTS = new Set([
   '.png',
   '.jpg',
@@ -144,7 +144,7 @@ if (mdFiles.length === 0) {
 
 const mdFileSet = new Set(mdFiles);
 /** @type {Record<string, number>} */
-const localeCounts = { en: 0, zh: 0, de: 0, es: 0, pt: 0, fr: 0, ja: 0, ko: 0 };
+const localeCounts = Object.fromEntries(['en', ...ALLOWED_LOCALES].map(locale => [locale, 0]));
 
 for (const rel of mdFiles) {
   const full = path.join(DOCS_DIR, rel);

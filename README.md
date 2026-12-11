@@ -105,7 +105,7 @@ See [`skills/a7s-analytics/SKILL.md`](./skills/a7s-analytics/SKILL.md) and [`htt
 └── CONTRIBUTING.md        # How to edit docs and embed images/videos
 ```
 
-### Supported Languages (8 Locales)
+### Live documentation languages (8 locales)
 
 Every documentation slug has an English base file (`docs/<slug>.md`) alongside full native translations in 7 languages:
 
@@ -119,6 +119,8 @@ Every documentation slug has an English base file (`docs/<slug>.md`) alongside f
 | `fr` | Français (French) | `<slug>.fr.md` | [`a7s.ai/fr/docs`](https://a7s.ai/fr/docs) | [`a7s.ai/fr/docs.md`](https://a7s.ai/fr/docs.md) |
 | `ja` | 日本語 (Japanese) | `<slug>.ja.md` | [`a7s.ai/ja/docs`](https://a7s.ai/ja/docs) | [`a7s.ai/ja/docs.md`](https://a7s.ai/ja/docs.md) |
 | `ko` | 한국어 (Korean) | `<slug>.ko.md` | [`a7s.ai/ko/docs`](https://a7s.ai/ko/docs) | [`a7s.ai/ko/docs.md`](https://a7s.ai/ko/docs.md) |
+
+Additional document sources are available for [繁體中文](./docs/index.zh-Hant.md), [Bahasa Indonesia](./docs/index.id.md), [Tiếng Việt](./docs/index.vi.md), [ไทย](./docs/index.th.md), and [हिन्दी](./docs/index.hi.md). Their [Asia map labels](./i18n/asia/) are keyed by country or territory code. Production routes and dashboard support require a separate release.
 
 Every live documentation page includes an **Edit on GitHub** link localized to the exact language file currently being viewed. See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for full instructions on editing multi-language pages and embedding screenshots or `.mp4` / `.webm` walkthrough videos.
 

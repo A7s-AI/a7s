@@ -20,7 +20,9 @@ Use our [GitHub Issue Templates](https://github.com/A7s-AI/a7s/issues/new/choose
 All documentation files live under [`docs/`](./docs):
 
 - **English (base)**: `docs/<slug>.md` (e.g. `docs/script.md`, `docs/migrate/plausible.md`)
-- **Translations**: `docs/<slug>.<locale>.md` where `<locale>` is one of `zh`, `de`, `es`, `pt`, `fr`, `ja`, `ko` (e.g. `docs/script.zh.md`).
+- **Translations**: `docs/<slug>.<locale>.md` where `<locale>` is one of `zh`, `de`, `es`, `pt`, `fr`, `ja`, `ko`, `zh-Hant`, `id`, `vi`, `th`, `hi` (e.g. `docs/script.zh.md`).
+
+Traditional Chinese uses the script tag `zh-Hant`. Keep its files and internal links distinct from Simplified Chinese (`zh`). The [Asia map label files](./i18n/asia/) can be consumed independently of the Markdown pages. New public source files require corresponding routing and locale settings in the private web app before publication.
 
 ### Frontmatter
 
