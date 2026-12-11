@@ -53,7 +53,8 @@ Every site dashboard stays on one fast page and includes:
 
 - **Conversion funnels:** define multi-step pageview or custom-event funnels (**1** per site on Free, **unlimited** on Indie and Pro) with drop-off rates between steps.
 - **Interactive charts:** click and drag across the main timeseries chart to zoom straight into a custom date span, or compare against the previous period, **same day of week** (`compare=dow`), or year-over-year.
-- **Live auto-refresh & shortcuts:** dashboards refresh live automatically in the background; press `⌘K` (or `Ctrl+K`) to jump between sites, date ranges, and actions, or press `?` for all keyboard shortcuts.
+- **Live auto-refresh:** every panel of the dashboard refreshes together in the background: every 30 seconds in real time, every minute for today and the last 24 hours, and every 5 minutes for longer ranges that include today. A range that has ended no longer changes, so it isn't refreshed. Pause it from the toolbar at any time.
+- **Shortcuts:** press `⌘K` (or `Ctrl+K`) to jump between sites, date ranges, and actions, or press `?` for all keyboard shortcuts.
 - **Ask AI:** click **Ask AI** in the dashboard toolbar to export a 19-section live Markdown diagnostic packet (with an optional read-only API key and `curl` playbook) ready to paste into ChatGPT, Claude, or Cursor. See [MCP server](/docs/mcp).
 
 ## Plan limits
