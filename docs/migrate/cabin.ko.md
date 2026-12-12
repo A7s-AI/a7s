@@ -13,7 +13,7 @@ Cabin loads `hello.js` from `scripts.withcabin.com` (`1.93 KB` gzip measured) an
 | --- | --- |
 | `scripts.withcabin.com/hello.js` | A7s script (`1.95 KB` gzip, 10× bigger free tier) |
 | `cabin.event('Newsletter Signup')` | `a7s('Newsletter Signup')` |
-| Basic hits only | A7s adds 25+ AI crawlers, Stripe/Creem/Waffo revenue & 41 MCP tools |
+| Basic hits only | A7s adds 25+ AI crawlers, Stripe/Creem/Waffo revenue & 46 MCP tools |
 
 브라우저 저장소 없는 추적이 필요하신가요? [개인정보 옵션](/ko/docs/privacy-options)과 전체 비교 [A7s vs Cabin Analytics](/ko/vs/cabin)을 확인하세요.
 

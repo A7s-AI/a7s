@@ -15,7 +15,7 @@ Ahrefs Web Analytics loads `analytics.js` from `analytics.ahrefs.com` (`2.81 KB`
 | --- | --- |
 | `analytics.ahrefs.com/analytics.js` (`data-key`) | A7s script (`1.95 KB` gzip, no $129/mo SEO upsell past 1M) |
 | `AhrefsAnalytics.sendEvent('Signup', props)` | `a7s('Signup', props)` |
-| No payment attribution | A7s native Stripe / Creem / Waffo revenue webhooks + 41 MCP tools |
+| No payment attribution | A7s native Stripe / Creem / Waffo revenue webhooks + 46 MCP tools |
 
 Need zero browser storage? See [privacy options](/docs/privacy-options). See also our full live-tested [A7s vs Ahrefs Web Analytics comparison](/vs/ahrefs-web-analytics).
 

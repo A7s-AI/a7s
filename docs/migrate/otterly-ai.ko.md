@@ -7,12 +7,12 @@ description: Otterly.AI에서 A7s로 안전하게 2단계 마이그레이션하�
 
 Otterly.AI은 외부 시뮬레이션 도구로 실제 사이트 데이터가 없습니다. `1.95 KB` A7s 스크립트를 설치하면 실제 AI 크롤러(무료·할당량 미차감), AI 유입, Stripe/Creem/Waffo 매출을 즉시 추적합니다.
 
-Otterly.AI installs no site script and locks API/MCP behind $189/mo Standard. A7s gives you a `1.95 KB` cookieless tag + 41 MCP tools from `$0`.
+Otterly.AI installs no site script and locks API/MCP behind $189/mo Standard. A7s gives you a `1.95 KB` cookieless tag + 46 MCP tools from `$0`.
 
 | Otterly.AI | A7s |
 | --- | --- |
 | 16–400 synthetic prompts ($29 → $189 → $489/mo) | A7s 1st-party web + AI crawlers + AI referrals ($0–$19/mo) |
-| API/MCP gated at $189/mo Standard | 41 native MCP tools included on every plan (even $0 Free) |
+| API/MCP gated at $189/mo Standard | 46 native MCP tools included on every plan (even $0 Free) |
 | Cannot measure real AI clicks or dollars | Real ChatGPT / Perplexity / Claude → Stripe / Creem / Waffo revenue |
 
 브라우저 저장소 없는 추적이 필요하신가요? [개인정보 옵션](/ko/docs/privacy-options)과 전체 비교 [A7s vs Otterly.AI](/ko/vs/otterly-ai)을 확인하세요.

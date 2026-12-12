@@ -13,7 +13,7 @@ Profound requires enterprise CDN log integrations and sales contracts. A7s gives
 | --- | --- |
 | Enterprise demo & $399+/workspace contracts | Self-serve $0 Free / $9 Starter / $19 Pro (2M PV) |
 | Separate web analytics still required | Human traffic, 25+ AI crawlers & revenue unified in one dashboard |
-| No $0 developer MCP | 41 native MCP tools wired into Claude Code, Cursor & Codex |
+| No $0 developer MCP | 46 native MCP tools wired into Claude Code, Cursor & Codex |
 
 브라우저 저장소 없는 추적이 필요하신가요? [개인정보 옵션](/ko/docs/privacy-options)과 전체 비교 [A7s vs Profound](/ko/vs/profound)을 확인하세요.
 

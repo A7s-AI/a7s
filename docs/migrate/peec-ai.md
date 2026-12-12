@@ -16,7 +16,7 @@ Peec AI has no tracking script on your site. A7s adds one `1.95 KB` gzip tag (pl
 | External synthetic prompt checks ($95–$495/mo) | A7s 1st-party AI crawler + referral + revenue dashboard ($0–$19/mo) |
 | No real AI crawler access logs | 25+ AI bots tracked automatically (GPTBot, ClaudeBot, PerplexityBot — unbilled) |
 | No real ChatGPT/Perplexity click & Stripe attribution | Native AI referrals → Stripe / Creem / Waffo revenue funnel |
-| No developer coding-agent MCP | 41 native MCP tools for Claude Code, Cursor & Codex |
+| No developer coding-agent MCP | 46 native MCP tools for Claude Code, Cursor & Codex |
 
 Need zero browser storage? See [privacy options](/docs/privacy-options). See also our full live-tested [A7s vs Peec AI comparison](/vs/peec-ai).
 

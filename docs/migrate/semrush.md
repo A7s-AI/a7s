@@ -9,7 +9,7 @@ Semrush's $99/mo-per-domain AI Visibility Toolkit estimates brand mentions exter
 
 ## 2. How Semrush AI Visibility maps to A7s
 
-Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` first-party tracker + optional edge AI crawler forwarder + 41 MCP tools.
+Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` first-party tracker + optional edge AI crawler forwarder + 46 MCP tools.
 
 | Semrush AI Visibility | A7s |
 | --- | --- |

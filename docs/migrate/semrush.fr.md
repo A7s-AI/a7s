@@ -7,7 +7,7 @@ description: Guide et prompt en deux étapes pour migrer de Semrush AI Visibilit
 
 Semrush AI Visibility fonctionne en externe sans données first-party. Ajoutez la balise A7s de `1,95 Ko` pour suivre immédiatement les vrais robots IA (gratuits), les visites issues des LLM et vos revenus Stripe/Creem/Waffo.
 
-Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` first-party tracker + optional edge AI crawler forwarder + 41 MCP tools.
+Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` first-party tracker + optional edge AI crawler forwarder + 46 MCP tools.
 
 | Semrush AI Visibility | A7s |
 | --- | --- |

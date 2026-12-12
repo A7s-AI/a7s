@@ -16,7 +16,7 @@ Peec AI 在你网站上没有任何统计代码。接入一行仅 `1.95 KB` gzip
 | External synthetic prompt checks ($95–$495/mo) | A7s 1st-party AI crawler + referral + revenue dashboard ($0–$19/mo) |
 | No real AI crawler access logs | 25+ AI bots tracked automatically (GPTBot, ClaudeBot, PerplexityBot — unbilled) |
 | No real ChatGPT/Perplexity click & Stripe attribution | Native AI referrals → Stripe / Creem / Waffo revenue funnel |
-| No developer coding-agent MCP | 41 native MCP tools for Claude Code, Cursor & Codex |
+| No developer coding-agent MCP | 46 native MCP tools for Claude Code, Cursor & Codex |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Peec AI](/zh/vs/peec-ai)。
 
