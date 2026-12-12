@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="398" viewBox="0 0 680 398" role="img" aria-labelledby="title desc">
+  <title id="title">Direct differed by 1,398 visitors. Bing differed by 2.</title>
+  <desc id="desc">Site owner’s public counts for December 11, 2026. First bar shows standard A7s and second shows the site’s custom Plausible setup, loaded after interaction. Direct 1,503 / 105. Google 506 / 430. Bing 83 / 81.</desc>
+  <rect width="680" height="398" rx="12" fill="#fffcf7"/>
+  <g font-family="Inter, Arial, 'PingFang SC', 'Microsoft YaHei', sans-serif" fill="#271f1d" font-size="17" style="font-variant-numeric:tabular-nums">
+    <text x="24" y="39" font-size="23" font-weight="700">Direct differed by 1,398 visitors. Bing differed by 2.</text>
+    <rect x="24" y="62" width="14" height="14" fill="#c33c25" rx="3"/>
+    <text x="46" y="75" font-weight="500">Standard A7s</text>
+    <rect x="186" y="62" width="14" height="14" fill="#216e78" rx="3"/>
+    <text x="208" y="75" font-weight="500">Plausible with the owner’s interaction trigger</text>
+    <g stroke="#e9dfd3" fill="none">
+      <path d="M24 97H656 M24 182H656 M24 267H656 M24 352H656"/>
+      <path d="M124 103V346"/>
+    </g>
+    <g transform="translate(0,140)">
+      <text x="24" y="6" font-size="20" font-weight="600">Direct</text>
+      <rect x="124" y="-25" height="20" width="347" rx="3" fill="#c33c25"/>
+      <rect x="124" y="5" height="20" width="24.24" rx="3" fill="#216e78"/>
+      <text x="482.00" y="-9" font-size="18" font-weight="600" fill="#952f1c">1,503</text>
+      <text x="159.24" y="21" font-size="18" font-weight="600" fill="#125a64">105</text>
+      <text x="653" y="7" font-size="25" font-weight="700" text-anchor="end" fill="#a32b1b">+1,398</text>
+    </g>
+    <g transform="translate(0,225)">
+      <text x="24" y="6" font-size="20" font-weight="600">Google</text>
+      <rect x="124" y="-25" height="20" width="116.82" rx="3" fill="#c33c25"/>
+      <rect x="124" y="5" height="20" width="99.27" rx="3" fill="#216e78"/>
+      <text x="251.82" y="-9" font-size="18" font-weight="600" fill="#952f1c">506</text>
+      <text x="234.27" y="21" font-size="18" font-weight="600" fill="#125a64">430</text>
+      <text x="653" y="7" font-size="21" font-weight="700" text-anchor="end" fill="#514943">+76</text>
+    </g>
+    <g transform="translate(0,310)">
+      <text x="24" y="6" font-size="20" font-weight="600">Bing</text>
+      <rect x="124" y="-25" height="20" width="19.16" rx="3" fill="#c33c25"/>
+      <rect x="124" y="5" height="20" width="18.7" rx="3" fill="#216e78"/>
+      <text x="154.16" y="-9" font-size="18" font-weight="600" fill="#952f1c">83</text>
+      <text x="153.70" y="21" font-size="18" font-weight="600" fill="#125a64">81</text>
+      <text x="653" y="7" font-size="21" font-weight="700" text-anchor="end" fill="#514943">+2</text>
+    </g>
+    <g font-size="15" fill="#625850">
+      <text x="24" y="380">Visitors · Dec 11, 2026 · UTC+8</text>
+      <text x="653" y="380" text-anchor="end">A7s · GitHub #6</text>
+    </g>
+  </g>
+</svg>

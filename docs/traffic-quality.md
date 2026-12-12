@@ -11,6 +11,10 @@ A Direct traffic spike can look like a successful launch. Before crediting a cam
 
 In [community report #6](https://github.com/A7s-AI/a7s/issues/6), a site owner saw 2,134 visitors in A7s and 675 in a self-hosted Plausible installation on the same day. The owner had added a custom interaction requirement before loading Plausible. The 1,459 difference includes different counting rules. It cannot tell us how many bots visited or how default Plausible would compare.
 
+![The owner’s reported counts differed by 1,398 for Direct, 76 for Google and two for Bing](./media/traffic-quality-sources-en.svg)
+
+[Read the investigation and the site owner’s plan for a seven-day comparison](https://a7s.ai/blog/traffic-quality-headless-browsers).
+
 ## Enable it
 
 1. In the site’s installation or settings page, open **Tracking options** and select **Traffic quality**.
@@ -27,7 +31,9 @@ The optional script is under 3 KB gzipped. The standard script stays under 2 KB.
 
 Choose **Humans** or **All** on your dashboard, select a date range within raw event retention, then open **Traffic quality** under the chart. Select a group to filter the dashboard. Select it again to remove the filter. The percentages use visits. A returning visitor can belong to several groups across different visits, so adding visitor counts can double-count people.
 
-The line above the bars shows how many visits had measurement. Its interaction rate divides trusted visits by measured visits only. For example, with 40 trusted, 10 quiet and 50 unmeasured visits, trusted visits account for 40% of all visits and 80% of measured visits.
+In this dashboard of 100 simulated visits, 62 had trusted input. That’s 62% of the total. Five visits were unmeasured, so the interaction rate above the groups uses 95 visits as the denominator. Dividing 62 by 95 gives 65.3%.
+
+![Traffic quality dashboard showing 62 trusted, 22 quiet, 11 suspected and five unmeasured visits in a simulation](./media/traffic-quality-sessions-en.png)
 
 | Group | What it means |
 | --- | --- |

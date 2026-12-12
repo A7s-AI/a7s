@@ -43,6 +43,8 @@
 
 Disguised browser automation can pass the filters in [Plausible](https://plausible.io/docs/bot-traffic-filtering), [GA4](https://support.google.com/analytics/answer/18765056?hl=en) and A7s. [Try the Traffic quality example](https://a7s.ai/docs/traffic-quality) or [read the setup guide](./docs/traffic-quality.md). One optional script lets you investigate suspicious Direct traffic and filter whole visits without losing the landing page.
 
+[Case study · Why A7s and Plausible differed by 1,459 visitors in one day](https://a7s.ai/blog/traffic-quality-headless-browsers) · [中文图文版](https://a7s.ai/zh/blog/traffic-quality-headless-browsers)
+
 ## About This Repository
 
 The A7s core platform (`a7s.ai`) is proprietary software, while **our official Agent Skill &amp; MCP Plugin, all 8-language documentation, and community issue tracking live publicly right here**:
