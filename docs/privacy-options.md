@@ -25,7 +25,13 @@ The script then stores nothing. A visitor is recognised by a hash of a random va
 
 What you give up: a visitor who returns on another day counts as a new visitor, and a payment made on a later day is credited to that day's visit. `a7s('visitor')` returns `null`, so a server that reports payments sends the buyer's IP address and user agent instead, which only match on the same day.
 
-If you also send events through a [proxy on your own domain](/docs/script), every visit arrives with the proxy's address, and cookieless counting merges visitors whose browsers send the same user agent.
+If you send events through a [Trusted First-Party Proxy](/docs/script) with `X-A7s-Proxy-Token` and `X-A7s-Client-IP`, cookieless mode resumes daily salted hashing based on each visitor's real IP address. Only legacy tokenless proxies (which omit `X-A7s-Proxy-Token`) arrive with the proxy's own address and merge visitors whose browsers send the same user agent.
+
+## Trusted First-Party Proxy data boundaries
+
+- **Local geolocation only — never sent to third-party APIs:** When your proxy supplies valid explicit geo headers (`X-A7s-Country`, `X-A7s-Region`, `X-A7s-City`), A7s uses them first. When geo headers are omitted — or when region/city need to be filled within the same country — A7s resolves `X-A7s-Client-IP` locally on our servers using the built-in **DB-IP City Lite** database (CC BY 4.0, [db-ip.com](https://db-ip.com)). Visitor IP addresses are never sent to external third-party geolocation APIs.
+- **No raw IP storage and one-way HMAC rate limiting:** In proxy mode, A7s hashes rate-limit subjects (IPv4 or IPv6 `/64`) with a one-way HMAC key and never writes raw visitor IP addresses to analytics events, revenue records, or application logs. Access logs on any upstream CDN or reverse proxy you operate remain governed by your own retention and redaction settings.
+- **Hashed proxy tokens only:** Your site's proxy token is shown once when generated or rotated. A7s stores only a one-way hash and short prefix in the database, never the plaintext token.
 
 ## What A7s never stores
 

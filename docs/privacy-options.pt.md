@@ -25,7 +25,13 @@ Com isso, o script não armazena nada. Um visitante é reconhecido por um hash d
 
 O que você perde: um visitante que volta em outro dia conta como um novo visitante, e um pagamento feito em um dia posterior é atribuído à visita daquele dia. `a7s('visitor')` retorna `null`, então um servidor que informa pagamentos envia, no lugar do ID, o endereço IP e o user agent do comprador, que só coincidem no mesmo dia.
 
-Se você também envia eventos por um [proxy no seu próprio domínio](/pt/docs/script), todas as visitas chegam com o endereço do proxy, e a contagem sem cookies junta os visitantes cujos navegadores enviam o mesmo user agent.
+Se você envia eventos por um [proxy primário confiável](/pt/docs/script) com `X-A7s-Proxy-Token` e `X-A7s-Client-IP`, o modo sem cookies volta a usar o hash diário com sal baseado no endereço IP real de cada visitante. Apenas proxies antigos sem token (que omitem `X-A7s-Proxy-Token`) chegam com o endereço do proxy e agrupam visitantes com o mesmo user agent.
+
+## Limites de privacidade do proxy primário confiável
+
+- **Geolocalização apenas local — nunca enviada a APIs externas:** Quando o seu proxy fornece cabeçalhos geográficos explícitos válidos (`X-A7s-Country`, `X-A7s-Region`, `X-A7s-City`), o A7s os utiliza primeiro. Quando não são enviados — ou quando região/cidade precisam ser completadas dentro do mesmo país — o A7s resolve `X-A7s-Client-IP` localmente em nossos servidores com o banco integrado **DB-IP City Lite** (CC BY 4.0, [db-ip.com](https://db-ip.com)). Endereços IP de visitantes nunca são enviados a APIs externas de geolocalização.
+- **Sem armazenamento de IP bruto e limitação de taxa com HMAC unidirecional:** No modo proxy, o A7s aplica hash HMAC unidirecional às chaves de limite de taxa (IPv4 ou IPv6 `/64`) e nunca grava endereços IP brutos nos eventos analíticos, registros de receita ou logs da aplicação. Os logs de acesso de qualquer CDN ou proxy reverso sob seu controle continuam regidos pelas suas próprias políticas.
+- **Apenas hashes de tokens de proxy:** O token de proxy do site é exibido uma única vez ao ser gerado ou rotacionado. O A7s armazena no banco de dados somente um hash unidirecional e um prefixo curto, nunca o token em texto puro.
 
 ## O que o A7s nunca armazena
 

@@ -77,9 +77,953 @@ localStorage.setItem('a7s_ignore', 'true');
 
 ## 자체 도메인의 프록시
 
-일부 콘텐츠 차단기는 분석 서비스로 가는 요청을 차단합니다. `data-api`를 사용하면 스크립트는 대신 자체 도메인의 주소(예: `data-api="/a7s/event"`)로 이벤트를 전송합니다. 이 주소는 각 요청을 본문 변경 없이 브라우저의 `User-Agent` 헤더와 함께 `https://a7s.ai/api/event`로 전달해야 합니다. A7s는 사람과 자동화된 클라이언트를 구분하기 위해 이 헤더가 필요합니다.
+일부 콘텐츠 차단기는 서드파티 분석 도메인으로 직접 향하는 요청을 차단합니다. 스크립트와 이벤트 엔드포인트를 모두 자체 도메인에서 제공하려면 태그가 프록시 경로를 가리키도록 설정하세요.
 
-이 경우 A7s에는 각 방문자의 IP 주소 대신 프록시의 IP 주소가 보입니다. 이에 따라 세 가지 영향이 생깁니다. 한 주소에서 한 사이트로 보내는 분당 600개 이벤트 한도가 모든 방문자 합계에 적용되며(프록시가 Cloudflare Worker인 경우 분당 1,200개이며, A7s는 Worker의 주소를 사이트별로 집계합니다), 모든 방문의 국가가 비어 있게 되고, 쿠키리스 집계가 같은 사용자 에이전트를 보내는 브라우저의 방문자를 더 이상 구분하지 못해 하나로 합치게 됩니다.
+```html
+<script defer data-site="SITE_KEY" data-api="/api/event" src="/js/a7s.js"></script>
+```
+
+### 신뢰할 수 있는 퍼스트파티 프록시(권장)
+
+**사이트 설정 → 퍼스트파티 프록시**(`#proxy-token`)에서 사이트별 프록시 토큰을 발급하세요. 평문 토큰(`a7s_px_...`)은 생성 또는 순환 시 **단 한 번만** 표시됩니다. 반드시 서버 측 환경 변수나 접근이 제한된 비밀 파일에만 보관하고, 브라우저 프런트엔드 코드에는 절대 넣지 마세요.
+
+프록시는 `POST /api/event`의 본문을 변경하지 않고 `https://a7s.ai/api/event`로 전달하며, 방문자의 `User-Agent`와 아래 헤더를 함께 전송합니다.
+
+| 헤더 | 요구 사항 | 설명 |
+| --- | --- | --- |
+| `X-A7s-Proxy-Token` | 필수(단일 값) | 해당 사이트의 서버 측 프록시 토큰(`a7s_px_...`). |
+| `X-A7s-Client-IP` | 유효한 토큰 사용 시 필수(단일 값) | 실제 방문자의 공인 유니캐스트 IP 주소. 누락·복수 값·사설/예약 IP인 경우 프록시 IP로 대체하지 않고 `400 Bad Request`를 반환합니다. |
+| `X-A7s-Country` | 선택(단일 값) | ISO 3166-1 alpha-2 국가 코드(예: `US`, `DE`, `JP`). |
+| `X-A7s-Region`, `X-A7s-City` | 선택(단일 값) | 신뢰된 엣지 계층에서 전달하는 지역 및 도시. 표시 가능한 ASCII 또는 생 쉼표가 없는 단일 UTF-8 퍼센트 인코딩 문자열이어야 합니다. |
+
+- **외부 API로 IP를 전송하지 않는 로컬 위치 판별:** 프록시가 유효한 지리 헤더를 보내면 A7s가 이를 우선 사용합니다. 헤더가 없거나 `X-A7s-Country`만 제공되어 같은 국가 내 지역·도시를 보완해야 하는 경우, A7s는 서버에 내장된 로컬 **DB-IP City Lite** 데이터베이스(CC BY 4.0, [db-ip.com](https://db-ip.com))로 `X-A7s-Client-IP`에서 국가·지역·도시를 판별합니다. 방문자 IP 주소를 외부 제3자 위치 정보 API로 전송하지 않습니다.
+- **순환·폐기 및 적용 범위:** 프록시 토큰 순환 또는 폐기는 **최대 60초 이내**에 반영됩니다. 이 모드는 활성화 이후 수집되는 **새 이벤트에만** 적용되며 과거 데이터는 덮어쓰지 않습니다.
+- **토큰 없는 기존 프록시 하위 호환:** `X-A7s-Proxy-Token` 없이 전달하는 기존 프록시도 계속 동작하지만, A7s에는 프록시 서버 IP만 보이므로 주소별 속도 제한이 모든 방문자에게 공유되고 방문자별 위치 판별이 불가하며 쿠키리스 모드에서는 동일한 `User-Agent` 방문자가 하나로 합쳐집니다. 자세한 데이터 경계는 [개인정보 옵션](/ko/docs/privacy-options)을 참고하세요.
+
+### 프로덕션 프록시 템플릿
+
+아래 프로덕션용 템플릿 중 하나를 사용하세요. 코드에는 평문 토큰이 포함되지 않으며, 항상 권한이 제한된 비밀 파일이나 서버 측 시크릿으로 주입해야 합니다.
+
+#### Nginx
+
+IP 소스는 **Option A**(인터넷에 직접 노출된 Nginx의 `$remote_addr`)와 **Option B**(자체 Cloudflare Zone의 Zone/Hostname 범위 AOP 또는 Cloudflare Tunnel 뒤에서의 `$http_cf_connecting_ip` + `$http_cf_ipcountry`, 전역 공유 AOP 금지) 중 **반드시 하나만** 선택하고 `X-A7s-Client-IP`를 중복 설정하지 마세요. 업스트림 3xx 리디렉션은 토큰 유출 방지를 위해 `502`로 변환됩니다.
+
+```nginx
+# /etc/nginx/conf.d/a7s-proxy.conf
+# Token file (/etc/nginx/secrets/a7s-proxy-token.conf, root:nginx 0640):
+#   set $a7s_proxy_token "a7s_px_your_token_here";
+#
+# Option B ONLY: in your `server { ... }` block, require Zone/Hostname-scoped AOP
+# (NEVER global shared AOP) or isolate origin behind Cloudflare Tunnel:
+#   ssl_verify_client on;
+#   ssl_client_certificate /etc/nginx/certs/cf-zone-aop-ca.pem;
+
+location @a7s_bad_gateway {
+    internal;
+    add_header Cache-Control "no-store" always;
+    return 502;
+}
+
+location = /js/a7s.js {
+    limit_except GET HEAD { deny all; }
+
+    proxy_pass https://a7s.ai/js/a7s.js;
+    proxy_http_version 1.1;
+    proxy_redirect off;
+    proxy_intercept_errors on;
+    error_page 301 302 303 307 308 =502 @a7s_bad_gateway;
+    proxy_pass_request_headers off;
+
+    proxy_set_header Host a7s.ai;
+    proxy_set_header Accept-Encoding $http_accept_encoding;
+    proxy_set_header If-None-Match $http_if_none_match;
+    proxy_set_header If-Modified-Since $http_if_modified_since;
+    proxy_ssl_server_name on;
+    proxy_ssl_verify on;
+    proxy_ssl_verify_depth 2;
+    proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+
+    proxy_connect_timeout 3s;
+    proxy_send_timeout 5s;
+    proxy_read_timeout 5s;
+}
+
+location = /api/event {
+    limit_except POST { deny all; }
+
+    include /etc/nginx/secrets/a7s-proxy-token.conf;
+    if ($a7s_proxy_token = "") { return 500; }
+
+    client_max_body_size 8k;
+    client_body_buffer_size 8k;
+    client_body_timeout 10s; # per-read interval; enforce total request deadline at outer LB
+
+    proxy_pass https://a7s.ai/api/event;
+    proxy_http_version 1.1;
+    proxy_redirect off;
+    proxy_intercept_errors on;
+    error_page 301 302 303 307 308 =502 @a7s_bad_gateway;
+    proxy_pass_request_headers off;
+
+    proxy_set_header Host a7s.ai;
+    proxy_set_header Content-Type $http_content_type;
+    proxy_set_header User-Agent $http_user_agent;
+    proxy_set_header X-A7s-Proxy-Token $a7s_proxy_token;
+
+    # === Choose EXACTLY ONE option (mutually exclusive — never set X-A7s-Client-IP twice) ===
+
+    # Option A — Direct Nginx (no CDN in front; A7s resolves geo via built-in DB-IP City Lite):
+    proxy_set_header X-A7s-Client-IP $remote_addr;
+
+    # Option B — Behind YOUR Cloudflare Zone with Zone/Hostname-scoped AOP or Cloudflare Tunnel
+    #            (Pseudo IPv4 Overwrite disabled; Region/City filled by A7s DB-IP City Lite;
+    #            NEVER forward raw $http_cf_region or $http_cf_ipcity without ASCII percent-encoding):
+    # proxy_set_header X-A7s-Client-IP $http_cf_connecting_ip;
+    # proxy_set_header X-A7s-Country   $http_cf_ipcountry;
+    proxy_ssl_server_name on;
+    proxy_ssl_verify on;
+    proxy_ssl_verify_depth 2;
+    proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+
+    proxy_connect_timeout 3s;
+    proxy_send_timeout 5s;
+    proxy_read_timeout 5s;
+}
+```
+
+#### Next.js App Router
+
+`export const runtime = 'nodejs'`가 필수입니다. 셀프 호스팅 환경에서는 Next.js Node 리스너를 공용 인터넷 직접 접근으로부터 격리(예: 리버스 프록시 뒤 `127.0.0.1`)하고 필요 시 `A7S_TRUSTED_PROXY_HOP_SECRET`을 적용하세요. 앞단 리버스 프록시는 `x-trusted-client-ip`를 단일 값으로 무조건 덮어써야 하며 `X-Forwarded-For`의 첫 항목으로 폴백해서는 안 됩니다. 논블로킹 8 KB 제한 본문 리더(`readBoundedBody`)를 사용합니다.
+
+```ts
+// app/js/a7s.js/route.ts
+import { type NextRequest, NextResponse } from 'next/server';
+
+export const runtime = 'nodejs';
+const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s.js';
+
+async function proxyScript(req: NextRequest, method: 'GET' | 'HEAD') {
+  const headers = new Headers();
+  const inm = req.headers.get('if-none-match');
+  if (inm) headers.set('if-none-match', inm);
+  const ims = req.headers.get('if-modified-since');
+  if (ims) headers.set('if-modified-since', ims);
+
+  try {
+    const upstream = await fetch(UPSTREAM_SCRIPT, {
+      method,
+      headers,
+      redirect: 'manual',
+      signal: AbortSignal.any([req.signal, AbortSignal.timeout(5_000)]),
+    });
+    if (upstream.status === 304) {
+      void upstream.body?.cancel().catch(() => {});
+      return new NextResponse(null, { status: 304 });
+    }
+    if (upstream.status !== 200) {
+      void upstream.body?.cancel().catch(() => {});
+      return new NextResponse(null, { status: 502 });
+    }
+    const out = new Headers({
+      'content-type': 'text/javascript; charset=utf-8',
+      'cache-control':
+        upstream.headers.get('cache-control') ??
+        'public, max-age=86400, stale-while-revalidate=604800',
+      'x-content-type-options': 'nosniff',
+    });
+    const etag = upstream.headers.get('etag');
+    if (etag) out.set('etag', etag);
+    if (method === 'HEAD') {
+      void upstream.body?.cancel().catch(() => {});
+      return new NextResponse(null, { status: 200, headers: out });
+    }
+    return new NextResponse(await upstream.arrayBuffer(), {
+      status: 200,
+      headers: out,
+    });
+  } catch {
+    if (req.signal.aborted) return new NextResponse(null, { status: 499 });
+    return new NextResponse(null, { status: 502 });
+  }
+}
+
+export const GET = (req: NextRequest) => proxyScript(req, 'GET');
+export const HEAD = (req: NextRequest) => proxyScript(req, 'HEAD');
+```
+
+```ts
+// app/api/event/route.ts
+// Self-hosted hard prerequisites:
+// 1. Isolate the Next.js Node listener from direct public internet access (firewall / 127.0.0.1)
+//    and/or enforce A7S_TRUSTED_PROXY_HOP_SECRET between your reverse proxy and Next.js.
+// 2. Your controlled reverse proxy must unconditionally strip and overwrite x-trusted-client-ip
+//    (single value) and optional pre-encoded ASCII x-trusted-client-{country,region,city}.
+//    NEVER fall back to the first entry of X-Forwarded-For.
+import { type NextRequest, NextResponse } from 'next/server';
+
+export const runtime = 'nodejs';
+const UPSTREAM_EVENT = 'https://a7s.ai/api/event';
+const FORWARDED_STATUSES = new Set([202, 400, 401, 408, 413, 429, 503]);
+const VISIBLE_ASCII_NO_COMMA = /^[\x20-\x2B\x2D-\x7E]+$/;
+const BAD_PERCENT_SEQ = /%(?![0-9A-Fa-f]{2})/;
+
+const _textEncoder = new TextEncoder();
+
+function constantTimeEqual(a: string, b: string): boolean {
+  const bytesA = _textEncoder.encode(a);
+  const bytesB = _textEncoder.encode(b);
+  const len = Math.max(bytesA.length, bytesB.length);
+  let diff = bytesA.length ^ bytesB.length;
+  for (let i = 0; i < len; i++) {
+    diff |= (bytesA[i] ?? 0) ^ (bytesB[i] ?? 0);
+  }
+  return diff === 0;
+}
+
+type BoundedBodyResult =
+  | { ok: true; bytes: Uint8Array }
+  | { ok: false; reason: 'too_large'; status: 413 }
+  | { ok: false; reason: 'timeout'; status: 408 }
+  | { ok: false; reason: 'aborted' }
+  | { ok: false; reason: 'read_error'; status: 400 };
+
+async function readBoundedBody(
+  request: Request,
+  opts: { maxBytes?: number; timeoutMs?: number } = {}
+): Promise<BoundedBodyResult> {
+  const maxBytes = opts.maxBytes ?? 8 * 1024;
+  const timeoutMs = opts.timeoutMs ?? 10_000;
+  const rawLen = request.headers.get('content-length');
+  if (rawLen !== null && rawLen.trim() !== '') {
+    const declared = Number(rawLen);
+    if (Number.isFinite(declared) && declared > maxBytes) {
+      return { ok: false, reason: 'too_large', status: 413 };
+    }
+  }
+  if (request.signal.aborted) return { ok: false, reason: 'aborted' };
+  if (!request.body) return { ok: true, bytes: new Uint8Array(0) };
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  let settledReason: 'timeout' | 'aborted' | null = null;
+  let rejectWait!: (err: Error) => void;
+  const waitSignal = new Promise<never>((_, reject) => {
+    rejectWait = reject;
+  });
+  void waitSignal.catch(() => {});
+
+  const onAbort = () => {
+    if (!settledReason) settledReason = 'aborted';
+    rejectWait(new Error('client_aborted'));
+  };
+  const timer = setTimeout(() => {
+    if (!settledReason) settledReason = 'timeout';
+    rejectWait(new Error('body_timeout'));
+  }, timeoutMs);
+  request.signal.addEventListener('abort', onAbort, { once: true });
+
+  const detachAndCancelNonBlocking = () => {
+    clearTimeout(timer);
+    request.signal.removeEventListener('abort', onAbort);
+    // Fire-and-forget cancellation: NEVER await reader.cancel() before replying.
+    try {
+      void Promise.resolve(reader.cancel()).catch(() => {});
+    } catch {
+      // ignore synchronous cancel failure
+    }
+    try {
+      reader.releaseLock();
+    } catch {
+      // ignore if still locked while async cancel finishes
+    }
+  };
+
+  try {
+    while (true) {
+      const { done, value } = await Promise.race([reader.read(), waitSignal]);
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        detachAndCancelNonBlocking();
+        return { ok: false, reason: 'too_large', status: 413 };
+      }
+      chunks.push(value);
+    }
+    clearTimeout(timer);
+    request.signal.removeEventListener('abort', onAbort);
+    try {
+      reader.releaseLock();
+    } catch {
+      // ignore
+    }
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      merged.set(c, offset);
+      offset += c.byteLength;
+    }
+    return { ok: true, bytes: merged };
+  } catch {
+    detachAndCancelNonBlocking();
+    if (settledReason === 'timeout') {
+      return { ok: false, reason: 'timeout', status: 408 };
+    }
+    if (settledReason === 'aborted' || request.signal.aborted) {
+      return { ok: false, reason: 'aborted' };
+    }
+    return { ok: false, reason: 'read_error', status: 400 };
+  }
+}
+
+function readSingleTrustedIp(req: NextRequest): string | null {
+  const name = process.env.A7S_TRUSTED_IP_HEADER || 'x-trusted-client-ip';
+  const raw = req.headers.get(name)?.trim();
+  if (!raw || raw.includes(',') || /\s/.test(raw)) return null;
+  return raw;
+}
+
+/** Validates single pre-encoded ASCII value from trusted proxy; never re-encodes. */
+function readPreEncodedAsciiHeader(
+  req: NextRequest,
+  name: string
+): string | null | 'invalid' {
+  const raw = req.headers.get(name);
+  if (raw === null) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (!VISIBLE_ASCII_NO_COMMA.test(trimmed) || BAD_PERCENT_SEQ.test(trimmed)) {
+    return 'invalid';
+  }
+  return trimmed;
+}
+
+export async function POST(req: NextRequest) {
+  const token = process.env.A7S_PROXY_TOKEN?.trim();
+  if (!token) {
+    return NextResponse.json(
+      { error: 'Proxy token not configured' },
+      { status: 500 }
+    );
+  }
+  const hopSecret = process.env.A7S_TRUSTED_PROXY_HOP_SECRET?.trim();
+  if (hopSecret) {
+    const provided = req.headers.get('x-trusted-proxy-secret') ?? '';
+    if (!constantTimeEqual(provided, hopSecret)) {
+      return NextResponse.json(
+        { error: 'Untrusted direct access' },
+        { status: 403 }
+      );
+    }
+  }
+  const clientIp = readSingleTrustedIp(req);
+  if (!clientIp) {
+    return NextResponse.json(
+      { error: 'Trusted single client IP unavailable' },
+      { status: 400 }
+    );
+  }
+
+  const headers = new Headers({
+    'content-type':
+      req.headers.get('content-type') || 'text/plain; charset=utf-8',
+    'user-agent': req.headers.get('user-agent') || '',
+    'x-a7s-proxy-token': token,
+    'x-a7s-client-ip': clientIp,
+  });
+
+  if (process.env.A7S_TRUST_EDGE_GEO === 'true') {
+    const country = readPreEncodedAsciiHeader(req, 'x-trusted-client-country');
+    const region = readPreEncodedAsciiHeader(req, 'x-trusted-client-region');
+    const city = readPreEncodedAsciiHeader(req, 'x-trusted-client-city');
+    if (country === 'invalid' || region === 'invalid' || city === 'invalid') {
+      return NextResponse.json(
+        { error: 'Malformed trusted geo header' },
+        { status: 400 }
+      );
+    }
+    if (country) headers.set('x-a7s-country', country);
+    if (region) headers.set('x-a7s-region', region);
+    if (city) headers.set('x-a7s-city', city);
+  }
+
+  const bodyRes = await readBoundedBody(req, {
+    maxBytes: 8 * 1024,
+    timeoutMs: 10_000,
+  });
+  if (!bodyRes.ok) {
+    if (bodyRes.reason === 'aborted') {
+      return new NextResponse(null, { status: 499 });
+    }
+    return new NextResponse(null, { status: bodyRes.status });
+  }
+
+  try {
+    const upstream = await fetch(UPSTREAM_EVENT, {
+      method: 'POST',
+      headers,
+      body: bodyRes.bytes as unknown as BodyInit,
+      redirect: 'manual',
+      signal: AbortSignal.any([req.signal, AbortSignal.timeout(5_000)]),
+    });
+    if (!FORWARDED_STATUSES.has(upstream.status)) {
+      void upstream.body?.cancel().catch(() => {});
+      return new NextResponse(null, { status: 502 });
+    }
+    const out = new Headers({ 'cache-control': 'no-store' });
+    const retryAfter = upstream.headers.get('retry-after');
+    if (retryAfter) out.set('retry-after', retryAfter);
+    if (
+      upstream.status === 202 ||
+      upstream.status === 408 ||
+      upstream.status === 413
+    ) {
+      void upstream.body?.cancel().catch(() => {});
+      return new NextResponse(null, { status: upstream.status, headers: out });
+    }
+    out.set('content-type', 'application/json; charset=utf-8');
+    return new NextResponse(await upstream.text(), {
+      status: upstream.status,
+      headers: out,
+    });
+  } catch {
+    if (req.signal.aborted) return new NextResponse(null, { status: 499 });
+    return new NextResponse(null, { status: 502 });
+  }
+}
+```
+
+#### Cloudflare Worker
+
+클라이언트 연결 끊김이 `request.signal`로 전달되도록 `wrangler.toml`에 `compatibility_date >= "2026-11-17"`과 `compatibility_flags = ["enable_request_signal"]`을 유지하세요. 토큰은 `wrangler secret put A7S_PROXY_TOKEN`으로 주입하고 Cloudflare Pseudo IPv4의 "Overwrite headers"는 비활성화 상태로 유지하세요.
+
+```toml
+# wrangler.toml — Cloudflare Worker first-party proxy for A7s
+# Inject your site proxy token via:
+#   wrangler secret put A7S_PROXY_TOKEN
+
+name = "a7s-first-party-proxy"
+main = "worker.ts"
+compatibility_date = "2026-11-17"
+compatibility_flags = ["enable_request_signal"]
+
+# Bind routes to your own domain, for example:
+# routes = [
+#   { pattern = "example.com/js/a7s.js", zone_name = "example.com" },
+#   { pattern = "example.com/api/event", zone_name = "example.com" }
+# ]
+```
+
+```ts
+// worker.ts
+// Deploy prerequisites:
+// 1. Keep compatibility_date >= "2026-11-17" and compatibility_flags = ["enable_request_signal"]
+//    in wrangler.toml so client disconnect cancellation propagates via request.signal.
+// 2. Inject secret via: wrangler secret put A7S_PROXY_TOKEN
+// 3. Keep Cloudflare Pseudo IPv4 "Overwrite headers" disabled; do not front other Zone Workers.
+
+interface Env {
+  A7S_PROXY_TOKEN?: string;
+}
+
+const UPSTREAM_ORIGIN = 'https://a7s.ai';
+const FORWARDED_STATUSES = new Set([202, 400, 401, 408, 413, 429, 503]);
+
+type BoundedBodyResult =
+  | { ok: true; bytes: Uint8Array }
+  | { ok: false; reason: 'too_large'; status: 413 }
+  | { ok: false; reason: 'timeout'; status: 408 }
+  | { ok: false; reason: 'aborted' }
+  | { ok: false; reason: 'read_error'; status: 400 };
+
+async function readBoundedBody(
+  request: Request,
+  opts: { maxBytes?: number; timeoutMs?: number } = {}
+): Promise<BoundedBodyResult> {
+  const maxBytes = opts.maxBytes ?? 8 * 1024;
+  const timeoutMs = opts.timeoutMs ?? 10_000;
+  const rawLen = request.headers.get('content-length');
+  if (rawLen !== null && rawLen.trim() !== '') {
+    const declared = Number(rawLen);
+    if (Number.isFinite(declared) && declared > maxBytes) {
+      return { ok: false, reason: 'too_large', status: 413 };
+    }
+  }
+  if (request.signal.aborted) return { ok: false, reason: 'aborted' };
+  if (!request.body) return { ok: true, bytes: new Uint8Array(0) };
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  let settledReason: 'timeout' | 'aborted' | null = null;
+  let rejectWait!: (err: Error) => void;
+  const waitSignal = new Promise<never>((_, reject) => {
+    rejectWait = reject;
+  });
+  void waitSignal.catch(() => {});
+
+  const onAbort = () => {
+    if (!settledReason) settledReason = 'aborted';
+    rejectWait(new Error('client_aborted'));
+  };
+  const timer = setTimeout(() => {
+    if (!settledReason) settledReason = 'timeout';
+    rejectWait(new Error('body_timeout'));
+  }, timeoutMs);
+  request.signal.addEventListener('abort', onAbort, { once: true });
+
+  const detachAndCancelNonBlocking = () => {
+    clearTimeout(timer);
+    request.signal.removeEventListener('abort', onAbort);
+    // Fire-and-forget cancellation: NEVER await reader.cancel() before replying.
+    try {
+      void Promise.resolve(reader.cancel()).catch(() => {});
+    } catch {
+      // ignore synchronous cancel failure
+    }
+    try {
+      reader.releaseLock();
+    } catch {
+      // ignore if still locked while async cancel finishes
+    }
+  };
+
+  try {
+    while (true) {
+      const { done, value } = await Promise.race([reader.read(), waitSignal]);
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        detachAndCancelNonBlocking();
+        return { ok: false, reason: 'too_large', status: 413 };
+      }
+      chunks.push(value);
+    }
+    clearTimeout(timer);
+    request.signal.removeEventListener('abort', onAbort);
+    try {
+      reader.releaseLock();
+    } catch {
+      // ignore
+    }
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      merged.set(c, offset);
+      offset += c.byteLength;
+    }
+    return { ok: true, bytes: merged };
+  } catch {
+    detachAndCancelNonBlocking();
+    if (settledReason === 'timeout') {
+      return { ok: false, reason: 'timeout', status: 408 };
+    }
+    if (settledReason === 'aborted' || request.signal.aborted) {
+      return { ok: false, reason: 'aborted' };
+    }
+    return { ok: false, reason: 'read_error', status: 400 };
+  }
+}
+
+function readCfString(
+  cf: Record<string, unknown> | undefined,
+  key: string
+): string | null {
+  const val = cf?.[key];
+  return typeof val === 'string' && val.trim() ? val.trim() : null;
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+
+    if (url.pathname === '/js/a7s.js') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return new Response(null, { status: 405 });
+      }
+      const headers = new Headers();
+      const inm = request.headers.get('if-none-match');
+      if (inm) headers.set('if-none-match', inm);
+      const ims = request.headers.get('if-modified-since');
+      if (ims) headers.set('if-modified-since', ims);
+      try {
+        const res = await fetch(`${UPSTREAM_ORIGIN}/js/a7s.js`, {
+          method: request.method,
+          headers,
+          redirect: 'manual',
+          signal: AbortSignal.any([request.signal, AbortSignal.timeout(5_000)]),
+        });
+        if (res.status !== 200 && res.status !== 304) {
+          void res.body?.cancel().catch(() => {});
+          return new Response(null, { status: 502 });
+        }
+        const out = new Headers({
+          'content-type': 'text/javascript; charset=utf-8',
+          'cache-control':
+            res.headers.get('cache-control') ??
+            'public, max-age=86400, stale-while-revalidate=604800',
+          'x-content-type-options': 'nosniff',
+        });
+        const etag = res.headers.get('etag');
+        if (etag) out.set('etag', etag);
+        if (res.status === 304 || request.method === 'HEAD') {
+          void res.body?.cancel().catch(() => {});
+          return new Response(null, { status: res.status, headers: out });
+        }
+        return new Response(res.body, { status: 200, headers: out });
+      } catch {
+        if (request.signal.aborted) return new Response(null, { status: 499 });
+        return new Response(null, { status: 502 });
+      }
+    }
+
+    if (url.pathname === '/api/event') {
+      if (request.method !== 'POST') return new Response(null, { status: 405 });
+      const token = env.A7S_PROXY_TOKEN?.trim();
+      if (!token) {
+        return Response.json(
+          { error: 'Proxy token not configured' },
+          { status: 500 }
+        );
+      }
+      const clientIp = request.headers.get('cf-connecting-ip')?.trim();
+      if (!clientIp || clientIp.includes(',') || /\s/.test(clientIp)) {
+        return Response.json(
+          { error: 'Single CF-Connecting-IP unavailable' },
+          { status: 400 }
+        );
+      }
+
+      const bodyRes = await readBoundedBody(request, {
+        maxBytes: 8 * 1024,
+        timeoutMs: 10_000,
+      });
+      if (!bodyRes.ok) {
+        if (bodyRes.reason === 'aborted') {
+          return new Response(null, { status: 499 });
+        }
+        return new Response(null, { status: bodyRes.status });
+      }
+
+      const headers = new Headers({
+        'content-type':
+          request.headers.get('content-type') || 'text/plain; charset=utf-8',
+        'user-agent': request.headers.get('user-agent') || '',
+        'x-a7s-proxy-token': token,
+        'x-a7s-client-ip': clientIp,
+      });
+
+      const cf = (request as Request & { cf?: Record<string, unknown> }).cf;
+      const country = readCfString(cf, 'country');
+      const region = readCfString(cf, 'region');
+      const city = readCfString(cf, 'city');
+      if (country && !country.includes(',')) {
+        headers.set('x-a7s-country', country);
+      }
+      if (region) headers.set('x-a7s-region', encodeURIComponent(region));
+      if (city) headers.set('x-a7s-city', encodeURIComponent(city));
+
+      try {
+        const upstream = await fetch(`${UPSTREAM_ORIGIN}/api/event`, {
+          method: 'POST',
+          headers,
+          body: bodyRes.bytes as unknown as BodyInit,
+          redirect: 'manual',
+          signal: AbortSignal.any([request.signal, AbortSignal.timeout(5_000)]),
+        });
+        if (!FORWARDED_STATUSES.has(upstream.status)) {
+          void upstream.body?.cancel().catch(() => {});
+          return new Response(null, { status: 502 });
+        }
+        const out = new Headers({ 'cache-control': 'no-store' });
+        const retryAfter = upstream.headers.get('retry-after');
+        if (retryAfter) out.set('retry-after', retryAfter);
+        if (
+          upstream.status === 202 ||
+          upstream.status === 408 ||
+          upstream.status === 413
+        ) {
+          void upstream.body?.cancel().catch(() => {});
+          return new Response(null, { status: upstream.status, headers: out });
+        }
+        out.set('content-type', 'application/json; charset=utf-8');
+        return new Response(await upstream.text(), {
+          status: upstream.status,
+          headers: out,
+        });
+      } catch {
+        if (request.signal.aborted) return new Response(null, { status: 499 });
+        return new Response(null, { status: 502 });
+      }
+    }
+
+    return fetch(request);
+  },
+};
+```
+
+#### Vercel
+
+`vercel.json`에 `supportsCancellation: true`를 유지하고 `A7S_PROXY_TOKEN`을 암호화된 Vercel 환경 변수로 설정하세요. 이 템플릿은 Vercel이 공용 인터넷에 직접 노출된 경우에만 사용하세요(앞단에 Cloudflare 오렌지 클라우드가 있으면 Cloudflare Worker 템플릿 사용). 단일 값 `x-real-ip`와 `x-vercel-ip-country`를 전달하며, 지역과 도시는 A7s의 DB-IP City Lite가 보완합니다.
+
+```json
+{
+  "functions": {
+    "api/event.ts": {
+      "supportsCancellation": true,
+      "maxDuration": 15
+    },
+    "api/js/a7s.ts": {
+      "supportsCancellation": true,
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/js/a7s.js",
+      "destination": "/api/js/a7s"
+    }
+  ]
+}
+```
+
+```ts
+// api/js/a7s.ts (standalone Vercel Web API Function — GET / HEAD)
+const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s.js';
+
+async function handleScript(
+  request: Request,
+  method: 'GET' | 'HEAD'
+): Promise<Response> {
+  const headers = new Headers();
+  const inm = request.headers.get('if-none-match');
+  if (inm) headers.set('if-none-match', inm);
+  const ims = request.headers.get('if-modified-since');
+  if (ims) headers.set('if-modified-since', ims);
+
+  try {
+    const upstream = await fetch(UPSTREAM_SCRIPT, {
+      method,
+      headers,
+      redirect: 'manual',
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(5_000)]),
+    });
+    if (upstream.status === 304) {
+      void upstream.body?.cancel().catch(() => {});
+      return new Response(null, { status: 304 });
+    }
+    if (upstream.status !== 200) {
+      void upstream.body?.cancel().catch(() => {});
+      return new Response(null, { status: 502 });
+    }
+    const out = new Headers({
+      'content-type': 'text/javascript; charset=utf-8',
+      'cache-control':
+        upstream.headers.get('cache-control') ??
+        'public, max-age=86400, stale-while-revalidate=604800',
+      'x-content-type-options': 'nosniff',
+    });
+    const etag = upstream.headers.get('etag');
+    if (etag) out.set('etag', etag);
+    if (method === 'HEAD') {
+      void upstream.body?.cancel().catch(() => {});
+      return new Response(null, { status: 200, headers: out });
+    }
+    return new Response(await upstream.arrayBuffer(), {
+      status: 200,
+      headers: out,
+    });
+  } catch {
+    if (request.signal.aborted) return new Response(null, { status: 499 });
+    return new Response(null, { status: 502 });
+  }
+}
+
+export const GET = (request: Request) => handleScript(request, 'GET');
+export const HEAD = (request: Request) => handleScript(request, 'HEAD');
+```
+
+```ts
+// api/event.ts (standalone Vercel Web API Function — POST)
+// Deploy prerequisites:
+// 1. Only for Vercel deployments directly facing the public internet (if behind Cloudflare orange
+//    cloud, use the Cloudflare Worker template instead).
+// 2. Reads single-value x-real-ip ONLY (NEVER split(',').[0]).
+// 3. Forwards x-vercel-ip-country ONLY; A7s built-in DB-IP City Lite fills English region/city.
+const UPSTREAM_EVENT = 'https://a7s.ai/api/event';
+const FORWARDED_STATUSES = new Set([202, 400, 401, 408, 413, 429, 503]);
+
+type BoundedBodyResult =
+  | { ok: true; bytes: Uint8Array }
+  | { ok: false; reason: 'too_large'; status: 413 }
+  | { ok: false; reason: 'timeout'; status: 408 }
+  | { ok: false; reason: 'aborted' }
+  | { ok: false; reason: 'read_error'; status: 400 };
+
+async function readBoundedBody(
+  request: Request,
+  opts: { maxBytes?: number; timeoutMs?: number } = {}
+): Promise<BoundedBodyResult> {
+  const maxBytes = opts.maxBytes ?? 8 * 1024;
+  const timeoutMs = opts.timeoutMs ?? 10_000;
+  const rawLen = request.headers.get('content-length');
+  if (rawLen !== null && rawLen.trim() !== '') {
+    const declared = Number(rawLen);
+    if (Number.isFinite(declared) && declared > maxBytes) {
+      return { ok: false, reason: 'too_large', status: 413 };
+    }
+  }
+  if (request.signal.aborted) return { ok: false, reason: 'aborted' };
+  if (!request.body) return { ok: true, bytes: new Uint8Array(0) };
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  let settledReason: 'timeout' | 'aborted' | null = null;
+  let rejectWait!: (err: Error) => void;
+  const waitSignal = new Promise<never>((_, reject) => {
+    rejectWait = reject;
+  });
+  void waitSignal.catch(() => {});
+
+  const onAbort = () => {
+    if (!settledReason) settledReason = 'aborted';
+    rejectWait(new Error('client_aborted'));
+  };
+  const timer = setTimeout(() => {
+    if (!settledReason) settledReason = 'timeout';
+    rejectWait(new Error('body_timeout'));
+  }, timeoutMs);
+  request.signal.addEventListener('abort', onAbort, { once: true });
+
+  const detachAndCancelNonBlocking = () => {
+    clearTimeout(timer);
+    request.signal.removeEventListener('abort', onAbort);
+    // Fire-and-forget cancellation: NEVER await reader.cancel() before replying.
+    try {
+      void Promise.resolve(reader.cancel()).catch(() => {});
+    } catch {
+      // ignore synchronous cancel failure
+    }
+    try {
+      reader.releaseLock();
+    } catch {
+      // ignore if still locked while async cancel finishes
+    }
+  };
+
+  try {
+    while (true) {
+      const { done, value } = await Promise.race([reader.read(), waitSignal]);
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        detachAndCancelNonBlocking();
+        return { ok: false, reason: 'too_large', status: 413 };
+      }
+      chunks.push(value);
+    }
+    clearTimeout(timer);
+    request.signal.removeEventListener('abort', onAbort);
+    try {
+      reader.releaseLock();
+    } catch {
+      // ignore
+    }
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      merged.set(c, offset);
+      offset += c.byteLength;
+    }
+    return { ok: true, bytes: merged };
+  } catch {
+    detachAndCancelNonBlocking();
+    if (settledReason === 'timeout') {
+      return { ok: false, reason: 'timeout', status: 408 };
+    }
+    if (settledReason === 'aborted' || request.signal.aborted) {
+      return { ok: false, reason: 'aborted' };
+    }
+    return { ok: false, reason: 'read_error', status: 400 };
+  }
+}
+
+export async function POST(request: Request): Promise<Response> {
+  const token = process.env.A7S_PROXY_TOKEN?.trim();
+  if (!token) {
+    return Response.json(
+      { error: 'Proxy token not configured' },
+      { status: 500 }
+    );
+  }
+  const clientIp = request.headers.get('x-real-ip')?.trim();
+  if (!clientIp || clientIp.includes(',') || /\s/.test(clientIp)) {
+    return Response.json(
+      { error: 'Single Vercel client IP unavailable' },
+      { status: 400 }
+    );
+  }
+
+  const bodyRes = await readBoundedBody(request, {
+    maxBytes: 8 * 1024,
+    timeoutMs: 10_000,
+  });
+  if (!bodyRes.ok) {
+    if (bodyRes.reason === 'aborted') return new Response(null, { status: 499 });
+    return new Response(null, { status: bodyRes.status });
+  }
+
+  const headers = new Headers({
+    'content-type':
+      request.headers.get('content-type') || 'text/plain; charset=utf-8',
+    'user-agent': request.headers.get('user-agent') || '',
+    'x-a7s-proxy-token': token,
+    'x-a7s-client-ip': clientIp,
+  });
+
+  const country = request.headers.get('x-vercel-ip-country')?.trim();
+  if (country && !country.includes(',') && !/\s/.test(country)) {
+    headers.set('x-a7s-country', country);
+  }
+
+  try {
+    const upstream = await fetch(UPSTREAM_EVENT, {
+      method: 'POST',
+      headers,
+      body: bodyRes.bytes as unknown as BodyInit,
+      redirect: 'manual',
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(5_000)]),
+    });
+    if (!FORWARDED_STATUSES.has(upstream.status)) {
+      void upstream.body?.cancel().catch(() => {});
+      return new Response(null, { status: 502 });
+    }
+    const out = new Headers({ 'cache-control': 'no-store' });
+    const retryAfter = upstream.headers.get('retry-after');
+    if (retryAfter) out.set('retry-after', retryAfter);
+    if (
+      upstream.status === 202 ||
+      upstream.status === 408 ||
+      upstream.status === 413
+    ) {
+      void upstream.body?.cancel().catch(() => {});
+      return new Response(null, { status: upstream.status, headers: out });
+    }
+    out.set('content-type', 'application/json; charset=utf-8');
+    return new Response(await upstream.text(), {
+      status: upstream.status,
+      headers: out,
+    });
+  } catch {
+    if (request.signal.aborted) return new Response(null, { status: 499 });
+    return new Response(null, { status: 502 });
+  }
+}
+```
 
 ## 보관되는 이벤트
 

@@ -25,7 +25,13 @@ Le script ne stocke alors rien. Un visiteur est reconnu grâce au hachage d’un
 
 Ce à quoi vous renoncez : un visiteur qui revient un autre jour compte comme un nouveau visiteur, et un paiement effectué un jour ultérieur est attribué à la visite de ce jour-là. `a7s('visitor')` renvoie `null` : un serveur qui signale des paiements envoie donc à la place l’adresse IP et le user agent de l’acheteur, qui ne correspondent que le même jour.
 
-Si vous envoyez aussi les événements via un [proxy sur votre propre domaine](/fr/docs/script), chaque visite arrive avec l’adresse du proxy, et le comptage sans cookie fusionne les visiteurs dont les navigateurs envoient le même user agent.
+Si vous envoyez des événements via un [proxy propriétaire de confiance](/fr/docs/script) avec `X-A7s-Proxy-Token` et `X-A7s-Client-IP`, le mode sans cookie retrouve un hachage quotidien salé fondé sur l’adresse IP réelle de chaque visiteur. Seuls les anciens proxys sans jeton (qui omettent `X-A7s-Proxy-Token`) arrivent avec l’adresse du proxy et fusionnent les visiteurs partageant le même user agent.
+
+## Garanties de confidentialité du proxy propriétaire de confiance
+
+- **Géolocalisation uniquement locale — jamais envoyée à des API tierces :** Lorsque votre proxy fournit des en-têtes géographiques explicites valides (`X-A7s-Country`, `X-A7s-Region`, `X-A7s-City`), A7s les utilise en priorité. S’ils sont absents — ou si la région/ville doit être complétée au sein du même pays — A7s résout `X-A7s-Client-IP` localement sur nos serveurs via la base intégrée **DB-IP City Lite** (CC BY 4.0, [db-ip.com](https://db-ip.com)). Les adresses IP des visiteurs ne sont jamais transmises à des API externes de géolocalisation.
+- **Aucun stockage d’IP brute et limitation par HMAC irréversible :** En mode proxy, A7s hache les compteurs de limite de débit (IPv4 ou IPv6 `/64`) avec une clé HMAC unidirectionnelle et n’écrit jamais d’adresse IP brute dans les événements d’analyse, les revenus ni les journaux applicatifs. Les journaux d’accès d’un CDN en amont ou de votre propre reverse proxy restent soumis à vos propres règles de conservation.
+- **Jetons de proxy stockés uniquement sous forme de hachage :** Le jeton de proxy du site n’est affiché qu’une seule fois lors de sa génération ou rotation. A7s ne conserve en base qu’un hachage irréversible et un court préfixe, jamais le jeton en clair.
 
 ## Ce qu’A7s ne conserve jamais
 

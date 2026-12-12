@@ -2,6 +2,13 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.12.4 (2026-12-12)
+
+### Highlights & Improvements
+- Add **First-Party Proxy** support with per-site proxy tokens (`X-A7s-Proxy-Token` and `X-A7s-Client-IP`) for resilient event collection behind custom reverse proxies.
+- Resolve visitor country, region, and city accurately from proxied client IPs using built-in DB-IP City Lite geolocation (CC BY 4.0) without sending visitor IPs to external third-party geolocation APIs.
+- Add proxy token management and ready-to-use **Nginx, Next.js, Cloudflare Workers, and Vercel** templates in Site Settings (`#proxy-token`).
+
 ## v2026.12.10.24 (2026-12-10)
 
 ### Highlights & Improvements

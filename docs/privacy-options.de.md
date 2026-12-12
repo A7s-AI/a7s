@@ -25,7 +25,13 @@ Das Skript speichert dann nichts. Ein Besucher wird an einem Hash erkannt, der a
 
 Was Sie aufgeben: Ein Besucher, der an einem anderen Tag wiederkommt, zählt als neuer Besucher, und eine Zahlung an einem späteren Tag wird dem Besuch dieses Tages zugeordnet. `a7s('visitor')` gibt `null` zurück; ein Server, der Zahlungen meldet, sendet deshalb stattdessen IP-Adresse und User-Agent des Käufers, die nur am selben Tag zusammenpassen.
 
-Wenn Sie Ereignisse zusätzlich über einen [Proxy auf Ihrer eigenen Domain](/de/docs/script) senden, kommt jeder Besuch mit der Adresse des Proxys an, und die cookielose Zählung fasst Besucher zusammen, deren Browser denselben User-Agent senden.
+Wenn Sie Ereignisse über einen [vertrauenswürdigen First-Party-Proxy](/de/docs/script) mit `X-A7s-Proxy-Token` und `X-A7s-Client-IP` senden, arbeitet der cookielose Modus wieder mit dem täglichen gesalzenen Hash auf Basis der echten Besucher-IP. Nur ältere Proxys ohne Token (ohne `X-A7s-Proxy-Token`) übermitteln ausschließlich die Proxy-Adresse und führen Besucher mit gleichem User-Agent zusammen.
+
+## Datenschutzgrenzen im vertrauenswürdigen First-Party-Proxy-Modus
+
+- **Ausschließlich lokale Geolokalisierung — keine externen IP-Abfragen:** Sendet Ihr Proxy gültige explizite Geo-Header (`X-A7s-Country`, `X-A7s-Region`, `X-A7s-City`), nutzt A7s diese vorrangig. Fehlen sie — oder müssen Region/Stadt innerhalb desselben Landes ergänzt werden — löst A7s `X-A7s-Client-IP` lokal auf unseren Servern über die integrierte **DB-IP City Lite**-Datenbank (CC BY 4.0, [db-ip.com](https://db-ip.com)) auf. Besucher-IP-Adressen werden niemals an externe Geolokalisierungs-APIs gesendet.
+- **Keine Speicherung von Roh-IPs und Einweg-HMAC-Ratenlimits:** Im Proxy-Modus hasht A7s Ratenlimit-Schlüssel (IPv4 oder IPv6 `/64`) mit einem Einweg-HMAC und schreibt niemals Roh-IP-Adressen in Analyseereignisse, Umsatzdaten oder Anwendungsprotokolle. Zugriffsprotokolle eines vorgelagerten CDN oder Ihres eigenen Reverse-Proxys unterliegen weiterhin Ihren eigenen Richtlinien.
+- **Nur gehashte Proxy-Tokens:** Das Proxy-Token Ihrer Website wird beim Erstellen oder Rotieren einmalig angezeigt. A7s speichert in der Datenbank ausschließlich einen Einweg-Hash und ein kurzes Präfix — niemals den Klartext.
 
 ## Was A7s nie speichert
 

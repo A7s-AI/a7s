@@ -77,9 +77,953 @@ From then on that browser sends nothing for the site. Remove the item to be coun
 
 ## A proxy on your own domain
 
-Some content blockers stop requests to analytics services. With `data-api` the script sends its events to an address on your own domain instead, for example `data-api="/a7s/event"`. That address must forward each request to `https://a7s.ai/api/event` with the body unchanged and with the browser's `User-Agent` header, which A7s needs to tell people from automated clients.
+Some content blockers stop requests sent directly to third-party analytics domains. To serve both the script and the event endpoint from your own origin, point the tag at your proxy paths:
 
-A7s then sees your proxy's IP address instead of each visitor's. That has three effects: the limit of 600 events a minute from one address to one site applies to all your visitors together (1,200 a minute if your proxy is a Cloudflare Worker, whose address A7s counts per site), the country of every visit stays empty, and cookieless counting can no longer tell apart visitors whose browsers send the same user agent, so it merges them.
+```html
+<script defer data-site="SITE_KEY" data-api="/api/event" src="/js/a7s.js"></script>
+```
+
+### Trusted First-Party Proxy (recommended)
+
+Generate a per-site proxy token in **Site Settings → First-Party Proxy** (`#proxy-token`). The plaintext token (`a7s_px_...`) is displayed **once** when created or rotated. Store it only in server-side environment variables or a restricted secret file — never expose it in browser code.
+
+Your proxy forwards `POST /api/event` to `https://a7s.ai/api/event` with the raw body unchanged, the visitor's `User-Agent` header, and the headers below:
+
+| Header | Requirement | Description |
+| --- | --- | --- |
+| `X-A7s-Proxy-Token` | Required (single value) | Your site's server-side proxy token (`a7s_px_...`). |
+| `X-A7s-Client-IP` | Required with valid token (single value) | The real visitor's public unicast IP address. Missing, multi-value, or private/reserved IPs return `400 Bad Request` instead of falling back to the proxy's own IP. |
+| `X-A7s-Country` | Optional (single value) | ISO 3166-1 alpha-2 country code (for example `US`, `DE`, `JP`). |
+| `X-A7s-Region`, `X-A7s-City` | Optional (single value) | Region and city from your trusted edge. Must be visible ASCII or single UTF-8 percent-encoded with no raw commas. |
+
+- **Accurate local geolocation without third-party IP lookups:** When your proxy sends valid explicit geo headers, A7s uses them first. When geo headers are omitted — or when only `X-A7s-Country` is supplied and region/city need to be filled within the same country — A7s resolves country, region, and city from `X-A7s-Client-IP` using its built-in server-side **DB-IP City Lite** database (CC BY 4.0, [db-ip.com](https://db-ip.com)). A7s never sends visitor IP addresses to external third-party geolocation APIs.
+- **Rotation, revocation, and scope:** Rotating or revoking a proxy token takes effect within **at most 60 seconds**. Enabling Trusted First-Party Proxy applies only to **new events** collected afterward and does not rewrite historical data.
+- **Backward compatibility for tokenless proxies:** Existing proxies that forward `POST /api/event` without `X-A7s-Proxy-Token` continue to work, but A7s only sees the proxy's own IP address (per-address rate limits are shared across all visitors, visitor geolocation cannot be resolved per visitor, and cookieless mode merges visitors who share the same `User-Agent`). See [Privacy options](/docs/privacy-options) for full data boundaries.
+
+### Production proxy templates
+
+Use one of the production-ready templates below. None of them embed plaintext tokens in code; always supply your token via a restricted secret file or server-side secret.
+
+#### Nginx
+
+Choose **exactly one** IP source in the configuration — Option A (`$remote_addr` for direct internet-facing Nginx) or Option B (`$http_cf_connecting_ip` + `$http_cf_ipcountry` when behind your own Cloudflare Zone with Zone/Hostname-scoped Authenticated Origin Pulls or Cloudflare Tunnel, never global shared AOP). Never emit `X-A7s-Client-IP` twice. Upstream 3xx redirects are intentionally converted to `502` to prevent redirect-based token leakage.
+
+```nginx
+# /etc/nginx/conf.d/a7s-proxy.conf
+# Token file (/etc/nginx/secrets/a7s-proxy-token.conf, root:nginx 0640):
+#   set $a7s_proxy_token "a7s_px_your_token_here";
+#
+# Option B ONLY: in your `server { ... }` block, require Zone/Hostname-scoped AOP
+# (NEVER global shared AOP) or isolate origin behind Cloudflare Tunnel:
+#   ssl_verify_client on;
+#   ssl_client_certificate /etc/nginx/certs/cf-zone-aop-ca.pem;
+
+location @a7s_bad_gateway {
+    internal;
+    add_header Cache-Control "no-store" always;
+    return 502;
+}
+
+location = /js/a7s.js {
+    limit_except GET HEAD { deny all; }
+
+    proxy_pass https://a7s.ai/js/a7s.js;
+    proxy_http_version 1.1;
+    proxy_redirect off;
+    proxy_intercept_errors on;
+    error_page 301 302 303 307 308 =502 @a7s_bad_gateway;
+    proxy_pass_request_headers off;
+
+    proxy_set_header Host a7s.ai;
+    proxy_set_header Accept-Encoding $http_accept_encoding;
+    proxy_set_header If-None-Match $http_if_none_match;
+    proxy_set_header If-Modified-Since $http_if_modified_since;
+    proxy_ssl_server_name on;
+    proxy_ssl_verify on;
+    proxy_ssl_verify_depth 2;
+    proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+
+    proxy_connect_timeout 3s;
+    proxy_send_timeout 5s;
+    proxy_read_timeout 5s;
+}
+
+location = /api/event {
+    limit_except POST { deny all; }
+
+    include /etc/nginx/secrets/a7s-proxy-token.conf;
+    if ($a7s_proxy_token = "") { return 500; }
+
+    client_max_body_size 8k;
+    client_body_buffer_size 8k;
+    client_body_timeout 10s; # per-read interval; enforce total request deadline at outer LB
+
+    proxy_pass https://a7s.ai/api/event;
+    proxy_http_version 1.1;
+    proxy_redirect off;
+    proxy_intercept_errors on;
+    error_page 301 302 303 307 308 =502 @a7s_bad_gateway;
+    proxy_pass_request_headers off;
+
+    proxy_set_header Host a7s.ai;
+    proxy_set_header Content-Type $http_content_type;
+    proxy_set_header User-Agent $http_user_agent;
+    proxy_set_header X-A7s-Proxy-Token $a7s_proxy_token;
+
+    # === Choose EXACTLY ONE option (mutually exclusive — never set X-A7s-Client-IP twice) ===
+
+    # Option A — Direct Nginx (no CDN in front; A7s resolves geo via built-in DB-IP City Lite):
+    proxy_set_header X-A7s-Client-IP $remote_addr;
+
+    # Option B — Behind YOUR Cloudflare Zone with Zone/Hostname-scoped AOP or Cloudflare Tunnel
+    #            (Pseudo IPv4 Overwrite disabled; Region/City filled by A7s DB-IP City Lite;
+    #            NEVER forward raw $http_cf_region or $http_cf_ipcity without ASCII percent-encoding):
+    # proxy_set_header X-A7s-Client-IP $http_cf_connecting_ip;
+    # proxy_set_header X-A7s-Country   $http_cf_ipcountry;
+    proxy_ssl_server_name on;
+    proxy_ssl_verify on;
+    proxy_ssl_verify_depth 2;
+    proxy_ssl_trusted_certificate /etc/ssl/certs/ca-certificates.crt;
+
+    proxy_connect_timeout 3s;
+    proxy_send_timeout 5s;
+    proxy_read_timeout 5s;
+}
+```
+
+#### Next.js App Router
+
+Requires `export const runtime = 'nodejs'`. For self-hosted deployments, isolate the Next.js Node listener from direct public internet traffic (for example `127.0.0.1` behind your reverse proxy) and/or enforce `A7S_TRUSTED_PROXY_HOP_SECRET`. Your outer reverse proxy must strip and overwrite `x-trusted-client-ip` as a single value; never fall back to the first entry of `X-Forwarded-For`. Uses a non-blocking bounded 8 KB body reader (`readBoundedBody`).
+
+```ts
+// app/js/a7s.js/route.ts
+import { type NextRequest, NextResponse } from 'next/server';
+
+export const runtime = 'nodejs';
+const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s.js';
+
+async function proxyScript(req: NextRequest, method: 'GET' | 'HEAD') {
+  const headers = new Headers();
+  const inm = req.headers.get('if-none-match');
+  if (inm) headers.set('if-none-match', inm);
+  const ims = req.headers.get('if-modified-since');
+  if (ims) headers.set('if-modified-since', ims);
+
+  try {
+    const upstream = await fetch(UPSTREAM_SCRIPT, {
+      method,
+      headers,
+      redirect: 'manual',
+      signal: AbortSignal.any([req.signal, AbortSignal.timeout(5_000)]),
+    });
+    if (upstream.status === 304) {
+      void upstream.body?.cancel().catch(() => {});
+      return new NextResponse(null, { status: 304 });
+    }
+    if (upstream.status !== 200) {
+      void upstream.body?.cancel().catch(() => {});
+      return new NextResponse(null, { status: 502 });
+    }
+    const out = new Headers({
+      'content-type': 'text/javascript; charset=utf-8',
+      'cache-control':
+        upstream.headers.get('cache-control') ??
+        'public, max-age=86400, stale-while-revalidate=604800',
+      'x-content-type-options': 'nosniff',
+    });
+    const etag = upstream.headers.get('etag');
+    if (etag) out.set('etag', etag);
+    if (method === 'HEAD') {
+      void upstream.body?.cancel().catch(() => {});
+      return new NextResponse(null, { status: 200, headers: out });
+    }
+    return new NextResponse(await upstream.arrayBuffer(), {
+      status: 200,
+      headers: out,
+    });
+  } catch {
+    if (req.signal.aborted) return new NextResponse(null, { status: 499 });
+    return new NextResponse(null, { status: 502 });
+  }
+}
+
+export const GET = (req: NextRequest) => proxyScript(req, 'GET');
+export const HEAD = (req: NextRequest) => proxyScript(req, 'HEAD');
+```
+
+```ts
+// app/api/event/route.ts
+// Self-hosted hard prerequisites:
+// 1. Isolate the Next.js Node listener from direct public internet access (firewall / 127.0.0.1)
+//    and/or enforce A7S_TRUSTED_PROXY_HOP_SECRET between your reverse proxy and Next.js.
+// 2. Your controlled reverse proxy must unconditionally strip and overwrite x-trusted-client-ip
+//    (single value) and optional pre-encoded ASCII x-trusted-client-{country,region,city}.
+//    NEVER fall back to the first entry of X-Forwarded-For.
+import { type NextRequest, NextResponse } from 'next/server';
+
+export const runtime = 'nodejs';
+const UPSTREAM_EVENT = 'https://a7s.ai/api/event';
+const FORWARDED_STATUSES = new Set([202, 400, 401, 408, 413, 429, 503]);
+const VISIBLE_ASCII_NO_COMMA = /^[\x20-\x2B\x2D-\x7E]+$/;
+const BAD_PERCENT_SEQ = /%(?![0-9A-Fa-f]{2})/;
+
+const _textEncoder = new TextEncoder();
+
+function constantTimeEqual(a: string, b: string): boolean {
+  const bytesA = _textEncoder.encode(a);
+  const bytesB = _textEncoder.encode(b);
+  const len = Math.max(bytesA.length, bytesB.length);
+  let diff = bytesA.length ^ bytesB.length;
+  for (let i = 0; i < len; i++) {
+    diff |= (bytesA[i] ?? 0) ^ (bytesB[i] ?? 0);
+  }
+  return diff === 0;
+}
+
+type BoundedBodyResult =
+  | { ok: true; bytes: Uint8Array }
+  | { ok: false; reason: 'too_large'; status: 413 }
+  | { ok: false; reason: 'timeout'; status: 408 }
+  | { ok: false; reason: 'aborted' }
+  | { ok: false; reason: 'read_error'; status: 400 };
+
+async function readBoundedBody(
+  request: Request,
+  opts: { maxBytes?: number; timeoutMs?: number } = {}
+): Promise<BoundedBodyResult> {
+  const maxBytes = opts.maxBytes ?? 8 * 1024;
+  const timeoutMs = opts.timeoutMs ?? 10_000;
+  const rawLen = request.headers.get('content-length');
+  if (rawLen !== null && rawLen.trim() !== '') {
+    const declared = Number(rawLen);
+    if (Number.isFinite(declared) && declared > maxBytes) {
+      return { ok: false, reason: 'too_large', status: 413 };
+    }
+  }
+  if (request.signal.aborted) return { ok: false, reason: 'aborted' };
+  if (!request.body) return { ok: true, bytes: new Uint8Array(0) };
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  let settledReason: 'timeout' | 'aborted' | null = null;
+  let rejectWait!: (err: Error) => void;
+  const waitSignal = new Promise<never>((_, reject) => {
+    rejectWait = reject;
+  });
+  void waitSignal.catch(() => {});
+
+  const onAbort = () => {
+    if (!settledReason) settledReason = 'aborted';
+    rejectWait(new Error('client_aborted'));
+  };
+  const timer = setTimeout(() => {
+    if (!settledReason) settledReason = 'timeout';
+    rejectWait(new Error('body_timeout'));
+  }, timeoutMs);
+  request.signal.addEventListener('abort', onAbort, { once: true });
+
+  const detachAndCancelNonBlocking = () => {
+    clearTimeout(timer);
+    request.signal.removeEventListener('abort', onAbort);
+    // Fire-and-forget cancellation: NEVER await reader.cancel() before replying.
+    try {
+      void Promise.resolve(reader.cancel()).catch(() => {});
+    } catch {
+      // ignore synchronous cancel failure
+    }
+    try {
+      reader.releaseLock();
+    } catch {
+      // ignore if still locked while async cancel finishes
+    }
+  };
+
+  try {
+    while (true) {
+      const { done, value } = await Promise.race([reader.read(), waitSignal]);
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        detachAndCancelNonBlocking();
+        return { ok: false, reason: 'too_large', status: 413 };
+      }
+      chunks.push(value);
+    }
+    clearTimeout(timer);
+    request.signal.removeEventListener('abort', onAbort);
+    try {
+      reader.releaseLock();
+    } catch {
+      // ignore
+    }
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      merged.set(c, offset);
+      offset += c.byteLength;
+    }
+    return { ok: true, bytes: merged };
+  } catch {
+    detachAndCancelNonBlocking();
+    if (settledReason === 'timeout') {
+      return { ok: false, reason: 'timeout', status: 408 };
+    }
+    if (settledReason === 'aborted' || request.signal.aborted) {
+      return { ok: false, reason: 'aborted' };
+    }
+    return { ok: false, reason: 'read_error', status: 400 };
+  }
+}
+
+function readSingleTrustedIp(req: NextRequest): string | null {
+  const name = process.env.A7S_TRUSTED_IP_HEADER || 'x-trusted-client-ip';
+  const raw = req.headers.get(name)?.trim();
+  if (!raw || raw.includes(',') || /\s/.test(raw)) return null;
+  return raw;
+}
+
+/** Validates single pre-encoded ASCII value from trusted proxy; never re-encodes. */
+function readPreEncodedAsciiHeader(
+  req: NextRequest,
+  name: string
+): string | null | 'invalid' {
+  const raw = req.headers.get(name);
+  if (raw === null) return null;
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  if (!VISIBLE_ASCII_NO_COMMA.test(trimmed) || BAD_PERCENT_SEQ.test(trimmed)) {
+    return 'invalid';
+  }
+  return trimmed;
+}
+
+export async function POST(req: NextRequest) {
+  const token = process.env.A7S_PROXY_TOKEN?.trim();
+  if (!token) {
+    return NextResponse.json(
+      { error: 'Proxy token not configured' },
+      { status: 500 }
+    );
+  }
+  const hopSecret = process.env.A7S_TRUSTED_PROXY_HOP_SECRET?.trim();
+  if (hopSecret) {
+    const provided = req.headers.get('x-trusted-proxy-secret') ?? '';
+    if (!constantTimeEqual(provided, hopSecret)) {
+      return NextResponse.json(
+        { error: 'Untrusted direct access' },
+        { status: 403 }
+      );
+    }
+  }
+  const clientIp = readSingleTrustedIp(req);
+  if (!clientIp) {
+    return NextResponse.json(
+      { error: 'Trusted single client IP unavailable' },
+      { status: 400 }
+    );
+  }
+
+  const headers = new Headers({
+    'content-type':
+      req.headers.get('content-type') || 'text/plain; charset=utf-8',
+    'user-agent': req.headers.get('user-agent') || '',
+    'x-a7s-proxy-token': token,
+    'x-a7s-client-ip': clientIp,
+  });
+
+  if (process.env.A7S_TRUST_EDGE_GEO === 'true') {
+    const country = readPreEncodedAsciiHeader(req, 'x-trusted-client-country');
+    const region = readPreEncodedAsciiHeader(req, 'x-trusted-client-region');
+    const city = readPreEncodedAsciiHeader(req, 'x-trusted-client-city');
+    if (country === 'invalid' || region === 'invalid' || city === 'invalid') {
+      return NextResponse.json(
+        { error: 'Malformed trusted geo header' },
+        { status: 400 }
+      );
+    }
+    if (country) headers.set('x-a7s-country', country);
+    if (region) headers.set('x-a7s-region', region);
+    if (city) headers.set('x-a7s-city', city);
+  }
+
+  const bodyRes = await readBoundedBody(req, {
+    maxBytes: 8 * 1024,
+    timeoutMs: 10_000,
+  });
+  if (!bodyRes.ok) {
+    if (bodyRes.reason === 'aborted') {
+      return new NextResponse(null, { status: 499 });
+    }
+    return new NextResponse(null, { status: bodyRes.status });
+  }
+
+  try {
+    const upstream = await fetch(UPSTREAM_EVENT, {
+      method: 'POST',
+      headers,
+      body: bodyRes.bytes as unknown as BodyInit,
+      redirect: 'manual',
+      signal: AbortSignal.any([req.signal, AbortSignal.timeout(5_000)]),
+    });
+    if (!FORWARDED_STATUSES.has(upstream.status)) {
+      void upstream.body?.cancel().catch(() => {});
+      return new NextResponse(null, { status: 502 });
+    }
+    const out = new Headers({ 'cache-control': 'no-store' });
+    const retryAfter = upstream.headers.get('retry-after');
+    if (retryAfter) out.set('retry-after', retryAfter);
+    if (
+      upstream.status === 202 ||
+      upstream.status === 408 ||
+      upstream.status === 413
+    ) {
+      void upstream.body?.cancel().catch(() => {});
+      return new NextResponse(null, { status: upstream.status, headers: out });
+    }
+    out.set('content-type', 'application/json; charset=utf-8');
+    return new NextResponse(await upstream.text(), {
+      status: upstream.status,
+      headers: out,
+    });
+  } catch {
+    if (req.signal.aborted) return new NextResponse(null, { status: 499 });
+    return new NextResponse(null, { status: 502 });
+  }
+}
+```
+
+#### Cloudflare Worker
+
+Keep `compatibility_date >= "2026-11-17"` and `compatibility_flags = ["enable_request_signal"]` in `wrangler.toml` so client disconnects cancel upstream requests cleanly. Inject the token with `wrangler secret put A7S_PROXY_TOKEN` and keep Cloudflare Pseudo IPv4 "Overwrite headers" disabled.
+
+```toml
+# wrangler.toml — Cloudflare Worker first-party proxy for A7s
+# Inject your site proxy token via:
+#   wrangler secret put A7S_PROXY_TOKEN
+
+name = "a7s-first-party-proxy"
+main = "worker.ts"
+compatibility_date = "2026-11-17"
+compatibility_flags = ["enable_request_signal"]
+
+# Bind routes to your own domain, for example:
+# routes = [
+#   { pattern = "example.com/js/a7s.js", zone_name = "example.com" },
+#   { pattern = "example.com/api/event", zone_name = "example.com" }
+# ]
+```
+
+```ts
+// worker.ts
+// Deploy prerequisites:
+// 1. Keep compatibility_date >= "2026-11-17" and compatibility_flags = ["enable_request_signal"]
+//    in wrangler.toml so client disconnect cancellation propagates via request.signal.
+// 2. Inject secret via: wrangler secret put A7S_PROXY_TOKEN
+// 3. Keep Cloudflare Pseudo IPv4 "Overwrite headers" disabled; do not front other Zone Workers.
+
+interface Env {
+  A7S_PROXY_TOKEN?: string;
+}
+
+const UPSTREAM_ORIGIN = 'https://a7s.ai';
+const FORWARDED_STATUSES = new Set([202, 400, 401, 408, 413, 429, 503]);
+
+type BoundedBodyResult =
+  | { ok: true; bytes: Uint8Array }
+  | { ok: false; reason: 'too_large'; status: 413 }
+  | { ok: false; reason: 'timeout'; status: 408 }
+  | { ok: false; reason: 'aborted' }
+  | { ok: false; reason: 'read_error'; status: 400 };
+
+async function readBoundedBody(
+  request: Request,
+  opts: { maxBytes?: number; timeoutMs?: number } = {}
+): Promise<BoundedBodyResult> {
+  const maxBytes = opts.maxBytes ?? 8 * 1024;
+  const timeoutMs = opts.timeoutMs ?? 10_000;
+  const rawLen = request.headers.get('content-length');
+  if (rawLen !== null && rawLen.trim() !== '') {
+    const declared = Number(rawLen);
+    if (Number.isFinite(declared) && declared > maxBytes) {
+      return { ok: false, reason: 'too_large', status: 413 };
+    }
+  }
+  if (request.signal.aborted) return { ok: false, reason: 'aborted' };
+  if (!request.body) return { ok: true, bytes: new Uint8Array(0) };
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  let settledReason: 'timeout' | 'aborted' | null = null;
+  let rejectWait!: (err: Error) => void;
+  const waitSignal = new Promise<never>((_, reject) => {
+    rejectWait = reject;
+  });
+  void waitSignal.catch(() => {});
+
+  const onAbort = () => {
+    if (!settledReason) settledReason = 'aborted';
+    rejectWait(new Error('client_aborted'));
+  };
+  const timer = setTimeout(() => {
+    if (!settledReason) settledReason = 'timeout';
+    rejectWait(new Error('body_timeout'));
+  }, timeoutMs);
+  request.signal.addEventListener('abort', onAbort, { once: true });
+
+  const detachAndCancelNonBlocking = () => {
+    clearTimeout(timer);
+    request.signal.removeEventListener('abort', onAbort);
+    // Fire-and-forget cancellation: NEVER await reader.cancel() before replying.
+    try {
+      void Promise.resolve(reader.cancel()).catch(() => {});
+    } catch {
+      // ignore synchronous cancel failure
+    }
+    try {
+      reader.releaseLock();
+    } catch {
+      // ignore if still locked while async cancel finishes
+    }
+  };
+
+  try {
+    while (true) {
+      const { done, value } = await Promise.race([reader.read(), waitSignal]);
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        detachAndCancelNonBlocking();
+        return { ok: false, reason: 'too_large', status: 413 };
+      }
+      chunks.push(value);
+    }
+    clearTimeout(timer);
+    request.signal.removeEventListener('abort', onAbort);
+    try {
+      reader.releaseLock();
+    } catch {
+      // ignore
+    }
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      merged.set(c, offset);
+      offset += c.byteLength;
+    }
+    return { ok: true, bytes: merged };
+  } catch {
+    detachAndCancelNonBlocking();
+    if (settledReason === 'timeout') {
+      return { ok: false, reason: 'timeout', status: 408 };
+    }
+    if (settledReason === 'aborted' || request.signal.aborted) {
+      return { ok: false, reason: 'aborted' };
+    }
+    return { ok: false, reason: 'read_error', status: 400 };
+  }
+}
+
+function readCfString(
+  cf: Record<string, unknown> | undefined,
+  key: string
+): string | null {
+  const val = cf?.[key];
+  return typeof val === 'string' && val.trim() ? val.trim() : null;
+}
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+
+    if (url.pathname === '/js/a7s.js') {
+      if (request.method !== 'GET' && request.method !== 'HEAD') {
+        return new Response(null, { status: 405 });
+      }
+      const headers = new Headers();
+      const inm = request.headers.get('if-none-match');
+      if (inm) headers.set('if-none-match', inm);
+      const ims = request.headers.get('if-modified-since');
+      if (ims) headers.set('if-modified-since', ims);
+      try {
+        const res = await fetch(`${UPSTREAM_ORIGIN}/js/a7s.js`, {
+          method: request.method,
+          headers,
+          redirect: 'manual',
+          signal: AbortSignal.any([request.signal, AbortSignal.timeout(5_000)]),
+        });
+        if (res.status !== 200 && res.status !== 304) {
+          void res.body?.cancel().catch(() => {});
+          return new Response(null, { status: 502 });
+        }
+        const out = new Headers({
+          'content-type': 'text/javascript; charset=utf-8',
+          'cache-control':
+            res.headers.get('cache-control') ??
+            'public, max-age=86400, stale-while-revalidate=604800',
+          'x-content-type-options': 'nosniff',
+        });
+        const etag = res.headers.get('etag');
+        if (etag) out.set('etag', etag);
+        if (res.status === 304 || request.method === 'HEAD') {
+          void res.body?.cancel().catch(() => {});
+          return new Response(null, { status: res.status, headers: out });
+        }
+        return new Response(res.body, { status: 200, headers: out });
+      } catch {
+        if (request.signal.aborted) return new Response(null, { status: 499 });
+        return new Response(null, { status: 502 });
+      }
+    }
+
+    if (url.pathname === '/api/event') {
+      if (request.method !== 'POST') return new Response(null, { status: 405 });
+      const token = env.A7S_PROXY_TOKEN?.trim();
+      if (!token) {
+        return Response.json(
+          { error: 'Proxy token not configured' },
+          { status: 500 }
+        );
+      }
+      const clientIp = request.headers.get('cf-connecting-ip')?.trim();
+      if (!clientIp || clientIp.includes(',') || /\s/.test(clientIp)) {
+        return Response.json(
+          { error: 'Single CF-Connecting-IP unavailable' },
+          { status: 400 }
+        );
+      }
+
+      const bodyRes = await readBoundedBody(request, {
+        maxBytes: 8 * 1024,
+        timeoutMs: 10_000,
+      });
+      if (!bodyRes.ok) {
+        if (bodyRes.reason === 'aborted') {
+          return new Response(null, { status: 499 });
+        }
+        return new Response(null, { status: bodyRes.status });
+      }
+
+      const headers = new Headers({
+        'content-type':
+          request.headers.get('content-type') || 'text/plain; charset=utf-8',
+        'user-agent': request.headers.get('user-agent') || '',
+        'x-a7s-proxy-token': token,
+        'x-a7s-client-ip': clientIp,
+      });
+
+      const cf = (request as Request & { cf?: Record<string, unknown> }).cf;
+      const country = readCfString(cf, 'country');
+      const region = readCfString(cf, 'region');
+      const city = readCfString(cf, 'city');
+      if (country && !country.includes(',')) {
+        headers.set('x-a7s-country', country);
+      }
+      if (region) headers.set('x-a7s-region', encodeURIComponent(region));
+      if (city) headers.set('x-a7s-city', encodeURIComponent(city));
+
+      try {
+        const upstream = await fetch(`${UPSTREAM_ORIGIN}/api/event`, {
+          method: 'POST',
+          headers,
+          body: bodyRes.bytes as unknown as BodyInit,
+          redirect: 'manual',
+          signal: AbortSignal.any([request.signal, AbortSignal.timeout(5_000)]),
+        });
+        if (!FORWARDED_STATUSES.has(upstream.status)) {
+          void upstream.body?.cancel().catch(() => {});
+          return new Response(null, { status: 502 });
+        }
+        const out = new Headers({ 'cache-control': 'no-store' });
+        const retryAfter = upstream.headers.get('retry-after');
+        if (retryAfter) out.set('retry-after', retryAfter);
+        if (
+          upstream.status === 202 ||
+          upstream.status === 408 ||
+          upstream.status === 413
+        ) {
+          void upstream.body?.cancel().catch(() => {});
+          return new Response(null, { status: upstream.status, headers: out });
+        }
+        out.set('content-type', 'application/json; charset=utf-8');
+        return new Response(await upstream.text(), {
+          status: upstream.status,
+          headers: out,
+        });
+      } catch {
+        if (request.signal.aborted) return new Response(null, { status: 499 });
+        return new Response(null, { status: 502 });
+      }
+    }
+
+    return fetch(request);
+  },
+};
+```
+
+#### Vercel
+
+Keep `supportsCancellation: true` in `vercel.json` and configure `A7S_PROXY_TOKEN` as an encrypted Vercel environment variable. Use this template only when Vercel faces the public internet directly (if fronted by Cloudflare orange cloud, use the Cloudflare Worker template instead). Forwards single-value `x-real-ip` and `x-vercel-ip-country`; A7s fills region and city from DB-IP City Lite.
+
+```json
+{
+  "functions": {
+    "api/event.ts": {
+      "supportsCancellation": true,
+      "maxDuration": 15
+    },
+    "api/js/a7s.ts": {
+      "supportsCancellation": true,
+      "maxDuration": 10
+    }
+  },
+  "rewrites": [
+    {
+      "source": "/js/a7s.js",
+      "destination": "/api/js/a7s"
+    }
+  ]
+}
+```
+
+```ts
+// api/js/a7s.ts (standalone Vercel Web API Function — GET / HEAD)
+const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s.js';
+
+async function handleScript(
+  request: Request,
+  method: 'GET' | 'HEAD'
+): Promise<Response> {
+  const headers = new Headers();
+  const inm = request.headers.get('if-none-match');
+  if (inm) headers.set('if-none-match', inm);
+  const ims = request.headers.get('if-modified-since');
+  if (ims) headers.set('if-modified-since', ims);
+
+  try {
+    const upstream = await fetch(UPSTREAM_SCRIPT, {
+      method,
+      headers,
+      redirect: 'manual',
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(5_000)]),
+    });
+    if (upstream.status === 304) {
+      void upstream.body?.cancel().catch(() => {});
+      return new Response(null, { status: 304 });
+    }
+    if (upstream.status !== 200) {
+      void upstream.body?.cancel().catch(() => {});
+      return new Response(null, { status: 502 });
+    }
+    const out = new Headers({
+      'content-type': 'text/javascript; charset=utf-8',
+      'cache-control':
+        upstream.headers.get('cache-control') ??
+        'public, max-age=86400, stale-while-revalidate=604800',
+      'x-content-type-options': 'nosniff',
+    });
+    const etag = upstream.headers.get('etag');
+    if (etag) out.set('etag', etag);
+    if (method === 'HEAD') {
+      void upstream.body?.cancel().catch(() => {});
+      return new Response(null, { status: 200, headers: out });
+    }
+    return new Response(await upstream.arrayBuffer(), {
+      status: 200,
+      headers: out,
+    });
+  } catch {
+    if (request.signal.aborted) return new Response(null, { status: 499 });
+    return new Response(null, { status: 502 });
+  }
+}
+
+export const GET = (request: Request) => handleScript(request, 'GET');
+export const HEAD = (request: Request) => handleScript(request, 'HEAD');
+```
+
+```ts
+// api/event.ts (standalone Vercel Web API Function — POST)
+// Deploy prerequisites:
+// 1. Only for Vercel deployments directly facing the public internet (if behind Cloudflare orange
+//    cloud, use the Cloudflare Worker template instead).
+// 2. Reads single-value x-real-ip ONLY (NEVER split(',').[0]).
+// 3. Forwards x-vercel-ip-country ONLY; A7s built-in DB-IP City Lite fills English region/city.
+const UPSTREAM_EVENT = 'https://a7s.ai/api/event';
+const FORWARDED_STATUSES = new Set([202, 400, 401, 408, 413, 429, 503]);
+
+type BoundedBodyResult =
+  | { ok: true; bytes: Uint8Array }
+  | { ok: false; reason: 'too_large'; status: 413 }
+  | { ok: false; reason: 'timeout'; status: 408 }
+  | { ok: false; reason: 'aborted' }
+  | { ok: false; reason: 'read_error'; status: 400 };
+
+async function readBoundedBody(
+  request: Request,
+  opts: { maxBytes?: number; timeoutMs?: number } = {}
+): Promise<BoundedBodyResult> {
+  const maxBytes = opts.maxBytes ?? 8 * 1024;
+  const timeoutMs = opts.timeoutMs ?? 10_000;
+  const rawLen = request.headers.get('content-length');
+  if (rawLen !== null && rawLen.trim() !== '') {
+    const declared = Number(rawLen);
+    if (Number.isFinite(declared) && declared > maxBytes) {
+      return { ok: false, reason: 'too_large', status: 413 };
+    }
+  }
+  if (request.signal.aborted) return { ok: false, reason: 'aborted' };
+  if (!request.body) return { ok: true, bytes: new Uint8Array(0) };
+
+  const reader = request.body.getReader();
+  const chunks: Uint8Array[] = [];
+  let total = 0;
+  let settledReason: 'timeout' | 'aborted' | null = null;
+  let rejectWait!: (err: Error) => void;
+  const waitSignal = new Promise<never>((_, reject) => {
+    rejectWait = reject;
+  });
+  void waitSignal.catch(() => {});
+
+  const onAbort = () => {
+    if (!settledReason) settledReason = 'aborted';
+    rejectWait(new Error('client_aborted'));
+  };
+  const timer = setTimeout(() => {
+    if (!settledReason) settledReason = 'timeout';
+    rejectWait(new Error('body_timeout'));
+  }, timeoutMs);
+  request.signal.addEventListener('abort', onAbort, { once: true });
+
+  const detachAndCancelNonBlocking = () => {
+    clearTimeout(timer);
+    request.signal.removeEventListener('abort', onAbort);
+    // Fire-and-forget cancellation: NEVER await reader.cancel() before replying.
+    try {
+      void Promise.resolve(reader.cancel()).catch(() => {});
+    } catch {
+      // ignore synchronous cancel failure
+    }
+    try {
+      reader.releaseLock();
+    } catch {
+      // ignore if still locked while async cancel finishes
+    }
+  };
+
+  try {
+    while (true) {
+      const { done, value } = await Promise.race([reader.read(), waitSignal]);
+      if (done) break;
+      if (!value) continue;
+      total += value.byteLength;
+      if (total > maxBytes) {
+        detachAndCancelNonBlocking();
+        return { ok: false, reason: 'too_large', status: 413 };
+      }
+      chunks.push(value);
+    }
+    clearTimeout(timer);
+    request.signal.removeEventListener('abort', onAbort);
+    try {
+      reader.releaseLock();
+    } catch {
+      // ignore
+    }
+    const merged = new Uint8Array(total);
+    let offset = 0;
+    for (const c of chunks) {
+      merged.set(c, offset);
+      offset += c.byteLength;
+    }
+    return { ok: true, bytes: merged };
+  } catch {
+    detachAndCancelNonBlocking();
+    if (settledReason === 'timeout') {
+      return { ok: false, reason: 'timeout', status: 408 };
+    }
+    if (settledReason === 'aborted' || request.signal.aborted) {
+      return { ok: false, reason: 'aborted' };
+    }
+    return { ok: false, reason: 'read_error', status: 400 };
+  }
+}
+
+export async function POST(request: Request): Promise<Response> {
+  const token = process.env.A7S_PROXY_TOKEN?.trim();
+  if (!token) {
+    return Response.json(
+      { error: 'Proxy token not configured' },
+      { status: 500 }
+    );
+  }
+  const clientIp = request.headers.get('x-real-ip')?.trim();
+  if (!clientIp || clientIp.includes(',') || /\s/.test(clientIp)) {
+    return Response.json(
+      { error: 'Single Vercel client IP unavailable' },
+      { status: 400 }
+    );
+  }
+
+  const bodyRes = await readBoundedBody(request, {
+    maxBytes: 8 * 1024,
+    timeoutMs: 10_000,
+  });
+  if (!bodyRes.ok) {
+    if (bodyRes.reason === 'aborted') return new Response(null, { status: 499 });
+    return new Response(null, { status: bodyRes.status });
+  }
+
+  const headers = new Headers({
+    'content-type':
+      request.headers.get('content-type') || 'text/plain; charset=utf-8',
+    'user-agent': request.headers.get('user-agent') || '',
+    'x-a7s-proxy-token': token,
+    'x-a7s-client-ip': clientIp,
+  });
+
+  const country = request.headers.get('x-vercel-ip-country')?.trim();
+  if (country && !country.includes(',') && !/\s/.test(country)) {
+    headers.set('x-a7s-country', country);
+  }
+
+  try {
+    const upstream = await fetch(UPSTREAM_EVENT, {
+      method: 'POST',
+      headers,
+      body: bodyRes.bytes as unknown as BodyInit,
+      redirect: 'manual',
+      signal: AbortSignal.any([request.signal, AbortSignal.timeout(5_000)]),
+    });
+    if (!FORWARDED_STATUSES.has(upstream.status)) {
+      void upstream.body?.cancel().catch(() => {});
+      return new Response(null, { status: 502 });
+    }
+    const out = new Headers({ 'cache-control': 'no-store' });
+    const retryAfter = upstream.headers.get('retry-after');
+    if (retryAfter) out.set('retry-after', retryAfter);
+    if (
+      upstream.status === 202 ||
+      upstream.status === 408 ||
+      upstream.status === 413
+    ) {
+      void upstream.body?.cancel().catch(() => {});
+      return new Response(null, { status: upstream.status, headers: out });
+    }
+    out.set('content-type', 'application/json; charset=utf-8');
+    return new Response(await upstream.text(), {
+      status: upstream.status,
+      headers: out,
+    });
+  } catch {
+    if (request.signal.aborted) return new Response(null, { status: 499 });
+    return new Response(null, { status: 502 });
+  }
+}
+```
 
 ## Which events are kept
 
