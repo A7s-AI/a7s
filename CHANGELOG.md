@@ -2,6 +2,12 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.12.6 (2026-12-12)
+
+- Traffic quality is available in the dashboard, Stats API and MCP. Compare visits with trusted input, silent visits, suspected automation and visits without measurement. Each group keeps the original landing page.
+- Choose the optional [a7s-quality.js tracker](https://a7s.ai/docs/traffic-quality) in Tracking options. The standard script stays below 2 KB gzipped. Load only one version.
+- Review the primary signal behind unusual Direct traffic. Input markers leave pageviews, bounce rate and quota unchanged. Explicit browser automation identifiers now count as bots.
+
 ## v2026.12.12.4 (2026-12-12)
 
 ### Highlights & Improvements
