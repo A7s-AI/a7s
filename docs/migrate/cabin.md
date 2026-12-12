@@ -13,7 +13,7 @@ Cabin loads `hello.js` from `scripts.withcabin.com` (`1.93 KB` gzip measured) an
 
 | Cabin Analytics | A7s |
 | --- | --- |
-| `scripts.withcabin.com/hello.js` | A7s script (`1.95 KB` gzip, 10× bigger free tier) |
+| `scripts.withcabin.com/hello.js` | `a7s-privacy.js` (`data-site`) |
 | `cabin.event('Newsletter Signup')` | `a7s('Newsletter Signup')` |
 | Basic hits only | A7s adds 25+ AI crawlers, Stripe/Creem/Waffo revenue & 46 MCP tools |
 
@@ -29,7 +29,7 @@ Move this project's analytics from Cabin Analytics to A7s in two stages. Complet
 Stage 1 — Side-by-side installation & event mirroring (do NOT remove Cabin Analytics yet):
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views and SPA route transitions automatically. Add no manual pageview calls.
 - Mirror every `window.cabin?.event(name)` call to `window.a7s?.(name)`.
 - No manual pageview calls needed — A7s tracks SPA transitions automatically.

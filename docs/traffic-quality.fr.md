@@ -5,13 +5,15 @@ description: Examinez les pics de trafic direct et comparez les visites avec et 
 
 [Plausible](https://plausible.io/docs/bot-traffic-filtering) vérifie l’automatisation des navigateurs, les robots connus, les réseaux des centres de données et les comportements inhabituels. [Google Analytics](https://support.google.com/analytics/answer/18765056?hl=en) exclut aussi les robots connus. Une visite automatisée qui imite un navigateur ordinaire et franchit ces contrôles peut apparaître parmi les visiteurs des deux services. La vue par défaut d’A7s peut aussi l’inclure. La qualité du trafic permet de comparer les visites selon les interactions observées.
 
-## Qualité du trafic · a7s-quality.js
+## Qualité du trafic
 
-Activez la qualité du trafic dans les options de suivi du site. Dans la balise actuelle, remplacez uniquement `a7s.js` par `a7s-quality.js`. Conservez la clé publique, les règles de consentement et les attributs. Chargez un seul script. Pour un proxy interne, déployez le modèle actualisé pour `/js/a7s-quality.js` et conservez `data-api`. La version enrichie pèse moins de 3 Ko avec gzip et la version standard moins de 2 Ko.
+Pour mesurer la qualité du trafic, remplacez `a7s-privacy.js` par `a7s-quality-privacy.js`. En mode compatible, remplacez `a7s.js` par `a7s-quality.js`. Conservez la clé, les attributs, la file d’attente et les contrôles de consentement. Adaptez la route du proxy si nécessaire. Ne chargez qu’un seul script.
 
 ```html
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s-quality.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-quality-privacy.js"></script>
 ```
+
+La première page vue est comptée sans attendre une interaction. Pour arrêter la collecte des signaux, revenez au script correspondant sans mesure de qualité. Les données existantes expirent avec les données brutes. [Confidentialité des URL](/fr/docs/privacy-options)
 
 ## Comprendre les critères
 

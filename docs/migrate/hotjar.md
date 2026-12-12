@@ -5,7 +5,7 @@ description: A two-stage human- and agent-executable playbook to move from Hotja
 
 ## 1. Import Hotjar (Contentsquare) historical data
 
-Hotjar / Contentsquare focuses on session recordings rather than historical pageview exports. Install A7s side by side immediately so you start capturing clean 1.95 KB traffic, AI crawlers, and conversions from day one.
+Hotjar / Contentsquare focuses on session recordings rather than historical pageview exports. Install A7s side by side immediately so you start capturing traffic, AI crawlers, and conversions from day one.
 
 ## 2. How Hotjar (Contentsquare) maps to A7s
 
@@ -13,7 +13,7 @@ Hotjar / Contentsquare injects heavy `~35–55 KB+` cookie-based replay tags (`s
 
 | Hotjar (Contentsquare) | A7s |
 | --- | --- |
-| Hotjar / Contentsquare tag (`~38 KB+` gzip, cookies) | A7s script (`1.95 KB` gzip — 20× lighter, zero cookie banner) |
+| Hotjar / Contentsquare tag (`~38 KB+` gzip, cookies) | `a7s-privacy.js` (`data-site`) |
 | `hj('event', 'pricing_cta')` | `a7s('pricing_cta')` |
 | `hj('stateChange', path)` | Automatic on History API route changes |
 | `hj('identify', ...)` | Skip PII — zero personal data sent to A7s |
@@ -30,7 +30,7 @@ Move this project's analytics from Hotjar (Contentsquare) to A7s in two stages. 
 Stage 1 — Side-by-side installation & event mirroring (do NOT remove Hotjar (Contentsquare) yet):
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views and SPA route transitions automatically. Add no manual pageview calls.
 - Add the A7s snippet alongside the existing Hotjar / Contentsquare tag without deleting Hotjar yet.
 - Mirror every `hj('event', name)` call to `window.a7s?.(name)`.

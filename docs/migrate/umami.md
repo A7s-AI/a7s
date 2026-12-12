@@ -3,7 +3,7 @@ title: Umami
 description: Import Umami historical data (raw event CSV auto-split into 8 tables or summary CSV) and let your coding agent migrate your code from Umami to A7s.
 ---
 
-Moving from Umami (Cloud or self-hosted) to A7s takes two parts: **importing your Umami historical data in one click**, and **adding the `< 2 KB` A7s snippet beside Umami** to mirror custom events and revenue cleanly before switching over.
+Moving from Umami (Cloud or self-hosted) to A7s takes two parts: **importing your Umami historical data in one click**, and **adding the A7s snippet beside Umami** to mirror custom events and revenue cleanly before switching over.
 
 ## 1. Import Umami historical data in one click
 
@@ -63,7 +63,7 @@ Stage 1A — Historical data import (if browser tools or a local Umami CSV expor
 Stage 1B — Side-by-side dual-tracking in code (do NOT remove Umami yet):
 - Add these two lines, in this order, inside <head> on every page, once, next to the Umami script:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views and SPA route transitions automatically. Add no manual page view calls.
 - Next to every umami.track(name, data) call, add window.a7s?.(name, data) inside try/catch with up to 16 scalar values (strings, numbers, booleans). Keep the Umami calls in place.
 - For elements with data-umami-event attributes, add a click handler that calls window.a7s?.(name, props) using the data-umami-event-* attributes.

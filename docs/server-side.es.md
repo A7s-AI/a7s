@@ -3,6 +3,8 @@ title: Recopilación en el servidor
 description: Cuenta los rastreadores y asistentes de IA que nunca ejecutan JavaScript, desde tu servidor o desde el borde de la red.
 ---
 
+[Privacidad de las URL](/es/docs/privacy-options) · Los filtros de URL del navegador no cubren las peticiones del servidor. Reduce las URL de la página y la referencia antes del envío. Elimina rutas y valores sensibles, también de las propiedades personalizadas.
+
 Los rastreadores de las empresas de IA, y los asistentes que leen una página para responder a la pregunta de alguien, descargan tu HTML y se van. Nunca ejecutan el script de A7s. Aun así, tu servidor, o el borde de la red (edge) que tiene delante, ve cada una de esas solicitudes, y unas pocas líneas de código ahí pueden enviarlas a A7s.
 
 ## Cómo funciona

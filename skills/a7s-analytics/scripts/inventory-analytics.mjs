@@ -135,7 +135,7 @@ const PROVIDERS = [
     id: 'a7s',
     name: 'A7s Analytics',
     packages: [],
-    scriptRegex: /a7s\.ai\/js\/a7s\.js|\/js\/a7s\.js/i,
+    scriptRegex: /\/js\/a7s(?:-quality)?(?:-privacy)?\.js/i,
     eventRegex: /\ba7s\s*\(\s*['"`]([^'"`]+)['"`]/g,
     importPath: 'Already installed',
   },

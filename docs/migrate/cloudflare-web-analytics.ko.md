@@ -23,7 +23,7 @@ Cloudflare가 영역(zone)마다 보여 주는 트래픽 수치는 사람, 크�
 1단계, 병행:
 - 모든 페이지의 <head> 안에 다음 두 줄을 이 순서대로 한 번만 추가하세요.
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   스크립트는 라우트 변경을 포함해 페이지뷰를 스스로 집계합니다. 페이지뷰 호출은 추가하지 마세요.
 - 기존 beacon.min.js 태그는 그대로 두세요. 코드에 그런 태그가 없다면 알려 주세요. Cloudflare가 자동으로 삽입하고 있을 가능성이 높으니 제가 대시보드를 확인하겠습니다.
 - 마지막에 변경한 파일을 나열하세요.

@@ -26,7 +26,7 @@ La clave de mi sitio en A7s es SITE_KEY. Pasa la analítica de este proyecto de 
 Paso 1, en paralelo:
 - Agrega estas dos líneas, en este orden, dentro de <head> en todas las páginas, una sola vez, junto al código de GA4 que ya existe:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   El script cuenta las páginas vistas por sí solo, incluidos los cambios de ruta. No agregues llamadas de páginas vistas.
 - Junto a cada llamada gtag('event', name, params), agrega window.a7s?.(name, props), donde props conserva los mismos parámetros (cadenas, números o booleanos), 16 como máximo. Deja las llamadas a gtag donde están.
 - Junto a gtag('event', 'purchase', ...), agrega window.a7s?.('revenue', { amount: value, currency, orderId: transaction_id }).
@@ -43,4 +43,4 @@ La configuración que vive en la interfaz de Google, como los eventos clave, las
 
 ## Importación histórica de GA4 en 1 clic (OAuth) y eventos automáticos
 
-Abre **Ajustes → Integraciones**, conecta **Google Analytics 4** por OAuth de solo lectura e importa tu historial diario sin duplicados en el día de cambio. Además, `a7s.js` soporta atributos nativos: `data-outbound-links`, `data-file-downloads`, `data-scroll-depth` y `data-form-submissions`.
+Abre **Ajustes → Integraciones**, conecta **Google Analytics 4** por OAuth de solo lectura e importa tu historial diario sin duplicados en el día de cambio. Además, `a7s-privacy.js` soporta atributos nativos: `data-outbound-links`, `data-file-downloads`, `data-scroll-depth` y `data-form-submissions`.

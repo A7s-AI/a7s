@@ -13,7 +13,7 @@ Piwik PRO 从 `*.containers.piwik.pro` 加载标签管理器+同意管理器+统
 
 | Piwik PRO | A7s |
 | --- | --- |
-| Piwik PRO container + Consent Manager (`18–35 KB+`) | A7s script (`1.95 KB` gzip, cookieless — zero consent banner needed) |
+| Piwik PRO container + Consent Manager (`18–35 KB+`) | `a7s-privacy.js` (`data-site`) |
 | `_paq.push(['trackEvent', cat, action, name])` | `a7s(action, { category: cat, label: name })` |
 | `_paq.push(['trackPageView'])` | Automatic on page load & History API route changes |
 | Action-metered CMP banner loads | Eliminated completely with cookieless A7s |
@@ -30,7 +30,7 @@ Piwik PRO 从 `*.containers.piwik.pro` 加载标签管理器+同意管理器+统
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Piwik PRO 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在 Piwik PRO 容器脚本旁并行加入 A7s 脚本（暂不移除旧容器）。
 - 将每个 `_paq.push(['trackEvent', category, action, name])` 镜像为 `window.a7s?.(action, { category, label: name })`。

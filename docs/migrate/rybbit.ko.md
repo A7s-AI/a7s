@@ -7,11 +7,11 @@ description: Rybbit에서 A7s로 안전하게 2단계 마이그레이션하는 �
 
 Rybbit에서 일별 CSV를 내보내 **사이트 설정 → `#import-history`** 에 업로드하세요. A7s가 컬럼을 자동 인식하고 전환일 중복 집계 방지 및 SHA-256 중복 제거를 적용합니다.
 
-Rybbit loads `script.js` from `app.rybbit.io/api/script.js` (`11.53 KB` gzip measured — 5.9× heavier than A7s) and tracks custom events via `window.rybbit.event(name, props)`.
+Rybbit loads `script.js` from `app.rybbit.io/api/script.js` (`11.53 KB` gzip measured) and tracks custom events via `window.rybbit.event(name, props)`.
 
 | Rybbit | A7s |
 | --- | --- |
-| `app.rybbit.io/api/script.js` (`data-site-id`) | A7s script (`1.95 KB` gzip — 5.9× lighter, `data-site`) |
+| `app.rybbit.io/api/script.js` (`data-site-id`) | `a7s-privacy.js` (`data-site`) |
 | `window.rybbit.event('Signup', { plan })` | `a7s('Signup', { plan })` |
 | `window.rybbit.pageview()` | Automatic on History API route changes |
 | `window.rybbit.identify(userId)` | Skip PII — keep A7s cookieless & attach Stripe/Creem/Waffo webhooks |
@@ -26,7 +26,7 @@ My A7s site key is SITE_KEY. Move this project's analytics from Rybbit to A7s in
 Step 1, side by side:
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views by itself, route changes included. Add no page view calls.
 - Mirror every `window.rybbit?.event(name, props)` call to `window.a7s?.(name, props)` (strip PII).
 - Skip `rybbit.pageview()` (A7s tracks SPA routes automatically) and skip `rybbit.identify()`.

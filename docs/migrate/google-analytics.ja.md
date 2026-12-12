@@ -26,7 +26,7 @@ GA4 は、`gtag.js` のスニペット（`googletagmanager.com/gtag/js?id=G-…`
 ステップ 1（並行運用）：
 - すべてのページの <head> の中、既存の GA4 のコードの横に、次の 2 行をこの順番で 1 回だけ追加してください：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   ページビューはスクリプトが自動で数えます。ルート遷移も含みます。ページビューの呼び出しは追加しないでください。
 - gtag('event', name, params) の呼び出しごとに、その横に window.a7s?.(name, props) を追加してください。props には同じパラメータ（文字列、数値、真偽値）を最大 16 個まで入れます。gtag の呼び出しはそのまま残してください。
 - gtag('event', 'purchase', ...) の横には、window.a7s?.('revenue', { amount: value, currency, orderId: transaction_id }) を追加してください。
@@ -43,4 +43,4 @@ GA4 は、`gtag.js` のスニペット（`googletagmanager.com/gtag/js?id=G-…`
 
 ## ワンクリック GA4 履歴インポート（OAuth）と自動イベント
 
-**設定 → 連携** から **Google Analytics 4** を読み取り専用 OAuth で接続すると、切替日の重複を自動防止しながら過去の日次データを一括取り込みできます。また `a7s.js` は `data-outbound-links`・`data-file-downloads`・`data-scroll-depth`・`data-form-submissions` を標準サポートしています。
+**設定 → 連携** から **Google Analytics 4** を読み取り専用 OAuth で接続すると、切替日の重複を自動防止しながら過去の日次データを一括取り込みできます。また `a7s-privacy.js` は `data-outbound-links`・`data-file-downloads`・`data-scroll-depth`・`data-form-submissions` を標準サポートしています。

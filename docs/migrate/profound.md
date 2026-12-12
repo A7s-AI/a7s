@@ -5,11 +5,11 @@ description: A two-stage human- and agent-executable playbook to move from Profo
 
 ## 1. Upgrade from Profound to first-party AI telemetry
 
-Switching from Profound's enterprise demo-gated suite to self-serve A7s takes under 2 minutes: install our 1.95 KB tag (plus optional edge middleware for headless AI bots) and get instant first-party AI crawler logs, AI referral attribution, and Stripe/Creem/Waffo revenue for $0–$19/mo.
+Switching from Profound's enterprise demo-gated suite to self-serve A7s takes under 2 minutes: install our tag (plus optional edge middleware for headless AI bots) and get instant first-party AI crawler logs, AI referral attribution, and Stripe/Creem/Waffo revenue for $0–$19/mo.
 
 ## 2. How Profound maps to A7s
 
-Profound requires enterprise CDN log integrations and sales contracts. A7s gives you turnkey `1.95 KB` web + AI + revenue analytics plus lightweight edge middleware.
+Profound requires enterprise CDN log integrations and sales contracts. A7s gives you turnkey web + AI + revenue analytics plus lightweight edge middleware.
 
 | Profound | A7s |
 | --- | --- |
@@ -29,7 +29,7 @@ Move this project's analytics from Profound to A7s in two stages. Complete Stage
 Stage 1 — Side-by-side installation & event mirroring (do NOT remove Profound yet):
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views and SPA route transitions automatically. Add no manual pageview calls.
 - Add the two A7s script lines inside `<head>` on every page for instant first-party web and AI referral analytics.
 - Check if any Profound CDN log-forwarding worker or webhook exists in this repo; keep it untouched in Stage 1 and propose adding A7s's lightweight server-side AI crawler forwarder (https://a7s.ai/docs/server-side.md).

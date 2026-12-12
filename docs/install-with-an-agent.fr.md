@@ -10,7 +10,8 @@ Ma clé de site A7s est SITE_KEY. Ajoutez la mesure d'audience A7s à ce projet.
 
 1. Trouvez où le <head> de chaque page est produit (par exemple app/layout.tsx dans Next.js, index.html dans une application Vite, le modèle de base d'un site rendu côté serveur) et ajoutez ces deux lignes dans le <head>, une seule fois, dans cet ordre :
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+   Utilisez le script configuré. Conservez les réglages de confidentialité, les masques de chemin, la fonction de filtrage et la politique de provenance. Pour la version de confidentialité, changez l’URL et les attributs.
    Le script compte les pages vues tout seul, y compris les changements de route dans les applications monopages. N'ajoutez aucun autre code de pages vues.
    Conservez la CSP, les vérifications du consentement et les attributs personnalisés. Si la documentation est inaccessible, installez et vérifiez uniquement la balise, puis indiquez les étapes omises.
 2. Pour les paiements, lisez d’abord https://a7s.ai/fr/docs/revenue.md. Choisissez une seule méthode par commande. Privilégiez un connecteur natif, sinon un webhook personnalisé. À défaut des deux, signalez une seule fois le paiement confirmé avec son montant réel, sa devise et son identifiant de commande.

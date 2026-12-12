@@ -27,7 +27,7 @@ Mein A7s-Website-Schlüssel ist SITE_KEY. Stelle die Webanalyse dieses Projekts 
 Schritt 1, Parallelbetrieb:
 - Füge diese zwei Zeilen in dieser Reihenfolge einmal in den <head> jeder Seite ein, zusätzlich zum Umami-Skript:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   Das Skript zählt Seitenaufrufe selbst, auch Routenwechsel. Füge keine eigenen Aufrufe für Seitenaufrufe hinzu.
 - Füge neben jedem Aufruf umami.track(name, data) einen Aufruf window.a7s?.(name, data) mit denselben Daten (Strings, Zahlen oder Booleans) ein, höchstens 16. Lass die Umami-Aufrufe stehen.
 - Füge für Elemente mit data-umami-event-Attributen einen Klick-Handler hinzu, der window.a7s?.(name, props) aufruft und props aus den data-umami-event-*-Attributen nimmt.

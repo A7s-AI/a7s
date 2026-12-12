@@ -27,7 +27,7 @@ A chave do meu site no A7s é SITE_KEY. Migre a análise deste projeto do Umami 
 Etapa 1, lado a lado:
 - Adicione estas duas linhas, nesta ordem, dentro do <head> de todas as páginas, uma única vez, ao lado do script do Umami:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   O script conta as visualizações de página sozinho, inclusive as mudanças de rota. Não adicione chamadas de visualização de página.
 - Ao lado de cada chamada umami.track(name, data), adicione window.a7s?.(name, data) com os mesmos dados (strings, números ou booleanos), no máximo 16. Mantenha as chamadas do Umami.
 - Para elementos com atributos data-umami-event, adicione um handler de clique que chame window.a7s?.(name, props), tirando as props dos atributos data-umami-event-*.

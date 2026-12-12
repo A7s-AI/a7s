@@ -22,8 +22,10 @@ A7s then shows the script tag for the site. Its `data-site` value is the site ke
 Put the tag inside `<head>` on every page of the site:
 
 ```html
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
+
+[URL privacy](/docs/privacy-options) · Choose a privacy script to filter URLs on the device before collection. One tag replaces your existing tracker. Keep any consent checks and proxy configuration.
 
 Replace `SITE_KEY` with your key. If your code calls `a7s()` while pages are still loading, put the one-line stub from [The script tag](/docs/script) before it. A shared layout or template usually renders one `<head>` for all pages, so the tag goes there once. [The script tag](/docs/script) explains what it does, and [Single-page apps](/docs/single-page-apps) shows where it goes in common frameworks.
 
@@ -38,7 +40,7 @@ Deploy, open your site in a browser, then open the site's dashboard in A7s. Your
 The script sends nothing from `localhost` and other local addresses, so pages served by a development server are not counted. To try it locally, add a second site with the domain `localhost` and put `data-debug` on the tag while you develop. It then sends from `localhost` and logs each event in the browser's console:
 
 ```html
-<script defer data-debug data-site="LOCALHOST_SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-debug data-site="LOCALHOST_SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
 ## 5. See the AI that never runs JavaScript

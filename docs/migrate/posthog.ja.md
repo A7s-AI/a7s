@@ -25,7 +25,7 @@ PostHog には、プロダクト分析、セッションリプレイ、フィー
 ステップ 1（並行運用）：
 - すべてのページの <head> の中に、次の 2 行をこの順番で 1 回だけ追加してください：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   ページビューはスクリプトが自動で数えます。ルート遷移も含みます。ページビューの呼び出しは追加しないでください。
 - 主要なイベント（新規登録、購入、アップグレードなど）を送るブラウザ側の posthog.capture(name, properties) の呼び出しごとに、その横に window.a7s?.(name, props) を追加してください。props には、その呼び出しのプロパティ（文字列、数値、真偽値）を最大 16 個まで入れます。プロダクト分析のためだけのイベントは対象外とし、PostHog の呼び出しはすべてそのまま残してください。
 - 購入については、window.a7s?.('revenue', { amount, currency, orderId }) を、通貨単位での実際の金額と注文 ID を指定して追加してください。

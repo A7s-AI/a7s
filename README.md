@@ -39,6 +39,10 @@
 
 <a id="english"></a>
 
+## Keep campaign reports while filtering URLs
+
+[URL privacy](./docs/privacy-options.md) removes unneeded query parameters and fragments in the browser. Choose which campaign fields to keep, mask dynamic paths and skip an event with a synchronous callback. Use `a7s-privacy.js` or `a7s-quality-privacy.js`. Existing tags stay compatible until you replace and redeploy them. Configure cookieless mode independently.
+
 ## See which visits included trusted input
 
 Disguised browser automation can pass the filters in [Plausible](https://plausible.io/docs/bot-traffic-filtering), [GA4](https://support.google.com/analytics/answer/18765056?hl=en) and A7s. [Try the Traffic quality example](https://a7s.ai/docs/traffic-quality) or [read the setup guide](./docs/traffic-quality.md). One optional script lets you investigate suspicious Direct traffic and filter whole visits without losing the landing page.
@@ -49,7 +53,7 @@ Disguised browser automation can pass the filters in [Plausible](https://plausib
 
 The A7s core platform (`a7s.ai`) is proprietary software, while **our official Agent Skill &amp; MCP Plugin, all 8-language documentation, and community issue tracking live publicly right here**:
 
-1. **Install the Official Agent Skill &amp; Plugin (`MIT`)**: Teach Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, or OpenCode to install `< 2 KB` `a7s.js`, run safe two-stage migrations (GA4 / Plausible / Umami / Fathom / Matomo), and audit traffic, AI crawlers, GSC SEO radars, Cloudflare `4xx`/`5xx`, and revenue via our **41-tool remote MCP server** (`https://a7s.ai/mcp`, Official MCP Registry `ai.a7s/a7s`).
+1. **Install the Official Agent Skill &amp; Plugin (`MIT`)**: Teach Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, or OpenCode to install `a7s-privacy.js`, run safe two-stage migrations (GA4 / Plausible / Umami / Fathom / Matomo), and audit traffic, AI crawlers, GSC SEO radars, Cloudflare `4xx`/`5xx`, and revenue via our **remote MCP server** (`https://a7s.ai/mcp`, Official MCP Registry `ai.a7s/a7s`).
 2. **Report Bugs & Request Features**: Found an edge case, integration request, or dashboard bug? [Open an Issue](https://github.com/A7s-AI/a7s/issues/new/choose).
 3. **Contribute Documentation (Text, Images & Videos)**: Every page under [`https://a7s.ai/docs`](https://a7s.ai/docs) (and its agent-readable `.md` endpoints + [`/llms.txt`](https://a7s.ai/llms.txt)) is synced from the [`docs/`](./docs) folder in this repository.
 
@@ -59,7 +63,7 @@ The A7s core platform (`a7s.ai`) is proprietary software, while **our official A
 # 1. Universal Agent Skill CLI (Claude Code, Codex, Cursor, Gemini CLI, OpenCode, etc.)
 npx skills add A7s-AI/a7s
 
-# 2. Claude Code — add the remote MCP server directly (OAuth 2.1, 41 tools)
+# 2. Claude Code — add the remote MCP server directly (OAuth 2.1)
 claude mcp add --transport http a7s https://a7s.ai/mcp
 
 # 3. Claude Code — install as a plugin (includes SKILL.md + mcp.json)
@@ -90,7 +94,7 @@ For **Cursor** (`.cursor/mcp.json`) or **OpenCode** (`opencode.json`):
 }
 ```
 
-See [`skills/a7s-analytics/SKILL.md`](./skills/a7s-analytics/SKILL.md) and [`https://a7s.ai/docs/mcp`](https://a7s.ai/docs/mcp) for the full 41-tool reference and permission guardrails (`stats:read`, `site:write`, `intelligence:spend`).
+See [`skills/a7s-analytics/SKILL.md`](./skills/a7s-analytics/SKILL.md) and [`https://a7s.ai/docs/mcp`](https://a7s.ai/docs/mcp) for the full tool reference and permission guardrails (`stats:read`, `site:write`, `intelligence:spend`).
 
 ### Included Agent Skills (`MIT`, 3 Work Completely Offline)
 
@@ -157,6 +161,8 @@ Looking to migrate from another tool? Explore our live-tested **[32+ Alternative
 
 ## 中文说明 · A7s 官方 Agent Skill、文档与社区 Issue 仓库
 
+[网址隐私保护](./docs/privacy-options.zh.md)支持在浏览器中移除不需要的查询参数和井号片段，保留选定的推广字段，遮盖动态路径，或通过同步回调取消事件。请换用 `a7s-privacy.js` 或 `a7s-quality-privacy.js` 并重新部署。现有标签保持原有行为，无 Cookie 模式可独立设置。
+
 [试试流量质量的交互示例](https://a7s.ai/zh/docs/traffic-quality)。伪装浏览器通过过滤后，Plausible、GA4 和 A7s 都可能将它计入真人访客。换用[增强版脚本](./docs/traffic-quality.zh.md)，可以按可信交互筛选整段访问，同时保留首个落地页和来源。
 
 欢迎来到 **[A7s](https://a7s.ai)**（为 AI Agent 时代而生的网站统计工具）的公开仓库！
@@ -168,10 +174,10 @@ A7s 核心服务端与分析引擎代码不开源，但我们把 **MIT 开源的
    # 通用 Skills CLI（支持 Claude Code / Codex / Cursor / Gemini CLI / OpenCode）
    npx skills add A7s-AI/a7s
 
-   # Claude Code 一行接入官方远程 MCP（41 个实时工具，OAuth 2.1）
+   # Claude Code 一行接入官方远程 MCP（OAuth 2.1）
    claude mcp add --transport http a7s https://a7s.ai/mcp
    ```
-   装完后直接让你的 Agent 安装 `< 2 KB` 统计代码、从 GA4 / Plausible / Umami / Fathom / Matomo 两阶段安全迁移并导入历史数据，或直接查询实时流量、AI 爬虫、GSC SEO 机会雷达、Cloudflare `4xx`/`5xx` 与收入归因，结合代码库闭环修复。
+   装完后直接让你的 Agent 安装带网址隐私保护的统计脚本、从 GA4 / Plausible / Umami / Fathom / Matomo 两阶段安全迁移并导入历史数据，或直接查询实时流量、AI 爬虫、GSC SEO 机会雷达、Cloudflare `4xx`/`5xx` 与收入归因，结合代码库闭环修复。
 2. **提 Issue 反馈问题或建议**：不管是用着不顺手的地方、新收款渠道/框架接入需求，还是 Bug 反馈，直接点击 **[新建 Issue](https://github.com/A7s-AI/a7s/issues/new/choose)** 提交即可。
 3. **补充与完善文档（支持图文与视频）**：[`https://a7s.ai/zh/docs`](https://a7s.ai/zh/docs) 上的每一篇文档（包括给 AI Agent 直接读取的 `.md` 纯文本接口和 [`/llms.txt`](https://a7s.ai/llms.txt)）都源自本仓库的 [`docs/`](./docs) 目录。
 

@@ -1,7 +1,64 @@
 ---
 title: Privacy options
-description: What the script keeps in the browser, cookieless mode, and what A7s never stores.
+description: Filter URLs in the browser, mask dynamic paths and choose how A7s identifies returning visitors.
 ---
+
+## Filter URLs before sending events
+
+The browser controls for URL filtering, visitor storage and consent work independently. With the original `a7s.js` and `a7s-quality.js`, even a cookieless visit can send the full page URL (including query and fragment) and the referring URL made available by the browser. To filter before sending, replace the script and redeploy. Adding these attributes to the original files has no effect.
+
+Start with `standard` for campaign reports. Use `strict` if you do not need campaign or referral data. Both keep the origin and path, drop the fragment and count visits even when they remove parameters.
+
+```html
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+`standard` keeps up to five campaign fields (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) and the referrer’s origin. Recognized ad click IDs become presence markers such as `gclid=1`. Other query values, including `ref` and `source`, are removed. `strict` removes the entire query and referrer, so more visits may appear as Direct.
+
+For example, a tour page can keep its campaign while dropping a search term. No visit needs to be discarded.
+
+```text
+https://travel.example/tours?utm_campaign=spring&q=lake#map
+  standard → https://travel.example/tours?utm_campaign=spring
+  strict   → https://travel.example/tours
+```
+
+To send no query or referrer, switch to `data-url-privacy="strict"`. The same filters apply on single-page navigation, built-in events, custom events and revenue. For traffic quality, use `a7s-quality-privacy.js` with the same attributes.
+
+Only retain UTM values you control. Paths and allowed values can still contain personal information. This tag keeps two UTM fields, removes the referrer and masks the dynamic segments in two routes.
+
+```html
+<script defer data-site="SITE_KEY"
+  data-url-privacy="standard"
+  data-utm-allowlist="utm_source,utm_campaign"
+  data-referrer="none"
+  data-mask-paths="/orders/:id,/users/:name"
+  referrerpolicy="no-referrer"
+  src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+The rule `/orders/:id` turns `/orders/42/items` into `/orders/:id/items`. Rules match case-sensitive prefixes by whole segments. Use up to 32 comma-separated patterns of up to 256 characters each, without trailing slashes. Each needs a placeholder such as `:id`. Invalid rules can prevent delivery.
+
+To remove a custom property or cancel an event, define a synchronous global function **before** the tracker in your own JavaScript. Add `data-before-send="filterA7s"` to the tag. Use a single function name, without parentheses or dots.
+
+```js
+window.filterA7s = function (event) {
+  const path = new URL(event.url).pathname;
+  if (path === '/private' || path.startsWith('/private/')) return null;
+  if (event.props) delete event.props.search_text;
+  return event;
+};
+```
+
+The function receives `name`, `url`, `referrer` and `props` after filtering. Keep the name unchanged. Return the event with any changes to its same-origin absolute URL or properties. The URL rules run again. Returning `null` or `false` cancels the event. A missing function, an error, a Promise or an invalid result also skips delivery.
+
+## Check the actual requests
+
+In the browser’s Network panel inspect the script request and `/api/event` on first load, after an SPA transition and on a custom event. Check the page (`u`), referrer (`r`), properties (`p`) and HTTP `Referer` header. `referrerpolicy="no-referrer"` covers the script download. The privacy script suppresses that header on event requests, including same-origin proxies.
+
+The analytics database stores the page host and path, available UTM fields and, for external referrals, the host and any available path. It does not store the raw query as a page URL. With original tags or server events, `ref` or `source` can supply the source when `utm_source` is missing. Advertising parameter names can influence channel attribution.
+
+Keep personal data out of event names, properties and URLs. Mask sensitive routes explicitly. Filter manual server events and proxy logs separately. Keep your consent controls in place. Changes apply to future requests only.
 
 ## The default: a random visitor id
 
@@ -16,7 +73,7 @@ Some sites need to keep nothing in the browser. For those:
 1. Add `data-cookieless` to the tag:
 
    ```html
-   <script defer data-cookieless data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   <script defer data-cookieless data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
    ```
 
 2. Turn on **Cookieless** in the site's settings, so that an id sent by a page that still carries the old tag is ignored.
@@ -37,7 +94,6 @@ If you send events through a [Trusted First-Party Proxy](/docs/script) with `X-A
 
 - IP addresses. They are used while a request is handled and are not written to the analytics database.
 - The full user agent text. Only the browser, operating system and device read from it are kept.
-- Query strings, except `utm_source`, `utm_medium` and `utm_campaign`.
 - Anything that follows a person from one site to another.
 
 ## Consent

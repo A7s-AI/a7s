@@ -5,11 +5,11 @@ description: 分两阶段把网站统计从 Profound 零丢数迁移到 A7s 的�
 
 ## 1. 从 Profound 升级到第一方真实 AI 统计
 
-从 Profound 的高价企业方案切到自助式 A7s 不到 2 分钟：挂上 1.95 KB 脚本（并可选边缘中间件捕获无头爬虫），立刻以 $0–$19/月拿齐第一方 AI 爬虫日志、AI 推荐转化和支付归因。
+从 Profound 的高价企业方案切到自助式 A7s 不到 2 分钟：挂上 A7s 脚本（并可选边缘中间件捕获无头爬虫），立刻以 $0–$19/月拿齐第一方 AI 爬虫日志、AI 推荐转化和支付归因。
 
 ## 2. Profound 与 A7s 能力对照
 
-Profound 需要企业级 CDN 日志管道与定制销售合同；A7s 提供开箱即用的 `1.95 KB` 全栈统计与极简边缘 AI 爬虫接入。
+Profound 需要企业级 CDN 日志管道与定制销售合同；A7s 提供开箱即用的全栈统计与极简边缘 AI 爬虫接入。
 
 | Profound | A7s |
 | --- | --- |
@@ -29,7 +29,7 @@ Profound 需要企业级 CDN 日志管道与定制销售合同；A7s 提供开�
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Profound 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在全站 `<head>` 添加这两行 A7s 脚本，立即开启第一方全站与 AI 推荐统计。
 - 检查仓库中是否存在 Profound 的 CDN 日志转发脚本；第一阶段暂不删除，同时参考 https://a7s.ai/zh/docs/server-side.md 建议接入 A7s 轻量服务端 AI 爬虫转发。

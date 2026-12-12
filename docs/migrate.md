@@ -5,7 +5,7 @@ description: Human- and agent-executable playbooks to import historical data fro
 
 Moving to A7s is designed so **either you or your coding agent** (Claude Code, Codex, Cursor, OpenClaw) can complete the migration end to end without losing a single day of history. Every guide below follows a **two-stage safety protocol**:
 
-1. **Stage 1 — Import history + side-by-side dual-tracking.** Import past traffic into A7s first (with automatic cutover-date protection so live traffic is never double-counted), then add the `< 2 KB` A7s snippet beside your current tool and mirror interactive events to both. Nothing is deleted yet.
+1. **Stage 1 — Import history + side-by-side dual-tracking.** Import past traffic into A7s first (with automatic cutover-date protection so live traffic is never double-counted), then add the A7s snippet beside your current tool and mirror interactive events to both. Nothing is deleted yet.
 2. **Stage 2 — Verify & cut over.** Compare numbers for 24–72 hours (in the dashboard or automatically via A7s MCP / HTTP API), then remove the old analytics snippet only after explicit approval.
 
 ## One-click historical data import (supported tools)
@@ -41,7 +41,7 @@ If you are an AI agent migrating a site for the user, follow this exact checklis
    - **GA4**: Open `https://a7s.ai/dashboard/sites/<siteId>/settings#ga4-import`, verify Google OAuth connection & matched property, confirm the auto-filled cutover date, and click **Import GA4 history** (pause immediately if Google sign-in, 2FA, or CAPTCHA appears).
    - **Plausible / Umami / Fathom / Simple Analytics / Matomo**: Export `.zip` or `.csv` from the old tool (or use the user's local export files), open `https://a7s.ai/dashboard/sites/<siteId>/settings#import-history`, confirm **Skip dates on/after**, upload the archive/CSVs directly (do **not** manually unzip Plausible `.zip` or manually split Umami raw event CSVs — A7s handles both automatically), and click **Import**.
 4. **Phase 1B — Side-by-side dual-tracking in code (do NOT remove the old tool yet)**:
-   - Mount the A7s stub and `<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>` once in the shared `<head>` / layout. Do not add manual pageview listeners.
+   - Mount the A7s stub and `<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>` once in the shared `<head>` / layout. Do not add manual pageview listeners.
    - Mirror interactive custom events to `window.a7s?.(name, props)` inside `try/catch` with the same filters (skip passive impression events; never send PII such as emails, names, or user IDs).
    - Run project typecheck/tests and report: modified files, mapped/unmapped events, and imported historical date ranges & row counts. **Then STOP and wait for user approval.**
 5. **Phase 2 — Parity verification & clean removal (only after explicit user confirmation)**:

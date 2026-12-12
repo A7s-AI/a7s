@@ -19,15 +19,15 @@ description: 直接访问突然暴涨，哪些访客有过可信交互？筛选�
 
 ## 一行改动，开启检测
 
-1. 打开站点安装页或站点设置，在**采集选项**里勾选**流量质量**，用生成的标签替换旧标签。
-2. 如果手动修改，只需将 `a7s.js` 换成 `a7s-quality.js`。保留原来的站点标识、用户同意逻辑、调用队列和其他属性。一个页面只装一份。
-3. 如果通过第一方代理提供脚本，使用更新后的模板部署 `/js/a7s-quality.js`，保留 `data-api` 指定的上报路径。
+打开站点安装页或站点设置，在**采集选项**里勾选**流量质量**，用生成的标签替换旧标签。
+
+开启流量质量检测时，请把 `a7s-privacy.js` 换成 `a7s-quality-privacy.js`。兼容模式下把 `a7s.js` 换成 `a7s-quality.js`。保留站点标识、标签属性、调用队列和用户同意逻辑。使用代理时同步部署对应的脚本路径。每页只加载一份统计脚本。
 
 ```html
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s-quality.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-quality-privacy.js"></script>
 ```
 
-把 `SITE_KEY` 替换成站点公开标识。增强版 gzip 后小于 3 KB，普通版仍小于 2 KB。两个版本都会在页面展示时立即记录首次浏览。换回原来的脚本即可停止检测，已有记录按原始数据保留期到期。
+首次页面浏览无需等待交互。换回对应的不含质量检测的脚本即可停止检测，已有记录按原始数据保留期到期。 [网址隐私保护](/zh/docs/privacy-options)
 
 ## 读懂四组访问
 

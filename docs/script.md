@@ -1,16 +1,18 @@
 ---
 title: The script tag
-description: What the < 2 KB A7s script does, the attributes it reads, and the a7s() function.
+description: The script tag, privacy controls, custom events and the a7s() function.
 ---
 
 ```html
 <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
-The second line is the tag (`< 2 KB` gzipped): put it inside `<head>` on every page you want counted. With `defer` the browser renders the page first. The first line, a stub, is optional. It keeps the calls to `a7s()` that your code makes before the script has loaded, and the script sends them after its first page view.
+The second line is the tag: put it inside `<head>` on every page you want counted. With `defer` the browser renders the page first. The first line, a stub, is optional. It keeps the calls to `a7s()` that your code makes before the script has loaded, and the script sends them after its first page view.
 
-**[Traffic quality](/docs/traffic-quality)** · Use a7s-quality.js to compare visits with and without trusted input. Keep the original pageview. Replace the existing tag on your site.
+[URL privacy](/docs/privacy-options) · Choose a privacy script to filter URLs on the device before collection. One tag replaces your existing tracker. Keep any consent checks and proxy configuration.
+
+**[Traffic quality](/docs/traffic-quality)** · Use `a7s-quality-privacy.js` to compare visits with and without trusted input. Keep the original pageview. Replace the existing tag on your site.
 
 ## What it does
 
@@ -19,13 +21,19 @@ The second line is the tag (`< 2 KB` gzipped): put it inside `<head>` on every p
 - It defines `a7s()` for your own events, for payments and for the visitor id.
 - It sends nothing from `localhost`, `127.0.0.1` and other local addresses, unless the tag has `data-debug`.
 
-Each event is one small request with the address of the page, the referring address, the width of the window, whether the browser says it is automated, and the visitor identifier. The country, browser, operating system and device, and the source of the visit, are worked out on our side. The IP address is not stored.
+Events can carry a page URL, a referrer, window width, automation signals and a visitor ID. See the filtering rules and examples under [URL privacy](/docs/privacy-options).
 
 ## Attributes
 
 | Attribute | Meaning |
 | --- | --- |
 | `data-site` | The site key. Required. |
+| `data-url-privacy` | Privacy scripts only. `standard` keeps approved campaign fields. `strict` removes all query parameters and the referrer. |
+| `data-utm-allowlist` | Comma-separated subset of five UTM names. An empty value removes all UTM fields. Ad click markers remain in standard mode. |
+| `data-referrer` | `origin` (standard default) or `none`. Strict mode always omits the referrer. |
+| `data-mask-paths` | Mask route segments with patterns such as `/orders/:id,/users/:name`. |
+| `data-before-send` | Name of a synchronous function on `window`, e.g. `filterA7s`. Return `null` to skip an event. |
+| `referrerpolicy` | Use `no-referrer` on the script tag, including with a first-party proxy. |
 | `data-cookieless` | Keep nothing in the browser. Use it together with the site's Cookieless setting; see [Privacy options](/docs/privacy-options). |
 | `data-debug` | Also send from `localhost`, and log each event in the browser's console. |
 | `data-api` | Send events to this address instead, for a proxy on your own domain. See below. |
@@ -82,7 +90,7 @@ From then on that browser sends nothing for the site. Remove the item to be coun
 Some content blockers stop requests sent directly to third-party analytics domains. To serve both the script and the event endpoint from your own origin, point the tag at your proxy paths:
 
 ```html
-<script defer data-site="SITE_KEY" data-api="/api/event" src="/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-api="/api/event" data-url-privacy="standard" referrerpolicy="no-referrer" src="/js/a7s-privacy.js"></script>
 ```
 
 ### Trusted First-Party Proxy (recommended)
@@ -126,10 +134,10 @@ location @a7s_bad_gateway {
     return 502;
 }
 
-location = /js/a7s.js {
+location = /js/a7s-privacy.js {
     limit_except GET HEAD { deny all; }
 
-    proxy_pass https://a7s.ai/js/a7s.js;
+    proxy_pass https://a7s.ai/js/a7s-privacy.js;
     proxy_http_version 1.1;
     proxy_redirect off;
     proxy_intercept_errors on;
@@ -198,11 +206,11 @@ location = /api/event {
 Requires `export const runtime = 'nodejs'`. For self-hosted deployments, isolate the Next.js Node listener from direct public internet traffic (for example `127.0.0.1` behind your reverse proxy) and/or enforce `A7S_TRUSTED_PROXY_HOP_SECRET`. Your outer reverse proxy must strip and overwrite `x-trusted-client-ip` as a single value; never fall back to the first entry of `X-Forwarded-For`. Uses a non-blocking bounded 8 KB body reader (`readBoundedBody`).
 
 ```ts
-// app/js/a7s.js/route.ts
+// app/js/a7s-privacy.js/route.ts
 import { type NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
-const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s.js';
+const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s-privacy.js';
 
 async function proxyScript(req: NextRequest, method: 'GET' | 'HEAD') {
   const headers = new Headers();
@@ -512,7 +520,7 @@ compatibility_flags = ["enable_request_signal"]
 
 # Bind routes to your own domain, for example:
 # routes = [
-#   { pattern = "example.com/js/a7s.js", zone_name = "example.com" },
+#   { pattern = "example.com/js/a7s-privacy.js", zone_name = "example.com" },
 #   { pattern = "example.com/api/event", zone_name = "example.com" }
 # ]
 ```
@@ -641,7 +649,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === '/js/a7s.js') {
+    if (url.pathname === '/js/a7s-privacy.js') {
       if (request.method !== 'GET' && request.method !== 'HEAD') {
         return new Response(null, { status: 405 });
       }
@@ -651,7 +659,7 @@ export default {
       const ims = request.headers.get('if-modified-since');
       if (ims) headers.set('if-modified-since', ims);
       try {
-        const res = await fetch(`${UPSTREAM_ORIGIN}/js/a7s.js`, {
+        const res = await fetch(`${UPSTREAM_ORIGIN}/js/a7s-privacy.js`, {
           method: request.method,
           headers,
           redirect: 'manual',
@@ -784,7 +792,7 @@ Keep `supportsCancellation: true` in `vercel.json` and configure `A7S_PROXY_TOKE
   },
   "rewrites": [
     {
-      "source": "/js/a7s.js",
+      "source": "/js/a7s-privacy.js",
       "destination": "/api/js/a7s"
     }
   ]
@@ -793,7 +801,7 @@ Keep `supportsCancellation: true` in `vercel.json` and configure `A7S_PROXY_TOKE
 
 ```ts
 // api/js/a7s.ts (standalone Vercel Web API Function — GET / HEAD)
-const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s.js';
+const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s-privacy.js';
 
 async function handleScript(
   request: Request,

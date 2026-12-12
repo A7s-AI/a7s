@@ -3,7 +3,7 @@ title: Microsoft Clarity
 description: 一段话，让 Agent 将 A7s 与 Microsoft Clarity 并行接入或替换，附滚动深度统计。
 ---
 
-Microsoft Clarity 通过 `clarity.ms/tag/…` 录制页面会话与热力图，并用 `window.clarity("event", name)` 记录自定义事件。A7s 不录制屏幕，提供不到 2 KB 的日常流量、AI 与收入统计（也可按需并行）。
+Microsoft Clarity 通过 `clarity.ms/tag/…` 录制页面会话与热力图，并用 `window.clarity("event", name)` 记录自定义事件。A7s 不录制屏幕，提供日常流量、AI 与收入统计（也可按需并行）。
 
 | Microsoft Clarity | A7s |
 | --- | --- |
@@ -22,7 +22,7 @@ Microsoft Clarity 通过 `clarity.ms/tag/…` 录制页面会话与热力图，�
 第一步，并行：
 - 在每个页面的 <head> 里、Microsoft Clarity 脚本旁边，按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" data-scroll-depth src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-scroll-depth data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自己统计页面浏览，路由切换也包括在内。不要加页面浏览的调用。
 - 在每个 window.clarity?.('event', name) 旁补一行 window.a7s?.(name)。
 - 不要把 clarity('identify', ...) 或用户邮箱、姓名传给 A7s。

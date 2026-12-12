@@ -9,11 +9,11 @@ Export summary CSVs from Statcounter and upload them at **Site Settings → Impo
 
 ## 2. How Statcounter maps to A7s
 
-Statcounter loads `counter.js` (`18.65 KB` gzip / `55 KB` raw measured — 9.6× heavier than A7s) along with `sc_project` and `sc_security` globals.
+Statcounter loads `counter.js` (`18.65 KB` gzip / `55 KB` raw measured) along with `sc_project` and `sc_security` globals.
 
 | Statcounter | A7s |
 | --- | --- |
-| `statcounter.com/counter/counter.js` (`18.65 KB` gzip) | A7s script (`1.95 KB` gzip — 9.6× lighter, ad-free) |
+| `statcounter.com/counter/counter.js` (`18.65 KB` gzip) | `a7s-privacy.js` (`data-site`) |
 | 500-pageview free log cap | A7s 100K human PV/mo free forever |
 | Legacy noscript image pixel | Remove in Stage 2; A7s is modern cookieless telemetry |
 
@@ -29,7 +29,7 @@ Move this project's analytics from Statcounter to A7s in two stages. Complete St
 Stage 1 — Side-by-side installation & event mirroring (do NOT remove Statcounter yet):
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views and SPA route transitions automatically. Add no manual pageview calls.
 - Add the A7s snippet next to the existing Statcounter `sc_project` / `counter.js` block without deleting Statcounter yet.
 - Check for any custom Statcounter click handlers and mirror them to `window.a7s?.(name)`.

@@ -3,6 +3,8 @@ title: Server-side collection
 description: Count the AI crawlers and assistants that never run JavaScript, from your server or edge.
 ---
 
+[URL privacy](/docs/privacy-options) · Browser URL filtering does not cover server requests. Minimize page and referral URLs before building the payload. Omit sensitive paths and values, including in custom properties.
+
 Crawlers from AI companies, and assistants that fetch a page to answer someone's question, download your HTML and leave. They never run the A7s script. Your server, or the edge in front of it, still sees each of those requests, and a few lines of code there can report them to A7s.
 
 ## How it works

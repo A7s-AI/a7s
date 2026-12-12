@@ -9,11 +9,11 @@ Export daily web traffic CSV summaries from Mixpanel Insights and upload them at
 
 ## 2. How Mixpanel maps to A7s
 
-Mixpanel ships a `40.92 KB` gzip (`128.6 KB` raw) browser SDK — **21× heavier than A7s** — using `mixpanel.track(name, props)` and `mixpanel.identify()`.
+Mixpanel ships a `40.92 KB` gzip (`128.6 KB` raw) browser SDK using `mixpanel.track(name, props)` and `mixpanel.identify()`.
 
 | Mixpanel | A7s |
 | --- | --- |
-| `mixpanel-browser` / `mixpanel-2-latest.min.js` (`40.92 KB` gzip) | A7s script (`1.95 KB` gzip — 21× lighter, cookieless) |
+| `mixpanel-browser` / `mixpanel-2-latest.min.js` (`40.92 KB` gzip) | `a7s-privacy.js` (`data-site`) |
 | `mixpanel.track('Signup', { plan })` | `a7s('Signup', { plan })` |
 | `mixpanel.track_pageview()` | Automatic on page load & History API route changes |
 | `mixpanel.identify()` / `mixpanel.people.set()` | Skip PII — keep A7s GDPR-banner free & use Stripe/Creem/Waffo webhooks |
@@ -30,7 +30,7 @@ Move this project's analytics from Mixpanel to A7s in two stages. Complete Stage
 Stage 1 — Side-by-side installation & event mirroring (do NOT remove Mixpanel yet):
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views and SPA route transitions automatically. Add no manual pageview calls.
 - Mirror key marketing/conversion `mixpanel.track(name, props)` calls to `window.a7s?.(name, cleanProps)`, stripping all email/name/userId PII.
 - Skip `mixpanel.track_pageview()`, `mixpanel.identify()`, and `mixpanel.people.*()`.

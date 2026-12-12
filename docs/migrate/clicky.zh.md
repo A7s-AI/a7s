@@ -13,7 +13,7 @@ Clicky 从 `static.getclicky.com` 加载老式脚本，通过 `clicky.goal(id, r
 
 | Clicky | A7s |
 | --- | --- |
-| `static.getclicky.com` + `clicky_site_ids` | A7s script (`1.95 KB` gzip, cookieless) |
+| `static.getclicky.com` + `clicky_site_ids` | `a7s-privacy.js` (`data-site`) |
 | `clicky.log('/cta', 'Signup', 'click')` | `a7s('Signup')` |
 | `clicky.goal('Purchase', 29)` | `a7s('revenue', { amount: 29, currency: 'USD', orderId })` |
 
@@ -29,7 +29,7 @@ Clicky 从 `static.getclicky.com` 加载老式脚本，通过 `clicky.goal(id, r
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Clicky 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 将 `clicky.log()` 交互事件镜像为 `window.a7s?.(title || href)`。
 - 对代表真实收款的 `clicky.goal(name, revenue)`，补一行 `window.a7s?.('revenue', { amount: revenue, currency, orderId })`（不要编造订单号）。

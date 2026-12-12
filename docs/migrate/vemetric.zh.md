@@ -13,7 +13,7 @@ Vemetric 从 `cdn.vemetric.com` 加载 `main.js`（实测 `2.57 KB` gzip），�
 
 | Vemetric | A7s |
 | --- | --- |
-| Vemetric script (`cdn.vemetric.com/main.js`, `data-token`) | A7s script (`1.95 KB` gzip, `data-site`) |
+| Vemetric script (`cdn.vemetric.com/main.js`, `data-token`) | `a7s-privacy.js` (`data-site`) |
 | `vmtr.trackEvent('Signup', { eventData: { plan } })` | `a7s('Signup', { plan })` |
 | `data-vmtrc="cta_click"` | `data-a7s-event="cta_click"` |
 | `vmtr.identify(...)` | Skip PII — attribute payments natively via Stripe/Creem/Waffo |
@@ -30,7 +30,7 @@ Vemetric 从 `cdn.vemetric.com` 加载 `main.js`（实测 `2.57 KB` gzip），�
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Vemetric 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在每个 `vmtr.trackEvent(name, opts)` 旁补一行 `window.a7s?.(name, opts?.eventData)`。
 - 在 `data-vmtrc` 旁同步添加 `data-a7s-event`。

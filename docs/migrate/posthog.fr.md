@@ -25,7 +25,7 @@ Ma clé de site A7s est SITE_KEY. Ajoutez A7s à côté de PostHog dans ce proje
 Étape 1, en parallèle :
 - Ajoutez ces deux lignes, dans cet ordre, dans le <head> de chaque page, une seule fois :
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   Le script compte les pages vues tout seul, changements de route compris. N'ajoutez aucun appel de page vue.
 - À côté de chaque appel posthog.capture(name, properties) côté navigateur qui correspond à un événement clé (inscription, achat, passage à une offre supérieure, etc.), ajoutez window.a7s?.(name, props) avec 16 de ses propriétés au plus (chaînes, nombres ou booléens). Ignorez les événements qui ne servent qu'à l'analyse produit, et laissez en place tous les appels PostHog.
 - Pour les achats, ajoutez window.a7s?.('revenue', { amount, currency, orderId }) avec le montant réel en unités de la devise et l'identifiant de commande.

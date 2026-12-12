@@ -33,7 +33,7 @@ Fathom 从 `cdn.usefathom.com`（或自定义域名）加载脚本，通过 `fat
 阶段 1B — 代码并行双计（暂不删除原 Fathom 代码）：
 - 在每个页面的 <head> 里、Fathom Analytics 脚本旁边，按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自己统计页面浏览，路由切换也包括在内。不要加页面浏览的调用。
 - 在每个不含金额的 fathom.trackEvent(name) 旁补一行 window.a7s?.(name)。
 - 当 fathom.trackEvent(name, { _value }) 代表真实付款（注意 Fathom 单位通常为分）时，补一行 window.a7s?.('revenue', { amount: _value / 100, currency, orderId })，币种和订单号取真实值（缺失请告知我，不要编造）。

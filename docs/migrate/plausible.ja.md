@@ -13,10 +13,10 @@ A7s は Plausible（Plausible Cloud およびセルフホスト Plausible CE の
 
 | Plausible | A7s |
 | --- | --- |
-| `<script defer data-domain="example.com" src="…/js/script.js">` | `<script defer data-site="s_xxxxxxxx" src="https://a7s.ai/js/a7s.js">`（gzip `< 2 KB`） |
+| `<script defer data-domain="example.com" src="…/js/script.js">` | `<script defer data-site="s_xxxxxxxx" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js">` |
 | `plausible('Signup', { props: { plan: 'pro' } })` | `a7s('Signup', { plan: 'pro' })` |
 | `plausible('Purchase', { revenue: { amount: 10.29, currency: 'USD' } })` | `a7s('revenue', { amount: 10.29, currency: 'USD', orderId: '…' })`（または `/api/collect` 経由の検証済みサーバー送信） |
-| `class="plausible-event-name=Signup plausible-event-prop-plan=pro"` | **標準ネイティブ対応** — `a7s.js` が `plausible-event-name=` と `plausible-event-prop-*=` の両方を自動で読み取ります |
+| `class="plausible-event-name=Signup plausible-event-prop-plan=pro"` | **標準ネイティブ対応** — `a7s-privacy.js` が `plausible-event-name=` と `plausible-event-prop-*=` の両方を自動で読み取ります |
 | `script.outbound-links.file-downloads.js` | `<script>` タグに `data-outbound-links` や `data-file-downloads` を追加 |
 | `script.hash.js` / フォーム送信 / スクロール深度 | `data-hash-routing`、`data-form-submissions`、`data-scroll-depth` を追加 |
 | Plausible の設定で手動登録するゴール | 設定不要 — すべてのカスタムイベントが名前とプロパティで自動インデックスされます |
@@ -46,15 +46,15 @@ Phase 1A — Historical data migration in the browser (when browser tools are av
 Phase 1B — Side-by-side dual-tracking in code (do NOT remove Plausible yet):
 1. Locate where the Plausible <script> tag is loaded (e.g. app/layout.tsx, app/[locale]/layout.tsx, index.html, or base template). Next to it, add these lines once in this order:
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
-   (In Next.js App Router, mount <Script id="a7s-analytics" src="https://a7s.ai/js/a7s.js" data-site="SITE_KEY" strategy="afterInteractive" /> right beside the Plausible <Script>.)
-   - a7s.js tracks initial pageviews and SPA pushState/popstate transitions automatically. Do NOT add manual pageview listeners.
+   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+   (In Next.js App Router, mount <Script id="a7s-analytics" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js" data-site="SITE_KEY" strategy="afterInteractive" /> right beside the Plausible <Script>.)
+   - a7s-privacy.js tracks initial pageviews and SPA pushState/popstate transitions automatically. Do NOT add manual pageview listeners.
    - Match the existing Plausible script's extensions only: add data-outbound-links, data-file-downloads, or data-hash-routing ONLY if the Plausible script URL currently enables them.
 2. Find every wrapper or direct call to plausible(name, { props }):
    - Mirror each interactive call to window.a7s?.(name, props) inside a try/catch, reusing the EXACT same channel/filter guard that Plausible uses (do NOT forward passive impression events that Plausible skips, so bounce rates stay comparable).
    - Skip the reserved name 'visitor' if present. Leave all existing plausible() calls untouched.
 3. For plausible(name, { revenue: { amount, currency } }), add window.a7s?.('revenue', { amount, currency, orderId }) using the real orderId available in context (never invent an orderId; tell me if none exists).
-4. Leave existing class="plausible-event-name=..." and class="plausible-event-prop-*=..." attributes untouched — a7s.js tracks them natively.
+4. Leave existing class="plausible-event-name=..." and class="plausible-event-prop-*=..." attributes untouched — a7s-privacy.js tracks them natively.
 5. Run the project's typecheck/analytics tests and report: modified files, mapped events, any unmapped events, imported historical row counts, and how to verify live dual-tracking.
 
 Phase 2 — Clean cutover (ONLY when I explicitly ask after verifying parity):

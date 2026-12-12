@@ -13,7 +13,7 @@ OpenPanel 从 `openpanel.dev` 加载 `op1.js`（实测 `3.58 KB` gzip，A7s 的 
 
 | OpenPanel | A7s |
 | --- | --- |
-| `openpanel.dev/op1.js` or `<OpenPanelComponent />` | A7s script (`1.95 KB` gzip, zero React bundle weight) |
+| `openpanel.dev/op1.js` or `<OpenPanelComponent />` | `a7s-privacy.js` (`data-site`) |
 | `op.track('checkout_started', { plan })` | `a7s('checkout_started', { plan })` |
 | `op.screenView()` | Automatic on History API route changes |
 | `op.identify({ email })` | Skip PII — keep A7s cookieless & GDPR-banner free |
@@ -30,7 +30,7 @@ OpenPanel 从 `openpanel.dev` 加载 `op1.js`（实测 `3.58 KB` gzip，A7s 的 
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 OpenPanel 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在每个 `op.track(name, props)` 或 `window.op('track', ...)` 旁补一行 `window.a7s?.(name, props)`（去除 PII 字段）。
 - 跳过 `op.screenView()`（A7s 自动监听 SPA 路由），且不要镜像包含个人信息的 `op.identify()`。

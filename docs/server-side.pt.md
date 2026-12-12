@@ -3,6 +3,8 @@ title: Coleta no servidor
 description: Conte os rastreadores e assistentes de IA que nunca executam JavaScript, a partir do seu servidor ou da borda.
 ---
 
+[Privacidade de URLs](/pt/docs/privacy-options) · A filtragem de URLs no navegador não cobre solicitações do servidor. Reduza as URLs da página e da referência antes do envio. Remova caminhos e valores sensíveis, inclusive nas propriedades personalizadas.
+
 Rastreadores de empresas de IA e assistentes que carregam uma página para responder à pergunta de alguém baixam o seu HTML e vão embora. Eles nunca executam o script do A7s. Mesmo assim, o seu servidor, ou a borda à frente dele, vê cada uma dessas requisições, e algumas linhas de código ali podem informá-las ao A7s.
 
 ## Como funciona

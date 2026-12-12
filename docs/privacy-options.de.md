@@ -1,7 +1,64 @@
 ---
 title: Datenschutzoptionen
-description: Was das Skript im Browser speichert, der cookielose Modus und was A7s nie speichert.
+description: Filtern Sie URLs im Browser, maskieren Sie dynamische Pfade und wählen Sie, wie A7s wiederkehrende Besucher erkennt.
 ---
+
+## URLs vor dem Senden filtern
+
+URL-Filter, Besucherkennung und Einwilligung lassen sich unabhängig voneinander steuern. Die ursprünglichen Skripte `a7s.js` und `a7s-quality.js` können auch ohne Cookies die vollständige Seitenadresse mit Abfrage und Fragment sowie die vom Browser bereitgestellte Verweisadresse senden. Tauschen Sie das Skript aus und stellen Sie die Änderung bereit. Die neuen Attribute allein wirken bei den ursprünglichen Dateien nicht.
+
+Für Kampagnenberichte empfiehlt sich `standard`. Wenn Sie auf Kampagnen und Herkunft verzichten können, wählen Sie `strict`. Beide Modi behalten Ursprung und Pfad bei, entfernen das Fragment und zählen den Besuch auch nach dem Filtern.
+
+```html
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+`standard` behält bis zu fünf Kampagnenfelder (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) und nur den Ursprung der Verweisadresse. Erkannte Anzeigenklick-IDs werden durch eine Markierung wie `gclid=1` ersetzt. Alle anderen Parameter einschließlich `ref` und `source` entfallen. `strict` entfernt die gesamte Abfrage und die Verweisadresse. Dadurch können mehr Besuche als Direktzugriffe erscheinen.
+
+Bei einer Reiseseite bleibt zum Beispiel der Kampagnenname erhalten. Der Suchbegriff entfällt und der Besuch zählt weiterhin.
+
+```text
+https://travel.example/tours?utm_campaign=spring&q=lake#map
+  standard → https://travel.example/tours?utm_campaign=spring
+  strict   → https://travel.example/tours
+```
+
+Mit `data-url-privacy="strict"` entfallen alle Abfrageparameter und die Verweisadresse. Die Filter gelten auch für SPA-Navigation, automatische Ereignisse, eigene Ereignisse und Umsatz. Für die Traffic-Qualität verwenden Sie `a7s-quality-privacy.js` mit denselben Attributen.
+
+Behalten Sie nur UTM-Werte bei, deren Inhalt Sie kontrollieren. Auch Pfade und zugelassene Werte können personenbezogene Daten enthalten. Dieses Beispiel behält zwei UTM-Felder, entfernt die Verweisadresse und maskiert dynamische Segmente in zwei Routen.
+
+```html
+<script defer data-site="SITE_KEY"
+  data-url-privacy="standard"
+  data-utm-allowlist="utm_source,utm_campaign"
+  data-referrer="none"
+  data-mask-paths="/orders/:id,/users/:name"
+  referrerpolicy="no-referrer"
+  src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+Die Regel `/orders/:id` wandelt `/orders/42/items` in `/orders/:id/items` um. Der Vergleich erfolgt am Anfang des Pfads nach ganzen Segmenten und beachtet Groß- und Kleinschreibung. Bis zu 32 durch Kommas getrennte Muster mit jeweils bis zu 256 Zeichen sind möglich. Jedes braucht einen Platzhalter wie `:id` und darf nicht mit einem Schrägstrich enden. Ungültige Muster können die Übermittlung verhindern.
+
+Um ein Ereignis auszuschließen oder eine Eigenschaft zu entfernen, definieren Sie in Ihrem JavaScript eine synchrone globale Funktion **vor** dem Tracker. Ergänzen Sie das Tag um `data-before-send="filterA7s"`. Verwenden Sie nur den Funktionsnamen ohne Klammern oder Punkte.
+
+```js
+window.filterA7s = function (event) {
+  const path = new URL(event.url).pathname;
+  if (path === '/private' || path.startsWith('/private/')) return null;
+  if (event.props) delete event.props.search_text;
+  return event;
+};
+```
+
+Die Funktion erhält `name`, `url`, `referrer` und `props` nach der Filterung. Lassen Sie den Namen unverändert. Sie können die absolute URL innerhalb desselben Ursprungs oder die Eigenschaften ändern und das Ereignis zurückgeben. Anschließend werden URLs erneut gefiltert. `null` oder `false` verwirft das Ereignis. Auch bei fehlender Funktion, Fehler, Promise oder ungültiger Rückgabe entfällt die Übermittlung.
+
+## Anfragen prüfen
+
+Prüfen Sie im Netzwerkbereich des Browsers den Skriptabruf und `/api/event` beim ersten Laden, bei einem SPA-Routenwechsel und bei einem eigenen Ereignis. Kontrollieren Sie die Seite (`u`), die Herkunft (`r`), die Eigenschaften (`p`) und den HTTP-Header `Referer`. `referrerpolicy="no-referrer"` gilt für den Skriptabruf. Das Datenschutzskript unterdrückt den Header auch für Ereignisse, einschließlich Anfragen an Proxys desselben Ursprungs.
+
+Die Statistikdatenbank speichert Hostname und Pfad der Seite, verfügbare UTM-Felder sowie bei externen Verweisen deren Host und gegebenenfalls den Pfad. Die Seitenadresse enthält keine rohe Abfrage. Bei den ursprünglichen Skripten oder Serverereignissen kann ohne `utm_source` der Wert von `ref` oder `source` als Quelle dienen. Die Namen von Anzeigenparametern können die Kanalzuordnung beeinflussen.
+
+Halten Sie personenbezogene Daten aus Ereignisnamen, Eigenschaften und URLs heraus. Maskieren Sie sensible Pfade ausdrücklich. Filtern Sie eigene Serverereignisse und Proxyprotokolle separat. Behalten Sie die Einwilligungsregeln bei. Änderungen gelten nur für künftige Anfragen.
 
 ## Standard: eine zufällige Besucher-ID
 
@@ -16,7 +73,7 @@ Manche Websites dürfen nichts im Browser speichern. Für sie gilt:
 1. Fügen Sie dem Tag `data-cookieless` hinzu:
 
    ```html
-   <script defer data-cookieless data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   <script defer data-cookieless data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
    ```
 
 2. Schalten Sie in den Einstellungen der Website **Cookielos** ein, damit eine ID ignoriert wird, die eine Seite mit dem alten Tag noch sendet.
@@ -37,7 +94,6 @@ Wenn Sie Ereignisse über einen [vertrauenswürdigen First-Party-Proxy](/de/docs
 
 - IP-Adressen. Sie werden während der Verarbeitung einer Anfrage verwendet und nicht in die Analysedatenbank geschrieben.
 - Den vollständigen User-Agent-Text. Gespeichert werden nur Browser, Betriebssystem und Gerät, die daraus gelesen werden.
-- Query-Strings, außer `utm_source`, `utm_medium` und `utm_campaign`.
 - Irgendetwas, das eine Person von einer Website zur nächsten verfolgt.
 
 ## Einwilligung

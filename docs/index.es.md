@@ -22,8 +22,10 @@ Después, A7s muestra la etiqueta de script del sitio. Su valor `data-site` es l
 Pon la etiqueta dentro de `<head>` en todas las páginas del sitio:
 
 ```html
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
+
+[Privacidad de las URL](/es/docs/privacy-options) · Usa el script de privacidad para filtrar las URL en el navegador antes del envío. Sustituye la etiqueta anterior y conserva los controles de consentimiento y la configuración del proxy.
 
 Sustituye `SITE_KEY` por tu clave. Si tu código llama a `a7s()` mientras las páginas aún se están cargando, pon antes el código auxiliar de una línea que aparece en [La etiqueta de script](/es/docs/script). Normalmente, una plantilla o un layout compartido genera un solo `<head>` para todas las páginas, así que la etiqueta va ahí una vez. [La etiqueta de script](/es/docs/script) explica qué hace, y [Aplicaciones de una sola página](/es/docs/single-page-apps) muestra dónde va en los frameworks más comunes.
 
@@ -38,7 +40,7 @@ Despliega los cambios, abre tu sitio en un navegador y luego abre el panel del s
 El script no envía nada desde `localhost` ni desde otras direcciones locales, así que las páginas que sirve un servidor de desarrollo no se cuentan. Para probarlo en local, agrega un segundo sitio con el dominio `localhost` y pon `data-debug` en la etiqueta mientras desarrollas. Así envía desde `localhost` y muestra cada evento en la consola del navegador:
 
 ```html
-<script defer data-debug data-site="LOCALHOST_SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-debug data-site="LOCALHOST_SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
 ## 5. Detecta la IA que nunca ejecuta JavaScript

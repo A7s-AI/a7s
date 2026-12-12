@@ -1,7 +1,64 @@
 ---
 title: プライバシーオプション
-description: スクリプトがブラウザに保存するもの、Cookie 不使用モード、A7s が決して保存しないもの。
+description: ブラウザでの URL フィルタリング、動的パスのマスク、再訪問者の識別方法を設定します。
 ---
+
+## 送信前にブラウザで URL を絞り込む
+
+URL のフィルタリング、訪問者 ID の保存、同意の管理はそれぞれ独立しています。従来の `a7s.js` と `a7s-quality.js` は、Cookie なしでもクエリとフラグメントを含むページの完全な URL と、ブラウザが提供する参照元 URL を送信する場合があります。送信前にフィルタリングするには、スクリプトを差し替えて再デプロイしてください。従来版に新しい属性を追加するだけでは機能しません。
+
+キャンペーンを分析する場合は `standard`、キャンペーンや参照元が不要なら `strict` を選びます。どちらもオリジンとパスを残し、フラグメントを除きます。パラメータを削除しても訪問は計測されます。
+
+```html
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+`standard` はキャンペーン項目を最大 5 つ（`utm_source`、`utm_medium`、`utm_campaign`、`utm_content`、`utm_term`）と、参照元のオリジンのみを残します。認識した広告クリック ID は `gclid=1` のような有無を示す印に置き換えます。`ref` や `source` を含む他のパラメータは削除します。`strict` はクエリ全体と参照元を削除するため、直接流入の割合が増える場合があります。
+
+たとえば旅行サイトでは、訪問を計測しながらキャンペーン名を残し、検索語を削除できます。
+
+```text
+https://travel.example/tours?utm_campaign=spring&q=lake#map
+  standard → https://travel.example/tours?utm_campaign=spring
+  strict   → https://travel.example/tours
+```
+
+クエリ全体と参照元を省くには `data-url-privacy="strict"` を指定します。SPA の画面遷移、自動イベント、カスタムイベント、収益にも同じフィルターが適用されます。トラフィックの質を測る場合は同じ属性で `a7s-quality-privacy.js` を使います。
+
+内容を管理できる UTM 値だけを残してください。パスや許可した値にも個人情報が含まれる場合があります。次のタグは UTM 項目を 2 つ残し、参照元を削除し、2 つのルートの動的な部分をマスクします。
+
+```html
+<script defer data-site="SITE_KEY"
+  data-url-privacy="standard"
+  data-utm-allowlist="utm_source,utm_campaign"
+  data-referrer="none"
+  data-mask-paths="/orders/:id,/users/:name"
+  referrerpolicy="no-referrer"
+  src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+`/orders/:id` は `/orders/42/items` を `/orders/:id/items` に変換します。先頭からセグメント単位で比較し、大文字と小文字を区別します。末尾にスラッシュを付けず、1 件 256 文字以内のパターンをカンマ区切りで 32 件まで指定できます。各パターンには `:id` などのプレースホルダーが必要です。無効な設定では送信できない場合があります。
+
+プロパティを削除したり、イベントの送信を取り消したりするには、計測スクリプトの**実行前**に独自の JavaScript で同期のグローバル関数を定義します。タグに `data-before-send="filterA7s"` を追加し、括弧やドットを含まない関数名のみを指定します。
+
+```js
+window.filterA7s = function (event) {
+  const path = new URL(event.url).pathname;
+  if (path === '/private' || path.startsWith('/private/')) return null;
+  if (event.props) delete event.props.search_text;
+  return event;
+};
+```
+
+関数はフィルタリング後の `name`、`url`、`referrer`、`props` を受け取ります。イベント名は変更せず、必要に応じて同一オリジンの絶対 URL またはプロパティを変更してイベントを返します。URL は再度フィルタリングされます。`null` または `false` を返すと送信を取り消せます。関数がない場合、例外、Promise、無効な戻り値の場合も送信しません。
+
+## 実際のリクエストを確認する
+
+ブラウザのネットワークパネルで、スクリプトの取得と、初回表示、SPA の画面遷移、カスタムイベント時の `/api/event` を確認します。ページ（`u`）、参照元（`r`）、プロパティ（`p`）、HTTP の `Referer` ヘッダーを確認してください。`referrerpolicy="no-referrer"` はスクリプトの取得に適用されます。プライバシー版は同一オリジンのプロキシでもイベント送信時にこのヘッダーを省きます。
+
+統計データベースにはページのホスト名とパス、取得できた UTM 項目、外部参照元のホスト名と取得できたパスが保存されます。ページ URL には元のクエリ文字列を保存しません。従来版やサーバーイベントでは `utm_source` がない場合に `ref` または `source` の値が流入元になることがあります。広告パラメータ名はチャネル判定に使われることがあります。
+
+イベント名、プロパティ、URL に個人情報を含めず、機密性の高いパスにはマスクを明示してください。独自のサーバーイベントとプロキシログには別途フィルタリングが必要です。既存の同意管理は維持してください。変更は以降のリクエストにのみ適用されます。
 
 ## 初期設定：ランダムな訪問者 ID
 
@@ -16,7 +73,7 @@ description: スクリプトがブラウザに保存するもの、Cookie 不使
 1. タグに `data-cookieless` を追加します。
 
    ```html
-   <script defer data-cookieless data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   <script defer data-cookieless data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
    ```
 
 2. サイトの設定で **Cookie 不使用** をオンにします。こうすると、古いタグが残っているページから送られた ID も無視されます。
@@ -37,7 +94,6 @@ description: スクリプトがブラウザに保存するもの、Cookie 不使
 
 - IP アドレス。リクエストの処理中には使いますが、アクセス解析のデータベースには書き込みません。
 - ユーザーエージェントの文字列全体。そこから読み取ったブラウザ、OS、デバイスだけを保存します。
-- クエリ文字列（`utm_source`、`utm_medium`、`utm_campaign` を除く）。
 - サイトをまたいで人を追跡できるような情報。
 
 ## 同意

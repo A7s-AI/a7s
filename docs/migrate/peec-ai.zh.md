@@ -9,7 +9,7 @@ Peec AI 是在站外模拟发问的外部工具，没有第一方网站历史数
 
 ## 2. Peec AI 与 A7s 能力对照
 
-Peec AI 在你网站上没有任何统计代码。接入一行仅 `1.95 KB` gzip 的 A7s 脚本（并可选配服务端边缘上报捕全无头 AI 爬虫），即可把站外盲猜升级成第一方真实流量与美金归因。
+Peec AI 在你网站上没有任何统计代码。接入一行 A7s 脚本（并可选配服务端边缘上报捕全无头 AI 爬虫），即可把站外盲猜升级成第一方真实流量与美金归因。
 
 | Peec AI | A7s |
 | --- | --- |
@@ -30,7 +30,7 @@ Peec AI 在你网站上没有任何统计代码。接入一行仅 `1.95 KB` gzip
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Peec AI 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在每个页面的 `<head>` 中添加这两行 A7s 脚本，立刻开始记录真实人类访客、ChatGPT/Perplexity/Claude/Gemini 推荐流量与转化。
 - 如果仓库包含服务端中间件或边缘代理（Next.js、Cloudflare Workers、TanStack Start、Express），参考 https://a7s.ai/zh/docs/server-side.md 建议补上轻量 AI 爬虫转发，100% 捕获不执行 JS 的 GPTBot 与 ClaudeBot。

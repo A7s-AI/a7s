@@ -1,16 +1,18 @@
 ---
 title: 脚本标签
-description: 不到 2 KB 的 A7s 脚本做什么、支持哪些属性，以及 a7s() 函数说明。
+description: 脚本标签、网址隐私设置、自定义事件和 a7s() 函数。
 ---
 
 ```html
 <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
-第二行是脚本标签（gzip 压缩后不到 2 KB），放进每个需要统计页面的 `<head>` 里。有了 `defer`，浏览器会先渲染页面。第一行是可选的占位代码：你的代码在脚本加载之前调用的 `a7s()` 会先存起来，脚本加载后在第一次页面浏览之后把它们发出去。
+第二行是脚本标签，放进每个需要统计页面的 `<head>` 里。有了 `defer`，浏览器会先渲染页面。第一行是可选的占位代码：你的代码在脚本加载之前调用的 `a7s()` 会先存起来，脚本加载后在第一次页面浏览之后把它们发出去。
 
-**[流量质量](/zh/docs/traffic-quality)** · 使用 a7s-quality.js 对比有无可信交互的访问，同时保留首次浏览。请用生成的代码替换站点上的原标签。
+[网址隐私保护](/zh/docs/privacy-options) · 选择隐私版脚本，在浏览器里过滤网址后再上报。用新标签替换旧标签，只加载一份。保留现有的用户同意逻辑和代理配置。
+
+**[流量质量](/zh/docs/traffic-quality)** · 使用 `a7s-quality-privacy.js` 对比有无可信交互的访问，同时保留首次浏览。请用生成的代码替换站点上的原标签。
 
 ## 它做什么
 
@@ -19,13 +21,19 @@ description: 不到 2 KB 的 A7s 脚本做什么、支持哪些属性，以及 a
 - 定义 `a7s()`，用来发送自定义事件、上报付款和读取访客标识。
 - 在 `localhost`、`127.0.0.1` 等本地地址上不发送任何数据，除非标签带有 `data-debug`。
 
-每个事件都是一个很小的请求，内容包括页面地址、来源地址、窗口宽度、浏览器是否声明自己处于自动化控制之下，以及访客标识。国家或地区、浏览器、操作系统、设备和访问来源都由我们这边推断。IP 地址不会被保存。
+事件可能包含页面网址、来源网址、窗口宽度、浏览器自动化信号和访客标识。过滤规则和示例见[网址隐私保护](/zh/docs/privacy-options)。
 
 ## 属性
 
 | 属性 | 含义 |
 | --- | --- |
 | `data-site` | 站点标识，必填。 |
+| `data-url-privacy` | 仅适用于隐私版脚本。`standard` 保留允许的推广字段，`strict` 移除全部查询参数和来源网址。 |
+| `data-utm-allowlist` | 用英文逗号分隔，从五个 UTM 字段中选择。空字符串移除全部 UTM。标准模式仍保留广告点击标记。 |
+| `data-referrer` | 可选 `origin`（标准模式默认值）或 `none`。严格模式始终省略来源网址。 |
+| `data-mask-paths` | 按规则遮盖路径段，例如 `/orders/:id,/users/:name`。 |
+| `data-before-send` | 指定 `window` 上的同步函数名，例如 `filterA7s`。返回 `null` 可跳过事件。 |
+| `referrerpolicy` | 请为脚本标签设置 `no-referrer`，使用第一方代理时也一样。 |
 | `data-cookieless` | 不在浏览器里保存任何东西。请和站点设置里的无 Cookie 模式一起使用，见[隐私选项](/zh/docs/privacy-options)。 |
 | `data-debug` | 在 `localhost` 上也发送，并在浏览器控制台里打印每个事件。 |
 | `data-api` | 改为把事件发到这个地址，用于你自己域名上的代理，见下文。 |
@@ -82,7 +90,7 @@ localStorage.setItem('a7s_ignore', 'true');
 有些内容拦截器会挡住直接发往第三方统计域名的请求。你可以把统计脚本和事件上报接口都托管在自己域名下，让标签指向自己的代理路径：
 
 ```html
-<script defer data-site="SITE_KEY" data-api="/api/event" src="/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-api="/api/event" data-url-privacy="standard" referrerpolicy="no-referrer" src="/js/a7s-privacy.js"></script>
 ```
 
 ### 可信第一方代理模式（推荐）
@@ -126,10 +134,10 @@ location @a7s_bad_gateway {
     return 502;
 }
 
-location = /js/a7s.js {
+location = /js/a7s-privacy.js {
     limit_except GET HEAD { deny all; }
 
-    proxy_pass https://a7s.ai/js/a7s.js;
+    proxy_pass https://a7s.ai/js/a7s-privacy.js;
     proxy_http_version 1.1;
     proxy_redirect off;
     proxy_intercept_errors on;
@@ -198,11 +206,11 @@ location = /api/event {
 必须保留 `export const runtime = 'nodejs'`。自托管部署时，请务必将 Next.js Node 监听端口与公网直连隔离（例如仅监听 `127.0.0.1` 置于反向代理之后），并/或配置 `A7S_TRUSTED_PROXY_HOP_SECRET` 共享密钥。外层反向代理必须无条件清除并覆写单值 `x-trusted-client-ip`，绝不可回退读取 `X-Forwarded-For` 首项。模板内置非阻塞 8 KB 上限请求体读取器（`readBoundedBody`）。
 
 ```ts
-// app/js/a7s.js/route.ts
+// app/js/a7s-privacy.js/route.ts
 import { type NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
-const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s.js';
+const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s-privacy.js';
 
 async function proxyScript(req: NextRequest, method: 'GET' | 'HEAD') {
   const headers = new Headers();
@@ -512,7 +520,7 @@ compatibility_flags = ["enable_request_signal"]
 
 # Bind routes to your own domain, for example:
 # routes = [
-#   { pattern = "example.com/js/a7s.js", zone_name = "example.com" },
+#   { pattern = "example.com/js/a7s-privacy.js", zone_name = "example.com" },
 #   { pattern = "example.com/api/event", zone_name = "example.com" }
 # ]
 ```
@@ -641,7 +649,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === '/js/a7s.js') {
+    if (url.pathname === '/js/a7s-privacy.js') {
       if (request.method !== 'GET' && request.method !== 'HEAD') {
         return new Response(null, { status: 405 });
       }
@@ -651,7 +659,7 @@ export default {
       const ims = request.headers.get('if-modified-since');
       if (ims) headers.set('if-modified-since', ims);
       try {
-        const res = await fetch(`${UPSTREAM_ORIGIN}/js/a7s.js`, {
+        const res = await fetch(`${UPSTREAM_ORIGIN}/js/a7s-privacy.js`, {
           method: request.method,
           headers,
           redirect: 'manual',
@@ -784,7 +792,7 @@ export default {
   },
   "rewrites": [
     {
-      "source": "/js/a7s.js",
+      "source": "/js/a7s-privacy.js",
       "destination": "/api/js/a7s"
     }
   ]
@@ -793,7 +801,7 @@ export default {
 
 ```ts
 // api/js/a7s.ts (standalone Vercel Web API Function — GET / HEAD)
-const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s.js';
+const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s-privacy.js';
 
 async function handleScript(
   request: Request,

@@ -33,7 +33,7 @@ Stage 1A — Historical CSV import (if browser tools or local Fathom CSV exports
 Stage 1B — Side-by-side dual-tracking in code (do NOT remove Fathom yet):
 - Add these two lines, in this order, inside <head> on every page, once, next to the Fathom Analytics script:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views by itself, route changes included. Add no page view calls.
 - Next to every fathom.trackEvent(name) call without payment value, add window.a7s?.(name).
 - When fathom.trackEvent(name, { _value }) represents a completed payment (Fathom stores cents), add window.a7s?.('revenue', { amount: _value / 100, currency, orderId }) using the real currency and order id (tell me if either is missing instead of guessing).

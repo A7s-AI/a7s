@@ -23,7 +23,7 @@ Cloudflare 后台里域名本身的流量数字会把每个请求都算进去：
 第一步，并行：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自己统计页面浏览，路由切换也包括在内。不要加页面浏览的调用。
 - 保留现有的 beacon.min.js 标签。如果代码里找不到它，告诉我：多半是 Cloudflare 自动注入的，我会去后台确认。
 - 最后列出你改动的文件。

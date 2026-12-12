@@ -1,16 +1,18 @@
 ---
 title: スクリプトタグ
-description: gzip 圧縮で 2 KB 未満の A7s スクリプトの働き、読み取る属性、および a7s() 関数について。
+description: スクリプトタグ、プライバシー設定、カスタムイベント、a7s() 関数について。
 ---
 
 ```html
 <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
-2 行目がタグです（gzip 圧縮で `< 2 KB`）。計測したいすべてのページで、`<head>` の中に入れてください。`defer` があるため、ブラウザはページの表示を先に済ませます。1 行目のスタブは任意です。スクリプトの読み込み前にコードが呼び出した `a7s()` を保持しておき、スクリプトは最初のページビューを送信したあとにそれらを送信します。
+2 行目がタグです。計測したいすべてのページで、`<head>` の中に入れてください。`defer` があるため、ブラウザはページの表示を先に済ませます。1 行目のスタブは任意です。スクリプトの読み込み前にコードが呼び出した `a7s()` を保持しておき、スクリプトは最初のページビューを送信したあとにそれらを送信します。
 
-**[トラフィックの質](/ja/docs/traffic-quality)** · a7s-quality.js で最初のページビューを残したまま、信頼できる操作の有無を比較できます。既存のタグを置き換えてください。
+[URL のプライバシー](/ja/docs/privacy-options) · プライバシー版を使うと、ブラウザで送信前に URL を絞り込めます。既存のタグを差し替え、同意管理とプロキシの設定を維持してください。
+
+**[トラフィックの質](/ja/docs/traffic-quality)** · `a7s-quality-privacy.js` で最初のページビューを残したまま、信頼できる操作の有無を比較できます。既存のタグを置き換えてください。
 
 ## スクリプトの働き
 
@@ -19,13 +21,19 @@ description: gzip 圧縮で 2 KB 未満の A7s スクリプトの働き、読み
 - 独自のイベント、支払い、訪問者 ID の取得に使う `a7s()` を定義します。
 - タグに `data-debug` がない限り、`localhost`、`127.0.0.1` などのローカルアドレスからは何も送信しません。
 
-各イベントは小さなリクエスト 1 つで、ページのアドレス、リファラー、ウィンドウの幅、ブラウザが自動操作中であると申告しているかどうか、訪問者識別子を含みます。国、ブラウザ、OS、デバイス、訪問の流入元は A7s 側で判定します。IP アドレスは保存しません。
+イベントにはページ URL、参照元、ウィンドウ幅、自動化シグナル、訪問者 ID が含まれる場合があります。規則と例は次のページをご覧ください。 [URL のプライバシー](/ja/docs/privacy-options)
 
 ## 属性
 
 | 属性 | 意味 |
 | --- | --- |
 | `data-site` | サイトキー。必須です。 |
+| `data-url-privacy` | プライバシー版専用。`standard` は許可したキャンペーン項目を残し、`strict` はクエリ全体と参照元を削除します。 |
+| `data-utm-allowlist` | 5 つの UTM 名から選んでカンマで区切ります。空文字列にするとすべての UTM が削除されます。標準モードでは広告クリックの印が残ります。 |
+| `data-referrer` | `origin`（標準モードの既定値）または `none`。厳格モードでは常に参照元を省きます。 |
+| `data-mask-paths` | `/orders/:id,/users/:name` などのパターンでパスの一部をマスクします。 |
+| `data-before-send` | `window` 上の同期関数名（例 `filterA7s`）。`null` を返すとイベントの送信を取り消せます。 |
+| `referrerpolicy` | 自社プロキシを使う場合もスクリプトタグに `no-referrer` を指定します。 |
 | `data-cookieless` | ブラウザに何も保存しません。サイトの「Cookie 不使用」設定と併せて使用します。[プライバシーオプション](/ja/docs/privacy-options)を参照してください。 |
 | `data-debug` | `localhost` からも送信し、各イベントをブラウザのコンソールに出力します。 |
 | `data-api` | イベントの送信先をこのアドレスに変えます。独自ドメイン上のプロキシ向けです。後述します。 |
@@ -82,7 +90,7 @@ localStorage.setItem('a7s_ignore', 'true');
 コンテンツブロッカーの中には、サードパーティのアクセス解析ドメインへの直接リクエストをブロックするものがあります。スクリプトとイベント送信先の両方を独自ドメインから配信するには、タグをプロキシのパスに向けて設定します。
 
 ```html
-<script defer data-site="SITE_KEY" data-api="/api/event" src="/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-api="/api/event" data-url-privacy="standard" referrerpolicy="no-referrer" src="/js/a7s-privacy.js"></script>
 ```
 
 ### 信頼済みファーストパーティプロキシ（推奨）
@@ -126,10 +134,10 @@ location @a7s_bad_gateway {
     return 502;
 }
 
-location = /js/a7s.js {
+location = /js/a7s-privacy.js {
     limit_except GET HEAD { deny all; }
 
-    proxy_pass https://a7s.ai/js/a7s.js;
+    proxy_pass https://a7s.ai/js/a7s-privacy.js;
     proxy_http_version 1.1;
     proxy_redirect off;
     proxy_intercept_errors on;
@@ -198,11 +206,11 @@ location = /api/event {
 `export const runtime = 'nodejs'` が必須です。セルフホスト環境では Next.js の Node リスナーをパブリックインターネットからの直接アクセスから隔離（例：リバースプロキシ背後の `127.0.0.1`）し、必要に応じて `A7S_TRUSTED_PROXY_HOP_SECRET` を必須化してください。外側のリバースプロキシは `x-trusted-client-ip` を単一値で確実に上書きし、`X-Forwarded-For` の先頭要素へフォールバックしないでください。ノンブロッキングの 8 KB 上限ボディリーダー（`readBoundedBody`）を使用します。
 
 ```ts
-// app/js/a7s.js/route.ts
+// app/js/a7s-privacy.js/route.ts
 import { type NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
-const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s.js';
+const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s-privacy.js';
 
 async function proxyScript(req: NextRequest, method: 'GET' | 'HEAD') {
   const headers = new Headers();
@@ -512,7 +520,7 @@ compatibility_flags = ["enable_request_signal"]
 
 # Bind routes to your own domain, for example:
 # routes = [
-#   { pattern = "example.com/js/a7s.js", zone_name = "example.com" },
+#   { pattern = "example.com/js/a7s-privacy.js", zone_name = "example.com" },
 #   { pattern = "example.com/api/event", zone_name = "example.com" }
 # ]
 ```
@@ -641,7 +649,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === '/js/a7s.js') {
+    if (url.pathname === '/js/a7s-privacy.js') {
       if (request.method !== 'GET' && request.method !== 'HEAD') {
         return new Response(null, { status: 405 });
       }
@@ -651,7 +659,7 @@ export default {
       const ims = request.headers.get('if-modified-since');
       if (ims) headers.set('if-modified-since', ims);
       try {
-        const res = await fetch(`${UPSTREAM_ORIGIN}/js/a7s.js`, {
+        const res = await fetch(`${UPSTREAM_ORIGIN}/js/a7s-privacy.js`, {
           method: request.method,
           headers,
           redirect: 'manual',
@@ -784,7 +792,7 @@ export default {
   },
   "rewrites": [
     {
-      "source": "/js/a7s.js",
+      "source": "/js/a7s-privacy.js",
       "destination": "/api/js/a7s"
     }
   ]
@@ -793,7 +801,7 @@ export default {
 
 ```ts
 // api/js/a7s.ts (standalone Vercel Web API Function — GET / HEAD)
-const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s.js';
+const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s-privacy.js';
 
 async function handleScript(
   request: Request,

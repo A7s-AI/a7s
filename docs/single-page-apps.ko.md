@@ -7,6 +7,8 @@ description: 라우트 변경은 자동으로 집계됩니다. 주요 프레임�
 
 쿼리 매개변수만 바뀌면 집계되지 않습니다. `/#/settings` 같은 해시 경로에는 `data-hash-routing`을 추가하세요. 경로가 달라지면 `history.replaceState`를 사용해도 집계됩니다.
 
+URL 개인정보 보호를 사용해도 `data-hash-routing`은 경로 변경을 감지합니다. 전송 URL에서 프래그먼트를 제외하므로 프래그먼트만 다른 경로가 하나의 경로로 집계될 수 있습니다. [URL 개인정보 보호](/ko/docs/privacy-options)
+
 ## 태그를 넣을 위치
 
 공통 `<head>`에 대기열 스텁을 먼저 넣고 `defer`가 있는 스크립트를 이어서 한 번씩 넣으세요. Next.js에서는 둘 중 하나만 `next/script`의 `afterInteractive`로 옮기지 마세요. 기존 동의 절차, 린트 규칙, CSP를 유지하세요. 엄격한 CSP를 사용한다면 프로젝트의 nonce나 해시로 정적 스텁을 허용하세요.
@@ -19,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <head>
         <script dangerouslySetInnerHTML={{ __html: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' }} />
-        <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js" />
+        <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerPolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js" />
       </head>
       <body>{children}</body>
     </html>
@@ -34,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 ```html
 <head>
   <script>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 </head>
 ```
 
@@ -46,7 +48,7 @@ export default defineNuxtConfig({
     head: {
       script: [
         { textContent: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' },
-        { src: 'https://a7s.ai/js/a7s.js', defer: true, 'data-site': 'SITE_KEY' },
+        { src: 'https://a7s.ai/js/a7s-privacy.js', defer: true, 'data-site': 'SITE_KEY', 'data-url-privacy': 'standard', referrerpolicy: 'no-referrer' },
       ],
     },
   },
@@ -61,7 +63,7 @@ export default defineNuxtConfig({
 
 ```astro
 <script is:inline>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
-<script is:inline defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script is:inline defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
 ## 확인하기

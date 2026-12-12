@@ -9,11 +9,11 @@ description: 分两阶段把网站统计从 GoatCounter 零丢数迁移到 A7s �
 
 ## 2. GoatCounter 与 A7s 能力对照
 
-GoatCounter 从 `gc.zgo.at` 加载 `count.js`（实测 `3.25 KB` gzip，反而比 A7s 重 67%），通过 `window.goatcounter.count({ path, event: true })` 上报事件。
+GoatCounter 从 `gc.zgo.at` 加载 `count.js`（实测 `3.25 KB` gzip），通过 `window.goatcounter.count({ path, event: true })` 上报事件。
 
 | GoatCounter | A7s |
 | --- | --- |
-| `gc.zgo.at/count.js` (`data-goatcounter`) | A7s script (`1.95 KB` gzip — 67% lighter, `data-site`) |
+| `gc.zgo.at/count.js` (`data-goatcounter`) | `a7s-privacy.js` (`data-site`) |
 | `goatcounter.count({ path: 'click-cta', event: true })` | `a7s('click-cta')` |
 | `goatcounter.count({ path })` (pageview) | Automatic on page load & History API route changes |
 
@@ -29,7 +29,7 @@ GoatCounter 从 `gc.zgo.at` 加载 `count.js`（实测 `3.25 KB` gzip，反而�
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 GoatCounter 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 将每个 `event: true` 的 `goatcounter.count()` 镜像为 `window.a7s?.(path || title)`。
 - 普通 PV 统计的 `goatcounter.count()` 直接跳过，A7s 自动统计路由切换。

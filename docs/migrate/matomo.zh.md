@@ -34,7 +34,7 @@ Matomo 通过 `window._paq.push([...])` 队列上报页面浏览、外链下载�
 阶段 1B — 代码并行双计（暂不删除原 Matomo 代码）：
 - 在每个页面的 <head> 里、Matomo 脚本旁边，按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" data-outbound-links data-file-downloads src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-outbound-links data-file-downloads data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自己统计页面浏览，路由切换也包括在内。不要加页面浏览的调用。
 - 在每个 _paq.push(['trackEvent', category, action, name, value]) 旁补一行 window.a7s?.(action || category, { category, name, value })，跳过 trackPageView。
 - 在 _paq.push(['trackEcommerceOrder', orderId, grandTotal, ...]) 旁补一行 window.a7s?.('revenue', { amount: grandTotal, currency, orderId })，使用项目实际的三位币种代码。

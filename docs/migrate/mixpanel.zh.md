@@ -9,11 +9,11 @@ description: 分两阶段把网站统计从 Mixpanel 零丢数迁移到 A7s 的�
 
 ## 2. Mixpanel 与 A7s 能力对照
 
-Mixpanel 浏览器 SDK 实测高达 `40.92 KB` gzip（`128.6 KB` 源码）——**比 A7s 重整整 21 倍**——通过 `mixpanel.track(name, props)` 上报事件。
+Mixpanel 浏览器 SDK 实测高达 `40.92 KB` gzip（`128.6 KB` 源码），通过 `mixpanel.track(name, props)` 上报事件。
 
 | Mixpanel | A7s |
 | --- | --- |
-| `mixpanel-browser` / `mixpanel-2-latest.min.js` (`40.92 KB` gzip) | A7s script (`1.95 KB` gzip — 21× lighter, cookieless) |
+| `mixpanel-browser` / `mixpanel-2-latest.min.js` (`40.92 KB` gzip) | `a7s-privacy.js` (`data-site`) |
 | `mixpanel.track('Signup', { plan })` | `a7s('Signup', { plan })` |
 | `mixpanel.track_pageview()` | Automatic on page load & History API route changes |
 | `mixpanel.identify()` / `mixpanel.people.set()` | Skip PII — keep A7s GDPR-banner free & use Stripe/Creem/Waffo webhooks |
@@ -30,7 +30,7 @@ Mixpanel 浏览器 SDK 实测高达 `40.92 KB` gzip（`128.6 KB` 源码）——
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Mixpanel 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 将关键获客/转化类 `mixpanel.track(name, props)` 镜像为 `window.a7s?.(name, cleanProps)`（务必剔除邮箱、姓名、userId 等 PII）。
 - 跳过 `mixpanel.track_pageview()`、`mixpanel.identify()` 与 `mixpanel.people.*()`。

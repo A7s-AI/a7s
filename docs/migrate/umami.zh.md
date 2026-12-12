@@ -3,7 +3,7 @@ title: Umami
 description: 一键导入 Umami 历史数据（支持原始事件 CSV 自动拆解 8 维表与汇总 CSV），并让编程 Agent 端到端把代码从 Umami 迁移到 A7s。
 ---
 
-把站点从 Umami（云版或自建）迁移到 A7s 只需两步：**一键导入 Umami 历史数据**，再让代码或 Agent 把不到 2 KB 的 A7s 脚本与事件并行挂在 Umami 旁，对账无误后平滑切换。
+把站点从 Umami（云版或自建）迁移到 A7s 只需两步：**一键导入 Umami 历史数据**，再让代码或 Agent 把 A7s 脚本与事件并行挂在 Umami 旁，对账无误后平滑切换。
 
 ## 1. 一键导入 Umami 历史数据
 
@@ -63,7 +63,7 @@ Umami 不在浏览器里存储任何内容。A7s 默认使用第一方随机标�
 阶段 1B — 代码并行双计（绝对不要删除原 Umami 代码）：
 - 在公共 <head> 中、Umami 脚本旁边按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览和 SPA 路由切换，不要手动补发 pageview。
 - 在每个 umami.track(name, data) 调用旁用 try/catch 镜像调用 window.a7s?.(name, data)（最多 16 个字符串/数字/布尔属性），保留原 Umami 调用不动。
 - 对带 data-umami-event 属性的元素，补充点击处理函数调用 window.a7s?.(name, props)（属性取自 data-umami-event-*）。

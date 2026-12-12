@@ -27,7 +27,7 @@ Umami는 브라우저에 아무것도 저장하지 않습니다. A7s는 기본�
 1단계, 병행:
 - 모든 페이지의 <head> 안, Umami 스크립트 옆에 다음 두 줄을 이 순서대로 한 번만 추가하세요.
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   스크립트는 라우트 변경을 포함해 페이지뷰를 스스로 집계합니다. 페이지뷰 호출은 추가하지 마세요.
 - 모든 umami.track(name, data) 호출 옆에, 같은 data(문자열, 숫자, 불리언)를 최대 16개까지 넘기는 window.a7s?.(name, data)를 추가하세요. Umami 호출은 그대로 두세요.
 - data-umami-event 속성이 붙은 요소에는, data-umami-event-* 속성에서 props를 가져와 window.a7s?.(name, props)를 호출하는 클릭 핸들러를 추가하세요.

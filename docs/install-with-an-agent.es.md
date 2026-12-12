@@ -10,7 +10,8 @@ La clave de mi sitio en A7s es SITE_KEY. Agrega la analítica web de A7s a este 
 
 1. Busca dónde se genera el <head> de todas las páginas (por ejemplo, app/layout.tsx en Next.js, index.html en una aplicación de Vite o la plantilla base de un sitio renderizado en el servidor) y agrega estas dos líneas dentro de <head>, una sola vez y en este orden:
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+   Usa el script configurado. Conserva la privacidad de URL, las máscaras, la función de filtrado y la política de referencia. Para activar la versión de privacidad, cambia la URL y los atributos.
    El script cuenta las páginas vistas por sí solo, incluidos los cambios de ruta en las aplicaciones de una sola página. No agregues ningún otro código de páginas vistas.
    Conserva la CSP, los controles de consentimiento y los atributos personalizados. Si no puedes leer la documentación, instala y verifica solo la etiqueta e indica qué pasos omitiste.
 2. Para pagos, lee primero https://a7s.ai/es/docs/revenue.md. Usa una sola vía por pedido. Prioriza el conector nativo, luego un webhook propio. Solo si no hay ninguno, registra el pago confirmado una vez con el importe, la moneda y el ID de pedido reales.

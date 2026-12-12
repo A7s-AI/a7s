@@ -10,7 +10,8 @@ description: 一段贴给 Claude Code、Codex 或 Cursor 的话，让它把 A7s 
 
 1. 找到渲染所有页面 <head> 的地方（比如 Next.js 的 app/layout.tsx、Vite 项目的 index.html、服务端渲染网站的基础模板），在 <head> 里按顺序加一次这两行：
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+   使用站点配置生成的脚本，保留网址隐私设置、路径遮盖规则、回调函数和来源策略。启用隐私版时，脚本地址和属性都要更换。
    脚本会自己统计页面浏览，单页应用的路由切换也包括在内。不要再加别的页面浏览代码。
    保留现有 CSP、用户同意机制和自定义标签属性。若无法访问文档，只安装并检查标签，列出跳过的步骤。
 2. 涉及收款时先读 https://a7s.ai/zh/docs/revenue.md。每笔订单只用一种上报方式。优先用原生连接器，其次用自建 Webhook。两者都没有时才在确认支付成功后用真实金额、币种和订单号上报一次。

@@ -13,7 +13,7 @@ Cabin 从 `scripts.withcabin.com` 加载 `hello.js`（实测 `1.93 KB` gzip）�
 
 | Cabin Analytics | A7s |
 | --- | --- |
-| `scripts.withcabin.com/hello.js` | A7s script (`1.95 KB` gzip, 10× bigger free tier) |
+| `scripts.withcabin.com/hello.js` | `a7s-privacy.js` (`data-site`) |
 | `cabin.event('Newsletter Signup')` | `a7s('Newsletter Signup')` |
 | Basic hits only | A7s adds 25+ AI crawlers, Stripe/Creem/Waffo revenue & 46 MCP tools |
 
@@ -29,7 +29,7 @@ Cabin 从 `scripts.withcabin.com` 加载 `hello.js`（实测 `1.93 KB` gzip）�
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Cabin Analytics 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在每个 `window.cabin?.event(name)` 旁补一行 `window.a7s?.(name)`。
 - 无需手动补 PV 调用，A7s 自动追踪单页路由。

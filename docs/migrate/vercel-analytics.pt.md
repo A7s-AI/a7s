@@ -26,7 +26,7 @@ A chave do meu site no A7s é SITE_KEY. Migre a análise deste projeto do Vercel
 Etapa 1, lado a lado:
 - Adicione estas duas linhas, nesta ordem, dentro do <head> do layout raiz, uma única vez, ao lado de <Analytics />:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   O script conta as visualizações de página sozinho, inclusive as mudanças de rota. Não adicione chamadas de visualização de página.
 - Ao lado de cada chamada track(name, properties) de @vercel/analytics feita no navegador, adicione window.a7s?.(name, properties) com as mesmas propriedades. Mantenha as chamadas.
 - Para chamadas track() de @vercel/analytics/server, encontre a página que a pessoa vê depois daquela ação e proponha ali uma chamada a7s(). Não adicione chamadas no servidor.

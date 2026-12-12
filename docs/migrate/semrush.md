@@ -9,7 +9,7 @@ Semrush's $99/mo-per-domain AI Visibility Toolkit estimates brand mentions exter
 
 ## 2. How Semrush AI Visibility maps to A7s
 
-Semrush provides external estimates and synthetic prompts; A7s adds a `1.95 KB` first-party tracker + optional edge AI crawler forwarder + 46 MCP tools.
+Semrush provides external estimates and synthetic prompts; A7s adds a first-party tracker + optional edge AI crawler forwarder + 46 MCP tools.
 
 | Semrush AI Visibility | A7s |
 | --- | --- |
@@ -29,7 +29,7 @@ Move this project's analytics from Semrush AI Visibility to A7s in two stages. C
 Stage 1 — Side-by-side installation & event mirroring (do NOT remove Semrush AI Visibility yet):
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views and SPA route transitions automatically. Add no manual pageview calls.
 - Add the two A7s script lines inside `<head>` on every page to capture 100% real human traffic, AI referrals, and conversions across all domains.
 - If the repo uses edge/server middleware, check https://a7s.ai/docs/server-side.md to capture headless AI crawlers (GPTBot, ClaudeBot, PerplexityBot) directly.

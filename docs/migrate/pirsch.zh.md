@@ -13,10 +13,10 @@ Pirsch 从 `api.pirsch.io` 加载 `pa.js`（实测 `3.37 KB` gzip），通过 `p
 
 | Pirsch Analytics | A7s |
 | --- | --- |
-| Pirsch script (`api.pirsch.io/pa.js`, `data-code`) | A7s script (`https://a7s.ai/js/a7s.js`, `data-site`) |
+| Pirsch script (`api.pirsch.io/pa.js`, `data-code`) | A7s script (`https://a7s.ai/js/a7s-privacy.js`, `data-site`) |
 | `pirsch('Signup', { meta: { plan: 'pro' } })` | `a7s('Signup', { plan: 'pro' })` |
 | `data-pirsch-event="CTA"` | `data-a7s-event="CTA"` |
-| Server-side `pirsch-sdk` middleware hits | Optional A7s Server-Side API (`/docs/server-side`) + 1.95 KB frontend tag |
+| Server-side `pirsch-sdk` middleware hits | Optional A7s Server-Side API (`/docs/server-side`) + frontend tag |
 
 如需不在浏览器保存任何数据，见[隐私选项](/zh/docs/privacy-options)。也可查看完整一手实测的 [A7s 对比 Pirsch Analytics](/zh/vs/pirsch)。
 
@@ -30,7 +30,7 @@ Pirsch 从 `api.pirsch.io` 加载 `pa.js`（实测 `3.37 KB` gzip），通过 `p
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Pirsch Analytics 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在每个 `pirsch(name, { meta })` 旁用 try/catch 补一行 `window.a7s?.(name, meta)`。
 - 在带有 `data-pirsch-event` 的元素上同步加上 `data-a7s-event`。

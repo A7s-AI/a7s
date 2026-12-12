@@ -27,7 +27,7 @@ Ma clé de site A7s est SITE_KEY. Faites passer la mesure d'audience de ce proje
 Étape 1, en parallèle :
 - Ajoutez ces deux lignes, dans cet ordre, dans le <head> de chaque page, une seule fois, à côté du script Umami :
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   Le script compte les pages vues tout seul, changements de route compris. N'ajoutez aucun appel de page vue.
 - À côté de chaque appel umami.track(name, data), ajoutez window.a7s?.(name, data) avec les mêmes données (chaînes, nombres ou booléens), 16 au plus. Laissez les appels Umami en place.
 - Pour les éléments qui portent des attributs data-umami-event, ajoutez un gestionnaire de clic qui appelle window.a7s?.(name, props), en prenant props dans les attributs data-umami-event-*.

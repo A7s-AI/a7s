@@ -26,7 +26,7 @@ My A7s site key is SITE_KEY. Move this project's analytics from Vercel Web Analy
 Step 1, side by side:
 - Add these two lines, in this order, inside <head> of the root layout, once, next to <Analytics />:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views by itself, route changes included. Add no page view calls.
 - Next to every browser-side track(name, properties) call from @vercel/analytics, add window.a7s?.(name, properties) with the same properties. Leave the calls in place.
 - For track() calls from @vercel/analytics/server, find the page the person sees after that action and propose an a7s() call there. Do not add server calls.

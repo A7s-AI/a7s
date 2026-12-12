@@ -22,8 +22,10 @@ A7s zeigt dann das Skript-Tag für die Website. Der Wert von `data-site` ist der
 Setzen Sie das Tag auf jeder Seite der Website in den `<head>`:
 
 ```html
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
+
+[URL-Datenschutz](/de/docs/privacy-options) · Mit dem Datenschutzskript filtert der Browser URLs vor dem Versand. Ersetzen Sie das bisherige Tag und behalten Sie Einwilligungsregeln und Proxy-Einstellungen bei.
 
 Ersetzen Sie `SITE_KEY` durch Ihren Schlüssel. Wenn Ihr Code `a7s()` aufruft, während Seiten noch laden, setzen Sie den einzeiligen Platzhalter aus [Das Skript-Tag](/de/docs/script) davor. Meist rendert ein gemeinsames Layout oder Template den `<head>` für alle Seiten; dann gehört das Tag einmal dorthin. [Das Skript-Tag](/de/docs/script) erklärt, was es tut, und [Single-Page-Apps](/de/docs/single-page-apps) zeigt, wohin es in gängigen Frameworks gehört.
 
@@ -38,7 +40,7 @@ Deployen Sie die Änderung, öffnen Sie Ihre Website im Browser und dann das Das
 Das Skript sendet nichts von `localhost` und anderen lokalen Adressen; Seiten von einem Entwicklungsserver werden also nicht gezählt. Um es lokal auszuprobieren, legen Sie eine zweite Website mit der Domain `localhost` an und setzen während der Entwicklung `data-debug` in das Tag. Dann sendet es auch von `localhost` und schreibt jedes Ereignis in die Konsole des Browsers:
 
 ```html
-<script defer data-debug data-site="LOCALHOST_SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-debug data-site="LOCALHOST_SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
 ## 5. KI sehen, die nie JavaScript ausführt

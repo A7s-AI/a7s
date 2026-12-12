@@ -11,7 +11,7 @@ Hotjar / Contentsquare injects heavy `~35–55 KB+` cookie-based replay tags (`s
 
 | Hotjar (Contentsquare) | A7s |
 | --- | --- |
-| Hotjar / Contentsquare tag (`~38 KB+` gzip, cookies) | A7s script (`1.95 KB` gzip — 20× lighter, zero cookie banner) |
+| Hotjar / Contentsquare tag (`~38 KB+` gzip, cookies) | `a7s-privacy.js` (`data-site`) |
 | `hj('event', 'pricing_cta')` | `a7s('pricing_cta')` |
 | `hj('stateChange', path)` | Automatic on History API route changes |
 | `hj('identify', ...)` | Skip PII — zero personal data sent to A7s |
@@ -26,7 +26,7 @@ My A7s site key is SITE_KEY. Move this project's analytics from Hotjar (Contents
 Step 1, side by side:
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views by itself, route changes included. Add no page view calls.
 - Add the A7s snippet alongside the existing Hotjar / Contentsquare tag without deleting Hotjar yet.
 - Mirror every `hj('event', name)` call to `window.a7s?.(name)`.

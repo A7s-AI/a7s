@@ -7,6 +7,8 @@ description: ルート遷移は自動でカウントされます。主なフレ�
 
 クエリだけの変更はカウントされません。`/#/settings` のようなルートには `data-hash-routing` を追加します。パスが変われば `history.replaceState` でもカウントされます。
 
+プライバシー版でも `data-hash-routing` でルート変更を検出できます。送信時にフラグメントを削除するため、フラグメントだけが異なるルートは同じパスに集約される場合があります。 [URL のプライバシー](/ja/docs/privacy-options)
+
 ## タグの置き場所
 
 共通の `<head>` にキュー用のスタブと `defer` 付きスクリプトをこの順に一度ずつ配置します。Next.js では片方だけを `next/script` の `afterInteractive` に移さないでください。既存の同意確認、Lint ルール、CSP を維持します。厳格な CSP ではプロジェクトの nonce またはハッシュで静的なスタブを許可してください。
@@ -19,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <head>
         <script dangerouslySetInnerHTML={{ __html: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' }} />
-        <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js" />
+        <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerPolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js" />
       </head>
       <body>{children}</body>
     </html>
@@ -34,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 ```html
 <head>
   <script>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 </head>
 ```
 
@@ -46,7 +48,7 @@ export default defineNuxtConfig({
     head: {
       script: [
         { textContent: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' },
-        { src: 'https://a7s.ai/js/a7s.js', defer: true, 'data-site': 'SITE_KEY' },
+        { src: 'https://a7s.ai/js/a7s-privacy.js', defer: true, 'data-site': 'SITE_KEY', 'data-url-privacy': 'standard', referrerpolicy: 'no-referrer' },
       ],
     },
   },
@@ -61,7 +63,7 @@ export default defineNuxtConfig({
 
 ```astro
 <script is:inline>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
-<script is:inline defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script is:inline defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
 ## 確認する

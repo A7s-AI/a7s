@@ -23,7 +23,7 @@ Cloudflare がゾーンごとに示すトラフィックの数字は、人間、
 ステップ 1（並行運用）：
 - すべてのページの <head> の中に、次の 2 行をこの順番で 1 回だけ追加してください：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   ページビューはスクリプトが自動で数えます。ルート遷移も含みます。ページビューの呼び出しは追加しないでください。
 - 既存の beacon.min.js のタグはそのまま残してください。コードの中に見つからない場合は、私に知らせてください。おそらく Cloudflare が自動で挿入しているので、私がダッシュボードで確認します。
 - 最後に、変更したファイルを挙げてください。

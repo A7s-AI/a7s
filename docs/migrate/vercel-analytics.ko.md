@@ -26,7 +26,7 @@ Vercel Web Analytics는 브라우저에 아무것도 저장하지 않습니다. 
 1단계, 병행:
 - 루트 레이아웃의 <head> 안, <Analytics /> 옆에 다음 두 줄을 이 순서대로 한 번만 추가하세요.
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   스크립트는 라우트 변경을 포함해 페이지뷰를 스스로 집계합니다. 페이지뷰 호출은 추가하지 마세요.
 - @vercel/analytics의 브라우저 측 track(name, properties) 호출마다, 옆에 같은 properties를 넘기는 window.a7s?.(name, properties)를 추가하세요. 기존 호출은 그대로 두세요.
 - @vercel/analytics/server의 track() 호출은, 그 행동 뒤에 사용자가 보게 되는 페이지를 찾아 그곳에 넣을 a7s() 호출을 제안해 주세요. 서버 측 호출은 추가하지 마세요.

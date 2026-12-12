@@ -13,7 +13,7 @@ Clicky loads legacy scripts from `static.getclicky.com` and logs custom goals vi
 
 | Clicky Web Analytics | A7s |
 | --- | --- |
-| `static.getclicky.com` + `clicky_site_ids` | A7s script (`1.95 KB` gzip, cookieless) |
+| `static.getclicky.com` + `clicky_site_ids` | `a7s-privacy.js` (`data-site`) |
 | `clicky.log('/cta', 'Signup', 'click')` | `a7s('Signup')` |
 | `clicky.goal('Purchase', 29)` | `a7s('revenue', { amount: 29, currency: 'USD', orderId })` |
 
@@ -29,7 +29,7 @@ Move this project's analytics from Clicky Web Analytics to A7s in two stages. Co
 Stage 1 — Side-by-side installation & event mirroring (do NOT remove Clicky Web Analytics yet):
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views and SPA route transitions automatically. Add no manual pageview calls.
 - Mirror `clicky.log(href, title, 'click'|'download'|'outbound')` to `window.a7s?.(title || href)`.
 - For `clicky.goal(name, revenue)`, mirror to `window.a7s?.('revenue', { amount: revenue, currency, orderId })` when it is a real payment (never invent an orderId).

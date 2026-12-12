@@ -3,7 +3,7 @@ title: Baidu Tongji
 description: A prompt that moves a site from Baidu Tongji (`hm.js`) to A7s, mapping `_hmt.push` events.
 ---
 
-Baidu Tongji loads `hm.baidu.com/hm.js` and pushes events onto `window._hmt`. A7s tracks SPA routes natively, loads under 2 KB globally, and detects both Chinese and global AI assistants (DeepSeek, Doubao, Kimi, Qwen, Yuanbao, ChatGPT, Claude, Perplexity).
+Baidu Tongji loads `hm.baidu.com/hm.js` and pushes events onto `window._hmt`. A7s tracks SPA routes natively and detects both Chinese and global AI assistants (DeepSeek, Doubao, Kimi, Qwen, Yuanbao, ChatGPT, Claude, Perplexity).
 
 | Baidu Tongji | A7s |
 | --- | --- |
@@ -21,7 +21,7 @@ My A7s site key is SITE_KEY. Move this project's analytics from Baidu Tongji to 
 Step 1, side by side:
 - Add these two lines, in this order, inside <head> on every page, once, next to the Baidu Tongji script:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views by itself, route changes included. Add no page view calls.
 - Next to every _hmt.push(['_trackEvent', category, action, optLabel, optValue]), add window.a7s?.(action || category, { category, label: optLabel, value: optValue }).
 - Skip _trackPageview calls because A7s counts SPA route changes automatically.

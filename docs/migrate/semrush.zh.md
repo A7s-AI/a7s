@@ -9,7 +9,7 @@ Semrush 单域名 $99/月的 AI Visibility 插件仅做站外估算，不装站�
 
 ## 2. Semrush AI Visibility 与 A7s 能力对照
 
-Semrush 只提供外部估算和模拟 Prompt；A7s 通过 `1.95 KB` 第一方脚本 + 可选边缘 AI 爬虫转发 + 46 个 MCP 工具给你真实业务账本。
+Semrush 只提供外部估算和模拟 Prompt；A7s 通过第一方脚本 + 可选边缘 AI 爬虫转发 + 46 个 MCP 工具给你真实业务账本。
 
 | Semrush AI Visibility | A7s |
 | --- | --- |
@@ -29,7 +29,7 @@ Semrush 只提供外部估算和模拟 Prompt；A7s 通过 `1.95 KB` 第一方�
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Semrush AI Visibility 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在全站 `<head>` 添加这两行 A7s 脚本，跨域名记录 100% 真实人类访客、AI 推荐与转化。
 - 若项目有服务端或边缘中间件，参考 https://a7s.ai/zh/docs/server-side.md 补充捕获无头 AI 爬虫。

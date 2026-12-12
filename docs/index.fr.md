@@ -22,8 +22,10 @@ A7s affiche ensuite la balise script du site. Sa valeur `data-site` est la clé 
 Placez la balise dans le `<head>` de chaque page du site :
 
 ```html
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
+
+[Confidentialité des URL](/fr/docs/privacy-options) · Utilisez le script de confidentialité pour filtrer les URL dans le navigateur avant l’envoi. Remplacez la balise existante et conservez les contrôles de consentement et la configuration du proxy.
 
 Remplacez `SITE_KEY` par votre clé. Si votre code appelle `a7s()` pendant le chargement des pages, placez avant la balise la ligne d’amorce présentée dans [La balise script](/fr/docs/script). En général, une mise en page ou un modèle commun produit le `<head>` de toutes les pages : la balise s’y ajoute une seule fois. [La balise script](/fr/docs/script) explique ce qu’elle fait, et [Applications monopages](/fr/docs/single-page-apps) indique où la placer dans les frameworks courants.
 
@@ -38,7 +40,7 @@ Déployez, ouvrez votre site dans un navigateur, puis ouvrez le tableau de bord 
 Le script n’envoie rien depuis `localhost` ni depuis les autres adresses locales : les pages servies par un serveur de développement ne sont donc pas comptées. Pour l’essayer en local, ajoutez un second site avec le domaine `localhost` et mettez `data-debug` sur la balise pendant le développement. Le script envoie alors depuis `localhost` et affiche chaque événement dans la console du navigateur :
 
 ```html
-<script defer data-debug data-site="LOCALHOST_SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-debug data-site="LOCALHOST_SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
 ## 5. Voir l’IA qui n’exécute jamais JavaScript

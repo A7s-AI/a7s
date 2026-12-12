@@ -1,7 +1,64 @@
 ---
 title: 개인정보 옵션
-description: 스크립트가 브라우저에 저장하는 것, 쿠키리스 모드, 그리고 A7s가 절대 저장하지 않는 것을 설명합니다.
+description: 브라우저에서 URL을 필터링하고 동적 경로를 마스킹한 뒤 재방문자 식별 방식을 선택하세요.
 ---
+
+## 브라우저에서 보내기 전에 URL 필터링하기
+
+URL 필터링, 방문자 ID 저장, 동의 관리는 각각 독립적으로 설정합니다. 기존 `a7s.js`와 `a7s-quality.js`는 쿠키 없는 모드에서도 쿼리와 프래그먼트를 포함한 전체 페이지 URL과 브라우저가 제공하는 유입 URL을 전송할 수 있습니다. 전송 전에 필터링하려면 스크립트를 교체하고 다시 배포하세요. 기존 파일에 새 속성만 추가하면 적용되지 않습니다.
+
+캠페인을 분석하려면 `standard`를 선택하세요. 캠페인과 유입 경로가 필요 없다면 `strict`를 선택하세요. 두 모드 모두 출처와 경로를 보존하고 프래그먼트를 제거합니다. 매개변수를 삭제해도 방문은 집계합니다.
+
+```html
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+`standard`는 캠페인 필드 최대 5개(`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`)와 유입 URL의 출처만 유지합니다. 인식된 광고 클릭 ID는 `gclid=1`처럼 존재 여부만 표시합니다. `ref`와 `source`를 포함한 나머지 매개변수는 제거합니다. `strict`는 모든 쿼리와 유입 URL을 제거하므로 직접 유입 비율이 높아질 수 있습니다.
+
+여행 사이트에서는 방문을 집계하면서 캠페인 이름만 남기고 검색어를 제거할 수 있습니다.
+
+```text
+https://travel.example/tours?utm_campaign=spring&q=lake#map
+  standard → https://travel.example/tours?utm_campaign=spring
+  strict   → https://travel.example/tours
+```
+
+쿼리 전체와 유입 URL을 생략하려면 `data-url-privacy="strict"`를 사용하세요. SPA 경로 변경, 자동 이벤트, 맞춤 이벤트와 매출에도 같은 필터가 적용됩니다. 트래픽 품질을 측정하려면 동일한 속성으로 `a7s-quality-privacy.js`를 사용하세요.
+
+내용을 제어할 수 있는 UTM 값만 남기세요. 경로와 허용된 값에도 개인정보가 들어갈 수 있습니다. 아래 태그는 두 UTM 필드만 남기고 유입 URL을 제거하며 두 경로의 동적 구간을 마스킹합니다.
+
+```html
+<script defer data-site="SITE_KEY"
+  data-url-privacy="standard"
+  data-utm-allowlist="utm_source,utm_campaign"
+  data-referrer="none"
+  data-mask-paths="/orders/:id,/users/:name"
+  referrerpolicy="no-referrer"
+  src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+`/orders/:id` 규칙은 `/orders/42/items`를 `/orders/:id/items`로 바꿉니다. 경로 시작부터 구간 단위로 대소문자를 구분해 비교합니다. 끝에 슬래시 없이 256자 이내의 패턴을 쉼표로 구분해 최대 32개까지 지정하세요. 각 패턴에는 `:id`와 같은 자리표시자가 필요합니다. 잘못된 규칙은 전송을 막을 수 있습니다.
+
+속성을 제거하거나 이벤트 전송을 취소하려면 분석 스크립트가 **실행되기 전에** 직접 작성한 JavaScript에서 동기 전역 함수를 정의하세요. 태그에 `data-before-send="filterA7s"`를 추가하고 괄호나 점 없이 함수 이름만 지정하세요.
+
+```js
+window.filterA7s = function (event) {
+  const path = new URL(event.url).pathname;
+  if (path === '/private' || path.startsWith('/private/')) return null;
+  if (event.props) delete event.props.search_text;
+  return event;
+};
+```
+
+함수는 필터링된 `name`, `url`, `referrer`, `props`를 받습니다. 이벤트 이름은 유지하고 필요한 경우 동일 출처의 절대 URL 또는 속성을 변경한 뒤 이벤트를 반환하세요. URL 필터가 다시 적용됩니다. `null` 또는 `false`를 반환하면 전송을 취소합니다. 함수가 없거나 오류가 발생하거나 Promise 또는 잘못된 값을 반환해도 전송하지 않습니다.
+
+## 실제 요청 확인하기
+
+브라우저 네트워크 패널에서 스크립트 다운로드와 첫 방문, SPA 경로 변경, 맞춤 이벤트 시의 `/api/event` 요청을 확인하세요. 페이지(`u`), 유입 URL(`r`), 속성(`p`), HTTP `Referer` 헤더를 점검하세요. `referrerpolicy="no-referrer"`는 스크립트 다운로드에 적용됩니다. 개인정보 보호 스크립트는 동일 출처 프록시를 포함한 이벤트 요청에서도 이 헤더를 생략합니다.
+
+통계 데이터베이스에는 페이지의 호스트와 경로, 이용 가능한 UTM 필드, 외부 유입 URL의 호스트와 제공된 경로가 저장됩니다. 원본 쿼리는 페이지 URL에 저장되지 않습니다. 기존 스크립트나 서버 이벤트의 경우 `utm_source`가 없으면 `ref` 또는 `source` 값이 유입원으로 사용될 수 있습니다. 광고 매개변수 이름은 채널 분류에 영향을 줄 수 있습니다.
+
+이벤트 이름, 속성, URL에 개인정보를 넣지 마세요. 민감한 경로는 명시적으로 마스킹하세요. 직접 전송하는 서버 이벤트와 프록시 로그는 별도로 필터링하세요. 기존 동의 절차를 유지하세요. 변경 사항은 이후 요청에만 적용됩니다.
 
 ## 기본값: 무작위 방문자 ID
 
@@ -16,7 +73,7 @@ description: 스크립트가 브라우저에 저장하는 것, 쿠키리스 모�
 1. 태그에 `data-cookieless`를 추가하세요.
 
    ```html
-   <script defer data-cookieless data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   <script defer data-cookieless data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
    ```
 
 2. 사이트 설정에서 **쿠키리스**를 켜세요. 그래야 아직 예전 태그가 남아 있는 페이지가 보낸 ID를 무시합니다.
@@ -37,7 +94,6 @@ description: 스크립트가 브라우저에 저장하는 것, 쿠키리스 모�
 
 - IP 주소. 요청을 처리하는 동안에만 쓰이며 분석 데이터베이스에는 기록되지 않습니다.
 - 사용자 에이전트 전체 문자열. 여기서 읽어 낸 브라우저, 운영체제, 기기만 보관합니다.
-- `utm_source`, `utm_medium`, `utm_campaign`을 제외한 쿼리 문자열.
 - 한 사람을 여러 사이트에 걸쳐 추적할 수 있는 정보.
 
 ## 동의

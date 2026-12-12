@@ -9,7 +9,7 @@ Otterly.AI 通过站外点数模拟查询，不掌握你的站内真实流量。
 
 ## 2. Otterly.AI 与 A7s 能力对照
 
-Otterly.AI 不装站内代码且把 API/MCP 锁在 $189/月档；A7s 只需一行 `1.95 KB` 脚本即可从 `$0` 免费版解锁 46 个 MCP 工具与真实 AI 归因。
+Otterly.AI 不装站内代码且把 API/MCP 锁在 $189/月档；A7s 只需一行脚本即可从 `$0` 免费版解锁 46 个 MCP 工具与真实 AI 归因。
 
 | Otterly.AI | A7s |
 | --- | --- |
@@ -29,7 +29,7 @@ Otterly.AI 不装站内代码且把 API/MCP 锁在 $189/月档；A7s 只需一�
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Otterly.AI 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在全站 `<head>` 添加这两行 A7s 脚本，立即捕获真实人类流量与 AI 推荐来源。
 - 若项目带有服务端/边缘中间件，参考 https://a7s.ai/zh/docs/server-side.md 建议接入轻量 AI 爬虫转发以 100% 捕获无头大模型爬虫。

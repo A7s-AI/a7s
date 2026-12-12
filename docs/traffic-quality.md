@@ -17,15 +17,15 @@ In [community report #6](https://github.com/A7s-AI/a7s/issues/6), a site owner s
 
 ## Enable it
 
-1. In the site’s installation or settings page, open **Tracking options** and select **Traffic quality**.
-2. Replace the existing tag. If editing by hand, change only `a7s.js` to `a7s-quality.js`. Keep the site key, consent rules, queue stub and any attributes you already use. Load one script.
-3. If your proxy serves the script, redeploy the updated template for `/js/a7s-quality.js`. Keep the event path in `data-api`.
+In the site’s installation or settings page, open **Tracking options** and select **Traffic quality**.
+
+To enable traffic quality, use `a7s-quality-privacy.js` in place of `a7s-privacy.js`. In compatible mode, use `a7s-quality.js` in place of `a7s.js`. Keep the site key, attributes, queue and consent controls. Deploy the matching proxy route if needed. Load only one tracker.
 
 ```html
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s-quality.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-quality-privacy.js"></script>
 ```
 
-The optional script is under 3 KB gzipped. The standard script stays under 2 KB. Both send the first pageview without waiting for input. To stop collecting input signals, switch the script path back. Existing reports retain the evidence already collected until it expires.
+The automatic pageview does not wait for input. Switch back to the corresponding script without quality signals to stop collecting them. Existing evidence expires with raw data. [URL privacy](/docs/privacy-options)
 
 ## Read the report
 

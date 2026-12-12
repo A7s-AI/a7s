@@ -1,7 +1,64 @@
 ---
 title: Options de confidentialité
-description: Ce que le script conserve dans le navigateur, le mode sans cookie, et ce qu’A7s ne conserve jamais.
+description: Filtrez les URL dans le navigateur, masquez les chemins dynamiques et choisissez comment reconnaître les visiteurs récurrents.
 ---
+
+## Filtrer les URL avant l’envoi
+
+Le filtrage des URL, le stockage de l’identifiant de visiteur et le consentement se règlent séparément. Même sans cookies, les scripts d’origine `a7s.js` et `a7s-quality.js` peuvent envoyer l’URL complète de la page, avec sa requête et son fragment, ainsi que l’adresse de provenance fournie par le navigateur. Remplacez le script et redéployez le site. Les nouveaux attributs seuls n’agissent pas sur les fichiers d’origine.
+
+Pour mesurer les campagnes, choisissez `standard`. Si vous n’avez besoin ni des campagnes ni des sites référents, choisissez `strict`. Les deux modes conservent l’origine et le chemin, retirent le fragment et comptent la visite même après suppression des paramètres.
+
+```html
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+`standard` conserve jusqu’à cinq champs de campagne (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) et seulement l’origine du référent. Les identifiants de clic publicitaire reconnus sont remplacés par un indicateur tel que `gclid=1`. Les autres paramètres, y compris `ref` et `source`, sont supprimés. `strict` retire la requête entière et le référent. Davantage de visites peuvent alors apparaître en accès direct.
+
+Un site de voyages peut ainsi garder le nom de la campagne et retirer le terme de recherche sans perdre la visite.
+
+```text
+https://travel.example/tours?utm_campaign=spring&q=lake#map
+  standard → https://travel.example/tours?utm_campaign=spring
+  strict   → https://travel.example/tours
+```
+
+Pour retirer toute la requête et le référent, utilisez `data-url-privacy="strict"`. Les filtres s’appliquent aux routes des SPA, aux événements automatiques ou personnalisés et aux revenus. Pour mesurer la qualité du trafic, utilisez `a7s-quality-privacy.js` avec les mêmes attributs.
+
+Conservez uniquement les valeurs UTM que vous maîtrisez. Les chemins et les valeurs autorisées peuvent aussi contenir des données personnelles. Cette balise conserve deux champs UTM, supprime le référent et masque les segments dynamiques de deux chemins.
+
+```html
+<script defer data-site="SITE_KEY"
+  data-url-privacy="standard"
+  data-utm-allowlist="utm_source,utm_campaign"
+  data-referrer="none"
+  data-mask-paths="/orders/:id,/users/:name"
+  referrerpolicy="no-referrer"
+  src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+La règle `/orders/:id` transforme `/orders/42/items` en `/orders/:id/items`. Elle compare des segments entiers en début de chemin et respecte la casse. Utilisez jusqu’à 32 motifs séparés par des virgules, de 256 caractères chacun au maximum, sans barre oblique finale. Chacun doit avoir un paramètre comme `:id`. Un motif invalide peut bloquer l’envoi.
+
+Pour retirer une propriété ou annuler un événement, définissez une fonction globale synchrone dans votre JavaScript **avant** le script de mesure. Ajoutez `data-before-send="filterA7s"` à la balise. Indiquez uniquement le nom de la fonction, sans parenthèses ni point.
+
+```js
+window.filterA7s = function (event) {
+  const path = new URL(event.url).pathname;
+  if (path === '/private' || path.startsWith('/private/')) return null;
+  if (event.props) delete event.props.search_text;
+  return event;
+};
+```
+
+La fonction reçoit `name`, `url`, `referrer` et `props` après filtrage. Gardez le nom intact. Vous pouvez modifier l’URL absolue de même origine ou les propriétés, puis renvoyer l’événement. L’URL est à nouveau filtrée. Renvoyez `null` ou `false` pour annuler l’envoi. En cas de fonction absente, d’erreur, de promesse ou de résultat invalide, l’événement est ignoré.
+
+## Vérifier les requêtes
+
+Dans l’onglet Réseau du navigateur, inspectez le chargement du script et `/api/event` à la première visite, après un changement de route dans une SPA et lors d’un événement personnalisé. Vérifiez la page (`u`), le référent (`r`), les propriétés (`p`) et l’en-tête HTTP `Referer`. `referrerpolicy="no-referrer"` couvre le chargement du script. Le script de confidentialité omet aussi cet en-tête lors de l’envoi des événements, même avec un proxy de même origine.
+
+La base de statistiques conserve l’hôte et le chemin de la page, les champs UTM disponibles et, pour les référents externes, l’hôte et le chemin éventuellement fourni. L’adresse enregistrée ne contient pas la requête brute. Avec les scripts d’origine ou les événements du serveur, `ref` ou `source` peuvent indiquer la source en l’absence de `utm_source`. Les noms de paramètres publicitaires peuvent influer sur le canal attribué.
+
+Évitez les données personnelles dans les noms d’événements, les propriétés et les URL. Masquez explicitement les chemins sensibles. Filtrez séparément les événements envoyés par votre serveur et les journaux du proxy. Conservez vos contrôles de consentement. Les changements s’appliquent uniquement aux requêtes futures.
 
 ## Par défaut : un identifiant de visiteur aléatoire
 
@@ -16,7 +73,7 @@ Certains sites ne doivent rien conserver dans le navigateur. Pour eux :
 1. Ajoutez `data-cookieless` à la balise :
 
    ```html
-   <script defer data-cookieless data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   <script defer data-cookieless data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
    ```
 
 2. Activez **Sans cookie** dans les paramètres du site, pour qu’un identifiant envoyé par une page qui porte encore l’ancienne balise soit ignoré.
@@ -37,7 +94,6 @@ Si vous envoyez des événements via un [proxy propriétaire de confiance](/fr/d
 
 - Les adresses IP. Elles sont utilisées pendant le traitement d’une requête et ne sont pas écrites dans la base de données d’analyse.
 - Le texte complet du user agent. Seuls le navigateur, le système d’exploitation et l’appareil qu’on en déduit sont conservés.
-- Les chaînes de requête, à l’exception de `utm_source`, `utm_medium` et `utm_campaign`.
 - Tout ce qui permettrait de suivre une personne d’un site à l’autre.
 
 ## Consentement

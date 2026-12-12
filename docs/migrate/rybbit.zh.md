@@ -13,7 +13,7 @@ Rybbit 从 `app.rybbit.io/api/script.js` 加载脚本（实测 `11.53 KB` gzip�
 
 | Rybbit | A7s |
 | --- | --- |
-| `app.rybbit.io/api/script.js` (`data-site-id`) | A7s script (`1.95 KB` gzip — 5.9× lighter, `data-site`) |
+| `app.rybbit.io/api/script.js` (`data-site-id`) | `a7s-privacy.js` (`data-site`) |
 | `window.rybbit.event('Signup', { plan })` | `a7s('Signup', { plan })` |
 | `window.rybbit.pageview()` | Automatic on History API route changes |
 | `window.rybbit.identify(userId)` | Skip PII — keep A7s cookieless & attach Stripe/Creem/Waffo webhooks |
@@ -30,7 +30,7 @@ Rybbit 从 `app.rybbit.io/api/script.js` 加载脚本（实测 `11.53 KB` gzip�
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Rybbit 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在每个 `window.rybbit?.event(name, props)` 旁补一行 `window.a7s?.(name, props)`（去除 PII）。
 - 跳过 `rybbit.pageview()` 与 `rybbit.identify()`。

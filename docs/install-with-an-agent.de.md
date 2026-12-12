@@ -10,7 +10,8 @@ Mein A7s-Website-Schlüssel ist SITE_KEY. Binde die Webanalyse von A7s in dieses
 
 1. Finde die Stelle, an der der <head> jeder Seite gerendert wird (zum Beispiel app/layout.tsx in Next.js, index.html in einer Vite-App, das Basis-Template einer serverseitig gerenderten Website), und füge innerhalb von <head> einmal diese zwei Zeilen in dieser Reihenfolge ein:
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+   Verwende das konfigurierte Skript. Behalte URL-Datenschutz, Pfadmasken, Callback und Referrer-Richtlinie bei. Für das Datenschutzskript müssen sich URL und Attribute ändern.
    Das Skript zählt Seitenaufrufe selbst, Routenwechsel in Single-Page-Apps eingeschlossen. Füge keinen weiteren Code für Seitenaufrufe hinzu.
    Behalte CSP, Einwilligungsprüfung und eigene Skriptattribute bei. Ist die Dokumentation nicht erreichbar, installiere und prüfe nur das Tag und nenne die ausgelassenen Schritte.
 2. Lies bei Zahlungen zuerst https://a7s.ai/de/docs/revenue.md. Nutze je Bestellung nur einen Weg, bevorzugt einen nativen Konnektor, sonst einen eigenen Webhook. Nur wenn beides fehlt, melde die bestätigte Zahlung einmal mit echtem Betrag, Währung und Bestell-ID.

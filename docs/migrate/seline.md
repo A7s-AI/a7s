@@ -13,7 +13,7 @@ Seline loads `seline.js` from `cdn.seline.com` (`1.88 KB` gzip measured) and tra
 
 | Seline | A7s |
 | --- | --- |
-| Seline script (`cdn.seline.com/seline.js`, `data-token`) | A7s script (`https://a7s.ai/js/a7s.js`, `data-site`) |
+| Seline script (`cdn.seline.com/seline.js`, `data-token`) | A7s script (`https://a7s.ai/js/a7s-privacy.js`, `data-site`) |
 | `seline.track('Signup', { tier: 'pro' })` | `a7s('Signup', { tier: 'pro' })` |
 | `data-sln-event="upgrade"` | `data-a7s-event="upgrade"` |
 | `seline.setUser(...)` (PII) | Skip PII — connect Stripe/Creem/Waffo webhooks natively in A7s |
@@ -30,7 +30,7 @@ Move this project's analytics from Seline to A7s in two stages. Complete Stage 1
 Stage 1 — Side-by-side installation & event mirroring (do NOT remove Seline yet):
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views and SPA route transitions automatically. Add no manual pageview calls.
 - Mirror every `seline.track(name, props)` call to `window.a7s?.(name, props)` (strip any email/name PII from props).
 - Beside `data-sln-event` attributes, add `data-a7s-event`.

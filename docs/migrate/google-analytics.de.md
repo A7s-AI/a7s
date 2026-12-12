@@ -26,7 +26,7 @@ Mein A7s-Website-Schlüssel ist SITE_KEY. Stelle die Webanalyse dieses Projekts 
 Schritt 1, Parallelbetrieb:
 - Füge diese zwei Zeilen in dieser Reihenfolge einmal in den <head> jeder Seite ein, zusätzlich zum vorhandenen GA4-Code:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   Das Skript zählt Seitenaufrufe selbst, auch Routenwechsel. Füge keine eigenen Aufrufe für Seitenaufrufe hinzu.
 - Füge neben jedem Aufruf gtag('event', name, params) einen Aufruf window.a7s?.(name, props) ein, wobei props dieselben Parameter enthält (Strings, Zahlen oder Booleans), höchstens 16. Lass die gtag-Aufrufe stehen.
 - Füge neben gtag('event', 'purchase', ...) den Aufruf window.a7s?.('revenue', { amount: value, currency, orderId: transaction_id }) ein.
@@ -43,4 +43,4 @@ Einstellungen, die in der Oberfläche von Google liegen, etwa Schlüsselereignis
 
 ## GA4-Verlauf per 1-Klick-OAuth importieren & Auto-Events
 
-Öffne **Einstellungen → Integrationen**, verbinde **Google Analytics 4** per Read-only-OAuth und importiere deinen kompletten Tagesverlauf (automatische Duplikat-Sperre am Umstellungstag). Für erweiterte Messungen unterstützt `a7s.js` native Attribute: `data-outbound-links`, `data-file-downloads`, `data-scroll-depth` und `data-form-submissions`.
+Öffne **Einstellungen → Integrationen**, verbinde **Google Analytics 4** per Read-only-OAuth und importiere deinen kompletten Tagesverlauf (automatische Duplikat-Sperre am Umstellungstag). Für erweiterte Messungen unterstützt `a7s-privacy.js` native Attribute: `data-outbound-links`, `data-file-downloads`, `data-scroll-depth` und `data-form-submissions`.

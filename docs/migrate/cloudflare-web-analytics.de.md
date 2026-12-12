@@ -23,7 +23,7 @@ Mein A7s-Website-Schlüssel ist SITE_KEY. Stelle die Webanalyse dieses Projekts 
 Schritt 1, Parallelbetrieb:
 - Füge diese zwei Zeilen in dieser Reihenfolge einmal in den <head> jeder Seite ein:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   Das Skript zählt Seitenaufrufe selbst, auch Routenwechsel. Füge keine eigenen Aufrufe für Seitenaufrufe hinzu.
 - Lass ein vorhandenes beacon.min.js-Tag stehen. Wenn keines im Code steht, sag es mir: Dann fügt Cloudflare es vermutlich ein, und ich sehe im Dashboard nach.
 - Liste am Ende die Dateien auf, die du geändert hast.

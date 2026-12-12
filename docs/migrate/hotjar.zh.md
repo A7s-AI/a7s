@@ -5,7 +5,7 @@ description: 分两阶段把网站统计从 Hotjar (Contentsquare) 零丢数迁�
 
 ## 1. 导入 Hotjar (Contentsquare) 历史数据
 
-Hotjar / Contentsquare 以录屏热力图为主，通常不含标准网站历史 PV 导出表。直接并行挂上 1.95 KB 的 A7s 即可立刻开始记录干净流量、AI 爬虫与营收转化。
+Hotjar / Contentsquare 以录屏热力图为主，通常不含标准网站历史 PV 导出表。直接并行挂上 A7s 即可立刻开始记录干净流量、AI 爬虫与营收转化。
 
 ## 2. Hotjar (Contentsquare) 与 A7s 能力对照
 
@@ -13,7 +13,7 @@ Hotjar / Contentsquare 会加载约 `35–55 KB+` 的重型录屏脚本（`stati
 
 | Hotjar (Contentsquare) | A7s |
 | --- | --- |
-| Hotjar / Contentsquare tag (`~38 KB+` gzip, cookies) | A7s script (`1.95 KB` gzip — 20× lighter, zero cookie banner) |
+| Hotjar / Contentsquare tag (`~38 KB+` gzip, cookies) | `a7s-privacy.js` (`data-site`) |
 | `hj('event', 'pricing_cta')` | `a7s('pricing_cta')` |
 | `hj('stateChange', path)` | Automatic on History API route changes |
 | `hj('identify', ...)` | Skip PII — zero personal data sent to A7s |
@@ -30,7 +30,7 @@ Hotjar / Contentsquare 会加载约 `35–55 KB+` 的重型录屏脚本（`stati
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Hotjar (Contentsquare) 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在现有 Hotjar / Contentsquare 脚本旁并行添加 A7s 脚本（暂不删除原标签）。
 - 将每个 `hj('event', name)` 镜像为 `window.a7s?.(name)`。

@@ -13,7 +13,7 @@ Swetrix 从 `swetrix.org` 加载 `swetrix.js`（实测 `6.54 KB` gzip，A7s 的 
 
 | Swetrix | A7s |
 | --- | --- |
-| `swetrix.org/swetrix.js` + `swetrix.init(PID)` | A7s single tag (`1.95 KB` gzip, zero init setup) |
+| `swetrix.org/swetrix.js` + `swetrix.init(PID)` | `a7s-privacy.js` (`data-site`) |
 | `swetrix.track({ ev: 'Signup', meta })` | `a7s('Signup', meta)` |
 | `swetrix.trackViews()` | Automatic on page load & SPA routes |
 | `swetrix.trackErrors()` | Keep separate dedicated error tracker (e.g. Sentry) if needed |
@@ -30,7 +30,7 @@ Swetrix 从 `swetrix.org` 加载 `swetrix.js`（实测 `6.54 KB` gzip，A7s 的 
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Swetrix 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在每个 `swetrix.track({ ev, meta })` 旁补一行 `window.a7s?.(ev, meta)`。
 - 跳过 `swetrix.trackViews()`（A7s 自动统计 PV 与 SPA 路由）。

@@ -3,6 +3,8 @@ title: Collecte côté serveur
 description: Comptez les robots d’exploration et les assistants IA qui n’exécutent jamais JavaScript, depuis votre serveur ou en périphérie du réseau.
 ---
 
+[Confidentialité des URL](/fr/docs/privacy-options) · Les filtres d’URL du navigateur ne couvrent pas les requêtes du serveur. Réduisez les URL de page et de provenance avant l’envoi. Supprimez les chemins et les valeurs sensibles, y compris dans les propriétés personnalisées.
+
 Les robots d’exploration des entreprises d’IA, et les assistants qui lisent une page en direct pour répondre à la question de quelqu’un, téléchargent votre HTML et repartent. Ils n’exécutent jamais le script A7s. Votre serveur, ou la couche placée devant lui en périphérie du réseau (edge), voit pourtant chacune de ces requêtes, et quelques lignes de code à cet endroit suffisent à les signaler à A7s.
 
 ## Fonctionnement

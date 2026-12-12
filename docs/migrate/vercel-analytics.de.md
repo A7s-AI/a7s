@@ -26,7 +26,7 @@ Mein A7s-Website-Schlüssel ist SITE_KEY. Stelle die Webanalyse dieses Projekts 
 Schritt 1, Parallelbetrieb:
 - Füge diese zwei Zeilen in dieser Reihenfolge einmal in den <head> des Root-Layouts ein, zusätzlich zu <Analytics />:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   Das Skript zählt Seitenaufrufe selbst, auch Routenwechsel. Füge keine eigenen Aufrufe für Seitenaufrufe hinzu.
 - Füge neben jedem browserseitigen Aufruf track(name, properties) aus @vercel/analytics einen Aufruf window.a7s?.(name, properties) mit denselben Eigenschaften ein. Lass die Aufrufe stehen.
 - Suche für track()-Aufrufe aus @vercel/analytics/server die Seite, die die Person nach dieser Aktion sieht, und schlag dort einen a7s()-Aufruf vor. Füge keine Aufrufe auf dem Server hinzu.

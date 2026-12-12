@@ -13,10 +13,10 @@ A7s 从设计之初就面向 Plausible（含 Plausible Cloud 与自托管 CE）�
 
 | Plausible | A7s |
 | --- | --- |
-| `<script defer data-domain="example.com" src="…/js/script.js">` | `<script defer data-site="s_xxxxxxxx" src="https://a7s.ai/js/a7s.js">`（gzip `< 2 KB`） |
+| `<script defer data-domain="example.com" src="…/js/script.js">` | `<script defer data-site="s_xxxxxxxx" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js">` |
 | `plausible('Signup', { props: { plan: 'pro' } })` | `a7s('Signup', { plan: 'pro' })` |
 | `plausible('Purchase', { revenue: { amount: 10.29, currency: 'USD' } })` | `a7s('revenue', { amount: 10.29, currency: 'USD', orderId: '…' })`（或通过 `/api/collect` 服务端回传） |
-| `class="plausible-event-name=Signup plausible-event-prop-plan=pro"` | **开箱即用** — `a7s.js` 原生解析 `plausible-event-name=` 和 `plausible-event-prop-*=` |
+| `class="plausible-event-name=Signup plausible-event-prop-plan=pro"` | **开箱即用** — `a7s-privacy.js` 原生解析 `plausible-event-name=` 和 `plausible-event-prop-*=` |
 | `script.outbound-links.file-downloads.js` | 在 `<script>` 上加 `data-outbound-links` / `data-file-downloads` |
 | `script.hash.js` / 表单提交 / 滚动深度 | 加 `data-hash-routing`、`data-form-submissions`、`data-scroll-depth` |
 | 在 Plausible 后台手动建目标 | 无需预配置：所有自定义事件按名称与属性自动聚合 |
@@ -46,15 +46,15 @@ Plausible 不在浏览器存数据（每天重置哈希）。A7s 默认保存一
 阶段 1B — 代码库双计并行接入（绝对不要删除 Plausible）：
 1. 找到挂载 Plausible <script> 的位置（如 app/layout.tsx、app/[locale]/layout.tsx、index.html 或公共模板），在它旁边按顺序加一次这两行：
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
-   （若是 Next.js App Router，可在 Plausible 的 <Script> 旁边并列挂载 <Script id="a7s-analytics" src="https://a7s.ai/js/a7s.js" data-site="SITE_KEY" strategy="afterInteractive" />。）
-   - a7s.js 会自动监听首屏和 SPA 的 pushState/popstate 路由切换，不要额外写手动 pageview 监听器。
+   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+   （若是 Next.js App Router，可在 Plausible 的 <Script> 旁边并列挂载 <Script id="a7s-analytics" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js" data-site="SITE_KEY" strategy="afterInteractive" />。）
+   - a7s-privacy.js 会自动监听首屏和 SPA 的 pushState/popstate 路由切换，不要额外写手动 pageview 监听器。
    - 保持与原 Plausible 扩展完全一致：仅当原脚本启用了外链、文件下载或 hash 路由时，才加上 data-outbound-links / data-file-downloads / data-hash-routing。
 2. 找出项目中所有封装或直接调用 plausible(name, { props }) 的地方：
    - 用 try/catch 在旁边镜像调用 window.a7s?.(name, props)，严格复用与 Plausible 完全相同的通道过滤条件（不要把原 Plausible 跳过的被动曝光事件发给 A7s，以免污染跳出率）。
    - 跳过保留字 'visitor'；保留所有原有 plausible() 调用不动。
 3. 若存在 plausible(name, { revenue: { amount, currency } })，补上 window.a7s?.('revenue', { amount, currency, orderId })，orderId 必须取上下文中真实订单号（拿不到请告知我，不要编造）。
-4. 保留页面现有的 class="plausible-event-name=..." 与 class="plausible-event-prop-*=..."，a7s.js 原生兼容无需改动 HTML。
+4. 保留页面现有的 class="plausible-event-name=..." 与 class="plausible-event-prop-*=..."，a7s-privacy.js 原生兼容无需改动 HTML。
 5. 跑完项目的 typecheck / 埋点测试，并列出：修改的文件、映射的事件、未映射的事件、已导入历史数据行数，以及上线后的双计验收方式。
 
 阶段 2 — 正式切换（只有等我明确通知时才做）：

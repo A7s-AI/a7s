@@ -71,7 +71,7 @@ const CODE_EXTS = new Set([
 const MAX_FILE_BYTES = 512 * 1024;
 
 const SCRIPT_PATTERNS = [
-  { provider: 'a7s', regex: /https?:\/\/a7s\.ai\/js\/a7s\.js|\/js\/a7s\.js|data-site\s*=\s*["']s_/gi },
+  { provider: 'a7s', regex: /\/js\/a7s(?:-quality)?(?:-privacy)?\.js|data-site\s*=\s*["']s_/gi },
   { provider: 'ga4', regex: /googletagmanager\.com\/gtag\/js|gtag\(\s*['"]config['"]/gi },
   { provider: 'gtm', regex: /googletagmanager\.com\/gtm\.js/gi },
   { provider: 'plausible', regex: /plausible\.io\/js\/script|data-domain\s*=/gi },
@@ -240,15 +240,15 @@ function auditRepository(targetDir) {
           }
           // Duplicate tag inside the same file
           if (provider === 'a7s' && matches.length > 1) {
-            const scriptTagCount = (content.match(/<script\b[^>]*a7s\.js/gi) || []).length;
+            const scriptTagCount = (content.match(/<script\b[^>]*a7s(?:-quality)?(?:-privacy)?\.js/gi) || []).length;
             if (scriptTagCount > 1) {
               findings.push({
                 rule: 'DOUBLE_MOUNT',
                 severity: 'high',
                 file: rel,
                 line: lineNumberAt(content, matches[1].index ?? 0),
-                message: `Multiple a7s.js <script> tags (${scriptTagCount}) found in the same file.`,
-                recommendation: 'Keep exactly one stub and one <script defer data-site="..." src="https://a7s.ai/js/a7s.js"> tag in the shared root layout.',
+                message: `Multiple A7s tracker <script> tags (${scriptTagCount}) found in the same file.`,
+                recommendation: 'Keep a single tracker tag with the configured script path, queue stub, privacy options and consent controls.',
               });
             }
           }
@@ -339,7 +339,7 @@ function auditRepository(targetDir) {
           file: rel,
           line: lineNumberAt(content, m?.index ?? 0),
           message: 'First-party analytics proxy configuration detected.',
-          recommendation: 'Verify that both /js/a7s.js and /api/event are proxied cleanly, preserve User-Agent headers, and confirm whether your analytics backend honors proxy client-IP headers so country breakdowns and per-IP rate limits remain accurate.',
+          recommendation: 'Verify that the chosen A7s script path and /api/event are proxied cleanly, preserve User-Agent headers, and confirm whether your analytics backend honors proxy client-IP headers so country breakdowns and per-IP rate limits remain accurate.',
         });
       }
 

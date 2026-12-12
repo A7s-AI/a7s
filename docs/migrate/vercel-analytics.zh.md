@@ -26,7 +26,7 @@ Vercel Web Analytics 不在浏览器里存储任何东西。A7s 默认会保存�
 第一步，并行：
 - 在根布局的 <head> 里、<Analytics /> 旁边，按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自己统计页面浏览，路由切换也包括在内。不要加页面浏览的调用。
 - 在每个来自 @vercel/analytics 的浏览器端 track(name, properties) 调用旁边，加上 window.a7s?.(name, properties)，属性相同。保留原来的调用。
 - 对来自 @vercel/analytics/server 的 track() 调用，找到用户在这个动作之后看到的页面，建议在那里加一个 a7s() 调用。不要在服务端加调用。

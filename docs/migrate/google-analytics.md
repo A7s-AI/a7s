@@ -3,7 +3,7 @@ title: Google Analytics 4
 description: Import your GA4 history in one click via Google OAuth (or GA4 CSV) and let your coding agent migrate gtag.js to A7s cleanly.
 ---
 
-Moving from Google Analytics 4 to A7s takes two parts: **importing your historical GA4 daily data in one click**, and **switching your `gtag.js` snippet to the `< 2 KB` A7s script** (side by side first, so you can verify numbers before removing GA4).
+Moving from Google Analytics 4 to A7s takes two parts: **importing your historical GA4 daily data in one click**, and **switching your `gtag.js` snippet to the A7s script** (side by side first, so you can verify numbers before removing GA4).
 
 ## 1. Import GA4 history in one click (zero data loss)
 
@@ -27,7 +27,7 @@ GA4 loads via `gtag.js` (`googletagmanager.com/gtag/js?id=G-…`) or Google Tag 
 
 | GA4 | A7s |
 | --- | --- |
-| the `gtag.js` snippet (~50 KB) | the A7s script tag (`< 2 KB` gzipped) |
+| the `gtag.js` snippet (~50 KB) | `a7s-privacy.js` |
 | automatic page views & SPA history changes | automatic page views & SPA route changes |
 | enhanced measurement (outbound clicks, file downloads, scroll depth, form submits) | opt-in HTML attributes: `data-outbound-links`, `data-file-downloads`, `data-scroll-depth`, `data-form-submissions` |
 | `gtag('event', 'sign_up', { method: 'email' })` | `a7s('sign_up', { method: 'email' })` |
@@ -50,7 +50,7 @@ Stage 1A — Historical GA4 import (if browser tools or local GA4 CSV exports ar
 Stage 1B — Side-by-side dual-tracking in code (do NOT remove GA4 yet):
 - Add these two lines, in this order, inside <head> on every page, once, next to the existing GA4 code:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" data-outbound-links data-file-downloads data-scroll-depth src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-outbound-links data-file-downloads data-scroll-depth data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views and SPA route changes automatically. Add no manual page view calls.
 - Next to every gtag('event', name, params) call, add window.a7s?.(name, props) inside try/catch, keeping up to 16 scalar parameters (strings, numbers, or booleans). Leave the gtag calls in place.
 - Next to gtag('event', 'purchase', ...), add window.a7s?.('revenue', { amount: value, currency, orderId: transaction_id }) — or note if payments will be synced directly via A7s's Stripe/Creem/Waffo/Dodo connector.

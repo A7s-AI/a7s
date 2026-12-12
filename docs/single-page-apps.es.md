@@ -7,6 +7,8 @@ El script cuenta la primera carga de la página y cada cambio de ruta posterior 
 
 Cambiar solo los parámetros de consulta no cuenta. Para rutas como `/#/settings`, añade `data-hash-routing`. Si cambia la ruta, la visita se registra incluso con `history.replaceState`.
 
+Con privacidad de URL, `data-hash-routing` sigue detectando cambios de ruta. La URL enviada omite el fragmento. Las rutas que solo difieren en el fragmento pueden aparecer bajo la misma ruta. [Privacidad de las URL](/es/docs/privacy-options)
+
 ## Dónde va la etiqueta
 
 Añade una sola vez en el `<head>` compartido la cola provisional y después el script con `defer`. En Next.js no muevas solo uno de los dos a `next/script` con `afterInteractive`. Conserva los controles de consentimiento, las reglas de lint y la CSP. Si la CSP es estricta, autoriza el código provisional con el nonce o el hash del proyecto.
@@ -19,7 +21,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en">
       <head>
         <script dangerouslySetInnerHTML={{ __html: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' }} />
-        <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js" />
+        <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerPolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js" />
       </head>
       <body>{children}</body>
     </html>
@@ -34,7 +36,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 ```html
 <head>
   <script>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 </head>
 ```
 
@@ -46,7 +48,7 @@ export default defineNuxtConfig({
     head: {
       script: [
         { textContent: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' },
-        { src: 'https://a7s.ai/js/a7s.js', defer: true, 'data-site': 'SITE_KEY' },
+        { src: 'https://a7s.ai/js/a7s-privacy.js', defer: true, 'data-site': 'SITE_KEY', 'data-url-privacy': 'standard', referrerpolicy: 'no-referrer' },
       ],
     },
   },
@@ -61,7 +63,7 @@ export default defineNuxtConfig({
 
 ```astro
 <script is:inline>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
-<script is:inline defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script is:inline defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
 ## Compruébalo

@@ -13,7 +13,7 @@ Statcounter 加载 `counter.js`（实测高达 `18.65 KB` gzip / `55 KB` 源码�
 
 | Statcounter | A7s |
 | --- | --- |
-| `statcounter.com/counter/counter.js` (`18.65 KB` gzip) | A7s script (`1.95 KB` gzip — 9.6× lighter, ad-free) |
+| `statcounter.com/counter/counter.js` (`18.65 KB` gzip) | `a7s-privacy.js` (`data-site`) |
 | 500-pageview free log cap | A7s 100K human PV/mo free forever |
 | Legacy noscript image pixel | Remove in Stage 2; A7s is modern cookieless telemetry |
 
@@ -29,7 +29,7 @@ Statcounter 加载 `counter.js`（实测高达 `18.65 KB` gzip / `55 KB` 源码�
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Statcounter 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在现有 Statcounter `sc_project` / `counter.js` 代码旁并行添加 A7s 两行脚本（暂不删除旧代码）。
 - 如项目中有自定义点击统计回调，一并镜像为 `window.a7s?.(name)`。

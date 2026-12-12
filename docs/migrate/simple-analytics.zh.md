@@ -33,7 +33,7 @@ Simple Analytics 加载 `latest.js`（及可选的 `auto-events.js`），并通�
 阶段 1B — 代码并行双计（暂不删除原 Simple Analytics 代码）：
 - 在每个页面的 <head> 里、Simple Analytics 脚本旁边，按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" data-outbound-links data-file-downloads src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-outbound-links data-file-downloads data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自己统计页面浏览，路由切换也包括在内。不要加页面浏览的调用。
 - 在每个 window.sa_event?.(name, metadata) 旁补一行 window.a7s?.(name, metadata)。
 - 在带有 data-sa-link-event="name" 的链接或按钮上同时加上 data-a7s-event="name"。

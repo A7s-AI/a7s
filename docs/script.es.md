@@ -1,16 +1,18 @@
 ---
 title: La etiqueta de script
-description: Qué hace el script de A7s (< 2 KB), qué atributos lee y cómo funciona la función a7s().
+description: La etiqueta del script, las opciones de privacidad, los eventos personalizados y la función a7s().
 ---
 
 ```html
 <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
-La segunda línea es la etiqueta (`< 2 KB` comprimida con gzip): colócala dentro de `<head>` en todas las páginas que quieras contar. Con `defer`, el navegador renderiza primero la página. La primera línea, un pequeño código auxiliar, es opcional. Guarda las llamadas a `a7s()` que tu código realiza antes de que se cargue el script, y el script las envía después de su primera página vista.
+La segunda línea es la etiqueta: colócala dentro de `<head>` en todas las páginas que quieras contar. Con `defer`, el navegador renderiza primero la página. La primera línea, un pequeño código auxiliar, es opcional. Guarda las llamadas a `a7s()` que tu código realiza antes de que se cargue el script, y el script las envía después de su primera página vista.
 
-**[Calidad del tráfico](/es/docs/traffic-quality)** · Usa a7s-quality.js para comparar visitas con y sin interacción de confianza y conservar la primera página vista. Sustituye la etiqueta actual.
+[Privacidad de las URL](/es/docs/privacy-options) · Usa el script de privacidad para filtrar las URL en el navegador antes del envío. Sustituye la etiqueta anterior y conserva los controles de consentimiento y la configuración del proxy.
+
+**[Calidad del tráfico](/es/docs/traffic-quality)** · Usa `a7s-quality-privacy.js` para comparar visitas con y sin interacción de confianza y conservar la primera página vista. Sustituye la etiqueta actual.
 
 ## Qué hace
 
@@ -19,13 +21,19 @@ La segunda línea es la etiqueta (`< 2 KB` comprimida con gzip): colócala dentr
 - Define `a7s()` para tus propios eventos, para pagos y para obtener el ID de visitante.
 - No envía nada desde `localhost`, `127.0.0.1` ni otras direcciones locales, salvo que la etiqueta incluya `data-debug`.
 
-Cada evento es una pequeña solicitud con la dirección de la página, la dirección de referencia, el ancho de la ventana, si el navegador indica que está automatizado y el identificador de visitante. El país, el navegador, el sistema operativo, el dispositivo y la fuente de la visita se determinan en nuestro lado. La dirección IP no se almacena.
+Los eventos pueden incluir la URL de la página, la referencia, el ancho de la ventana, señales de automatización y un identificador de visitante. Consulta las reglas y ejemplos en [Privacidad de las URL](/es/docs/privacy-options).
 
 ## Atributos
 
 | Atributo | Significado |
 | --- | --- |
 | `data-site` | La clave del sitio. Obligatorio. |
+| `data-url-privacy` | Solo en scripts de privacidad. `standard` conserva los campos de campaña permitidos. `strict` elimina todos los parámetros de consulta y la referencia. |
+| `data-utm-allowlist` | Selección de cinco nombres UTM separados por comas. Un valor vacío elimina todos los UTM. Las marcas de clic publicitario se mantienen en modo estándar. |
+| `data-referrer` | `origin` (predeterminado en modo estándar) o `none`. El modo estricto siempre omite la referencia. |
+| `data-mask-paths` | Oculta segmentos de ruta con patrones como `/orders/:id,/users/:name`. |
+| `data-before-send` | Nombre de una función síncrona en `window`, por ejemplo `filterA7s`. Devuelve `null` para omitir un evento. |
+| `referrerpolicy` | Usa `no-referrer` en la etiqueta del script, también con un proxy propio. |
 | `data-cookieless` | No guarda nada en el navegador. Úsalo junto con el ajuste Sin cookies del sitio; consulta [Opciones de privacidad](/es/docs/privacy-options). |
 | `data-debug` | También envía desde `localhost` y registra cada evento en la consola del navegador. |
 | `data-api` | Envía los eventos a esta dirección en su lugar, para usar un proxy en tu propio dominio. Consulta más abajo. |
@@ -82,7 +90,7 @@ A partir de ese momento ese navegador no enviará nada para el sitio. Elimina es
 Algunos bloqueadores de contenido detienen las solicitudes enviadas directamente a dominios de analítica de terceros. Para servir tanto el script como el endpoint de eventos desde tu propio origen, apunta la etiqueta a las rutas de tu proxy:
 
 ```html
-<script defer data-site="SITE_KEY" data-api="/api/event" src="/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-api="/api/event" data-url-privacy="standard" referrerpolicy="no-referrer" src="/js/a7s-privacy.js"></script>
 ```
 
 ### Proxy de origen propio de confianza (recomendado)
@@ -126,10 +134,10 @@ location @a7s_bad_gateway {
     return 502;
 }
 
-location = /js/a7s.js {
+location = /js/a7s-privacy.js {
     limit_except GET HEAD { deny all; }
 
-    proxy_pass https://a7s.ai/js/a7s.js;
+    proxy_pass https://a7s.ai/js/a7s-privacy.js;
     proxy_http_version 1.1;
     proxy_redirect off;
     proxy_intercept_errors on;
@@ -198,11 +206,11 @@ location = /api/event {
 Requiere `export const runtime = 'nodejs'`. En despliegues autoalojados, aísla el servidor Node de Next.js del acceso público directo (por ejemplo `127.0.0.1` detrás de tu proxy inverso) y/o aplica `A7S_TRUSTED_PROXY_HOP_SECRET`. Tu proxy inverso debe eliminar y sobrescribir `x-trusted-client-ip` con un único valor; nunca uses el primer elemento de `X-Forwarded-For`. Incluye lectura acotada no bloqueante de 8 KB (`readBoundedBody`).
 
 ```ts
-// app/js/a7s.js/route.ts
+// app/js/a7s-privacy.js/route.ts
 import { type NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'nodejs';
-const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s.js';
+const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s-privacy.js';
 
 async function proxyScript(req: NextRequest, method: 'GET' | 'HEAD') {
   const headers = new Headers();
@@ -512,7 +520,7 @@ compatibility_flags = ["enable_request_signal"]
 
 # Bind routes to your own domain, for example:
 # routes = [
-#   { pattern = "example.com/js/a7s.js", zone_name = "example.com" },
+#   { pattern = "example.com/js/a7s-privacy.js", zone_name = "example.com" },
 #   { pattern = "example.com/api/event", zone_name = "example.com" }
 # ]
 ```
@@ -641,7 +649,7 @@ export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const url = new URL(request.url);
 
-    if (url.pathname === '/js/a7s.js') {
+    if (url.pathname === '/js/a7s-privacy.js') {
       if (request.method !== 'GET' && request.method !== 'HEAD') {
         return new Response(null, { status: 405 });
       }
@@ -651,7 +659,7 @@ export default {
       const ims = request.headers.get('if-modified-since');
       if (ims) headers.set('if-modified-since', ims);
       try {
-        const res = await fetch(`${UPSTREAM_ORIGIN}/js/a7s.js`, {
+        const res = await fetch(`${UPSTREAM_ORIGIN}/js/a7s-privacy.js`, {
           method: request.method,
           headers,
           redirect: 'manual',
@@ -784,7 +792,7 @@ Mantén `supportsCancellation: true` en `vercel.json` y configura `A7S_PROXY_TOK
   },
   "rewrites": [
     {
-      "source": "/js/a7s.js",
+      "source": "/js/a7s-privacy.js",
       "destination": "/api/js/a7s"
     }
   ]
@@ -793,7 +801,7 @@ Mantén `supportsCancellation: true` en `vercel.json` y configura `A7S_PROXY_TOK
 
 ```ts
 // api/js/a7s.ts (standalone Vercel Web API Function — GET / HEAD)
-const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s.js';
+const UPSTREAM_SCRIPT = 'https://a7s.ai/js/a7s-privacy.js';
 
 async function handleScript(
   request: Request,

@@ -5,9 +5,9 @@ description: Otterly.AI에서 A7s로 안전하게 2단계 마이그레이션하�
 
 ## 과거 데이터 가져오기 및 마이그레이션
 
-Otterly.AI은 외부 시뮬레이션 도구로 실제 사이트 데이터가 없습니다. `1.95 KB` A7s 스크립트를 설치하면 실제 AI 크롤러(무료·할당량 미차감), AI 유입, Stripe/Creem/Waffo 매출을 즉시 추적합니다.
+Otterly.AI은 외부 시뮬레이션 도구로 실제 사이트 데이터가 없습니다. A7s 스크립트를 설치하면 실제 AI 크롤러(무료·할당량 미차감), AI 유입, Stripe/Creem/Waffo 매출을 즉시 추적합니다.
 
-Otterly.AI installs no site script and locks API/MCP behind $189/mo Standard. A7s gives you a `1.95 KB` cookieless tag + 46 MCP tools from `$0`.
+Otterly.AI installs no site script and locks API/MCP behind $189/mo Standard. A7s gives you a tag with optional cookieless mode + 46 MCP tools from `$0`.
 
 | Otterly.AI | A7s |
 | --- | --- |
@@ -25,7 +25,7 @@ My A7s site key is SITE_KEY. Move this project's analytics from Otterly.AI to A7
 Step 1, side by side:
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views by itself, route changes included. Add no page view calls.
 - Add the two A7s script lines inside `<head>` on every page to capture real human visits and AI referrals immediately.
 - If the project runs edge/server middleware, check https://a7s.ai/docs/server-side.md and propose the lightweight AI crawler forwarder so headless bots (GPTBot, ClaudeBot, PerplexityBot) are captured with zero JS dependency.

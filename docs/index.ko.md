@@ -22,8 +22,10 @@ Google 계정이나 이메일로 받은 코드로 [회원가입](/ko/auth/regist
 사이트의 모든 페이지에서 `<head>` 안에 태그를 넣으세요.
 
 ```html
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
+
+[URL 개인정보 보호](/ko/docs/privacy-options) · 개인정보 보호 스크립트를 사용하면 브라우저가 전송 전에 URL을 필터링합니다. 기존 태그를 교체하고 동의 절차와 프록시 설정은 유지하세요.
 
 `SITE_KEY`를 사이트 키로 바꾸세요. 페이지가 로드되는 동안 코드에서 `a7s()`를 호출한다면, [스크립트 태그](/ko/docs/script)에 있는 한 줄짜리 스텁을 태그 앞에 넣으세요. 보통은 공통 레이아웃이나 템플릿 하나가 모든 페이지의 `<head>`를 렌더링하므로, 태그는 그곳에 한 번만 넣으면 됩니다. 태그가 하는 일은 [스크립트 태그](/ko/docs/script)에서, 주요 프레임워크에서 태그를 넣을 위치는 [싱글 페이지 앱](/ko/docs/single-page-apps)에서 설명합니다.
 
@@ -38,7 +40,7 @@ Google 계정이나 이메일로 받은 코드로 [회원가입](/ko/auth/regist
 스크립트는 `localhost`를 비롯한 로컬 주소에서는 아무것도 보내지 않으므로, 개발 서버가 제공하는 페이지는 집계되지 않습니다. 로컬에서 시험하려면 도메인이 `localhost`인 사이트를 하나 더 추가하고, 개발하는 동안 태그에 `data-debug`를 붙이세요. 그러면 `localhost`에서도 이벤트를 보내고, 각 이벤트를 브라우저 콘솔에 기록합니다.
 
 ```html
-<script defer data-debug data-site="LOCALHOST_SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-debug data-site="LOCALHOST_SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
 ## 5. JavaScript를 실행하지 않는 AI 보기

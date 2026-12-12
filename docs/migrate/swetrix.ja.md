@@ -7,11 +7,11 @@ description: Swetrix から A7s へ安全に二段階移行するためのエー
 
 Swetrix から日次 CSV をエクスポートし、**サイト設定 → `#import-history`** にアップロードしてください。A7s は列名を自動認識し、切替日の二重計測防止と SHA-256 重複排除を自動適用します。
 
-Swetrix loads `swetrix.js` from `swetrix.org` (`6.54 KB` gzip measured — 3.4× heavier than A7s) and tracks events via `swetrix.track({ ev, meta })`.
+Swetrix loads `swetrix.js` from `swetrix.org` (`6.54 KB` gzip measured) and tracks events via `swetrix.track({ ev, meta })`.
 
 | Swetrix | A7s |
 | --- | --- |
-| `swetrix.org/swetrix.js` + `swetrix.init(PID)` | A7s single tag (`1.95 KB` gzip, zero init setup) |
+| `swetrix.org/swetrix.js` + `swetrix.init(PID)` | `a7s-privacy.js` (`data-site`) |
 | `swetrix.track({ ev: 'Signup', meta })` | `a7s('Signup', meta)` |
 | `swetrix.trackViews()` | Automatic on page load & SPA routes |
 | `swetrix.trackErrors()` | Keep separate dedicated error tracker (e.g. Sentry) if needed |
@@ -26,7 +26,7 @@ My A7s site key is SITE_KEY. Move this project's analytics from Swetrix to A7s i
 Step 1, side by side:
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views by itself, route changes included. Add no page view calls.
 - Mirror every `swetrix.track({ ev, meta })` call to `window.a7s?.(ev, meta)` (exclude PII).
 - Skip `swetrix.trackViews()` (A7s tracks pageviews and SPA transitions automatically).

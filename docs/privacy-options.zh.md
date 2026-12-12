@@ -1,7 +1,64 @@
 ---
 title: 隐私选项
-description: 脚本在浏览器里存什么、无 Cookie 模式，以及 A7s 从不保存的内容。
+description: 在浏览器中过滤网址、遮盖动态路径，并选择访客识别方式。了解发送和保存的数据有何区别。
 ---
+
+## 在浏览器发送前过滤网址
+
+网址过滤、访客标识存储和用户同意分别控制。原版 `a7s.js` 和 `a7s-quality.js` 即使开启无 Cookie 模式，也可能发送完整的页面网址（含查询参数和片段）及浏览器提供的来源网址。要在发送前过滤，请替换脚本并重新部署。只给原版脚本添加新属性不会生效。
+
+需要分析推广效果时，建议选择 `standard`。不需要推广和来源信息时，可选 `strict`。两者都保留协议、主机、端口和路径，移除井号片段。过滤参数后仍会统计访问。
+
+```html
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+`standard` 最多保留五个推广字段（`utm_source`、`utm_medium`、`utm_campaign`、`utm_content`、`utm_term`），来源网址仅保留协议、主机和端口。已识别的广告点击标识只保留存在标记，例如 `gclid=1`。其余查询参数（含 `ref` 和 `source`）都会移除。`strict` 会移除所有查询参数和来源网址，因此直接访问的占比可能上升。
+
+例如，旅游网站可以保留活动名称、去掉搜索词，同时正常统计这次访问。
+
+```text
+https://travel.example/tours?utm_campaign=spring&q=lake#map
+  standard → https://travel.example/tours?utm_campaign=spring
+  strict   → https://travel.example/tours
+```
+
+如需完全移除查询参数和来源网址，请切换为 `data-url-privacy="strict"`。单页路由切换、自动事件、自定义事件和收入事件使用相同的过滤规则。如需流量质量检测，请使用 `a7s-quality-privacy.js`，保留其他属性。
+
+仅保留你能控制取值的 UTM 字段。网址路径和允许的字段值里也可能有个人信息。下例只保留两个 UTM 字段，移除来源网址，并遮盖两类路径中的动态部分。
+
+```html
+<script defer data-site="SITE_KEY"
+  data-url-privacy="standard"
+  data-utm-allowlist="utm_source,utm_campaign"
+  data-referrer="none"
+  data-mask-paths="/orders/:id,/users/:name"
+  referrerpolicy="no-referrer"
+  src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+规则 `/orders/:id` 会把 `/orders/42/items` 变为 `/orders/:id/items`。按完整路径段匹配前缀，区分大小写。最多填写 32 条规则，用英文逗号分隔。每条最长 256 个字符，至少包含一个 `:id` 这样的占位符，末尾不要加斜杠。无效规则可能导致事件无法发送。
+
+如需移除自定义属性或取消某个事件，请在自己的 JavaScript 中定义同步全局函数，确保它**先于统计脚本执行**。在标签上添加 `data-before-send="filterA7s"`，属性值只填函数名，不带括号或点号。
+
+```js
+window.filterA7s = function (event) {
+  const path = new URL(event.url).pathname;
+  if (path === '/private' || path.startsWith('/private/')) return null;
+  if (event.props) delete event.props.search_text;
+  return event;
+};
+```
+
+函数收到的 `name`、`url`、`referrer` 和 `props` 已经过网址过滤。保留事件名，可修改同源绝对网址和属性，然后返回事件。发送前会再次过滤网址。返回 `null` 或 `false` 可取消本次发送。函数不存在、抛错、返回 Promise 或无效结果时，也会跳过本次发送。
+
+## 检查实际请求
+
+打开浏览器的「网络」面板，检查脚本下载和 `/api/event` 请求。分别测试首次访问、单页应用切换路由和自定义事件，查看页面网址（`u`）、来源（`r`）、属性（`p`）和 HTTP 请求头 `Referer`。`referrerpolicy="no-referrer"` 控制脚本下载。隐私版脚本在上报事件时也会省略该请求头，同源代理同样适用。
+
+统计库保存页面主机名、路径、可用的 UTM 字段，以及外部来源的主机名和可用路径。页面网址字段不保存原始查询串。使用原版脚本或服务端上报时，如果没有 `utm_source`，`ref` 或 `source` 的值可用作来源。广告点击参数名也会参与渠道判断。
+
+请勿在事件名、属性或网址中填写个人信息。敏感路径要明确配置遮盖规则。手动上报的服务端事件和代理日志需另行清理。保留现有的用户同意机制。修改只影响今后的请求。
 
 ## 默认：一个随机的访客标识
 
@@ -16,7 +73,7 @@ description: 脚本在浏览器里存什么、无 Cookie 模式，以及 A7s 从
 1. 给标签加上 `data-cookieless`：
 
    ```html
-   <script defer data-cookieless data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   <script defer data-cookieless data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
    ```
 
 2. 在站点设置里打开**无 Cookie 模式**，这样还带着旧标签的页面发来的标识也会被忽略。
@@ -37,7 +94,6 @@ description: 脚本在浏览器里存什么、无 Cookie 模式，以及 A7s 从
 
 - IP 地址。它只在处理请求的过程中使用，不会写入统计数据库。
 - 完整的 User-Agent 文本。只保存从中识别出的浏览器、操作系统和设备。
-- 查询参数，`utm_source`、`utm_medium` 和 `utm_campaign` 除外。
 - 任何能把一个人在不同网站之间关联起来的信息。
 
 ## 用户同意

@@ -5,13 +5,15 @@ description: Untersuche Spitzen bei Direktzugriffen und vergleiche Besuche mit u
 
 [Plausible](https://plausible.io/docs/bot-traffic-filtering) prüft unter anderem Browserautomatisierung, bekannte Bots, Rechenzentren und Zugriffsmuster. Auch [Google Analytics](https://support.google.com/analytics/answer/18765056?hl=en) filtert bekannte Bots. Wer diese Prüfungen als normaler Browser passiert, kann bei beiden Diensten als Besucher erscheinen. Auch die Standardansicht von A7s kann solche Aufrufe enthalten. Mit der Traffic-Qualität kannst du die Besuche unabhängig davon anhand beobachteter Eingaben vergleichen.
 
-## Traffic-Qualität · a7s-quality.js
+## Traffic-Qualität
 
-Aktiviere in den Tracking-Optionen der Website die Traffic-Qualität. Ersetze im vorhandenen Tag nur `a7s.js` durch `a7s-quality.js`. Behalte den öffentlichen Website-Schlüssel, die Einwilligung und alle Attribute bei. Lade nur ein Skript. Für einen eigenen Proxy verwende die aktualisierte Vorlage für `/js/a7s-quality.js` und behalte `data-api`. Die erweiterte Version bleibt unter 3 KB mit gzip, die Standardversion unter 2 KB.
+Für die Traffic-Qualität ersetzen Sie `a7s-privacy.js` durch `a7s-quality-privacy.js`. Im Kompatibilitätsmodus ersetzen Sie `a7s.js` durch `a7s-quality.js`. Behalten Sie Website-Schlüssel, Attribute, Warteschlange und Einwilligungsregeln bei. Passen Sie gegebenenfalls die Proxy-Route an. Laden Sie nur ein Skript.
 
 ```html
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s-quality.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-quality-privacy.js"></script>
 ```
+
+Der erste Seitenaufruf wartet nicht auf Eingaben. Zum Abschalten wechseln Sie zurück zum entsprechenden Skript ohne Qualitätsmessung. Vorhandene Daten verfallen mit den Rohdaten. [URL-Datenschutz](/de/docs/privacy-options)
 
 ## So funktioniert es
 

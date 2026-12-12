@@ -5,13 +5,15 @@ description: 직접 유입이 급증할 때 첫 페이지부터 입력이 있는
 
 [Plausible](https://plausible.io/docs/bot-traffic-filtering)은 브라우저 자동화, 알려진 봇, 데이터 센터 네트워크와 비정상적인 패턴을 검사합니다. [Google Analytics](https://support.google.com/analytics/answer/18765056?hl=en)도 알려진 봇을 제외합니다. 일반 브라우저처럼 보이는 자동화 트래픽이 검사를 통과하면 두 서비스 모두 실제 방문자와 함께 집계할 수 있습니다. A7s 기본 통계에도 포함될 수 있습니다. 트래픽 품질을 사용하면 관찰된 입력에 따라 방문을 비교할 수 있습니다.
 
-## 트래픽 품질 · a7s-quality.js
+## 트래픽 품질
 
-사이트 추적 옵션에서 트래픽 품질을 선택하세요. 기존 태그에서 `a7s.js`만 `a7s-quality.js`로 교체하세요. 공개 사이트 키, 동의 조건, 모든 속성을 유지하고 스크립트를 하나만 로드하세요. 자체 프록시를 쓰면 새 템플릿으로 `/js/a7s-quality.js`를 제공하고 `data-api`는 유지하세요. gzip 압축 후 확장판은 3 KB 미만, 기본판은 2 KB 미만입니다.
+트래픽 품질을 측정하려면 `a7s-privacy.js`를 `a7s-quality-privacy.js`로 교체하세요. 호환 모드에서는 `a7s.js`를 `a7s-quality.js`로 교체하세요. 사이트 키, 속성, 대기열, 동의 절차를 유지하세요. 필요한 경우 프록시 경로도 업데이트하세요. 스크립트는 하나만 로드하세요.
 
 ```html
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s-quality.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-quality-privacy.js"></script>
 ```
+
+첫 페이지뷰는 사용자 입력을 기다리지 않습니다. 품질 신호 수집을 중지하려면 품질 측정 기능이 없는 원래 스크립트로 돌아가세요. 기존 기록은 원시 데이터 보존 기간이 끝나면 만료됩니다. [URL 개인정보 보호](/ko/docs/privacy-options)
 
 ## 판단 기준
 

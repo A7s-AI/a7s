@@ -1,9 +1,9 @@
 ---
 title: Google Analytics 4（GA4）
-description: 一键 Google OAuth（或上传 GA4 CSV）导入 GA4 历史数据，并让编程 Agent 平滑把代码从 gtag.js 迁移到不到 2 KB 的 A7s。
+description: 一键 Google OAuth（或上传 GA4 CSV）导入 GA4 历史数据，并让编程 Agent 平滑把代码从 gtag.js 迁移到 A7s。
 ---
 
-从 Google Analytics 4 迁到 A7s 只需两步：**一键导入 GA4 历史数据**，再把 `gtag.js` 切换为不到 2 KB 的 A7s 脚本（先双计对账，确认无误再下线 GA4）。
+从 Google Analytics 4 迁到 A7s 只需两步：**一键导入 GA4 历史数据**，再把 `gtag.js` 切换为 A7s 脚本（先双计对账，确认无误再下线 GA4）。
 
 ## 1. 一键导入 GA4 历史数据（历史零丢失）
 
@@ -25,7 +25,7 @@ description: 一键 Google OAuth（或上传 GA4 CSV）导入 GA4 历史数据�
 
 | GA4 | A7s |
 | --- | --- |
-| `gtag.js`（约 50 KB） | `a7s.js`（gzip 不到 2 KB） |
+| `gtag.js`（约 50 KB） | `a7s-privacy.js` |
 | 自动页面浏览与 SPA 路由 | 自动页面浏览与 SPA 路由 |
 | 增强型衡量（出站点击、文件下载、滚动深度、表单提交） | 原生可选属性：`data-outbound-links`、`data-file-downloads`、`data-scroll-depth`、`data-form-submissions` |
 | `gtag('event', 'sign_up', { method: 'email' })` | `a7s('sign_up', { method: 'email' })` |
@@ -48,7 +48,7 @@ description: 一键 Google OAuth（或上传 GA4 CSV）导入 GA4 历史数据�
 阶段 1B — 代码并行双计（绝对不要删除原 GA4 代码）：
 - 在公共 <head> 中、现有 GA4 代码旁边按顺序加入这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" data-outbound-links data-file-downloads data-scroll-depth src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-outbound-links data-file-downloads data-scroll-depth data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动记录页面浏览和 SPA 路由跳转，无需手动补发 pageview。
 - 在每个 gtag('event', name, params) 旁用 try/catch 补一行 window.a7s?.(name, props)，保留最多 16 个标量属性（字符串、数字或布尔值），保留原 gtag 调用不动。
 - 遇到 gtag('event', 'purchase', ...) 时补一行 window.a7s?.('revenue', { amount: value, currency, orderId: transaction_id })，或备注将由 A7s 的 Stripe/Creem/Waffo/Dodo 原生连接器同步。

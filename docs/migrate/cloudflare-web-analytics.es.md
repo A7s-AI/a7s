@@ -23,7 +23,7 @@ La clave de mi sitio en A7s es SITE_KEY. Pasa la analítica de este proyecto de 
 Paso 1, en paralelo:
 - Agrega estas dos líneas, en este orden, dentro de <head> en todas las páginas, una sola vez:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   El script cuenta las páginas vistas por sí solo, incluidos los cambios de ruta. No agregues llamadas de páginas vistas.
 - Deja donde está cualquier etiqueta beacon.min.js que ya exista. Si no hay ninguna en el código, dímelo: probablemente Cloudflare la está inyectando, y yo revisaré el panel.
 - Al final, haz una lista de los archivos que cambiaste.

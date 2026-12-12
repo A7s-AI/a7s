@@ -22,8 +22,10 @@ Google アカウントか、メールで届くコードを使って[新規登録
 サイトのすべてのページで、`<head>` の中にタグを入れます。
 
 ```html
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
+
+[URL のプライバシー](/ja/docs/privacy-options) · プライバシー版を使うと、ブラウザで送信前に URL を絞り込めます。既存のタグを差し替え、同意管理とプロキシの設定を維持してください。
 
 `SITE_KEY` を自分のサイトキーに置き換えてください。ページの読み込み中にコードから `a7s()` を呼び出す場合は、[スクリプトタグ](/ja/docs/script)にある 1 行のスタブをタグの前に置きます。通常は共通のレイアウトやテンプレートがすべてのページの `<head>` を出力しているので、タグはそこに 1 度入れるだけで済みます。タグの働きは[スクリプトタグ](/ja/docs/script)で、主なフレームワークでの置き場所は[シングルページアプリ](/ja/docs/single-page-apps)で説明しています。
 
@@ -38,7 +40,7 @@ Google アカウントか、メールで届くコードを使って[新規登録
 スクリプトは `localhost` などのローカルアドレスからは何も送信しないため、開発サーバーで配信したページはカウントされません。ローカルで試すには、ドメインを `localhost` にした 2 つ目のサイトを追加し、開発中はタグに `data-debug` を付けてください。こうすると `localhost` からも送信され、各イベントがブラウザのコンソールに出力されます。
 
 ```html
-<script defer data-debug data-site="LOCALHOST_SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+<script defer data-debug data-site="LOCALHOST_SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
 ## 5. JavaScript を実行しない AI も見る

@@ -13,7 +13,7 @@ Seline 从 `cdn.seline.com` 加载 `seline.js`（实测 `1.88 KB` gzip），通�
 
 | Seline | A7s |
 | --- | --- |
-| Seline script (`cdn.seline.com/seline.js`, `data-token`) | A7s script (`https://a7s.ai/js/a7s.js`, `data-site`) |
+| Seline script (`cdn.seline.com/seline.js`, `data-token`) | A7s script (`https://a7s.ai/js/a7s-privacy.js`, `data-site`) |
 | `seline.track('Signup', { tier: 'pro' })` | `a7s('Signup', { tier: 'pro' })` |
 | `data-sln-event="upgrade"` | `data-a7s-event="upgrade"` |
 | `seline.setUser(...)` (PII) | Skip PII — connect Stripe/Creem/Waffo webhooks natively in A7s |
@@ -30,7 +30,7 @@ Seline 从 `cdn.seline.com` 加载 `seline.js`（实测 `1.88 KB` gzip），通�
 阶段 1 — 代码并行安装与事件镜像（暂不删除原 Seline 代码）：
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在每个 `seline.track(name, props)` 旁补一行 `window.a7s?.(name, props)`（过滤掉邮箱/姓名等 PII）。
 - 在带有 `data-sln-event` 的元素上同步加上 `data-a7s-event`。

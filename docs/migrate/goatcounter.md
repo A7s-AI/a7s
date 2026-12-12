@@ -9,11 +9,11 @@ Export your GoatCounter CSV (**Settings → Export**) and upload it at **Site Se
 
 ## 2. How GoatCounter maps to A7s
 
-GoatCounter loads `count.js` from `gc.zgo.at` (`3.25 KB` gzip measured — 67% heavier than A7s) and tracks custom events via `window.goatcounter.count({ path, event: true })`.
+GoatCounter loads `count.js` from `gc.zgo.at` (`3.25 KB` gzip measured) and tracks custom events via `window.goatcounter.count({ path, event: true })`.
 
 | GoatCounter | A7s |
 | --- | --- |
-| `gc.zgo.at/count.js` (`data-goatcounter`) | A7s script (`1.95 KB` gzip — 67% lighter, `data-site`) |
+| `gc.zgo.at/count.js` (`data-goatcounter`) | `a7s-privacy.js` (`data-site`) |
 | `goatcounter.count({ path: 'click-cta', event: true })` | `a7s('click-cta')` |
 | `goatcounter.count({ path })` (pageview) | Automatic on page load & History API route changes |
 
@@ -29,7 +29,7 @@ Move this project's analytics from GoatCounter to A7s in two stages. Complete St
 Stage 1 — Side-by-side installation & event mirroring (do NOT remove GoatCounter yet):
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views and SPA route transitions automatically. Add no manual pageview calls.
 - Mirror every `goatcounter.count({ path, title, event: true })` event call to `window.a7s?.(path || title)`.
 - Skip plain pageview `goatcounter.count()` calls — A7s tracks SPA routes automatically.

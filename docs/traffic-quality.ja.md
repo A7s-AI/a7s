@@ -5,13 +5,15 @@ description: 直接流入が急増したとき、入力があった訪問とそ�
 
 [Plausible](https://plausible.io/docs/bot-traffic-filtering) はブラウザーの自動操作、既知のボット、データセンターのネットワークや不自然なアクセスパターンを調べます。[Google Analytics](https://support.google.com/analytics/answer/18765056?hl=en) も既知のボットを除外します。通常のブラウザーに見える自動アクセスが判定を通過すると、どちらも人の訪問として数えることがあります。A7s の通常の集計にも含まれる可能性があります。トラフィックの質を使うと、操作を観測できた訪問と比較できます。
 
-## トラフィックの質 · a7s-quality.js
+## トラフィックの質
 
-サイトの計測オプションで「トラフィックの質」を選択します。既存のタグの `a7s.js` だけを `a7s-quality.js` に置き換えてください。公開サイトキー、同意の設定、各属性は維持し、スクリプトを二重に読み込まないでください。自分のプロキシを使う場合は更新済みのテンプレートで `/js/a7s-quality.js` を配信し、`data-api` をそのまま残します。gzip 後のサイズは拡張版が 3 KB 未満、通常版が 2 KB 未満です。
+トラフィックの質を測るには `a7s-privacy.js` を `a7s-quality-privacy.js` に差し替えます。互換モードでは `a7s.js` を `a7s-quality.js` に差し替えます。サイトキー、属性、キュー、同意管理を維持し、必要に応じてプロキシのルートも更新します。スクリプトは 1 つだけ読み込んでください。
 
 ```html
-<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s-quality.js"></script>
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-quality-privacy.js"></script>
 ```
+
+初回のページビューは操作を待たずに計測します。操作シグナルの収集を停止するには、品質測定機能のない元のスクリプトに戻してください。既存の記録は生データの保持期間が終わると消えます。 [URL のプライバシー](/ja/docs/privacy-options)
 
 ## 判定方法
 

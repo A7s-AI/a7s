@@ -26,7 +26,7 @@ A chave do meu site no A7s é SITE_KEY. Migre a análise deste projeto do Google
 Etapa 1, lado a lado:
 - Adicione estas duas linhas, nesta ordem, dentro do <head> de todas as páginas, uma única vez, ao lado do código do GA4 que já existe:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   O script conta as visualizações de página sozinho, inclusive as mudanças de rota. Não adicione chamadas de visualização de página.
 - Ao lado de cada chamada gtag('event', name, params), adicione window.a7s?.(name, props), em que props mantém os mesmos parâmetros (strings, números ou booleanos), no máximo 16. Mantenha as chamadas gtag.
 - Ao lado de gtag('event', 'purchase', ...), adicione window.a7s?.('revenue', { amount: value, currency, orderId: transaction_id }).
@@ -43,4 +43,4 @@ Configurações que ficam na interface do Google, como eventos principais, públ
 
 ## Importação histórica do GA4 em 1 clique (OAuth) e eventos automáticos
 
-Abra **Configurações → Integrações**, conecte o **Google Analytics 4** via OAuth somente leitura e importe seu histórico diário com proteção contra duplicidade na data de virada. O `a7s.js` também oferece `data-outbound-links`, `data-file-downloads`, `data-scroll-depth` e `data-form-submissions`.
+Abra **Configurações → Integrações**, conecte o **Google Analytics 4** via OAuth somente leitura e importe seu histórico diário com proteção contra duplicidade na data de virada. O `a7s-privacy.js` também oferece `data-outbound-links`, `data-file-downloads`, `data-scroll-depth` e `data-form-submissions`.

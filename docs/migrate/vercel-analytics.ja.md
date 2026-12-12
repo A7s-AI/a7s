@@ -26,7 +26,7 @@ Vercel Web Analytics はブラウザに何も保存しません。A7s は初期�
 ステップ 1（並行運用）：
 - ルートレイアウトの <head> の中、<Analytics /> の横に、次の 2 行をこの順番で 1 回だけ追加してください：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   ページビューはスクリプトが自動で数えます。ルート遷移も含みます。ページビューの呼び出しは追加しないでください。
 - @vercel/analytics のブラウザ側の track(name, properties) の呼び出しごとに、その横に同じプロパティで window.a7s?.(name, properties) を追加してください。元の呼び出しはそのまま残してください。
 - @vercel/analytics/server の track() の呼び出しについては、その操作のあとに表示されるページを探し、そこに a7s() の呼び出しを追加する案を出してください。サーバー側の呼び出しは追加しないでください。

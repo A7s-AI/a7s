@@ -10,7 +10,8 @@ description: A7s をプロジェクトに導入するための、Claude Code、C
 
 1. すべてのページの <head> を出力している場所（例：Next.js なら app/layout.tsx、Vite アプリなら index.html、サーバーレンダリングのサイトならベーステンプレート）を探し、<head> の中に次の 2 行をこの順番で 1 回だけ追加してください：
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+   設定済みのスクリプトを使い、URL のプライバシー、マスク、コールバック、参照元ポリシーを維持してください。プライバシー版に変更する場合は属性とスクリプト URL の両方を切り替えてください。
    ページビューはスクリプトが自動で数えます。シングルページアプリのルート遷移も含みます。ページビュー用のコードはほかに追加しないでください。
    既存の CSP、同意確認、タグのカスタム属性を維持してください。ドキュメントにアクセスできない場合は、タグの設置と確認だけを行い、省略した手順を報告してください。
 2. 決済がある場合は先に https://a7s.ai/ja/docs/revenue.md を読みます。注文ごとに送信方法は 1 つだけ選び、標準連携、独自の Webhook の順に優先します。どちらもない場合のみ、決済成功後に実際の金額、通貨、注文 ID で一度だけ送信してください。

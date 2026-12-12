@@ -1,7 +1,64 @@
 ---
 title: Opciones de privacidad
-description: Qué guarda el script en el navegador, cómo funciona el modo sin cookies y qué no guarda nunca A7s.
+description: Filtra las URL en el navegador, oculta rutas dinámicas y elige cómo identificar a los visitantes que regresan.
 ---
+
+## Filtrar las URL antes de enviarlas
+
+El filtrado de URL, el almacenamiento del identificador de visitante y el consentimiento se controlan por separado. Incluso sin cookies, los scripts originales `a7s.js` y `a7s-quality.js` pueden enviar la URL completa de la página, incluida la consulta y el fragmento, y la referencia que proporciona el navegador. Sustituye el script y vuelve a desplegar el sitio. Los atributos nuevos por sí solos no funcionan con los archivos originales.
+
+Usa `standard` para medir campañas. Si no necesitas datos de campañas ni referencias, elige `strict`. Ambos conservan el origen y la ruta, eliminan el fragmento y cuentan la visita aunque se quiten parámetros.
+
+```html
+<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+`standard` conserva hasta cinco campos de campaña (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) y solo el origen de la referencia. Sustituye los identificadores de clic publicitario reconocidos por marcas de presencia como `gclid=1`. Elimina los demás parámetros, incluidos `ref` y `source`. `strict` elimina toda la consulta y la referencia, por lo que más visitas pueden aparecer como directas.
+
+Por ejemplo, un sitio de viajes puede conservar el nombre de la campaña y eliminar el término de búsqueda sin perder la visita.
+
+```text
+https://travel.example/tours?utm_campaign=spring&q=lake#map
+  standard → https://travel.example/tours?utm_campaign=spring
+  strict   → https://travel.example/tours
+```
+
+Para omitir toda la consulta y la referencia, usa `data-url-privacy="strict"`. Los filtros se aplican a las rutas de una SPA, los eventos automáticos y personalizados y los ingresos. Para medir la calidad del tráfico, usa `a7s-quality-privacy.js` con los mismos atributos.
+
+Conserva solo valores UTM cuyo contenido controles. Las rutas y los valores permitidos también pueden contener datos personales. Esta etiqueta conserva dos campos UTM, elimina la referencia y oculta los segmentos dinámicos de dos rutas.
+
+```html
+<script defer data-site="SITE_KEY"
+  data-url-privacy="standard"
+  data-utm-allowlist="utm_source,utm_campaign"
+  data-referrer="none"
+  data-mask-paths="/orders/:id,/users/:name"
+  referrerpolicy="no-referrer"
+  src="https://a7s.ai/js/a7s-privacy.js"></script>
+```
+
+La regla `/orders/:id` convierte `/orders/42/items` en `/orders/:id/items`. Se comparan segmentos completos desde el inicio de la ruta, distinguiendo mayúsculas y minúsculas. Admite hasta 32 patrones separados por comas, de hasta 256 caracteres cada uno, sin barra final y con un marcador como `:id`. Un patrón inválido puede impedir el envío.
+
+Para eliminar una propiedad o cancelar un evento, define una función global síncrona en tu JavaScript **antes** del script de análisis. Añade `data-before-send="filterA7s"` a la etiqueta. Usa solo el nombre de la función, sin paréntesis ni puntos.
+
+```js
+window.filterA7s = function (event) {
+  const path = new URL(event.url).pathname;
+  if (path === '/private' || path.startsWith('/private/')) return null;
+  if (event.props) delete event.props.search_text;
+  return event;
+};
+```
+
+La función recibe `name`, `url`, `referrer` y `props` tras el filtrado. Conserva el nombre, modifica si quieres la URL absoluta del mismo origen o las propiedades y devuelve el evento. Se filtra la URL de nuevo. Devuelve `null` o `false` para cancelar el envío. Si la función falta, falla o devuelve una promesa o un resultado inválido, se omite el evento.
+
+## Comprobar las solicitudes
+
+En la pestaña Red del navegador, inspecciona la descarga del script y las peticiones a `/api/event` en la primera carga, al cambiar de ruta en una SPA y con un evento personalizado. Revisa la página (`u`), la referencia (`r`), las propiedades (`p`) y la cabecera HTTP `Referer`. `referrerpolicy="no-referrer"` se aplica a la descarga. El script de privacidad omite la cabecera al enviar eventos, incluso con un proxy del mismo origen.
+
+La base de datos de estadísticas guarda el host y la ruta de la página, los campos UTM disponibles y, para las referencias externas, el host y la ruta cuando se proporciona. La URL almacenada no contiene la consulta original. Con scripts originales o eventos del servidor, `ref` o `source` pueden indicar la fuente si falta `utm_source`. Los nombres de parámetros publicitarios pueden influir en la clasificación del canal.
+
+Evita datos personales en los nombres de eventos, propiedades y URL. Enmascara las rutas sensibles de forma explícita. Filtra por separado los eventos enviados por tu servidor y los registros del proxy. Mantén los controles de consentimiento. Los cambios solo se aplican a solicitudes futuras.
 
 ## Lo predeterminado: un ID de visitante aleatorio
 
@@ -16,7 +73,7 @@ Algunos sitios no pueden guardar nada en el navegador. Para ellos:
 1. Agrega `data-cookieless` a la etiqueta:
 
    ```html
-   <script defer data-cookieless data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   <script defer data-cookieless data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
    ```
 
 2. Activa **Sin cookies** en la configuración del sitio, para que se ignore el ID que envíe una página que todavía tenga la etiqueta antigua.
@@ -37,7 +94,6 @@ Si envías eventos mediante un [proxy de origen propio de confianza](/es/docs/sc
 
 - Direcciones IP. Se usan mientras se atiende una solicitud y no se escriben en la base de datos de analítica.
 - El texto completo del user agent. Solo se guardan el navegador, el sistema operativo y el dispositivo que se deducen de él.
-- Cadenas de consulta, excepto `utm_source`, `utm_medium` y `utm_campaign`.
 - Cualquier cosa que siga a una persona de un sitio a otro.
 
 ## Consentimiento

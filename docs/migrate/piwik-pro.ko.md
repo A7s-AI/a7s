@@ -11,7 +11,7 @@ Piwik PRO loads Tag Manager + Consent Manager + Analytics containers from `*.con
 
 | Piwik PRO | A7s |
 | --- | --- |
-| Piwik PRO container + Consent Manager (`18–35 KB+`) | A7s script (`1.95 KB` gzip, cookieless — zero consent banner needed) |
+| Piwik PRO container + Consent Manager (`18–35 KB+`) | `a7s-privacy.js` (`data-site`) |
 | `_paq.push(['trackEvent', cat, action, name])` | `a7s(action, { category: cat, label: name })` |
 | `_paq.push(['trackPageView'])` | Automatic on page load & History API route changes |
 | Action-metered CMP banner loads | Eliminated completely with cookieless A7s |
@@ -26,7 +26,7 @@ My A7s site key is SITE_KEY. Move this project's analytics from Piwik PRO to A7s
 Step 1, side by side:
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views by itself, route changes included. Add no page view calls.
 - Add the A7s snippet beside the Piwik PRO container without removing Piwik PRO yet.
 - Mirror every `_paq.push(['trackEvent', category, action, name])` call to `window.a7s?.(action, { category, label: name })`.

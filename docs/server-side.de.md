@@ -3,6 +3,8 @@ title: Serverseitige Erfassung
 description: Zählen Sie die KI-Crawler und Assistenten, die nie JavaScript ausführen, auf Ihrem Server oder im Edge-Netzwerk.
 ---
 
+[URL-Datenschutz](/de/docs/privacy-options) · Der URL-Filter im Browser gilt nicht für Serveranfragen. Kürzen Sie Seiten- und Verweisadressen vor dem Versand und entfernen Sie sensible Pfade und Werte, auch in eigenen Eigenschaften.
+
 Crawler von KI-Unternehmen und Assistenten, die eine Seite abrufen, um die Frage eines Menschen zu beantworten, laden Ihr HTML herunter und sind wieder weg. Das A7s-Skript führen sie nie aus. Ihr Server oder das Edge-Netzwerk davor sieht jede dieser Anfragen trotzdem, und ein paar Zeilen Code dort können sie an A7s melden.
 
 ## So funktioniert es

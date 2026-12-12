@@ -5,7 +5,7 @@ description: 同时面向开发者与编程 Agent 可直接执行的完整迁移
 
 把老网站迁移到 A7s，从设计第一天起就保证**人能直接看懂、AI Agent（Claude Code、Codex、Cursor、OpenClaw）读完也能端到端直接执行**，而且历史曲线不断档。下面每篇指南都严格遵循**安全两阶段协议**：
 
-1. **阶段一：导入历史数据 + 代码双计并行。** 先把旧统计工具积累的历史数据一键导进 A7s（自动填入防双计切分日期），再在原脚本旁挂上不到 2 KB 的 A7s 脚本并镜像互动事件，**暂不删除任何旧代码**。
+1. **阶段一：导入历史数据 + 代码双计并行。** 先把旧统计工具积累的历史数据一键导进 A7s（自动填入防双计切分日期），再在原脚本旁挂上 A7s 脚本并镜像互动事件，**暂不删除任何旧代码**。
 2. **阶段二：自动对账 + 确认切换。** 跑满 24–72 小时，通过仪表盘或 A7s MCP / HTTP API 对比核验无误后，等你明确拍板再让 Agent 清理旧工具代码。
 
 ## 主流统计历史数据一键导入对照
@@ -41,7 +41,7 @@ A7s 每一篇文档在末尾加 `.md` 都是纯 Markdown（例如 `https://a7s.a
    - **GA4**：打开 `https://a7s.ai/zh/dashboard/sites/<siteId>/settings#ga4-import`，确认 Google OAuth 已连接并匹配好 GA4 媒体资源，核对自动填入的切分日期后点击「导入 GA4 历史数据」（遇到登录、2FA 或验证码时立刻暂停让用户亲自完成）。
    - **Plausible / Umami / Fathom / Simple Analytics / Matomo**：从旧工具后台导出 `.zip` 或 `.csv`（或读取用户提供的文件），打开 `https://a7s.ai/zh/dashboard/sites/<siteId>/settings#import-history`，确认「跳过该日期及之后」，直接上传整包 `.zip` 或 CSV（**不要**手动解压 Plausible `.zip`，也**不要**手动拆分 Umami 原始事件 CSV，A7s 全部自动处理）并点击「开始导入」。
 4. **阶段 1B — 代码双计并行（严禁删除旧统计代码）**：
-   - 在公共 `<head>` 或根布局里按顺序添加一次 A7s 占位脚本与 `<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>`；不要手写 pageview 监听。
+   - 在公共 `<head>` 或根布局里按顺序添加一次 A7s 占位脚本与 `<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>`；不要手写 pageview 监听。
    - 在旧统计的互动事件旁用 `try/catch` 镜像调用 `window.a7s?.(name, props)`，严格复用原有过滤条件（跳过被动曝光事件；绝不发送邮箱、姓名、用户 ID 等 PII）。
    - 运行项目类型检查与测试，向用户汇报：修改了哪些文件、映射与未映射事件清单、历史数据导入的日期范围与总行数，**然后停下来等待确认**。
 5. **阶段 2 — 对账并正式清理（仅等用户明确开口后执行）**：

@@ -13,10 +13,10 @@ Pirsch loads `pa.js` from `api.pirsch.io` (`3.37 KB` gzip measured) and tracks c
 
 | Pirsch Analytics | A7s |
 | --- | --- |
-| Pirsch script (`api.pirsch.io/pa.js`, `data-code`) | A7s script (`https://a7s.ai/js/a7s.js`, `data-site`) |
+| Pirsch script (`api.pirsch.io/pa.js`, `data-code`) | A7s script (`https://a7s.ai/js/a7s-privacy.js`, `data-site`) |
 | `pirsch('Signup', { meta: { plan: 'pro' } })` | `a7s('Signup', { plan: 'pro' })` |
 | `data-pirsch-event="CTA"` | `data-a7s-event="CTA"` |
-| Server-side `pirsch-sdk` middleware hits | Optional A7s Server-Side API (`/docs/server-side`) + 1.95 KB frontend tag |
+| Server-side `pirsch-sdk` middleware hits | Optional A7s Server-Side API (`/docs/server-side`) + frontend tag |
 
 Need zero browser storage? See [privacy options](/docs/privacy-options). See also our full live-tested [A7s vs Pirsch Analytics comparison](/vs/pirsch).
 
@@ -30,7 +30,7 @@ Move this project's analytics from Pirsch Analytics to A7s in two stages. Comple
 Stage 1 — Side-by-side installation & event mirroring (do NOT remove Pirsch Analytics yet):
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-  <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+  <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
   The script counts page views and SPA route transitions automatically. Add no manual pageview calls.
 - Mirror every `pirsch(name, { meta })` call to `window.a7s?.(name, meta)` inside a try/catch (skip duration/non_interactive noise unless meaningful).
 - Beside any `data-pirsch-event` DOM attribute, add `data-a7s-event` with the same event name.

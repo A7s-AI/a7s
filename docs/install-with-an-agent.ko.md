@@ -10,7 +10,8 @@ description: Claude Code, Codex, Cursor에 붙여 넣으면 프로젝트에 A7s�
 
 1. 모든 페이지의 <head>가 렌더링되는 곳(예: Next.js의 app/layout.tsx, Vite 앱의 index.html, 서버 렌더링 사이트의 기본 템플릿)을 찾아, <head> 안에 다음 두 줄을 이 순서대로 한 번만 추가하세요.
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
-   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
+   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+   설정된 스크립트를 사용하세요. URL 개인정보 보호, 경로 마스킹, 콜백, 리퍼러 정책을 유지하세요. 개인정보 보호 버전으로 변경할 때는 속성과 스크립트 URL을 함께 변경하세요.
    스크립트는 싱글 페이지 앱의 라우트 변경을 포함해 페이지뷰를 스스로 집계합니다. 페이지뷰를 보내는 코드는 따로 추가하지 마세요.
    기존 CSP, 동의 확인 절차 및 사용자 지정 태그 속성을 유지하세요. 문서를 읽을 수 없으면 태그만 설치하고 확인한 뒤 건너뛴 단계를 알려 주세요.
 2. 결제 기능이 있으면 먼저 https://a7s.ai/ko/docs/revenue.md 문서를 읽으세요. 주문당 한 가지 방식만 사용하며 기본 커넥터, 자체 웹훅 순으로 선택하세요. 둘 다 없을 때만 결제 성공 확인 후 실제 금액, 통화, 주문 ID로 한 번 보고하세요.
