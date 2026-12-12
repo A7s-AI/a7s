@@ -2,6 +2,12 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.12.7 (2026-12-12)
+
+### Fixes
+- [Traffic quality](https://a7s.ai/docs/traffic-quality) now shows how many visits were measured and what share of those had trusted input. Small groups no longer round to 0% while they still have visits.
+- Public quality reports now revalidate instead of serving an older breakdown while a fresh filter result loads.
+
 ## v2026.12.12.6 (2026-12-12)
 
 - Traffic quality is available in the dashboard, Stats API and MCP. Compare visits with trusted input, silent visits, suspected automation and visits without measurement. Each group keeps the original landing page.
