@@ -27,6 +27,8 @@ The optional script is under 3 KB gzipped. The standard script stays under 2 KB.
 
 Choose **Humans** or **All** on your dashboard, select a date range within raw event retention, then open **Traffic quality** under the chart. Select a group to filter the dashboard. Select it again to remove the filter. The percentages use visits. A returning visitor can belong to several groups across different visits, so adding visitor counts can double-count people.
 
+The line above the bars shows how many visits had measurement. Its interaction rate divides trusted visits by measured visits only. For example, with 40 trusted, 10 quiet and 50 unmeasured visits, trusted visits account for 40% of all visits and 80% of measured visits.
+
 | Group | What it means |
 | --- | --- |
 | Trusted interaction · `trusted` | At least one measured page recorded qualifying browser input. |

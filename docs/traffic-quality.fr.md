@@ -17,6 +17,8 @@ Activez la qualité du trafic dans les options de suivi du site. Dans la balise 
 
 Choisissez une période couverte par les données brutes. Sous le graphique, ouvrez Qualité du trafic et sélectionnez un groupe pour voir les visites à partir de la première page. Cliquez à nouveau pour retirer le filtre. Un visiteur peut figurer dans plusieurs groupes. Une action sur la deuxième page conserve la première page et son origine.
 
+Le nombre de visites mesurées figure au-dessus des groupes. Le taux d’interaction se calcule sur ces seules visites. Avec 40 visites avec interaction, 10 sans et 50 sans mesure, cela donne 40 % du total et 80 % des visites mesurées.
+
 | Qualité du trafic | Comprendre les critères |
 | --- | --- |
 | Interaction de confiance · `trusted` | Au moins une page a reçu une interaction de confiance. |

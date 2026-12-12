@@ -17,6 +17,8 @@ Aktiviere in den Tracking-Optionen der Website die Traffic-Qualität. Ersetze im
 
 Öffne die Traffic-Qualität unter dem Diagramm für einen Zeitraum mit Rohdaten. Wähle eine Gruppe, um ganze Besuche ab der ersten Seite zu sehen. Ein erneuter Klick hebt den Filter auf. Ein Besucher kann in mehreren Gruppen vorkommen. Ein Klick auf der zweiten Seite bewahrt die erste Seite und ihre Quelle.
 
+Über den Gruppen siehst du die Zahl der gemessenen Besuche. Für die Interaktionsrate zählen nur diese Besuche. Bei 40 Besuchen mit Eingabe, 10 ohne und 50 ungemessenen sind das 40 % aller Besuche und 80 % der gemessenen.
+
 | Traffic-Qualität | So funktioniert es |
 | --- | --- |
 | Vertrauenswürdige Interaktion · `trusted` | Mindestens eine Seite hat eine vertrauenswürdige Eingabe gemeldet. |

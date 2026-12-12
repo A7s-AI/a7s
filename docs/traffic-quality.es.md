@@ -17,6 +17,8 @@ En las opciones de seguimiento del sitio, activa Calidad del tráfico. Sustituye
 
 Elige un período con datos sin procesar. Debajo del gráfico, abre Calidad del tráfico y elige un grupo para ver las visitas desde la primera página. Vuelve a pulsar para quitar el filtro. Una persona puede aparecer en varios grupos. Un clic en la segunda página conserva la primera y su origen.
 
+Encima de los grupos se indica cuántas visitas se midieron. La tasa de interacción solo usa las visitas medidas. Si 40 tienen entrada, 10 no y 50 no se midieron, son el 40 % del total y el 80 % de las medidas.
+
 | Calidad del tráfico | Cómo funciona |
 | --- | --- |
 | Interacción de confianza · `trusted` | Al menos una página registró una entrada de confianza. |

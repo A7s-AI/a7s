@@ -17,6 +17,8 @@ Nas opções de rastreamento do site, ative Qualidade do tráfego. Na tag atual,
 
 Escolha um período com dados brutos. Abaixo do gráfico, abra Qualidade do tráfego e selecione um grupo para ver as visitas desde a primeira página. Clique novamente para remover o filtro. Um visitante pode aparecer em vários grupos. Um clique na segunda página preserva a primeira página e a origem.
 
+Acima dos grupos aparece o número de visitas medidas. A taxa de interação usa apenas essas visitas. Com 40 visitas com entrada, 10 sem entrada e 50 não medidas, a parcela é 40% do total e 80% das medidas.
+
 | Qualidade do tráfego | Como funciona |
 | --- | --- |
 | Interação confiável · `trusted` | Pelo menos uma página registrou uma entrada confiável. |
