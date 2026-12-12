@@ -124,7 +124,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 }
 ```
 
-## All 46 MCP tools
+## All 46 native MCP tools
 
 ### Web traffic, workspaces, AI readers & revenue (9 tools)
 
