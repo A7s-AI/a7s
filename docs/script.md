@@ -10,6 +10,8 @@ description: What the < 2 KB A7s script does, the attributes it reads, and the a
 
 The second line is the tag (`< 2 KB` gzipped): put it inside `<head>` on every page you want counted. With `defer` the browser renders the page first. The first line, a stub, is optional. It keeps the calls to `a7s()` that your code makes before the script has loaded, and the script sends them after its first page view.
 
+**[Traffic quality](/docs/traffic-quality)** · Use a7s-quality.js to compare visits with and without trusted input. Keep the original pageview. Replace the existing tag on your site.
+
 ## What it does
 
 - It sends a page view when a page loads, and again when the path changes through the browser's History API, as single-page apps do. A new query string or `#` on the same path is not a new page (unless you opt in with `data-hash-routing`). A page the browser prerenders counts once someone looks at it.

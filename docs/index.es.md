@@ -5,6 +5,8 @@ description: Agrega A7s a un sitio web en pocos minutos y cuenta por separado a 
 
 A7s cuenta a los visitantes de tu sitio web en dos grupos: las personas que usan un navegador y los sistemas de IA que leen tus páginas. Te muestra qué asistentes de IA te envían visitantes y, si registras los pagos, cuánto genera cada fuente.
 
+[Ver visitas con interacción de confianza →](/es/docs/traffic-quality)
+
 ## 1. Crea una cuenta
 
 [Regístrate](/es/auth/register) con Google o con un código que te enviamos por correo electrónico. El plan gratuito no pide tarjeta. Tu cuenta incluye un espacio de trabajo, que es donde están tus sitios.

@@ -5,6 +5,8 @@ description: 用 API 密钥或公开仪表盘，以 JSON 读取统计数据。
 
 A7s 的 API 以 JSON 返回仪表盘上的数字：核心指标、时间序列、热门页面和来源、读过你网站的 AI、此刻正在发生什么，以及收入。所有接口都是只读的。如果想直接问 AI 助手而不是自己写请求，可以把它连到 [MCP 服务](/zh/docs/mcp)，它给出的数字和 API 相同。
 
+[流量质量](/zh/docs/traffic-quality) · `dim=quality` · `filter=quality:is:trusted` · `is` / `is_not` · `trusted`, `quiet`, `suspected`, `unknown`
+
 ## 创建密钥
 
 在 **设置 → API 密钥** 里点 **创建 API 密钥**，起个名字，然后复制密钥。密钥只显示这一次：系统只保存它的哈希，丢了就无法再显示，只能吊销后重新创建。工作区的所有者、管理员和成员可以创建和吊销密钥；查看者能看到有哪些密钥。
@@ -199,7 +201,7 @@ curl "https://a7s.ai/api/sites/st_4f9k2m/stats/cloudflare?period=30d&view=crawle
 | `human` | 只统计真人，`aiVisits` 为 0 |
 | `ai` | 只统计 AI，与真人有关的指标为 0 |
 
-## 筛选与全部 21 个维度
+## 筛选与统计维度
 
 `filter` 用来缩小统计范围，写成 `维度:操作符:值`，可以重复：
 

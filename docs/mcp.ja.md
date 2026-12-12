@@ -15,6 +15,8 @@ https://a7s.ai/mcp
 
 [![A7s.ai (A7s Analytics) MCP connector](https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a7s/a7s)
 
+[トラフィックの質](/ja/docs/traffic-quality) · `get_breakdown` + `dimension: "quality"` · `get_top_stats` + `filters: [{"dimension":"quality","operator":"is","value":"trusted"}]`
+
 ## 接続する
 
 ほとんどのアシスタントは、このアドレスだけで接続できます。追加すると、アシスタントが A7s のページを開きます。ログインして、読み取りを許可するワークスペースを選び、許可してください（[ログインと許可](#ログインと許可)を参照）。

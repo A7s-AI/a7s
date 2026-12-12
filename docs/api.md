@@ -5,6 +5,8 @@ description: Read your statistics as JSON, with an API key or from a public dash
 
 The A7s API returns the numbers of your dashboard as JSON: the headline numbers, time series, top pages and sources, the AI systems that read your site, what is happening right now, and revenue. Every endpoint is read-only. To ask an AI assistant instead of writing requests, connect it to the [MCP server](/docs/mcp), which answers with the same numbers.
 
+[Traffic quality](/docs/traffic-quality) · `dim=quality` · `filter=quality:is:trusted` · `is` / `is_not` · `trusted`, `quiet`, `suspected`, `unknown`
+
 ## Get a key
 
 Under **Settings → API Keys**, choose **Create API Key**, give it a name and copy the key. It is shown once: only a hash of it is stored, so a lost key cannot be shown again; revoke it and create another. The owner, admins and members of a workspace can create and revoke keys; viewers can see which keys exist.

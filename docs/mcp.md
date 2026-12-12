@@ -22,6 +22,8 @@ Verified on the [Glama MCP Connectors directory](https://glama.ai/mcp/connectors
 
 [![A7s.ai (A7s Analytics) MCP connector](https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a7s/a7s)
 
+[Traffic quality](/docs/traffic-quality) · `get_breakdown` + `dimension: "quality"` · `get_top_stats` + `filters: [{"dimension":"quality","operator":"is","value":"trusted"}]`
+
 ## Connect MCP
 
 Most assistants connect by that address alone. When you add it, the assistant opens an A7s consent page: sign in, choose the workspace it may read, and click **Allow** (see [Signing in & permission scopes](#signing-in--permission-scopes)).
@@ -128,7 +130,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 | `get_top_stats` | Visitors, pageviews, AI visits, AI share, AI-referred humans, and revenue, compared with `previous`, `dow` (same day of week), or `yoy`. |
 | `get_session_stats` | Visits (sessions), views per visit, bounce rate, average visit duration, custom interactive events, scroll depth, and active time on page. |
 | `get_timeseries` | Time series by `hour`, `day`, `week`, or `month` with human and AI traffic side by side. |
-| `get_breakdown` | Top rows across any of 21 dimensions (sources, channels, UTMs, pages, entry/exit pages, geo, devices/browsers/OS versions, AI agents, events, custom properties) plus last-30-minute realtime. |
+| `get_breakdown` | Top rows by dimension (sources, channels, UTMs, pages, entry/exit pages, geo, devices/browsers/OS versions, AI agents, events, custom properties) plus last-30-minute realtime. |
 | `get_ai_readers` | AI crawlers (`ai_crawler`), live fetchers (`ai_fetch`), browser agents (`ai_agent`), and other bots with distinct pages and last seen. |
 | `get_realtime` | Active humans and AI clients in the last 5 minutes plus minute-by-minute counts over the last 30 minutes. |
 | `get_revenue` | Verified net revenue, orders, renewals, and refunds attributed by first-touch source, channel, landing page, or country. |

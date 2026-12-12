@@ -10,6 +10,8 @@ description: Was das < 2 KB kleine A7s-Skript tut, welche Attribute es liest und
 
 Die zweite Zeile ist das Tag (`< 2 KB` gzipped): Setzen Sie es auf jeder Seite, die gezählt werden soll, in den `<head>`. Mit `defer` rendert der Browser zuerst die Seite. Die erste Zeile, ein Platzhalter, ist optional. Sie merkt sich die Aufrufe von `a7s()`, die Ihr Code ausführt, bevor das Skript geladen ist, und das Skript sendet sie nach seinem ersten Seitenaufruf.
 
+**[Traffic-Qualität](/de/docs/traffic-quality)** · Mit a7s-quality.js vergleichst du Besuche mit und ohne vertrauenswürdige Eingabe. Der erste Seitenaufruf bleibt erhalten. Ersetze das bisherige Tag.
+
 ## Was es tut
 
 - Es sendet einen Seitenaufruf, wenn eine Seite lädt, und erneut, wenn sich der Pfad über die History API des Browsers ändert, wie es Single-Page-Apps tun. Ein neuer Query-String oder ein `#` auf demselben Pfad gilt nicht als neue Seite (es sei denn, Sie aktivieren ausdrücklich `data-hash-routing`). Eine vom Browser vorab gerenderte Seite zählt erst, sobald jemand sie ansieht.

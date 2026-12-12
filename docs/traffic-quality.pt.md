@@ -1,0 +1,44 @@
+---
+title: Qualidade do tráfego
+description: Investigue picos de tráfego direto e compare visitas com e sem interação desde a página de entrada.
+---
+
+[Plausible](https://plausible.io/docs/bot-traffic-filtering) verifica a automação do navegador, bots conhecidos, redes de data centers e padrões incomuns. O [Google Analytics](https://support.google.com/analytics/answer/18765056?hl=en) também exclui bots conhecidos. Uma automação que imita um navegador comum e passa por esses filtros pode ser contabilizada junto com visitantes reais nas duas ferramentas. A visão padrão do A7s também pode incluí-la. Qualidade do tráfego permite comparar essas visitas pela interação observada.
+
+## Qualidade do tráfego · a7s-quality.js
+
+Nas opções de rastreamento do site, ative Qualidade do tráfego. Na tag atual, substitua apenas `a7s.js` por `a7s-quality.js`. Mantenha a chave pública, as regras de consentimento e os atributos. Carregue apenas um script. Para um proxy próprio, use o modelo atualizado para servir `/js/a7s-quality.js` e mantenha `data-api`. A versão avançada tem menos de 3 KB com gzip e a padrão, menos de 2 KB.
+
+```html
+<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s-quality.js"></script>
+```
+
+## Como funciona
+
+Escolha um período com dados brutos. Abaixo do gráfico, abra Qualidade do tráfego e selecione um grupo para ver as visitas desde a primeira página. Clique novamente para remover o filtro. Um visitante pode aparecer em vários grupos. Um clique na segunda página preserva a primeira página e a origem.
+
+| Qualidade do tráfego | Como funciona |
+| --- | --- |
+| Interação confiável · `trusted` | Pelo menos uma página registrou uma entrada confiável. |
+| Sem interação observada · `quiet` | Todas as páginas foram medidas. Não houve entrada observada nem indícios suficientes de automação. Alguém pode ler sem interagir. |
+| Possível automação · `suspected` | Vários sinais incomuns coincidem. Verifique as páginas de entrada. |
+| Não medido · `unknown` | Nenhuma interação observada e pelo menos uma página sem medição, ou nenhuma página vista. Os totais importados não têm sessões para filtrar. |
+
+O A7s considera as teclas, toques, ações do ponteiro e da roda do mouse que o navegador marca como confiáveis. O deslocamento do ponteiro deve atingir dois pixels CSS. A rolagem sozinha não basta. [WebDriver](https://www.w3.org/TR/webdriver2/#actions) também pode gerar eventos confiáveis. Uma visita direta em computador requer uma única página medida, sem entrada nem eventos personalizados comuns e 30 minutos de inatividade. Além disso, exige um caminho típico de máquina, um documento inicial com status 404 ou 410, as quatro dimensões de janela zeradas ou dez visitas assim em pelo menos seis caminhos profundos distintos na mesma hora UTC, com o mesmo host, país e versões de navegador e sistema.
+
+A primeira visualização é registrada imediatamente. Cada visualização envia no máximo um sinal adicional nos primeiros 30 minutos, sem conteúdo de teclas nem coordenadas. O sinal segue a retenção dos dados brutos e não altera duração, rejeição nem cota. Com [`data-cookieless`](/pt/docs/privacy-options), nada é armazenado no navegador. Visitas suspeitas ainda contam na cota humana. A receita filtrada retorna `null`.
+
+## [API](/pt/docs/api) · [MCP](/pt/docs/mcp)
+
+Use `dim=quality` ou `get_breakdown` com `dimension: "quality"`. Os operadores `is` e `is_not` selecionam sessões completas. Use o ID do site no endereço do painel e sua chave de API.
+
+```sh
+curl -H "Authorization: Bearer $A7S_API_KEY" "https://a7s.ai/api/sites/$SITE_ID/stats/breakdown?period=7d&lens=human&dim=quality"
+curl -H "Authorization: Bearer $A7S_API_KEY" "https://a7s.ai/api/sites/$SITE_ID/stats/breakdown?period=7d&lens=human&dim=entry_page&filter=quality:is:suspected"
+```
+
+`get_top_stats`
+
+```json
+{"site_id":"SITE_ID","period":"7d","lens":"human","filters":[{"dimension":"quality","operator":"is","value":"trusted"}]}
+```

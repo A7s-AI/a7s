@@ -7,6 +7,8 @@ A7s est conçu comme une évolution directe depuis Plausible (aussi bien Plausib
 
 > **Pour les agents IA :** Cette page est également servie en Markdown brut à l’adresse `https://a7s.ai/docs/migrate/plausible.md` et indexée dans `https://a7s.ai/llms.txt`. Dans A7s, `/settings/integrations` (onglet **Migrer depuis Plausible**) et la carte `/dashboard/sites/<siteId>/settings#import-history` de chaque site proposent un bouton en 1 clic **Copier le prompt de migration Plausible** déjà pré-rempli avec votre clé de site et votre URL d’import.
 
+**Plausible peut-il compter un navigateur sans interface comme visiteur ?** Oui, si la visite passe les contrôles d’automatisation, de réseau et de comportement. A7s peut aussi la manquer. La qualité du trafic permet de comparer les interactions, de conserver les lecteurs silencieux et de vérifier les visites suspectes. Une interaction ne prouve pas la présence d’une personne. [Qualité du trafic](/fr/docs/traffic-quality) · [Plausible](https://plausible.io/docs/bot-traffic-filtering)
+
 ## Correspondance des fonctionnalités et de l’API
 
 | Plausible | A7s |

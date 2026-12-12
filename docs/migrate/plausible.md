@@ -7,6 +7,8 @@ A7s is built as a drop-in upgrade from Plausible (both Plausible Cloud and self-
 
 > **For AI agents:** This page is also served as plain Markdown at `https://a7s.ai/docs/migrate/plausible.md` and indexed in `https://a7s.ai/llms.txt`. Inside A7s, both `/settings/integrations` (**Migrate from Plausible** tab) and each site's `/dashboard/sites/<siteId>/settings#import-history` card offer a 1-click **Copy Plausible migration prompt** already pre-filled with your site key and import URL.
 
+**Can Plausible count a headless browser as a visitor?** Yes, if the visit gets past its automation, network and traffic-pattern checks. A7s can miss it too. Enable Traffic quality to separate visits with trusted input, keep quiet readers visible and review suspected automation. Input alone cannot prove that a person visited. [Traffic quality](/docs/traffic-quality) · [Plausible](https://plausible.io/docs/bot-traffic-filtering)
+
 ## Feature & API mapping
 
 | Plausible | A7s |

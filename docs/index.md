@@ -5,6 +5,8 @@ description: Add A7s to a website in a few minutes and see people and AI counted
 
 A7s counts the visitors of your website in two groups: people in a browser, and AI systems that read your pages. It shows which AI assistants send people to you and, if you report payments, what each source earns.
 
+[See which visits had trusted input →](/docs/traffic-quality)
+
 ## 1. Create an account
 
 [Sign up](/auth/register) with Google or with a code sent to your email address. The free plan needs no card. Your account comes with a workspace, which holds your sites.

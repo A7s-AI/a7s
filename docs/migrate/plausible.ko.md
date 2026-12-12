@@ -7,6 +7,8 @@ A7s는 Plausible(Plausible Cloud와 자체 호스팅 Plausible CE 모두)에서 
 
 > **AI 에이전트용 안내:** 이 페이지는 `https://a7s.ai/docs/migrate/plausible.md`에서 순수 Markdown으로도 제공되며 `https://a7s.ai/llms.txt`에 색인되어 있습니다. A7s 앱 안에서는 `/settings/integrations`(**Plausible에서 이전** 탭)와 각 사이트의 `/dashboard/sites/<siteId>/settings#import-history` 카드 모두에서 사이트 키와 가져오기 URL이 미리 채워진 원클릭 **Copy Plausible migration prompt**를 제공합니다.
 
+**Plausible이 헤드리스 브라우저를 방문자로 집계할 수 있나요?** 자동화, 네트워크 및 트래픽 패턴 검사를 통과하면 집계될 수 있습니다. A7s도 놓칠 수 있습니다. 트래픽 품질에서 입력이 있는 방문을 선별하고 조용히 읽는 사람을 유지하며 의심 방문을 검토할 수 있습니다. 입력만으로 실제 사람임을 증명할 수 없습니다. [트래픽 품질](/ko/docs/traffic-quality) · [Plausible](https://plausible.io/docs/bot-traffic-filtering)
+
 ## 기능 및 API 매핑
 
 | Plausible | A7s |

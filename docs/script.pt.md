@@ -10,6 +10,8 @@ description: O que o script de < 2 KB do A7s faz, os atributos que ele lê e a f
 
 A segunda linha é a tag (`< 2 KB` com gzip): coloque-a dentro do `<head>` em todas as páginas que você quer contar. Com `defer`, o navegador renderiza a página primeiro. A primeira linha, um stub, é opcional. Ela guarda as chamadas a `a7s()` que o seu código faz antes de o script carregar, e o script as envia depois da primeira visualização de página.
 
+**[Qualidade do tráfego](/pt/docs/traffic-quality)** · Use a7s-quality.js para comparar visitas com e sem interação confiável e manter a primeira visualização. Substitua a tag atual.
+
 ## O que ele faz
 
 - Envia uma visualização de página quando uma página carrega e novamente quando o caminho muda pela History API do navegador, como fazem as aplicações de página única. Uma nova query string ou um `#` no mesmo caminho não é uma nova página (a menos que você ative `data-hash-routing`). Uma página pré-renderizada pelo navegador só conta quando alguém a visualiza.

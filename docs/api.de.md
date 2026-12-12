@@ -5,6 +5,8 @@ description: Lesen Sie Ihre Statistiken als JSON, mit einem API-Schlüssel oder 
 
 Die A7s-API liefert die Zahlen Ihres Dashboards als JSON: die Kennzahlen, Zeitreihen, die häufigsten Seiten und Quellen, die KI-Systeme, die Ihre Website lesen, was gerade passiert, und den Umsatz. Alle Endpunkte lesen nur. Wenn Sie lieber einen KI-Assistenten fragen, statt Anfragen zu schreiben, verbinden Sie ihn mit dem [MCP-Server](/de/docs/mcp), der mit denselben Zahlen antwortet.
 
+[Traffic-Qualität](/de/docs/traffic-quality) · `dim=quality` · `filter=quality:is:trusted` · `is` / `is_not` · `trusted`, `quiet`, `suspected`, `unknown`
+
 ## Schlüssel erstellen
 
 Wählen Sie unter **Einstellungen → API-Schlüssel** die Schaltfläche **API-Schlüssel erstellen**, geben Sie dem Schlüssel einen Namen und kopieren Sie ihn. Er wird nur einmal angezeigt: Gespeichert wird nur ein Hash, ein verlorener Schlüssel lässt sich also nicht noch einmal anzeigen; widerrufen Sie ihn und erstellen Sie einen neuen. Inhaber, Admins und Mitglieder eines Workspaces können Schlüssel erstellen und widerrufen; Betrachter sehen, welche Schlüssel es gibt.

@@ -7,6 +7,8 @@ A7s ist als direktes Upgrade von Plausible (sowohl Plausible Cloud als auch Self
 
 > **Für KI-Agenten:** Diese Seite wird auch als reines Markdown unter `https://a7s.ai/docs/migrate/plausible.md` ausgeliefert und ist in `https://a7s.ai/llms.txt` indexiert. In A7s bieten sowohl `/settings/integrations` (Tab **Von Plausible migrieren**) als auch die Karte `/dashboard/sites/<siteId>/settings#import-history` jeder Website eine 1-Klick-Schaltfläche **Plausible-Migrationsprompt kopieren**, in der Ihr Website-Schlüssel und Ihre Import-URL bereits vorausgefüllt sind.
 
+**Kann Plausible einen Headless-Browser als Besucher zählen?** Ja, wenn er die Prüfungen auf Automatisierung, Netzwerk und Zugriffsmuster passiert. Auch A7s kann ihn übersehen. Mit der Traffic-Qualität kannst du Eingaben vergleichen, stille Leser behalten und Verdachtsfälle prüfen. Eine Eingabe beweist keine menschliche Identität. [Traffic-Qualität](/de/docs/traffic-quality) · [Plausible](https://plausible.io/docs/bot-traffic-filtering)
+
 ## Funktions- & API-Zuordnung
 
 | Plausible | A7s |

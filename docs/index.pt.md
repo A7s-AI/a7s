@@ -5,6 +5,8 @@ description: Adicione o A7s a um site em poucos minutos e veja pessoas e IA cont
 
 O A7s conta os visitantes do seu site em dois grupos: pessoas em um navegador e sistemas de IA que leem suas páginas. Ele mostra quais assistentes de IA enviam pessoas até você e, se você informar os pagamentos, quanto cada origem rende.
 
+[Ver visitas com interação confiável →](/pt/docs/traffic-quality)
+
 ## 1. Crie uma conta
 
 [Cadastre-se](/pt/auth/register) com o Google ou com um código enviado ao seu e-mail. O plano gratuito não pede cartão. Sua conta já vem com um espaço de trabalho, onde ficam os seus sites.

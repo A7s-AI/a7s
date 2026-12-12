@@ -5,6 +5,8 @@ description: Binden Sie A7s in wenigen Minuten in eine Website ein und sehen Sie
 
 A7s zählt die Besucher Ihrer Website in zwei Gruppen: Menschen im Browser und KI-Systeme, die Ihre Seiten lesen. Es zeigt, welche KI-Assistenten Ihnen Besucher schicken, und, wenn Sie Zahlungen melden, was jede Quelle einbringt.
 
+[Besuche mit vertrauenswürdiger Eingabe ansehen →](/de/docs/traffic-quality)
+
 ## 1. Konto anlegen
 
 [Registrieren Sie sich](/de/auth/register) mit Google oder mit einem Code, den wir an Ihre E-Mail-Adresse schicken. Für den kostenlosen Tarif brauchen Sie keine Kreditkarte. Zu Ihrem Konto gehört ein Workspace, der Ihre Websites enthält.

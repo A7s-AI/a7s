@@ -15,6 +15,8 @@ Vérifié dans le [répertoire Glama MCP Connectors](https://glama.ai/mcp/connec
 
 [![A7s.ai (A7s Analytics) MCP connector](https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a7s/a7s)
 
+[Qualité du trafic](/fr/docs/traffic-quality) · `get_breakdown` + `dimension: "quality"` · `get_top_stats` + `filters: [{"dimension":"quality","operator":"is","value":"trusted"}]`
+
 ## Connecter un assistant
 
 La plupart des assistants se connectent avec cette seule adresse. Quand vous l’ajoutez, l’assistant ouvre une page A7s : connectez-vous, choisissez l’espace de travail qu’il pourra lire et autorisez-le (voir [Se connecter](#se-connecter)).

@@ -7,6 +7,8 @@ A7s 从设计之初就面向 Plausible（含 Plausible Cloud 与自托管 CE）�
 
 > **写给 AI Agent：** 本页同时提供纯 Markdown 版本 `https://a7s.ai/zh/docs/migrate/plausible.md`（英文原版 `https://a7s.ai/docs/migrate/plausible.md`，均已收录于 `https://a7s.ai/llms.txt`）。在 A7s 后台的 `/settings/integrations`（**从 Plausible 迁移**标签）以及每个站点的 `/dashboard/sites/<siteId>/settings#import-history` 卡片里，都可以**一键复制已自动填入 SITE_KEY 和站点导入地址的迁移提示词**。
 
+**Plausible 会把无头浏览器算作真人吗？** 有可能。伪装流量通过自动化浏览器、网络和访问模式等检查后，仍可能计入访客。A7s 也可能漏判。开启流量质量后，可以单独查看发生过可信交互的访问，保留静默读者，并核查疑似自动化流量。交互本身不能证明对方是真人。 [流量质量](/zh/docs/traffic-quality) · [Plausible](https://plausible.io/docs/bot-traffic-filtering)
+
 ## 能力与语法对照
 
 | Plausible | A7s |

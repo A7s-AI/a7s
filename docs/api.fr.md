@@ -5,6 +5,8 @@ description: Lisez vos statistiques en JSON, avec une clé API ou depuis un tabl
 
 L’API A7s renvoie en JSON les chiffres de votre tableau de bord : les chiffres clés, les séries temporelles, les pages et sources principales, les systèmes d’IA qui lisent votre site, ce qui se passe en ce moment et les revenus. Toutes les routes sont en lecture seule. Pour interroger un assistant IA plutôt que d’écrire des requêtes, connectez-le au [serveur MCP](/fr/docs/mcp), qui répond avec les mêmes chiffres.
 
+[Qualité du trafic](/fr/docs/traffic-quality) · `dim=quality` · `filter=quality:is:trusted` · `is` / `is_not` · `trusted`, `quiet`, `suspected`, `unknown`
+
 ## Obtenir une clé
 
 Dans **Paramètres → Clés API**, choisissez **Créer une clé API**, donnez-lui un nom et copiez la clé. Elle n’est affichée qu’une fois : seul un hachage en est conservé, si bien qu’une clé perdue ne peut plus être affichée ; révoquez-la et créez-en une autre. Le propriétaire, les administrateurs et les membres d’un espace de travail peuvent créer et révoquer des clés ; les lecteurs peuvent voir quelles clés existent.

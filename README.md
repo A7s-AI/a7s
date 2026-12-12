@@ -39,6 +39,10 @@
 
 <a id="english"></a>
 
+## See which visits included trusted input
+
+Disguised browser automation can pass the filters in [Plausible](https://plausible.io/docs/bot-traffic-filtering), [GA4](https://support.google.com/analytics/answer/18765056?hl=en) and A7s. [Try the Traffic quality example](https://a7s.ai/docs/traffic-quality) or [read the setup guide](./docs/traffic-quality.md). One optional script lets you investigate suspicious Direct traffic and filter whole visits without losing the landing page.
+
 ## About This Repository
 
 The A7s core platform (`a7s.ai`) is proprietary software, while **our official Agent Skill &amp; MCP Plugin, all 8-language documentation, and community issue tracking live publicly right here**:
@@ -150,6 +154,8 @@ Looking to migrate from another tool? Explore our live-tested **[32+ Alternative
 <a id="chinese"></a>
 
 ## 中文说明 · A7s 官方 Agent Skill、文档与社区 Issue 仓库
+
+[试试流量质量的交互示例](https://a7s.ai/zh/docs/traffic-quality)。伪装浏览器通过过滤后，Plausible、GA4 和 A7s 都可能将它计入真人访客。换用[增强版脚本](./docs/traffic-quality.zh.md)，可以按可信交互筛选整段访问，同时保留首个落地页和来源。
 
 欢迎来到 **[A7s](https://a7s.ai)**（为 AI Agent 时代而生的网站统计工具）的公开仓库！
 

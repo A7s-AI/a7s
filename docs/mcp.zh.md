@@ -22,6 +22,8 @@ https://a7s.ai/mcp
 
 [![A7s.ai (A7s Analytics) MCP connector](https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a7s/a7s)
 
+[流量质量](/zh/docs/traffic-quality) · `get_breakdown` + `dimension: "quality"` · `get_top_stats` + `filters: [{"dimension":"quality","operator":"is","value":"trusted"}]`
+
 ## 连接 MCP
 
 绝大多数支持远程 MCP 的客户端只需填这个地址。添加后会自动打开 A7s 授权页：登录、选择允许读取的工作区、点**允许**即可。
@@ -124,7 +126,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 | `get_top_stats` | 独立访客、页面浏览、AI 访问、AI 占比、AI 引荐真人与净收入，支持 `previous` / `dow`（同星期）/ `yoy` 对比。 |
 | `get_session_stats` | 会话次数（Visits）、单次浏览页数、跳出率、平均停留时长、自定义互动事件、平均滚动深度与有效页面停留时长。 |
 | `get_timeseries` | 按 `hour` / `day` / `week` / `month` 返回真人与 AI 并列时间序列。 |
-| `get_breakdown` | 全部 21 个维度明细（来源、渠道、UTM 五维、页面、出入口页、国家/省/市、设备/浏览器/系统版本、AI 爬虫、自定义事件与属性）及近 30 分钟实时明细。 |
+| `get_breakdown` | 各维度明细（来源、渠道、UTM 五维、页面、出入口页、国家/省/市、设备/浏览器/系统版本、AI 爬虫、自定义事件与属性）及近 30 分钟实时明细。 |
 | `get_ai_readers` | AI 爬虫（`ai_crawler`）、实时检索（`ai_fetch`）、浏览器代理（`ai_agent`）与其他机器人，含去重页面数与最后抓取时间。 |
 | `get_realtime` | 最近 5 分钟在线真人与 AI，以及近 30 分钟逐分钟曲线。 |
 | `get_revenue` | 按首次触达来源、渠道、落地页或国家拆分的真实净收入、新购、续费与退款。 |

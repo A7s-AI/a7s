@@ -1,0 +1,73 @@
+---
+title: Traffic quality
+description: Investigate a Direct traffic spike. Compare visits with trusted browser input, quiet visits and suspected automation without losing the landing page.
+---
+
+A Direct traffic spike can look like a successful launch. Before crediting a campaign, check which visits included a click, a keystroke or another browser input. **Traffic quality** lets you select those visits and see them from the landing page, including pages viewed before the first interaction.
+
+## Why a headless browser can appear as a visitor
+
+[Plausible](https://plausible.io/docs/bot-traffic-filtering) checks for browser automation, known bot identifiers, data center networks and unusual traffic patterns. [Google Analytics](https://support.google.com/analytics/answer/18765056?hl=en) filters known bots and documents spikes from scripts that look like ordinary browsers. **If disguised automation passes those checks, Plausible and GA4 can count it alongside people.** The default A7s Humans view can also include such visits. A7s adds a way to compare their behavior without discarding the original traffic.
+
+In [community report #6](https://github.com/A7s-AI/a7s/issues/6), a site owner saw 2,134 visitors in A7s and 675 in a self-hosted Plausible installation on the same day. The owner had added a custom interaction requirement before loading Plausible. The 1,459 difference includes different counting rules. It cannot tell us how many bots visited or how default Plausible would compare.
+
+## Enable it
+
+1. In the site’s installation or settings page, open **Tracking options** and select **Traffic quality**.
+2. Replace the existing tag. If editing by hand, change only `a7s.js` to `a7s-quality.js`. Keep the site key, consent rules, queue stub and any attributes you already use. Load one script.
+3. If your proxy serves the script, redeploy the updated template for `/js/a7s-quality.js`. Keep the event path in `data-api`.
+
+```html
+<script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s-quality.js"></script>
+```
+
+The optional script is under 3 KB gzipped. The standard script stays under 2 KB. Both send the first pageview without waiting for input. To stop collecting input signals, switch the script path back. Existing reports retain the evidence already collected until it expires.
+
+## Read the report
+
+Choose **Humans** or **All** on your dashboard, select a date range within raw event retention, then open **Traffic quality** under the chart. Select a group to filter the dashboard. Select it again to remove the filter. The percentages use visits. A returning visitor can belong to several groups across different visits, so adding visitor counts can double-count people.
+
+| Group | What it means |
+| --- | --- |
+| Trusted interaction · `trusted` | At least one measured page recorded qualifying browser input. |
+| No input observed · `quiet` | All pages were measured, no input was observed and the visit did not meet the review criteria. This can include someone reading quietly, a missing signal or a visit still in progress. |
+| Suspected automation · `suspected` | No input was observed and several unusual signals occurred together. Investigate before excluding anything. |
+| Not measured · `unknown` | No qualifying input was observed and at least one page lacked measurement, or there was no pageview. Includes older standard tags. Imported totals have no session history to filter. |
+
+**Example.** Someone arrives from Google on `/guide`, navigates to `/pricing` and taps the screen. The trusted group retains one visitor, two pageviews and the Google landing page. Sending a custom `verified_human` event instead would change bounce metrics and an event filter would hide the pageviews. Remove that workaround when you switch.
+
+The session ends after 30 minutes of inactivity. The report checks adjacent records around the selected dates and classifies the visit before applying page or source filters. Only rows in the requested range count toward the totals. Other filters keep their normal behavior.
+
+## What qualifies
+
+A7s listens for browser-trusted pointer presses, touch starts, wheel and keyboard events. Pointer movement must reach two CSS pixels from the initial position. A scroll event alone does not qualify. A7s checks for exposed automation indicators on pageview and again before recording input. Known agents and recognized bots stay outside the human groups. Browser automation can still generate [trusted events](https://www.w3.org/TR/webdriver2/#actions). Use this to analyze traffic, never to authenticate a person.
+
+A review candidate is a Direct desktop visit with one measured pageview, no trusted input, no ordinary custom event and at least 30 minutes of inactivity. It also needs one of the following.
+
+- A machine-oriented path such as `/robots.txt` or `/sitemap_index.xml`, a reported 404 or 410 on the initial document where available, or a viewport with all four dimensions at zero.
+- A cluster of at least ten such visits to at least six distinct deep paths in one UTC hour on the same host, grouped by country, browser version and OS version.
+
+The dashboard and `dim=quality` return one primary reason per suspected visit. If signals overlap, `reviewReasons` uses the first match in this order — `missingPage` (404/410), `machinePath`, `zeroViewport`, then `pathBurst`.
+
+The grouping is provisional. Visits can change groups as new pages and input arrive. Country, OS and low engagement alone do not qualify. Compare **Direct** with search traffic over a week and check entry pages before drawing a conclusion.
+
+## Privacy and usage
+
+The page sends at most one extra input marker per pageview, within 30 minutes. It carries no key contents, pointer coordinates or motion trail. The marker is matched to the original view by a site- and visitor-scoped hash of a random page token. It cannot start or extend a visit, alter the bounce rate, or count as a custom event or pageview. [Cookieless mode](/docs/privacy-options) adds no browser storage. Markers follow raw event retention.
+
+**Billing stays on human pageviews.** Recognized bots do not use that quota. A suspected visit still counts until classified otherwise. Filtering never changes your bill. Payments have no quality bucket, so quality-filtered revenue is unavailable (`null`), while the original attribution is preserved.
+
+## API and MCP
+
+In the [Stats API](/docs/api), use `dim=quality` for the four groups or `filter=quality:is:trusted` to select matching sessions. The exact operators are `is` and `is_not`. Use both `quiet` and `suspected` as repeated `is` filters to see all measured visits without observed input. Supply the site ID used in the dashboard URL and an API key from your own environment.
+
+```sh
+curl -H "Authorization: Bearer $A7S_API_KEY" "https://a7s.ai/api/sites/$SITE_ID/stats/breakdown?period=7d&lens=human&dim=quality"
+curl -H "Authorization: Bearer $A7S_API_KEY" "https://a7s.ai/api/sites/$SITE_ID/stats/breakdown?period=7d&lens=human&dim=entry_page&filter=quality:is:suspected"
+```
+
+With [MCP](/docs/mcp), call `get_breakdown` with `dimension: "quality"`, or use this filter in `get_top_stats`. Replace `SITE_ID` with the dashboard site ID.
+
+```json
+{"site_id":"SITE_ID","period":"7d","lens":"human","filters":[{"dimension":"quality","operator":"is","value":"trusted"}]}
+```

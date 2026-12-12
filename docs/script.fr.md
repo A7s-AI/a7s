@@ -10,6 +10,8 @@ description: Ce que fait le script A7s (< 2 Ko), les attributs qu’il lit et la
 
 La deuxième ligne est la balise (`< 2 Ko` compressé en gzip) : placez-la dans le `<head>` de chaque page que vous voulez compter. Avec `defer`, le navigateur affiche d’abord la page. La première ligne, une amorce, est facultative. Elle conserve les appels à `a7s()` que votre code effectue avant le chargement du script, et le script les envoie après sa première page vue.
 
+**[Qualité du trafic](/fr/docs/traffic-quality)** · Avec a7s-quality.js, comparez les visites avec ou sans interaction de confiance en conservant la première page vue. Remplacez la balise existante.
+
 ## Ce qu’il fait
 
 - Il envoie une page vue au chargement d’une page, puis à chaque changement de chemin effectué via l’API History du navigateur, comme le font les applications monopages. Une nouvelle chaîne de requête ou un nouveau `#` sur le même chemin ne constitue pas une nouvelle page (sauf si vous activez `data-hash-routing`). Une page prérendue par le navigateur n’est comptée qu’au moment où quelqu’un la regarde.

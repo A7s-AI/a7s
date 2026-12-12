@@ -10,6 +10,8 @@ description: Qué hace el script de A7s (< 2 KB), qué atributos lee y cómo fun
 
 La segunda línea es la etiqueta (`< 2 KB` comprimida con gzip): colócala dentro de `<head>` en todas las páginas que quieras contar. Con `defer`, el navegador renderiza primero la página. La primera línea, un pequeño código auxiliar, es opcional. Guarda las llamadas a `a7s()` que tu código realiza antes de que se cargue el script, y el script las envía después de su primera página vista.
 
+**[Calidad del tráfico](/es/docs/traffic-quality)** · Usa a7s-quality.js para comparar visitas con y sin interacción de confianza y conservar la primera página vista. Sustituye la etiqueta actual.
+
 ## Qué hace
 
 - Envía una página vista cuando se carga una página, y de nuevo cuando la ruta cambia mediante la History API del navegador, como ocurre en las aplicaciones de una sola página (SPA). Una nueva cadena de consulta o un `#` en la misma ruta no cuenta como una página nueva (salvo que actives `data-hash-routing`). Una página prerrenderizada por el navegador se cuenta cuando alguien la visualiza.

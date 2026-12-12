@@ -5,6 +5,8 @@ description: Leia suas estatísticas em JSON, com uma chave de API ou a partir d
 
 A API do A7s retorna os números do seu painel em JSON: os números principais, séries temporais, as principais páginas e origens, os sistemas de IA que leem o seu site, o que está acontecendo agora e a receita. Todos os endpoints são somente leitura. Para perguntar a um assistente de IA em vez de escrever requisições, conecte-o ao [servidor MCP](/pt/docs/mcp), que responde com os mesmos números.
 
+[Qualidade do tráfego](/pt/docs/traffic-quality) · `dim=quality` · `filter=quality:is:trusted` · `is` / `is_not` · `trusted`, `quiet`, `suspected`, `unknown`
+
 ## Crie uma chave
 
 Em **Configurações → Chaves de API**, escolha **Criar chave de API**, dê um nome a ela e copie a chave. Ela é mostrada uma única vez: só um hash dela é armazenado, então uma chave perdida não pode ser mostrada de novo; revogue-a e crie outra. O proprietário, os administradores e os membros de um espaço de trabalho podem criar e revogar chaves; os visualizadores podem ver quais chaves existem.
