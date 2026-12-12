@@ -106,7 +106,7 @@ Una clave lee todos los sitios de su espacio de trabajo y comparte su límite de
 
 | Herramienta | Qué responde |
 | --- | --- |
-| `list_sites` | Los sitios que puede leer el asistente, con sus ID y sus zonas horarias. |
+| `list_sites` | Los sitios que puede leer el asistente, con sus ID y sus zonas horarias. Con OAuth o una clave API del espacio de trabajo, también devuelve la clave pública `siteKey` y `cookieless` de los sitios autorizados. Los enlaces compartidos omiten ambos campos. |
 | `get_top_stats` | Visitantes, páginas vistas, visitas de IA, la proporción de IA en el tráfico, visitantes enviados por asistentes de IA e ingresos, comparados con el periodo anterior. |
 | `get_timeseries` | Lo mismo a lo largo del tiempo, por hora, por día o por mes. |
 | `get_breakdown` | Los valores principales de una dimensión: páginas, fuentes, canales, campañas, países, dispositivos, navegadores, agentes de IA, eventos. También para los últimos 30 minutos. |
@@ -132,10 +132,10 @@ El asistente tiene 60 solicitudes en cualquier intervalo de 10 segundos y 600 po
 
 ![Diálogo Ask AI de A7s con 4 presets, paquete de 19 secciones y clave API de solo lectura](./media/ask-ai-dialog-en.png)
 
-Además de las 7 herramientas base anteriores, `https://a7s.ai/mcp` ofrece las **46 herramientas nativas** organizadas en 3 niveles de permisos (`stats:read` por defecto; `site:write` e `intelligence:spend` con límite diario de créditos opcionales por clave API):
+El catálogo incluye **46 herramientas** en total, incluidas las anteriores. Las herramientas disponibles dependen del rol y de los permisos. `stats:read` es el valor predeterminado, y `site:write` e `intelligence:spend` son opcionales.
 
 - **Espacio de trabajo, calidad de sesión y anotaciones (4)**: `get_workspace_overview`, `get_session_stats`, `list_annotations`, `create_annotation`
-- **Configuración del sitio y embudos (5 herramientas)**: `create_site`, `get_install_status`, `list_funnels`, `create_funnel`, `get_funnel_report` — Para el agente de programación que instala A7s.
+- **Configuración del sitio y embudos (5 herramientas)**: `create_site`, `get_install_status`, `list_funnels`, `create_funnel`, `get_funnel_report` — Para el agente de programación que instala A7s. Si el dominio coincide, usa `siteKey` en `data-site` y añade `data-cookieless` cuando `cookieless` esté activo. `create_site` requiere OAuth, `site:write` y permiso para añadir sitios. Una clave API con escritura permite crear embudos aprobados, pero no sitios. Si falta una herramienta, usa el panel.
 - **Google Search Console y 4 radares SEO (4)**: `get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities`
 - **Cloudflare Edge y archivo de bots IA (3)**: `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
 - **Growth Intelligence SEO e IA (23)**: `get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`

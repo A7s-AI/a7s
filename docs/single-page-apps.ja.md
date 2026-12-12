@@ -5,11 +5,11 @@ description: ルート遷移は自動でカウントされます。主なフレ�
 
 スクリプトは、最初のページ読み込みと、その後に History API で起きるすべてのパスの変化をカウントします。ルーターによる遷移（`history.pushState`）や、ブラウザの「戻る」「進む」ボタンによる移動です。ルートが変わったときに何かを呼び出す必要はなく、呼び出すべきでもありません。手動で送信したページビューは二重にカウントされます。
 
-同じパスでクエリ文字列や `#` 以降の部分だけが変わっても、新しいページにはなりません。そのため、`/#/settings` のようなアドレスでルーティングするアプリは、1 つのページとして記録されます。現在の履歴エントリを置き換える遷移（`history.replaceState`）も、新しいページとしてはカウントされません。
+クエリだけの変更はカウントされません。`/#/settings` のようなルートには `data-hash-routing` を追加します。パスが変われば `history.replaceState` でもカウントされます。
 
 ## タグの置き場所
 
-すべてのページの `<head>` を出力している部分に、タグを 1 回だけ追加します。
+共通の `<head>` にキュー用のスタブと `defer` 付きスクリプトをこの順に一度ずつ配置します。Next.js では片方だけを `next/script` の `afterInteractive` に移さないでください。既存の同意確認、Lint ルール、CSP を維持します。厳格な CSP ではプロジェクトの nonce またはハッシュで静的なスタブを許可してください。
 
 **Next.js（App Router）**：`app/layout.tsx` に追加します。
 
@@ -18,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' }} />
         <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js" />
       </head>
       <body>{children}</body>
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ```html
 <head>
+  <script>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
 </head>
 ```
@@ -43,6 +45,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       script: [
+        { textContent: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' },
         { src: 'https://a7s.ai/js/a7s.js', defer: true, 'data-site': 'SITE_KEY' },
       ],
     },
@@ -57,6 +60,7 @@ export default defineNuxtConfig({
 **Astro**：`<head>` を出力するレイアウトに追加します。`is:inline` を付けると、Astro はタグをそのまま残します。
 
 ```astro
+<script is:inline>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
 <script is:inline defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
 ```
 

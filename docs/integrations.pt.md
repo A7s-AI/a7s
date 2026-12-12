@@ -44,7 +44,7 @@ Workflow:
    - For Waffo Pancake: on /settings/integrations#payments click "Add Waffo account" and enter your Merchant ID + Production Private Key once to auto-match all Waffo stores across your workspace, auto-register webhooks, and backfill 365 days of revenue history; or for zero-key webhook-only mode, open each site's /dashboard/sites/<siteId>/settings#payments -> Waffo tab, click "Enable Waffo webhook (no secret needed)" (A7s verifies signatures with Waffo's built-in RSA public key), and register that URL in Waffo for `order.completed`, `subscription.payment_succeeded`, and `refund.succeeded`.
    - For Dodo Payments: open each site's /dashboard/sites/<siteId>/settings#payments -> Dodo Payments tab, paste your Live API Key and save — A7s auto-registers the webhook, saves the Standard Webhooks `whsec_` signing secret, and backfills 365 days of history (or use webhook-only mode with `payment.succeeded` and `refund.succeeded`).
    - For Stripe / Creem: open each site's /dashboard/sites/<siteId>/settings#payments, paste your Live API Key (Stripe prefilled read-only template: https://dashboard.stripe.com/apikeys/create?name=A7s%20Analytics%20(Read-Only)&permissions[]=rak_charge_read&permissions[]=rak_refund_read&permissions[]=rak_invoice_read&permissions[]=rak_checkout_session_read) for instant 365-day backfill & 6h sync, and register the generated webhook URL + signing secret for real-time updates.
-   - If my app's codebase is open in this session, also pass `metadata: { a7s_visitor_id: window.a7s?.('visitor') ?? '' }` when creating checkouts (and allowlist `a7s_visitor_id` in any backend metadata sanitizer) so revenue is attributed to each visitor's source.
+   - If my app's repository is open, read `window.a7s?.('visitor')` synchronously in the browser, catching errors. Merge only a valid 32-character lowercase hex ID into metadata as `a7s_visitor_id`, validating that field on the server. Otherwise omit it. Never wait for analytics or let it interrupt checkout.
 6. Verify live data:
    - Open each connected site's dashboard. Switch the date picker to "Last 7 days" or "Last 30 days" when checking Google Search Console (Google delays GSC data by 24–48 hours).
    - Report back a concise summary of every site and integration connected, plus anything left for me to finish.
@@ -158,10 +158,18 @@ A Waffo Pancake oferece dois modos de configuração:
 
 ### Atribuir receita às origens de tráfego
 
-Para vincular cada pagamento à consulta de busca, ao assistente de IA ou ao referenciador que trouxe o comprador, passe o ID de visitante do A7s nos metadados da sessão de checkout ao criá-la:
+No início do checkout, leia o ID do visitante uma vez no navegador. Acrescente os campos retornados aos metadados de pagamento existentes e prossiga imediatamente.
 
 ```js
-metadata: { a7s_visitor_id: window.a7s?.('visitor') ?? '' }
+function a7sMetadata() {
+  try {
+    const id = window.a7s?.('visitor');
+    if (typeof id === 'string' && /^[a-f0-9]{32}$/.test(id)) {
+      return { a7s_visitor_id: id };
+    }
+  } catch {}
+  return {};
+}
 ```
 
 Para eventos personalizados de pagamento no servidor ou chamadas de receita pelo navegador, veja [Receita](/pt/docs/revenue).

@@ -3,7 +3,7 @@ title: Install with an agent
 description: A prompt for Claude Code, Codex or Cursor that adds A7s to your project.
 ---
 
-A coding agent can add A7s to a project faster than you can find the right layout file. Paste the prompt below into Claude Code, Codex, Cursor or any agent that works in your repository. First replace `SITE_KEY` on the first line with your site key; A7s shows it when you add the site.
+For a basic installation, paste this prompt into Claude Code, Codex or Cursor. Replace both instances of `SITE_KEY` with the public key (`s_…`) from your site's installation page. If you use cookieless mode or a proxy, copy the configured tag from that page instead. The basic step works even if the agent cannot access the web.
 
 ```text
 My A7s site key is SITE_KEY. Add A7s web analytics to this project.
@@ -12,11 +12,10 @@ My A7s site key is SITE_KEY. Add A7s web analytics to this project.
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
    <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
    The script counts page views by itself, route changes in single-page apps included. Do not add any other page view code.
-2. If the project has a checkout that ends on its own success or thank-you page, report each payment there once:
-   window.a7s('revenue', { amount: 19.99, currency: 'EUR', orderId: 'ORDER_ID' })
-   with the real amount in currency units (not cents), the ISO currency code and the order id.
-3. If payments are confirmed on the server (a payment webhook), take the visitor id with window.a7s('visitor', (id) => ...) when the checkout starts, pass it into the checkout (for example in the payment's metadata), and have the webhook report each payment, renewal and refund as described on https://a7s.ai/docs/revenue, with the same order id.
-4. If the site has its own server or edge code (Next.js middleware or proxy, Express, Hono, a Cloudflare Worker), report requests from automated clients as described on https://a7s.ai/docs/server-side.
+   Keep the site's CSP, consent checks and custom script attributes. If you cannot access the documentation, install and verify only the tag, then list the steps you skipped.
+2. For payments, read https://a7s.ai/docs/revenue.md first. Use one method per order. Prefer a native connector, then a custom webhook. If neither is available, report the real amount, currency and order ID once on the payment confirmation page.
+3. Never delay checkout. Read window.a7s?.('visitor') synchronously in a try/catch in the browser. Add a7s_visitor_id to existing metadata only for a valid 32-character lowercase hex ID. Otherwise omit it and proceed immediately. Never wait for a callback.
+4. Skip static sites. Before adding crawler reporting, read https://a7s.ai/docs/server-side.md and merge the matching runtime example into existing middleware. If unavailable, skip server changes and explain why.
 5. Read the secret key from the environment variable A7S_SECRET_KEY. Never put it in client code or in the repository; I will set the variable myself.
 6. Do not send names, email addresses or user ids to A7s, and do not remove other analytics tools.
 7. When you are done, list the files you changed and tell me how to check that it works.
@@ -24,13 +23,13 @@ My A7s site key is SITE_KEY. Add A7s web analytics to this project.
 
 ## The whole setup from one address
 
-The prompt above stops at the tag and revenue. For everything else, hand your agent the playbook, with your site key:
+For the full setup, use the online playbook. Replace `SITE_KEY` with the public key or remove `?site=SITE_KEY` to let the agent help you find or add a site. For a cookieless site, append `&cookieless=1` to the URL containing your key.
 
 ```text
 Read https://a7s.ai/agent.md?site=SITE_KEY and follow it to set up A7s in this project.
 ```
 
-`https://a7s.ai/agent.md` is written for coding agents. It takes them through the tag, AI crawlers from your server, custom events for the actions that matter in your product (the agent proposes them and waits for your approval), revenue, funnels (you get a link per funnel and confirm it in A7s with one click), importing history from the tool you used before, and the MCP server. The install page of each site in A7s copies a prompt that already points to it.
+The English playbook asks the agent to reply in your language and get your approval before adding custom events. MCP is optional. When the necessary tools are available, the agent can add sites and create approved funnels. Otherwise it provides links for you to confirm in A7s. Existing analytics stay in place.
 
 ## Check the result
 

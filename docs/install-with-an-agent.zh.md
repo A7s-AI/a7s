@@ -3,7 +3,7 @@ title: 交给 Agent 安装
 description: 一段贴给 Claude Code、Codex 或 Cursor 的话，让它把 A7s 装进你的项目。
 ---
 
-让编程 Agent 来装，往往比你自己去找该改哪个布局文件还快。把下面这段话贴给 Claude Code、Codex、Cursor，或者任何在你的代码仓库里干活的 Agent。贴之前，先把第一行的 `SITE_KEY` 换成你的站点标识，添加站点时 A7s 会显示它。
+把下面的提示词贴给 Claude Code、Codex 或 Cursor，将两处 `SITE_KEY` 换成站点安装页上的公开标识（`s_…`）。如果已配置无 Cookie 模式或代理，请直接使用安装页生成的标签。即使 Agent 不能联网，也能完成基础安装。
 
 ```text
 我的 A7s 站点标识是 SITE_KEY。请给这个项目接入 A7s 网站统计。
@@ -12,11 +12,10 @@ description: 一段贴给 Claude Code、Codex 或 Cursor 的话，让它把 A7s 
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
    <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
    脚本会自己统计页面浏览，单页应用的路由切换也包括在内。不要再加别的页面浏览代码。
-2. 如果项目里的结账最后回到自己的成功页或感谢页，在那里每个订单上报一次：
-   window.a7s('revenue', { amount: 19.99, currency: 'EUR', orderId: 'ORDER_ID' })
-   金额用真实金额，单位是元而不是分；币种用 ISO 代码；orderId 用订单号。
-3. 如果付款是在服务端确认的（支付回调），在结账开始时用 window.a7s('visitor', (id) => ...) 取到访客标识，把它带进结账流程（比如写进支付的 metadata），然后在支付回调里按 https://a7s.ai/zh/docs/revenue 的说明上报每笔付款、续费和退款，订单号保持一致。
-4. 如果网站有自己的服务端或边缘代码（Next.js 的 middleware 或 proxy、Express、Hono、Cloudflare Worker），按 https://a7s.ai/zh/docs/server-side 的说明上报自动化客户端的请求。
+   保留现有 CSP、用户同意机制和自定义标签属性。若无法访问文档，只安装并检查标签，列出跳过的步骤。
+2. 涉及收款时先读 https://a7s.ai/zh/docs/revenue.md。每笔订单只用一种上报方式。优先用原生连接器，其次用自建 Webhook。两者都没有时才在确认支付成功后用真实金额、币种和订单号上报一次。
+3. 结账绝不能等待统计。浏览器中用 try/catch 同步调用 window.a7s?.('visitor')。仅将有效的 32 位小写十六进制 ID 作为 a7s_visitor_id 合入已有元数据。其余情况省略该字段，立即继续支付，绝不等待回调。
+4. 纯静态站点跳过。接入爬虫上报前必须先读 https://a7s.ai/zh/docs/server-side.md，将适用的运行时模板合并到现有中间件。拿不到模板就跳过服务端改动并说明原因。
 5. 密钥从环境变量 A7S_SECRET_KEY 读取，绝不要写进前端代码或提交到仓库，这个变量我自己来配置。
 6. 不要把姓名、邮箱或用户 ID 发给 A7s，也不要删掉项目里其他的统计工具。
 7. 完成后，列出你改动的文件，并告诉我怎么确认已经生效。
@@ -24,13 +23,13 @@ description: 一段贴给 Claude Code、Codex 或 Cursor 的话，让它把 A7s 
 
 ## 一个地址，完成全部接入
 
-上面的提示词只做到脚本标签和收入。其余的事，把这份手册连同你的站点标识一起交给 Agent：
+完整接入可用在线手册。将 `SITE_KEY` 替换为公开站点标识。若尚未拿到标识，删去 `?site=SITE_KEY` 即可让 Agent 协助查找或添加站点。无 Cookie 站点请在带站点标识的地址后加上 `&cookieless=1`。
 
 ```text
 Read https://a7s.ai/agent.md?site=SITE_KEY and follow it to set up A7s in this project.
 ```
 
-`https://a7s.ai/agent.md` 是写给编程 Agent 的。它会带着 Agent 依次完成：脚本标签、服务端上报 AI 爬虫、为产品里的关键行为埋点（Agent 先给方案，等你确认后再动手）、收入、漏斗（每个漏斗给你一个链接，在 A7s 里点一下确认即可）、从原来的统计工具导入历史数据，以及接入 MCP。A7s 里每个站点的安装页复制出来的提示词，已经指向这份手册。
+手册使用英文，并要求 Agent 用你的语言回复，先征得你同意再添加业务埋点。MCP 可选。工具和权限齐备时，Agent 能添加站点并创建已确认的漏斗。否则会提供链接，供你在 A7s 中确认。原有统计工具保持运行。
 
 ## 装完后检查
 

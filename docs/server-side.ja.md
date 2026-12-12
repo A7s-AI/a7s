@@ -34,13 +34,15 @@ Content-Type: application/json
 
 ## シークレットキー
 
-`Authorization` ヘッダーには、サイトのシークレットキーを入れます。シークレットキーは `a7s_sk_` で始まり、サイトを追加したときに A7s が一度だけ表示します。サイトの設定で新しいキーを作ることもでき、そうすると古いキーは無効になります。キーは環境変数に保存してください（下の例では `A7S_SECRET_KEY` を読み込みます）。ブラウザで動くコードやリポジトリには、絶対に入れないでください。
+`Authorization` ヘッダーにはサイトのシークレットキー（`a7s_sk_…`）を使います。ダッシュボードでサイトを追加した際に一度だけ表示され、MCP からは返されません。まずデプロイ先の環境設定を確認してください。サイト設定で再発行すると古いキーは無効になります。サーバーの環境変数 `A7S_SECRET_KEY` からのみ読み取り、ブラウザ用のコードやリポジトリには含めないでください。
 
 ## 例で送信するもの
 
 以下の例では、どれも同じ 2 つのパターンを使います。`AUTOMATED` は、送信する価値のあるユーザーエージェントに一致し、通常のブラウザには一致しません。届いたリクエストは、A7s が独自のより長いリストで分類します。`ASSET` は画像、スクリプト、スタイルシートを除外しますが、AI クローラーが読む `robots.txt`、サイトマップ、`llms.txt` は除外しません。
 
-どの例も、リクエストの処理が終わってから送信し、5 秒でタイムアウトし、エラーは無視します。そのため、A7s の応答が遅かったり A7s に接続できなかったりしても、サイトが遅くなったり壊れたりすることはありません。
+実行環境に合う例を既存のミドルウェアに組み込み、ルーティングやアクセス制御を維持します。`waitUntil` は対応する環境でのみ使います。Express では `finish` を使います。送信はバックグラウンドで行い、5 秒でタイムアウトし、エラーは無視します。
+
+ホスティング環境または信頼できるプロキシが設定し、利用者が偽装できない IP のみ使用します。Next.js の例では Vercel が設定する `x-forwarded-for` を想定しています。他の環境では `request.ip` を使わず、その行を調整してください。Hono では環境に応じて確認済みのアドレスを取得する関数を渡します。アドレスが不明な場合は送信を省略します。
 
 ## Next.js
 
@@ -56,7 +58,8 @@ const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp
 export function proxy(request: NextRequest, event: NextFetchEvent) {
   const key = process.env.A7S_SECRET_KEY;
   const ua = request.headers.get('user-agent') ?? '';
-  if (key && AUTOMATED.test(ua) && !ASSET.test(request.nextUrl.pathname)) {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+  if (key && ip && AUTOMATED.test(ua) && !ASSET.test(request.nextUrl.pathname)) {
     event.waitUntil(
       fetch('https://a7s.ai/api/collect', {
         method: 'POST',
@@ -67,9 +70,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
               t: Math.floor(Date.now() / 1000),
               u: request.url,
               ua,
-              // Vercel では、先頭のアドレスがクライアントのアドレスです。
-              // 別のプロキシの背後では、そのプロキシが設定するヘッダーを使ってください。
-              ip: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '',
+              ip,
               r: request.headers.get('referer') ?? '',
               st: 0, // この時点ではまだページをレンダリングしていない
             },
@@ -98,7 +99,8 @@ const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp
 export function a7s(key = process.env.A7S_SECRET_KEY) {
   return (req, res, next) => {
     const ua = req.get('user-agent') ?? '';
-    if (key && AUTOMATED.test(ua) && !ASSET.test(req.path)) {
+    const ip = req.ip;
+    if (key && ip && AUTOMATED.test(ua) && !ASSET.test(req.path)) {
       const t = Math.floor(Date.now() / 1000);
       res.on('finish', () => {
         fetch('https://a7s.ai/api/collect', {
@@ -110,7 +112,7 @@ export function a7s(key = process.env.A7S_SECRET_KEY) {
                 t,
                 u: `${req.protocol}://${req.get('host')}${req.originalUrl}`,
                 ua,
-                ip: req.ip ?? '',
+                ip,
                 r: req.get('referer') ?? '',
                 st: res.statusCode,
               },
@@ -131,7 +133,7 @@ import express from 'express';
 import { a7s } from './a7s.js';
 
 const app = express();
-app.set('trust proxy', 1); // プロキシが 1 段ある場合。req.ip がクライアントのアドレスになる
+// app.set('trust proxy', 1); // プロキシが 1 段ある場合。req.ip がクライアントのアドレスになる
 app.use(a7s());
 ```
 
@@ -140,18 +142,27 @@ app.use(a7s());
 Node.js、Bun、Deno、Cloudflare Workers で動きます。
 
 ```ts
-import type { MiddlewareHandler } from 'hono';
+import type { Context, MiddlewareHandler } from 'hono';
 import { env } from 'hono/adapter';
 
 const AUTOMATED =
   /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
 const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
 
-export const a7s = (): MiddlewareHandler => async (c, next) => {
+export const a7s = (
+  clientIp: (c: Context) => string | undefined,
+): MiddlewareHandler => async (c, next) => {
   await next();
   const key = env<{ A7S_SECRET_KEY?: string }>(c).A7S_SECRET_KEY;
   const ua = c.req.header('user-agent') ?? '';
   if (!key || !AUTOMATED.test(ua) || ASSET.test(c.req.path)) return;
+  let ip: string | undefined;
+  try {
+    ip = clientIp(c);
+  } catch {
+    return;
+  }
+  if (!ip) return;
   const sent = fetch('https://a7s.ai/api/collect', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -161,10 +172,7 @@ export const a7s = (): MiddlewareHandler => async (c, next) => {
           t: Math.floor(Date.now() / 1000),
           u: c.req.url,
           ua,
-          ip:
-            c.req.header('cf-connecting-ip') ??
-            c.req.header('x-forwarded-for')?.split(',')[0]?.trim() ??
-            '',
+          ip,
           r: c.req.header('referer') ?? '',
           st: c.res.status,
         },
@@ -181,8 +189,12 @@ export const a7s = (): MiddlewareHandler => async (c, next) => {
 ```
 
 ```ts
+// Cloudflare Workers
+import { Hono } from 'hono';
+import { a7s } from './a7s';
+
 const app = new Hono();
-app.use(a7s());
+app.use(a7s((c) => c.req.header('cf-connecting-ip')));
 ```
 
 ## Cloudflare Worker
@@ -199,7 +211,8 @@ export default {
     const response = await fetch(request);
     const ua = request.headers.get('user-agent') ?? '';
     const { pathname } = new URL(request.url);
-    if (env.A7S_SECRET_KEY && AUTOMATED.test(ua) && !ASSET.test(pathname)) {
+    const ip = request.headers.get('cf-connecting-ip');
+    if (env.A7S_SECRET_KEY && ip && AUTOMATED.test(ua) && !ASSET.test(pathname)) {
       ctx.waitUntil(
         fetch('https://a7s.ai/api/collect', {
           method: 'POST',
@@ -213,7 +226,7 @@ export default {
                 t: Math.floor(Date.now() / 1000),
                 u: request.url,
                 ua,
-                ip: request.headers.get('cf-connecting-ip') ?? '',
+                ip,
                 r: request.headers.get('referer') ?? '',
                 st: response.status,
               },

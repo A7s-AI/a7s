@@ -5,11 +5,11 @@ description: As mudanças de rota são contadas automaticamente. Onde colocar a 
 
 O script conta o primeiro carregamento da página e cada mudança de caminho feita depois pela History API: a navegação de um roteador (`history.pushState`) e os botões Voltar e Avançar do navegador. Você não precisa chamar nada quando a rota muda, e não deve: uma visualização de página enviada à mão seria contada duas vezes.
 
-Uma mudança só na query string, ou só na parte depois do `#`, no mesmo caminho não é uma página nova. Por isso, uma aplicação que define as rotas com endereços como `/#/settings` é informada como uma página só. A navegação que substitui a entrada atual do histórico (`history.replaceState`) também não conta como página nova.
+Alterar apenas os parâmetros de consulta não conta. Para rotas como `/#/settings`, adicione `data-hash-routing`. Uma mudança de caminho conta mesmo com `history.replaceState`.
 
 ## Onde colocar a tag
 
-Adicione a tag uma vez, na parte da aplicação que renderiza o `<head>` de todas as páginas.
+No `<head>` compartilhado, insira uma única vez o código de fila e, em seguida, o script com `defer`. No Next.js, não mova apenas um deles para `next/script` com `afterInteractive`. Mantenha as verificações de consentimento, as regras de lint e a CSP. Se a CSP for rígida, autorize o código estático com o nonce ou o hash do projeto.
 
 **Next.js, App Router**, em `app/layout.tsx`:
 
@@ -18,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' }} />
         <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js" />
       </head>
       <body>{children}</body>
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ```html
 <head>
+  <script>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
 </head>
 ```
@@ -43,6 +45,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       script: [
+        { textContent: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' },
         { src: 'https://a7s.ai/js/a7s.js', defer: true, 'data-site': 'SITE_KEY' },
       ],
     },
@@ -57,6 +60,7 @@ export default defineNuxtConfig({
 **Astro**, no layout que renderiza o `<head>`. `is:inline` diz ao Astro para deixar a tag como está:
 
 ```astro
+<script is:inline>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
 <script is:inline defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
 ```
 

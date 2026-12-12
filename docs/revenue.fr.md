@@ -5,7 +5,7 @@ description: Signalez les paiements depuis le navigateur ou depuis votre serveur
 
 Quand vous signalez un paiement, A7s le rattache au visiteur qui a payé, et donc à la source qui l’a amené : un moteur de recherche, un assistant IA, une newsletter, un lien sur un autre site. Les rapports affichent alors les revenus à côté des visiteurs.
 
-Il y a deux façons de signaler un paiement. Le navigateur convient à un parcours de paiement qui se termine sur votre propre page de confirmation. Votre serveur convient aux paiements confirmés par un webhook, aux renouvellements et aux remboursements, et seul votre serveur peut garantir un paiement : n’importe qui peut en envoyer un depuis un navigateur avec la clé de votre site. Dès que votre serveur signale des paiements, ceux qui sont envoyés depuis le navigateur sont ignorés pour ce site. Une commande que le navigateur avait signalée auparavant ne compte qu’une fois, à condition que votre serveur la signale avec le même identifiant de commande.
+Choisissez une seule méthode par paiement. Privilégiez un connecteur natif, sinon utilisez un webhook pour les paiements confirmés, les renouvellements et les remboursements. Sans serveur, enregistrez chaque achat une fois sur la page de confirmation. Dès que le serveur envoie des paiements, A7s ignore ceux du navigateur.
 
 ## Depuis le navigateur
 
@@ -48,13 +48,21 @@ Signaler de nouveau le même `kind` et le même `order_id` ne change rien : un 
 
 ### Transmettre le visiteur pendant le paiement
 
-Pour un paiement confirmé par votre serveur, A7s ne sait qui a payé que si le navigateur le lui indique. `a7s('visitor')` renvoie l’identifiant de visiteur de ce navigateur :
+Au début du paiement, lisez une seule fois l’identifiant du visiteur dans le navigateur. Ajoutez les champs renvoyés aux métadonnées existantes et poursuivez immédiatement le paiement.
 
 ```js
-const visitor = a7s('visitor'); // un identifiant de 32 caractères, ou null sur un site sans cookie
+function a7sMetadata() {
+  try {
+    const id = window.a7s?.('visitor');
+    if (typeof id === 'string' && /^[a-f0-9]{32}$/.test(id)) {
+      return { a7s_visitor_id: id };
+    }
+  } catch {}
+  return {};
+}
 ```
 
-`a7s('visitor', (id) => {})` fait de même avec une fonction de rappel, et fonctionne aussi avant le chargement du script grâce à l’[amorce](/fr/docs/script). Transmettez l’identifiant au parcours de paiement, par exemple dans les métadonnées de la commande chez votre prestataire de paiement, et renvoyez-le comme `visitor` quand votre webhook signale le paiement.
+**N’attendez jamais A7s pour lancer le paiement.** En mode sans cookie, le script renvoie `null`. S’il est bloqué, l’amorce renvoie `undefined` et la fonction de rappel risque de ne jamais s’exécuter. Sans identifiant valide, omettez `a7s_visitor_id`. Dans votre propre webhook, envoyez uniquement un identifiant valide dans `visitor`.
 
 Un [site sans cookie](/fr/docs/privacy-options) n’a pas d’identifiant de visiteur. Envoyez à la place l’`ip` et l’`ua` de l’acheteur, relevés au début du parcours de paiement ; A7s retrouve alors la visite, mais seulement le même jour (UTC).
 

@@ -125,7 +125,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 
 | Tool | What it answers |
 | --- | --- |
-| `list_sites` | All sites the assistant can read, with IDs, domains, and time zones (never counts against monthly query quota). |
+| `list_sites` | All sites the assistant can read, with IDs, domains, and time zones (never counts against monthly query quota). Workspace OAuth and API keys also return the public `siteKey` and the `cookieless` flag for each authorized site. Shared links omit both. |
 | `get_workspace_overview` | Multi-site workspace rollup comparing visitors, pageviews, AI visits, AI-referred humans, and revenue across all accessible sites in one call. |
 | `get_top_stats` | Visitors, pageviews, AI visits, AI share, AI-referred humans, and revenue, compared with `previous`, `dow` (same day of week), or `yoy`. |
 | `get_session_stats` | Visits (sessions), views per visit, bounce rate, average visit duration, custom interactive events, scroll depth, and active time on page. |
@@ -192,7 +192,7 @@ Dates are local days in the site's time zone. Untrusted visitor-controlled strin
 
 ## Agent quick-start checklist
 
-Setting a site up: call `list_sites`, then `create_site` if the project's domain is not there; put the returned script tag in the project; after the deploy, `get_install_status` confirms that events arrive; then `create_funnel` for the funnels the user agreed to.
+Call `list_sites` first. For a matching domain use `siteKey` in `data-site` and add `data-cookieless` when `cookieless` is true. Only use `create_site` for new sites with OAuth, `site:write` and site creation permission. A write-enabled API key can create funnels but cannot add sites. If a tool is unavailable, use the dashboard. After deployment, check `get_install_status`. Create only approved funnels.
 
 When an AI agent starts an audit via A7s MCP:
 

@@ -5,7 +5,7 @@ description: Zahlungen aus dem Browser oder von Ihrem Server melden und sehen, w
 
 Wenn Sie eine Zahlung melden, ordnet A7s sie dem Besucher zu, der bezahlt hat, und damit der Quelle, die ihn gebracht hat: einer Suchmaschine, einem KI-Assistenten, einem Newsletter, einem Link auf einer anderen Website. Berichte zeigen dann den Umsatz neben den Besuchern.
 
-Es gibt zwei Wege, eine Zahlung zu melden. Der Browser eignet sich für einen Checkout, der auf Ihrer eigenen Erfolgsseite endet. Ihr Server eignet sich für Zahlungen, die ein Webhook bestätigt, für Verlängerungen und für Rückerstattungen, und nur Ihr Server kann für eine Zahlung bürgen: Aus einem Browser kann jeder mit Ihrem Website-Schlüssel eine senden. Sobald Ihr Server Zahlungen meldet, werden Zahlungen aus dem Browser für diese Website ignoriert. Eine Bestellung, die der Browser vorher gemeldet hat, zählt einmal, solange Ihr Server sie mit derselben Bestell-ID meldet.
+Wählen Sie pro Zahlung einen Meldeweg. Nutzen Sie einen nativen Zahlungsdienst, wenn möglich. Andernfalls melden Sie bestätigte Zahlungen, Verlängerungen und Erstattungen per Webhook. Nur ohne Backend melden Sie den Kauf einmal auf der Bestätigungsseite im Browser. Sobald Serverzahlungen eingehen, ignoriert A7s Zahlungen aus dem Browser.
 
 ## Aus dem Browser
 
@@ -48,13 +48,21 @@ Wenn Sie dieselbe Kombination aus `kind` und `order_id` erneut melden, ändert s
 
 ### Die Besucher-ID durch den Checkout reichen
 
-Eine Zahlung, die Ihr Server bestätigt, weiß nur dann, wer bezahlt hat, wenn der Browser es mitteilt. `a7s('visitor')` gibt die Besucher-ID dieses Browsers zurück:
+Lesen Sie die Besucher-ID zu Beginn des Checkouts einmal im Browser aus. Ergänzen Sie die vorhandenen Zahlungsmetadaten um die zurückgegebenen Felder und setzen Sie den Checkout sofort fort.
 
 ```js
-const visitor = a7s('visitor'); // eine 32-stellige ID, oder null auf einer cookielosen Website
+function a7sMetadata() {
+  try {
+    const id = window.a7s?.('visitor');
+    if (typeof id === 'string' && /^[a-f0-9]{32}$/.test(id)) {
+      return { a7s_visitor_id: id };
+    }
+  } catch {}
+  return {};
+}
 ```
 
-`a7s('visitor', (id) => {})` tut dasselbe mit einem Callback und funktioniert über den [Platzhalter](/de/docs/script) auch, bevor das Skript geladen ist. Geben Sie die ID in den Checkout mit, zum Beispiel in den Metadaten der Bestellung bei Ihrem Zahlungsanbieter, und senden Sie sie als `visitor` zurück, wenn Ihr Webhook die Zahlung meldet.
+**Warten Sie beim Checkout nie auf A7s.** Ohne Cookies liefert das Skript `null`. Wird es blockiert, liefert der Platzhalter `undefined` und der Callback wird unter Umständen nie ausgeführt. Lassen Sie `a7s_visitor_id` ohne gültige ID weg. Auch im eigenen Webhook senden Sie `visitor` nur mit gültiger ID.
 
 Eine [cookielose Website](/de/docs/privacy-options) hat keine Besucher-ID. Senden Sie stattdessen `ip` und `ua` des Käufers, erfasst beim Start des Checkouts; A7s findet dann den Besuch, allerdings nur am selben Tag (UTC).
 

@@ -3,7 +3,7 @@ title: Instalar com um agente
 description: Um prompt para o Claude Code, o Codex ou o Cursor que adiciona o A7s ao seu projeto.
 ---
 
-Um agente de programação adiciona o A7s a um projeto mais rápido do que você levaria para achar o arquivo de layout certo. Cole o prompt abaixo no Claude Code, no Codex, no Cursor ou em qualquer agente que trabalhe no seu repositório. Antes, troque `SITE_KEY` na primeira linha pela chave do seu site; o A7s mostra essa chave quando você adiciona o site.
+Cole este prompt no Claude Code, Codex ou Cursor. Substitua as duas ocorrências de `SITE_KEY` pela chave pública (`s_…`) da página de instalação do site. Se usar o modo sem cookies ou um proxy, copie a tag configurada nessa página. O agente consegue fazer a instalação básica sem acesso à internet.
 
 ```text
 A chave do meu site no A7s é SITE_KEY. Adicione a análise web do A7s a este projeto.
@@ -12,11 +12,10 @@ A chave do meu site no A7s é SITE_KEY. Adicione a análise web do A7s a este pr
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
    <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
    O script conta as visualizações de página sozinho, inclusive as mudanças de rota em aplicações de página única. Não adicione nenhum outro código de visualização de página.
-2. Se o projeto tem um checkout que termina em uma página própria de sucesso ou de agradecimento, informe ali cada pagamento uma única vez:
-   window.a7s('revenue', { amount: 19.99, currency: 'EUR', orderId: 'ORDER_ID' })
-   com o valor real em unidades da moeda (não em centavos), o código ISO da moeda e o ID do pedido.
-3. Se os pagamentos são confirmados no servidor (um webhook de pagamento), obtenha o ID do visitante com window.a7s('visitor', (id) => ...) quando o checkout começar, passe esse ID para o checkout (por exemplo, nos metadados do pagamento) e faça o webhook informar cada pagamento, renovação e reembolso como descrito em https://a7s.ai/pt/docs/revenue, com o mesmo ID de pedido.
-4. Se o site tem código próprio no servidor ou na borda (middleware ou proxy do Next.js, Express, Hono, um Cloudflare Worker), informe as requisições de clientes automatizados como descrito em https://a7s.ai/pt/docs/server-side.
+   Mantenha a CSP, as verificações de consentimento e os atributos personalizados. Se não puder acessar a documentação, instale e confira apenas a tag e liste as etapas ignoradas.
+2. Para pagamentos, leia primeiro https://a7s.ai/pt/docs/revenue.md. Use uma única via por pedido. Prefira o conector nativo ou, na falta dele, um webhook próprio. Só na ausência dos dois informe o pagamento confirmado uma vez com o valor, a moeda e o ID reais do pedido.
+3. Nunca atrase o checkout. Leia window.a7s?.('visitor') de forma síncrona no navegador com try/catch. Adicione a7s_visitor_id aos metadados apenas com um ID válido de 32 caracteres hexadecimais em minúsculas. Caso contrário, omita o campo e prossiga imediatamente. Nunca espere pelo callback.
+4. Pule esta etapa em sites estáticos. Antes de registrar rastreadores, leia https://a7s.ai/pt/docs/server-side.md e integre o exemplo do ambiente ao middleware existente. Se o modelo não estiver disponível, não altere o servidor e explique o motivo.
 5. Leia a chave secreta da variável de ambiente A7S_SECRET_KEY. Nunca a coloque no código do cliente nem no repositório; eu vou definir essa variável.
 6. Não envie nomes, endereços de e-mail nem IDs de usuário ao A7s, e não remova outras ferramentas de análise.
 7. Ao terminar, liste os arquivos que você alterou e me diga como verificar se está funcionando.
@@ -24,13 +23,13 @@ A chave do meu site no A7s é SITE_KEY. Adicione a análise web do A7s a este pr
 
 ## Toda a configuração a partir de um endereço
 
-O prompt acima termina na tag e na receita. Para todo o resto, entregue ao seu agente o manual, junto com a chave do seu site:
+Para a configuração completa, use o guia online. Substitua `SITE_KEY` pela chave pública ou remova `?site=SITE_KEY` para o agente ajudar a encontrar ou adicionar o site. Para sites sem cookies, adicione `&cookieless=1` ao final do URL que contém a chave.
 
 ```text
 Read https://a7s.ai/agent.md?site=SITE_KEY and follow it to set up A7s in this project.
 ```
 
-`https://a7s.ai/agent.md` foi escrito para agentes de programação. Ele os conduz pela tag, pelos crawlers de IA a partir do seu servidor, pelos eventos personalizados das ações que importam no seu produto (o agente propõe e aguarda a sua aprovação), pela receita, pelos funis (você recebe um link por funil e confirma no A7s com um clique), pela importação do histórico da ferramenta anterior e pelo servidor MCP. A página de instalação de cada site no A7s copia um prompt que já aponta para ele.
+O guia em inglês orienta o agente a responder no seu idioma e pedir sua aprovação antes de adicionar eventos personalizados. O MCP é opcional. Com as ferramentas necessárias, o agente pode adicionar sites e criar os funis aprovados. Caso contrário, fornece links para você confirmar no A7s. Sua ferramenta de análise atual continua ativa.
 
 ## Confira o resultado
 

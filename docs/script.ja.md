@@ -44,7 +44,7 @@ a7s('signup');                                                          // カ�
 a7s('signup', { plan: 'pro' });                                         // プロパティ付き
 a7s('revenue', { amount: 19.99, currency: 'EUR', orderId: 'ord_123' }); // 支払い
 a7s('visitor');                                                         // このブラウザの訪問者 ID
-a7s('visitor', (id) => {});                                             // 同上（スクリプト読み込み前でも使用可能）
+a7s('visitor', (id) => {});                                             // 読み込みに成功した場合のみ実行
 ```
 
 これらの呼び出しについては、[カスタムイベント](/ja/docs/custom-events)と[収益](/ja/docs/revenue)で詳しく説明しています。
@@ -59,7 +59,7 @@ TypeScript では、たとえば `a7s.d.ts` に一度だけ宣言しておきま
 
 ```ts
 interface A7s {
-  (name: 'visitor', callback?: (id: string | null) => void): string | null;
+  (name: 'visitor', callback?: (id: string | null) => void): string | null | undefined;
   (name: string, props?: Record<string, string | number | boolean>): void;
 }
 interface Window {

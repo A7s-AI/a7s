@@ -106,7 +106,7 @@ Une clé lit tous les sites de son espace de travail et partage son quota de req
 
 | Outil | Ce qu’il renvoie |
 | --- | --- |
-| `list_sites` | Les sites que l’assistant peut lire, avec leurs identifiants et leurs fuseaux horaires. |
+| `list_sites` | Les sites que l’assistant peut lire, avec leurs identifiants et leurs fuseaux horaires. Avec OAuth ou une clé API de l’espace de travail, renvoie aussi la clé publique `siteKey` et `cookieless` pour chaque site autorisé. Les liens partagés omettent ces deux champs. |
 | `get_top_stats` | Visiteurs, pages vues, visites IA, part de l’IA dans le trafic, visiteurs envoyés par les assistants IA et revenus, comparés à la période précédente. |
 | `get_timeseries` | Les mêmes chiffres dans le temps, par heure, par jour ou par mois. |
 | `get_breakdown` | Les valeurs principales d’une dimension : pages, sources, canaux, campagnes, pays, appareils, navigateurs, agents IA, événements. Aussi pour les 30 dernières minutes. |
@@ -132,10 +132,10 @@ L’assistant dispose de 60 requêtes sur toute période de 10 secondes et de 
 
 ![Boîte de dialogue Ask AI A7s avec 4 préréglages, briefing de 19 sections et clé API lecture seule](./media/ask-ai-dialog-en.png)
 
-En plus des 7 outils de base ci-dessus, `https://a7s.ai/mcp` met à disposition **46 outils natifs** répartis sur 3 niveaux d’autorisation (`stats:read` par défaut ; `site:write` et `intelligence:spend` avec plafond quotidien de crédits en option par clé API) :
+Le catalogue comprend **46 outils** au total, y compris ceux présentés ci-dessus. Les outils disponibles dépendent du rôle et des autorisations. `stats:read` est accordé par défaut, `site:write` et `intelligence:spend` sont facultatifs.
 
 - **Espace de travail, sessions et annotations (4)** : `get_workspace_overview`, `get_session_stats`, `list_annotations`, `create_annotation`
-- **Mise en place du site & entonnoirs (5 outils)**: `create_site`, `get_install_status`, `list_funnels`, `create_funnel`, `get_funnel_report` — Pour l’agent de code qui installe A7s.
+- **Mise en place du site & entonnoirs (5 outils)**: `create_site`, `get_install_status`, `list_funnels`, `create_funnel`, `get_funnel_report` — Pour l’agent de code qui installe A7s. Si le domaine correspond, utilisez `siteKey` dans `data-site` et ajoutez `data-cookieless` si `cookieless` est activé. `create_site` nécessite OAuth, `site:write` et le droit d’ajouter des sites. Une clé API en écriture permet de créer les entonnoirs approuvés, mais pas de sites. Si un outil manque, utilisez le tableau de bord.
 - **Google Search Console & 4 radars SEO (4)** : `get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities`
 - **Cloudflare Edge & robots d’IA (3)** : `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
 - **Growth Intelligence SEO & IA (23)** : `get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`

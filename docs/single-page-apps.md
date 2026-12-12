@@ -5,11 +5,11 @@ description: Route changes are counted on their own. Where the tag goes in commo
 
 The script counts the first page load and every later change of path made through the History API: a router's navigation (`history.pushState`), and the browser's Back and Forward buttons. You do not need to call anything when the route changes, and you should not: a page view sent by hand would be counted twice.
 
-A change of only the query string, or of the part after `#`, on the same path is not a new page. An app that routes with addresses like `/#/settings` is therefore reported as one page. Navigation that replaces the current history entry (`history.replaceState`) does not count as a new page either.
+A query-only change on the same path does not count. For hash routes such as `/#/settings`, add `data-hash-routing`. A new path counts even when the router uses `history.replaceState`.
 
 ## Where the tag goes
 
-Add the tag once, in the part of the app that renders `<head>` for every page.
+Place the queue stub first, then the deferred script, once in the shared `<head>`. In Next.js keep the two together. Avoid delaying just one via `next/script` with `afterInteractive`. Keep existing consent checks, lint rules and CSP. For a strict CSP, authorize the static stub with the project's nonce or hash.
 
 **Next.js, App Router**, in `app/layout.tsx`:
 
@@ -18,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' }} />
         <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js" />
       </head>
       <body>{children}</body>
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ```html
 <head>
+  <script>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
 </head>
 ```
@@ -43,6 +45,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       script: [
+        { textContent: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' },
         { src: 'https://a7s.ai/js/a7s.js', defer: true, 'data-site': 'SITE_KEY' },
       ],
     },
@@ -57,6 +60,7 @@ export default defineNuxtConfig({
 **Astro**, in the layout that renders `<head>`. `is:inline` tells Astro to leave the tag as it is:
 
 ```astro
+<script is:inline>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
 <script is:inline defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
 ```
 

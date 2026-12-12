@@ -35,13 +35,15 @@ A7s decides what each client is: an AI crawler, an AI assistant fetching a page 
 
 ## The secret key
 
-The `Authorization` header carries the site's secret key, which starts with `a7s_sk_`. A7s shows it once, when you add the site. You can make a new one in the site's settings, which retires the old one. Keep it in an environment variable (the examples read `A7S_SECRET_KEY`), never in code that runs in the browser and never in your repository.
+The `Authorization` header uses the site's secret key (`a7s_sk_…`). The dashboard shows it once when adding a site. MCP never returns it. If you need a key, check the hosting environment first. Generating a new key in site settings invalidates the old one. Use only the server environment variable `A7S_SECRET_KEY` and keep the key out of browser code and the repository.
 
 ## What the examples send
 
 All examples below use the same two patterns. `AUTOMATED` matches user agents that are worth sending and no ordinary browser; A7s classifies what arrives with its own, longer list. `ASSET` skips images, scripts and styles, but not `robots.txt`, sitemaps or `llms.txt`, which AI crawlers read.
 
-Each example sends after the request is handled, gives up after five seconds and ignores errors, so a slow or unreachable A7s never slows down or breaks your site.
+Merge the matching example into your existing middleware, preserving routing and access checks. Use `waitUntil` only where the runtime provides it. Express uses `finish`. Reporting runs in the background with a five-second timeout and ignores delivery errors.
+
+Use only a client IP that your hosting platform or trusted proxy sets and protects from spoofing. The Next.js example assumes Vercel's `x-forwarded-for`. For other deployments, adapt that line instead of using `request.ip`. The Hono example expects a function that reads the verified address for your runtime. Skip reporting when the address is unknown.
 
 ## Next.js
 
@@ -57,7 +59,8 @@ const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp
 export function proxy(request: NextRequest, event: NextFetchEvent) {
   const key = process.env.A7S_SECRET_KEY;
   const ua = request.headers.get('user-agent') ?? '';
-  if (key && AUTOMATED.test(ua) && !ASSET.test(request.nextUrl.pathname)) {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+  if (key && ip && AUTOMATED.test(ua) && !ASSET.test(request.nextUrl.pathname)) {
     event.waitUntil(
       fetch('https://a7s.ai/api/collect', {
         method: 'POST',
@@ -68,9 +71,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
               t: Math.floor(Date.now() / 1000),
               u: request.url,
               ua,
-              // On Vercel the first address is the client's. Behind another
-              // proxy, use the header that proxy sets.
-              ip: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '',
+              ip,
               r: request.headers.get('referer') ?? '',
               st: 0, // the page has not been rendered yet
             },
@@ -99,7 +100,8 @@ const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp
 export function a7s(key = process.env.A7S_SECRET_KEY) {
   return (req, res, next) => {
     const ua = req.get('user-agent') ?? '';
-    if (key && AUTOMATED.test(ua) && !ASSET.test(req.path)) {
+    const ip = req.ip;
+    if (key && ip && AUTOMATED.test(ua) && !ASSET.test(req.path)) {
       const t = Math.floor(Date.now() / 1000);
       res.on('finish', () => {
         fetch('https://a7s.ai/api/collect', {
@@ -111,7 +113,7 @@ export function a7s(key = process.env.A7S_SECRET_KEY) {
                 t,
                 u: `${req.protocol}://${req.get('host')}${req.originalUrl}`,
                 ua,
-                ip: req.ip ?? '',
+                ip,
                 r: req.get('referer') ?? '',
                 st: res.statusCode,
               },
@@ -132,7 +134,7 @@ import express from 'express';
 import { a7s } from './a7s.js';
 
 const app = express();
-app.set('trust proxy', 1); // behind one proxy, so that req.ip is the client's address
+// app.set('trust proxy', 1); // behind one proxy, so that req.ip is the client's address
 app.use(a7s());
 ```
 
@@ -141,18 +143,27 @@ app.use(a7s());
 Works on Node.js, Bun, Deno and Cloudflare Workers.
 
 ```ts
-import type { MiddlewareHandler } from 'hono';
+import type { Context, MiddlewareHandler } from 'hono';
 import { env } from 'hono/adapter';
 
 const AUTOMATED =
   /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
 const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
 
-export const a7s = (): MiddlewareHandler => async (c, next) => {
+export const a7s = (
+  clientIp: (c: Context) => string | undefined,
+): MiddlewareHandler => async (c, next) => {
   await next();
   const key = env<{ A7S_SECRET_KEY?: string }>(c).A7S_SECRET_KEY;
   const ua = c.req.header('user-agent') ?? '';
   if (!key || !AUTOMATED.test(ua) || ASSET.test(c.req.path)) return;
+  let ip: string | undefined;
+  try {
+    ip = clientIp(c);
+  } catch {
+    return;
+  }
+  if (!ip) return;
   const sent = fetch('https://a7s.ai/api/collect', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -162,10 +173,7 @@ export const a7s = (): MiddlewareHandler => async (c, next) => {
           t: Math.floor(Date.now() / 1000),
           u: c.req.url,
           ua,
-          ip:
-            c.req.header('cf-connecting-ip') ??
-            c.req.header('x-forwarded-for')?.split(',')[0]?.trim() ??
-            '',
+          ip,
           r: c.req.header('referer') ?? '',
           st: c.res.status,
         },
@@ -182,8 +190,12 @@ export const a7s = (): MiddlewareHandler => async (c, next) => {
 ```
 
 ```ts
+// Cloudflare Workers
+import { Hono } from 'hono';
+import { a7s } from './a7s';
+
 const app = new Hono();
-app.use(a7s());
+app.use(a7s((c) => c.req.header('cf-connecting-ip')));
 ```
 
 ## Cloudflare Worker
@@ -200,7 +212,8 @@ export default {
     const response = await fetch(request);
     const ua = request.headers.get('user-agent') ?? '';
     const { pathname } = new URL(request.url);
-    if (env.A7S_SECRET_KEY && AUTOMATED.test(ua) && !ASSET.test(pathname)) {
+    const ip = request.headers.get('cf-connecting-ip');
+    if (env.A7S_SECRET_KEY && ip && AUTOMATED.test(ua) && !ASSET.test(pathname)) {
       ctx.waitUntil(
         fetch('https://a7s.ai/api/collect', {
           method: 'POST',
@@ -214,7 +227,7 @@ export default {
                 t: Math.floor(Date.now() / 1000),
                 u: request.url,
                 ua,
-                ip: request.headers.get('cf-connecting-ip') ?? '',
+                ip,
                 r: request.headers.get('referer') ?? '',
                 st: response.status,
               },

@@ -44,7 +44,7 @@ a7s('signup');                                                          // 맞�
 a7s('signup', { plan: 'pro' });                                         // 속성 포함
 a7s('revenue', { amount: 19.99, currency: 'EUR', orderId: 'ord_123' }); // 결제
 a7s('visitor');                                                         // 이 브라우저의 방문자 ID
-a7s('visitor', (id) => {});                                             // 위와 같으며 스크립트 로드 전에도 사용 가능
+a7s('visitor', (id) => {});                                             // 스크립트 로드에 성공한 경우에만 실행
 ```
 
 이 호출들은 [맞춤 이벤트](/ko/docs/custom-events)와 [매출](/ko/docs/revenue)에서 자세히 설명합니다.
@@ -59,7 +59,7 @@ TypeScript에서는 예를 들어 `a7s.d.ts`에 한 번만 선언해 두세요.
 
 ```ts
 interface A7s {
-  (name: 'visitor', callback?: (id: string | null) => void): string | null;
+  (name: 'visitor', callback?: (id: string | null) => void): string | null | undefined;
   (name: string, props?: Record<string, string | number | boolean>): void;
 }
 interface Window {

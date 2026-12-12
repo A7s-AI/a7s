@@ -106,7 +106,7 @@ Cursor에서는 다음과 같습니다.
 
 | 도구 | 답하는 것 |
 | --- | --- |
-| `list_sites` | 어시스턴트가 읽을 수 있는 사이트와 그 ID, 시간대. |
+| `list_sites` | 어시스턴트가 읽을 수 있는 사이트와 그 ID, 시간대. 워크스페이스 OAuth나 API 키로 접근하면 읽기 권한이 있는 사이트의 공개 키 `siteKey`와 `cookieless` 설정도 반환합니다. 공유 링크에는 두 필드가 포함되지 않습니다. |
 | `get_top_stats` | 방문자, 페이지뷰, AI 방문, 트래픽 중 AI 비율, AI 어시스턴트가 보내 준 방문자, 매출. 바로 앞 기간과 비교합니다. |
 | `get_timeseries` | 같은 숫자를 시간, 일, 월 단위로 본 추이. |
 | `get_breakdown` | 한 차원의 상위 값: 페이지, 유입 경로, 채널, 캠페인, 국가, 기기, 브라우저, AI 에이전트, 이벤트. 최근 30분에 대해서도 답합니다. |
@@ -132,10 +132,10 @@ Cursor에서는 다음과 같습니다.
 
 ![4가지 분석 프리셋, 19개 섹션 패킷 및 읽기 전용 API 키를 포함한 A7s Ask AI 대화창](./media/ask-ai-dialog-en.png)
 
-위 7개 기본 도구 외에 `https://a7s.ai/mcp`는 3단계 권한 범위(기본 읽기 전용 `stats:read`, API 키별 선택형 `site:write` 및 일일 크레딧 한도가 적용되는 `intelligence:spend`)로 **총 46개 도구**를 제공합니다:
+위 도구를 포함해 **총 46개 도구**가 있습니다. 역할과 권한에 따라 사용할 수 있는 도구가 달라집니다. 기본 권한은 `stats:read`이며 `site:write`와 `intelligence:spend`는 선택 사항입니다.
 
 - **워크스페이스 · 세션 품질 · 타임라인 주석 (4종)**: `get_workspace_overview`, `get_session_stats`, `list_annotations`, `create_annotation`
-- **사이트 설정 및 퍼널 (5종)**: `create_site`, `get_install_status`, `list_funnels`, `create_funnel`, `get_funnel_report` — A7s를 설치하는 코딩 에이전트용.
+- **사이트 설정 및 퍼널 (5종)**: `create_site`, `get_install_status`, `list_funnels`, `create_funnel`, `get_funnel_report` — A7s를 설치하는 코딩 에이전트용. 도메인이 일치하면 `data-site`에 `siteKey`를 넣고 `cookieless`가 활성화된 경우 `data-cookieless`를 추가하세요. `create_site`에는 OAuth, `site:write` 및 사이트 추가 권한이 필요합니다. 쓰기 권한이 있는 API 키로는 승인된 퍼널을 만들 수 있지만 사이트는 추가할 수 없습니다. 도구가 없으면 대시보드를 사용하세요.
 - **Google Search Console 및 4대 SEO 레이더 (4종)**: `get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities`
 - **Cloudflare 엣지 및 AI 크롤러 아카이브 (3종)**: `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
 - **SEO & AI 성장 인텔리전스 (23종)**: `get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`

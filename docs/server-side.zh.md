@@ -35,13 +35,15 @@ Content-Type: application/json
 
 ## 密钥
 
-`Authorization` 请求头里放的是站点密钥，以 `a7s_sk_` 开头。添加站点时 A7s 只显示一次。你可以在站点设置里生成新的密钥，旧的随即失效。请把它放在环境变量里（下面的示例读取 `A7S_SECRET_KEY`），绝不要写进在浏览器里运行的代码，也不要提交到仓库。
+`Authorization` 使用站点的服务端密钥（`a7s_sk_…`）。在控制台建站时只显示一次，MCP 不会返回密钥。先检查部署环境是否已配置。在站点设置中生成新密钥会使旧密钥失效。只从服务端环境变量 `A7S_SECRET_KEY` 读取，切勿写入前端代码或仓库。
 
 ## 示例上报哪些请求
 
 下面的示例都使用同样的两个正则。`AUTOMATED` 匹配值得上报的 User-Agent，不会匹配普通浏览器；收到的请求再由 A7s 用它自己更完整的名单来分类。`ASSET` 跳过图片、脚本和样式文件，但不跳过 `robots.txt`、站点地图和 `llms.txt`，因为 AI 爬虫会读它们。
 
-每个示例都在请求处理完之后才发送，五秒后放弃，并忽略错误，所以 A7s 慢了或连不上，都不会拖慢或影响你的网站。
+按运行时选用示例，合并到现有中间件，保留路由和权限检查。仅在运行时支持时使用 `waitUntil`。Express 使用 `finish` 事件。上报在后台执行，超时为 5 秒，发送失败不影响正常响应。
+
+只采用托管平台或可信代理设置且客户端无法伪造的 IP。Next.js 示例假设由 Vercel 写入 `x-forwarded-for`，其他部署请按实际环境调整，勿用 `request.ip`。Hono 示例需要传入函数，按当前运行时读取可信地址。无法确认地址时跳过上报。
 
 ## Next.js
 
@@ -57,7 +59,8 @@ const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp
 export function proxy(request: NextRequest, event: NextFetchEvent) {
   const key = process.env.A7S_SECRET_KEY;
   const ua = request.headers.get('user-agent') ?? '';
-  if (key && AUTOMATED.test(ua) && !ASSET.test(request.nextUrl.pathname)) {
+  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
+  if (key && ip && AUTOMATED.test(ua) && !ASSET.test(request.nextUrl.pathname)) {
     event.waitUntil(
       fetch('https://a7s.ai/api/collect', {
         method: 'POST',
@@ -68,9 +71,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
               t: Math.floor(Date.now() / 1000),
               u: request.url,
               ua,
-              // 在 Vercel 上，第一个地址就是客户端地址；
-              // 如果前面是别的代理，请改用那个代理设置的请求头。
-              ip: request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? '',
+              ip,
               r: request.headers.get('referer') ?? '',
               st: 0, // 此时页面还没有渲染
             },
@@ -99,7 +100,8 @@ const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp
 export function a7s(key = process.env.A7S_SECRET_KEY) {
   return (req, res, next) => {
     const ua = req.get('user-agent') ?? '';
-    if (key && AUTOMATED.test(ua) && !ASSET.test(req.path)) {
+    const ip = req.ip;
+    if (key && ip && AUTOMATED.test(ua) && !ASSET.test(req.path)) {
       const t = Math.floor(Date.now() / 1000);
       res.on('finish', () => {
         fetch('https://a7s.ai/api/collect', {
@@ -111,7 +113,7 @@ export function a7s(key = process.env.A7S_SECRET_KEY) {
                 t,
                 u: `${req.protocol}://${req.get('host')}${req.originalUrl}`,
                 ua,
-                ip: req.ip ?? '',
+                ip,
                 r: req.get('referer') ?? '',
                 st: res.statusCode,
               },
@@ -132,7 +134,7 @@ import express from 'express';
 import { a7s } from './a7s.js';
 
 const app = express();
-app.set('trust proxy', 1); // 前面有一层代理时，让 req.ip 取到客户端地址
+// app.set('trust proxy', 1); // 前面有一层代理时，让 req.ip 取到客户端地址
 app.use(a7s());
 ```
 
@@ -141,18 +143,27 @@ app.use(a7s());
 适用于 Node.js、Bun、Deno 和 Cloudflare Workers。
 
 ```ts
-import type { MiddlewareHandler } from 'hono';
+import type { Context, MiddlewareHandler } from 'hono';
 import { env } from 'hono/adapter';
 
 const AUTOMATED =
   /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
 const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
 
-export const a7s = (): MiddlewareHandler => async (c, next) => {
+export const a7s = (
+  clientIp: (c: Context) => string | undefined,
+): MiddlewareHandler => async (c, next) => {
   await next();
   const key = env<{ A7S_SECRET_KEY?: string }>(c).A7S_SECRET_KEY;
   const ua = c.req.header('user-agent') ?? '';
   if (!key || !AUTOMATED.test(ua) || ASSET.test(c.req.path)) return;
+  let ip: string | undefined;
+  try {
+    ip = clientIp(c);
+  } catch {
+    return;
+  }
+  if (!ip) return;
   const sent = fetch('https://a7s.ai/api/collect', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -162,10 +173,7 @@ export const a7s = (): MiddlewareHandler => async (c, next) => {
           t: Math.floor(Date.now() / 1000),
           u: c.req.url,
           ua,
-          ip:
-            c.req.header('cf-connecting-ip') ??
-            c.req.header('x-forwarded-for')?.split(',')[0]?.trim() ??
-            '',
+          ip,
           r: c.req.header('referer') ?? '',
           st: c.res.status,
         },
@@ -182,8 +190,12 @@ export const a7s = (): MiddlewareHandler => async (c, next) => {
 ```
 
 ```ts
+// Cloudflare Workers
+import { Hono } from 'hono';
+import { a7s } from './a7s';
+
 const app = new Hono();
-app.use(a7s());
+app.use(a7s((c) => c.req.header('cf-connecting-ip')));
 ```
 
 ## Cloudflare Worker
@@ -200,7 +212,8 @@ export default {
     const response = await fetch(request);
     const ua = request.headers.get('user-agent') ?? '';
     const { pathname } = new URL(request.url);
-    if (env.A7S_SECRET_KEY && AUTOMATED.test(ua) && !ASSET.test(pathname)) {
+    const ip = request.headers.get('cf-connecting-ip');
+    if (env.A7S_SECRET_KEY && ip && AUTOMATED.test(ua) && !ASSET.test(pathname)) {
       ctx.waitUntil(
         fetch('https://a7s.ai/api/collect', {
           method: 'POST',
@@ -214,7 +227,7 @@ export default {
                 t: Math.floor(Date.now() / 1000),
                 u: request.url,
                 ua,
-                ip: request.headers.get('cf-connecting-ip') ?? '',
+                ip,
                 r: request.headers.get('referer') ?? '',
                 st: response.status,
               },

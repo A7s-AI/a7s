@@ -44,7 +44,7 @@ a7s('signup');                                                          // um ev
 a7s('signup', { plan: 'pro' });                                         // com propriedades
 a7s('revenue', { amount: 19.99, currency: 'EUR', orderId: 'ord_123' }); // um pagamento
 a7s('visitor');                                                         // o ID de visitante deste navegador
-a7s('visitor', (id) => {});                                             // o mesmo, também antes de o script carregar
+a7s('visitor', (id) => {});                                             // só é executado se o script carregar
 ```
 
 [Eventos personalizados](/pt/docs/custom-events) e [Receita](/pt/docs/revenue) descrevem essas chamadas.
@@ -59,7 +59,7 @@ Em TypeScript, declare a função uma vez, por exemplo em `a7s.d.ts`:
 
 ```ts
 interface A7s {
-  (name: 'visitor', callback?: (id: string | null) => void): string | null;
+  (name: 'visitor', callback?: (id: string | null) => void): string | null | undefined;
   (name: string, props?: Record<string, string | number | boolean>): void;
 }
 interface Window {

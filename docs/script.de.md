@@ -44,7 +44,7 @@ a7s('signup');                                                          // ein e
 a7s('signup', { plan: 'pro' });                                         // mit Eigenschaften
 a7s('revenue', { amount: 19.99, currency: 'EUR', orderId: 'ord_123' }); // eine Zahlung
 a7s('visitor');                                                         // die Besucher-ID dieses Browsers
-a7s('visitor', (id) => {});                                             // dasselbe, auch bevor das Skript geladen ist
+a7s('visitor', (id) => {});                                             // nur bei geladenem Skript
 ```
 
 [Eigene Ereignisse](/de/docs/custom-events) und [Umsatz](/de/docs/revenue) beschreiben diese Aufrufe.
@@ -59,7 +59,7 @@ In TypeScript deklarieren Sie die Funktion einmal, zum Beispiel in `a7s.d.ts`:
 
 ```ts
 interface A7s {
-  (name: 'visitor', callback?: (id: string | null) => void): string | null;
+  (name: 'visitor', callback?: (id: string | null) => void): string | null | undefined;
   (name: string, props?: Record<string, string | number | boolean>): void;
 }
 interface Window {

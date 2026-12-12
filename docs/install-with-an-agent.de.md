@@ -3,7 +3,7 @@ title: Installation per Agent
 description: Ein Prompt für Claude Code, Codex oder Cursor, der A7s in Ihr Projekt einbaut.
 ---
 
-Ein Coding-Agent baut A7s schneller in ein Projekt ein, als Sie die richtige Layout-Datei finden. Fügen Sie den Prompt unten in Claude Code, Codex, Cursor oder einen anderen Agenten ein, der in Ihrem Repository arbeitet. Ersetzen Sie vorher `SITE_KEY` in der ersten Zeile durch Ihren Website-Schlüssel; A7s zeigt ihn an, wenn Sie die Website hinzufügen.
+Fügen Sie diesen Prompt in Claude Code, Codex oder Cursor ein. Ersetzen Sie beide Vorkommen von `SITE_KEY` durch den öffentlichen Schlüssel (`s_…`) auf der Installationsseite Ihrer Website. Bei cookielosem Betrieb oder einem Proxy übernehmen Sie das dort konfigurierte Tag. Die Grundinstallation funktioniert auch ohne Internetzugriff des Agenten.
 
 ```text
 Mein A7s-Website-Schlüssel ist SITE_KEY. Binde die Webanalyse von A7s in dieses Projekt ein.
@@ -12,11 +12,10 @@ Mein A7s-Website-Schlüssel ist SITE_KEY. Binde die Webanalyse von A7s in dieses
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
    <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
    Das Skript zählt Seitenaufrufe selbst, Routenwechsel in Single-Page-Apps eingeschlossen. Füge keinen weiteren Code für Seitenaufrufe hinzu.
-2. Wenn das Projekt einen Checkout hat, der auf einer eigenen Erfolgs- oder Danke-Seite endet, melde dort jede Zahlung genau einmal:
-   window.a7s('revenue', { amount: 19.99, currency: 'EUR', orderId: 'ORDER_ID' })
-   mit dem echten Betrag in Währungseinheiten (nicht in Cent), dem ISO-Währungscode und der Bestell-ID.
-3. Wenn Zahlungen auf dem Server bestätigt werden (per Webhook des Zahlungsanbieters), hole beim Start des Checkouts die Besucher-ID mit window.a7s('visitor', (id) => ...), gib sie in den Checkout mit (zum Beispiel in den Metadaten der Zahlung) und lass den Webhook jede Zahlung, Verlängerung und Rückerstattung mit derselben Bestell-ID melden, wie auf https://a7s.ai/docs/revenue beschrieben.
-4. Wenn die Website eigenen Server- oder Edge-Code hat (Next.js-Middleware oder -Proxy, Express, Hono, ein Cloudflare Worker), melde Anfragen von automatisierten Clients, wie auf https://a7s.ai/docs/server-side beschrieben.
+   Behalte CSP, Einwilligungsprüfung und eigene Skriptattribute bei. Ist die Dokumentation nicht erreichbar, installiere und prüfe nur das Tag und nenne die ausgelassenen Schritte.
+2. Lies bei Zahlungen zuerst https://a7s.ai/de/docs/revenue.md. Nutze je Bestellung nur einen Weg, bevorzugt einen nativen Konnektor, sonst einen eigenen Webhook. Nur wenn beides fehlt, melde die bestätigte Zahlung einmal mit echtem Betrag, Währung und Bestell-ID.
+3. Verzögere den Checkout nie. Lies window.a7s?.('visitor') synchron im Browser mit try/catch. Ergänze die Metadaten nur bei gültiger ID (32 kleine Hexadezimalzeichen) um a7s_visitor_id. Lass das Feld sonst weg und fahre sofort fort. Warte nie auf einen Callback.
+4. Überspringe statische Websites. Lies vor der Crawler-Erfassung https://a7s.ai/de/docs/server-side.md und integriere das passende Beispiel in die vorhandene Middleware. Fehlt die Vorlage, lass den Server unverändert und erkläre warum.
 5. Lies den geheimen Schlüssel aus der Umgebungsvariable A7S_SECRET_KEY. Schreib ihn nie in Client-Code oder ins Repository; die Variable setze ich selbst.
 6. Sende keine Namen, E-Mail-Adressen oder Nutzer-IDs an A7s, und entferne keine anderen Analysetools.
 7. Wenn du fertig bist, liste die geänderten Dateien auf und sag mir, wie ich prüfen kann, ob es funktioniert.
@@ -24,13 +23,13 @@ Mein A7s-Website-Schlüssel ist SITE_KEY. Binde die Webanalyse von A7s in dieses
 
 ## Die ganze Einrichtung über eine Adresse
 
-Der Prompt oben endet bei Tag und Umsatz. Für alles Weitere geben Sie Ihrem Agenten das Playbook, zusammen mit Ihrem Site-Key:
+Für die vollständige Einrichtung nutzen Sie das Online-Playbook. Ersetzen Sie `SITE_KEY` durch den öffentlichen Schlüssel oder entfernen Sie `?site=SITE_KEY`, damit der Agent die Website suchen oder hinzufügen kann. Hängen Sie bei einer cookielosen Website `&cookieless=1` an die URL mit Ihrem Schlüssel an.
 
 ```text
 Read https://a7s.ai/agent.md?site=SITE_KEY and follow it to set up A7s in this project.
 ```
 
-`https://a7s.ai/agent.md` ist für Coding-Agenten geschrieben. Es führt sie durch das Tag, KI-Crawler von Ihrem Server, eigene Ereignisse für die wichtigen Aktionen Ihres Produkts (der Agent schlägt sie vor und wartet auf Ihre Freigabe), Umsatz, Funnels (Sie erhalten je Funnel einen Link und bestätigen ihn in A7s mit einem Klick), den Import des Verlaufs aus Ihrem bisherigen Tool und den MCP-Server. Die Installationsseite jeder Website in A7s kopiert einen Prompt, der bereits darauf verweist.
+Das englische Playbook weist den Agenten an, in Ihrer Sprache zu antworten und eigene Ereignisse erst nach Ihrer Zustimmung einzubauen. MCP ist optional. Mit den nötigen Tools kann der Agent Websites und genehmigte Funnels anlegen. Sonst erhalten Sie Links zur Bestätigung in A7s. Ihre bisherige Analyse bleibt aktiv.
 
 ## Ergebnis prüfen
 

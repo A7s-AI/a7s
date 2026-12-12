@@ -5,7 +5,7 @@ description: Connect Stripe, Creem, Waffo, or Dodo Payments with zero code and 3
 
 When A7s receives a verified payment, it ties the order to the visitor who paid and credits the source, channel, landing page, and country that first brought them. Reports then show net revenue, new sales, renewals, refunds, and average order value right beside traffic.
 
-There are **three ways** to bring revenue into A7s:
+Choose **one reporting method** for each payment.
 
 1. **Zero-code native connectors (recommended)** — connect **Stripe**, **Creem**, **Waffo Pancake**, or **Dodo Payments** in **Site Settings → Payments** for auto-registered signed webhooks, **365-day historical backfill**, 6-hour reconciliation, and the **Live Delivery Inspector** (available on Indie $9/mo and Pro).
 2. **Custom server-side API** — forward completed orders, renewals, and refunds from any other payment processor to `POST /api/collect`.
@@ -24,7 +24,7 @@ Open `/dashboard/sites/<siteId>/settings#payments` and pick your provider:
 | **Stripe** | Webhook (`checkout.session.completed`, `invoice.paid`, `charge.refunded`) + optional read-only Restricted Key | 365 days + 6h auto-sync |
 | **Creem** | HMAC-SHA256 verified webhook (`checkout.completed`, `subscription.paid`, `refund.created`) + optional API Key | 365 days + 6h auto-sync |
 
-See [Integrations](/docs/integrations#waffo-stripe-creem-dodo-payments) for exact step-by-step setup and a 1-click browser-agent prompt. To attribute each order to the buyer's first traffic source, pass `a7s('visitor')` into checkout metadata (`a7s_visitor_id` or `visitor_id`) as shown below.
+See [Integrations](/docs/integrations#waffo-stripe-creem-dodo-payments) for exact step-by-step setup and a 1-click browser-agent prompt.
 
 ## From the browser
 
@@ -67,13 +67,21 @@ Reporting the same `kind` and `order_id` again is idempotent, so webhook retries
 
 ### Passing the visitor through checkout
 
-`a7s('visitor')` returns this browser's anonymous visitor id:
+Read the visitor ID once in the browser at checkout. Merge the returned fields into the existing payment metadata and start checkout immediately.
 
 ```js
-const visitor = a7s('visitor'); // a 32-character id, or null on a cookieless site
+function a7sMetadata() {
+  try {
+    const id = window.a7s?.('visitor');
+    if (typeof id === 'string' && /^[a-f0-9]{32}$/.test(id)) {
+      return { a7s_visitor_id: id };
+    }
+  } catch {}
+  return {};
+}
 ```
 
-`a7s('visitor', (id) => {})` works even before the script loads, through the [stub](/docs/script). Attach the id to checkout metadata (`a7s_visitor_id`) in Stripe, Creem, Waffo, or Dodo Payments so webhooks automatically credit the buyer's first touch.
+**Never wait for A7s to start checkout.** In cookieless mode the tracker returns `null`. If the script is blocked, the queue stub returns `undefined` and its callback may never run. Without a valid ID, omit `a7s_visitor_id`. In a custom webhook, send the ID as `visitor` only when present.
 
 On a [cookieless site](/docs/privacy-options), send `ip` and `ua` captured at checkout start instead (matches visits on the same UTC day).
 

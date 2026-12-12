@@ -5,7 +5,7 @@ description: 零代码一键接入 Stripe、Creem、Waffo 或 Dodo Payments（�
 
 当 A7s 收到经过核验的付款，系统会把它关联到付款的访客，归因到最初带来这位访客的来源、渠道、落地页与国家/地区，并在看板里直接展示净收入、新购、续费、退款与客单价。
 
-接入收入有**三种方式**：
+同一笔付款只选择以下**一种方式**上报。
 
 1. **零代码原生支付连接器（推荐）**：在 **站点设置 → 支付** 一键接入 **Stripe**、**Creem**、**Waffo Pancake** 或 **Dodo Payments**，自动注册验签 Webhook、**回填过去 365 天历史订单**、每 6 小时自动对账并附带 **实时 Webhook 投递检查器**（Indie $9/月与 Pro 档包含）。
 2. **自定义服务端上报**：其他支付渠道可通过 `POST /api/collect` 上报已完成订单、续费与退款。
@@ -24,7 +24,7 @@ description: 零代码一键接入 Stripe、Creem、Waffo 或 Dodo Payments（�
 | **Stripe** | Webhook（`checkout.session.completed`、`invoice.paid`、`charge.refunded`）+ 可选只读 Restricted Key | 365 天 + 每 6 小时同步 |
 | **Creem** | HMAC-SHA256 验签 Webhook（`checkout.completed`、`subscription.paid`、`refund.created`）+ 可选 API Key | 365 天 + 每 6 小时同步 |
 
-详细配置步骤与一键浏览器 Agent 提示词见 [数据集成](/zh/docs/integrations#waffo-stripe-creem-dodo-payments)。为了让订单自动归因到首次来源渠道，请按下方说明在结账元数据中透传 `a7s('visitor')`。
+详细配置步骤与一键浏览器 Agent 提示词见 [数据集成](/zh/docs/integrations#waffo-stripe-creem-dodo-payments)。
 
 ## 从浏览器上报
 
@@ -65,11 +65,21 @@ curl https://a7s.ai/api/collect \
 
 ### 在结账时透传访客 ID
 
+在浏览器发起结账时同步读取一次访客 ID。把返回的字段合并到已有的支付元数据里，立即继续结账。
+
 ```js
-const visitor = a7s('visitor'); // 32 位匿名 ID；无 Cookie 模式下为 null
+function a7sMetadata() {
+  try {
+    const id = window.a7s?.('visitor');
+    if (typeof id === 'string' && /^[a-f0-9]{32}$/.test(id)) {
+      return { a7s_visitor_id: id };
+    }
+  } catch {}
+  return {};
+}
 ```
 
-脚本未加载完前也可通过 `a7s('visitor', (id) => {})` 回调获取。将该值写入 Stripe / Creem / Waffo / Dodo Payments 的结账元数据（`a7s_visitor_id`），Webhook 入库时即可自动关联首次触达来源。
+**结账绝不能等待 A7s。** 无 Cookie 模式下脚本返回 `null`。脚本被拦截时，占位函数返回 `undefined`，回调可能永远不会执行。拿不到有效 ID 就省略 `a7s_visitor_id`。自建 Webhook 也只在有有效 ID 时传 `visitor`。
 
 ## 收入如何归因
 

@@ -106,7 +106,7 @@ Ein Schlüssel liest alle Websites seines Workspaces und teilt sich sein Anfrage
 
 | Tool | Was es beantwortet |
 | --- | --- |
-| `list_sites` | Die Websites, die der Assistent lesen kann, mit ihren IDs und Zeitzonen. |
+| `list_sites` | Die Websites, die der Assistent lesen kann, mit ihren IDs und Zeitzonen. Bei OAuth oder API-Schlüsseln des Arbeitsbereichs werden für zugängliche Websites auch der öffentliche `siteKey` und `cookieless` zurückgegeben. Bei Freigabelinks fehlen beide Felder. |
 | `get_top_stats` | Besucher, Seitenaufrufe, KI-Besuche, der KI-Anteil am Traffic, von KI-Assistenten vermittelte Besucher und Umsatz, verglichen mit dem Zeitraum davor. |
 | `get_timeseries` | Dasselbe im Zeitverlauf, nach Stunde, Tag oder Monat. |
 | `get_breakdown` | Die häufigsten Werte einer Dimension: Seiten, Quellen, Kanäle, Kampagnen, Länder, Geräte, Browser, KI-Agenten, Ereignisse. Auch für die letzten 30 Minuten. |
@@ -132,10 +132,10 @@ Der Assistent hat 60 Anfragen in beliebigen 10 Sekunden und 600 pro Stunde, gez�
 
 ![A7s Ask AI Dialog mit 4 Analyse-Presets, 19-teiligem Paket und Nur-Lese-API-Schlüssel](./media/ask-ai-dialog-en.png)
 
-Zusätzlich zu den 7 oben genannten Basis-Tools stellt `https://a7s.ai/mcp` alle **46 nativen Tools** über 3 Berechtigungsstufen bereit (`stats:read` standardmäßig aktiv; `site:write` und `intelligence:spend` mit Tages-Credit-Limit optional pro API-Schlüssel):
+Der Katalog umfasst insgesamt **46 Tools** einschließlich der oben genannten. Die verfügbaren Tools hängen von Rolle und Berechtigungen ab. `stats:read` ist Standard, `site:write` und `intelligence:spend` sind optional.
 
 - **Workspace, Sitzungsqualität & Annotationen (4 Tools)**: `get_workspace_overview`, `get_session_stats`, `list_annotations`, `create_annotation`
-- **Website-Einrichtung & Funnels (5 Tools)**: `create_site`, `get_install_status`, `list_funnels`, `create_funnel`, `get_funnel_report` — Für den Coding-Agenten, der A7s einbaut.
+- **Website-Einrichtung & Funnels (5 Tools)**: `create_site`, `get_install_status`, `list_funnels`, `create_funnel`, `get_funnel_report` — Für den Coding-Agenten, der A7s einbaut. Übernehmen Sie bei passender Domain den `siteKey` als `data-site` und setzen Sie bei aktivem `cookieless` auch `data-cookieless`. `create_site` erfordert OAuth, `site:write` und die Berechtigung zum Hinzufügen von Websites. Mit einem API-Schlüssel mit Schreibzugriff lassen sich genehmigte Funnels anlegen, aber keine Websites. Bei fehlenden Tools hilft das Dashboard.
 - **Google Search Console & 4 SEO-Radare (4 Tools)**: `get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities`
 - **Cloudflare Edge & KI-Crawler-Archiv (3 Tools)**: `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
 - **SEO & AI Growth Intelligence (23 Tools)**: `get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`

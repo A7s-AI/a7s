@@ -44,7 +44,7 @@ a7s('signup');                                                          // a cus
 a7s('signup', { plan: 'pro' });                                         // with properties
 a7s('revenue', { amount: 19.99, currency: 'EUR', orderId: 'ord_123' }); // a payment
 a7s('visitor');                                                         // this browser's visitor id
-a7s('visitor', (id) => {});                                             // the same, also before the script loads
+a7s('visitor', (id) => {});                                             // runs only if the script loads
 ```
 
 [Custom events](/docs/custom-events) and [Revenue](/docs/revenue) describe these calls.
@@ -59,7 +59,7 @@ In TypeScript, declare it once, for example in `a7s.d.ts`:
 
 ```ts
 interface A7s {
-  (name: 'visitor', callback?: (id: string | null) => void): string | null;
+  (name: 'visitor', callback?: (id: string | null) => void): string | null | undefined;
   (name: string, props?: Record<string, string | number | boolean>): void;
 }
 interface Window {

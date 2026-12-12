@@ -44,7 +44,7 @@ a7s('signup');                                                          // 自�
 a7s('signup', { plan: 'pro' });                                         // 带属性的自定义事件
 a7s('revenue', { amount: 19.99, currency: 'EUR', orderId: 'ord_123' }); // 一笔付款
 a7s('visitor');                                                         // 这个浏览器的访客标识
-a7s('visitor', (id) => {});                                             // 同上，脚本加载前也能用
+a7s('visitor', (id) => {});                                             // 仅在脚本加载成功后执行
 ```
 
 这些调用分别见[自定义事件](/zh/docs/custom-events)和[收入](/zh/docs/revenue)。
@@ -59,7 +59,7 @@ TypeScript 项目里声明一次即可，比如写在 `a7s.d.ts` 里：
 
 ```ts
 interface A7s {
-  (name: 'visitor', callback?: (id: string | null) => void): string | null;
+  (name: 'visitor', callback?: (id: string | null) => void): string | null | undefined;
   (name: string, props?: Record<string, string | number | boolean>): void;
 }
 interface Window {

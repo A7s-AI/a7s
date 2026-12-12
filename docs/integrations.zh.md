@@ -44,7 +44,7 @@ description: 接入 Google Search Console、Cloudflare、Google Analytics 4 与 
    - Waffo Pancake：可在 /settings/integrations#payments 点击「添加 Waffo 账号」，一次性填入 Merchant ID 和生产环境 Private Key，系统会自动匹配工作区下的全部 Waffo Store、自动注册 Webhook 并回补 365 天历史收入；若选择免密钥纯 Webhook 模式，打开单站 /dashboard/sites/<siteId>/settings#payments → Waffo 标签，直接点「启用 Waffo Webhook（无需密钥）」（A7s 内置 Waffo 官方 RSA 公钥自动验签），把 URL 粘到 Waffo 后台并勾选 `order.completed`、`subscription.payment_succeeded`、`refund.succeeded`。
    - Dodo Payments：打开单站 /dashboard/sites/<siteId>/settings#payments → Dodo Payments 标签，填入生产 Live API Key 保存即可自动注册 Webhook、保存 Standard Webhooks `whsec_` 签名密钥并回补 365 天历史；也可纯 Webhook 模式订阅 `payment.succeeded` 与 `refund.succeeded`。
    - Stripe / Creem：打开单站 /dashboard/sites/<siteId>/settings#payments，填入生产 API Key（Stripe 预填只读受限 Key 链接：https://dashboard.stripe.com/apikeys/create?name=A7s%20Analytics%20(Read-Only)&permissions[]=rak_charge_read&permissions[]=rak_refund_read&permissions[]=rak_invoice_read&permissions[]=rak_checkout_session_read）即可自动回补 365 天历史并每 6 小时同步，同时配置 Webhook URL + 签名密钥实现实时入账。
-   - 如果本次会话打开了我的网站代码仓库，也请在创建结账会话时补充 `metadata: { a7s_visitor_id: window.a7s?.('visitor') ?? '' }`（若后端有 metadata 白名单，请一并放行 `a7s_visitor_id`），以便按来源渠道归因收入。
+   - 若当前会话能访问我的代码仓库，在浏览器同步调用 `window.a7s?.('visitor')` 并捕获异常。仅将有效的 32 位小写十六进制 ID 作为 `a7s_visitor_id` 合入已有元数据，在服务端校验该字段。无有效值则省略，绝不能让统计延误或中断结账。
 6. 核验面板数据：
    - 打开已连接站点的仪表盘确认数据正常；查看 Google Search Console 时请把时间范围切到「近 7 天」或「近 30 天」（Google 自身有 24–48 小时延迟）。
    - 最后给我一份简洁清单：哪些站点和集成已连好并同步，哪些还需我手动补齐。
@@ -157,10 +157,18 @@ Waffo Pancake 支持两种接入方式：
 
 ### 把收入归因到具体来源渠道
 
-若想看到每一笔订单来自哪个搜索词、AI 助手或外链，只需在创建结账会话时把 A7s 访客 ID 写进订单 metadata：
+在浏览器发起结账时同步读取一次访客 ID。把返回的字段合并到已有的支付元数据里，立即继续结账。
 
 ```js
-metadata: { a7s_visitor_id: window.a7s?.('visitor') ?? '' }
+function a7sMetadata() {
+  try {
+    const id = window.a7s?.('visitor');
+    if (typeof id === 'string' && /^[a-f0-9]{32}$/.test(id)) {
+      return { a7s_visitor_id: id };
+    }
+  } catch {}
+  return {};
+}
 ```
 
 需要自定义服务端上报或前端感谢页上报，请参阅 [收入统计](/zh/docs/revenue)。

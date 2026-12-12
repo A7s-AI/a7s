@@ -5,11 +5,11 @@ description: Routenwechsel werden von selbst gezählt. Wohin das Tag in gängige
 
 Das Skript zählt das erste Laden der Seite und jeden späteren Pfadwechsel über die History API: die Navigation eines Routers (`history.pushState`) sowie die Vor- und Zurück-Schaltflächen des Browsers. Sie müssen beim Routenwechsel nichts aufrufen, und Sie sollten es auch nicht: Ein von Hand gesendeter Seitenaufruf würde doppelt gezählt.
 
-Ändert sich auf demselben Pfad nur der Query-String oder der Teil nach `#`, ist das keine neue Seite. Eine App, die mit Adressen wie `/#/settings` routet, wird deshalb als eine einzige Seite gemeldet. Eine Navigation, die den aktuellen Verlaufseintrag ersetzt (`history.replaceState`), zählt ebenfalls nicht als neue Seite.
+Eine Änderung nur der Abfrageparameter zählt nicht. Ergänzen Sie für Hash-Routen wie `/#/settings` das Attribut `data-hash-routing`. Ein neuer Pfad zählt auch bei `history.replaceState`.
 
 ## Wohin das Tag gehört
 
-Fügen Sie das Tag einmal in den Teil der App ein, der für jede Seite den `<head>` rendert.
+Fügen Sie im gemeinsamen `<head>` zuerst den Warteschlangen-Platzhalter und dann das Skript mit `defer` jeweils einmal ein. Verschieben Sie in Next.js keinen der beiden Teile separat in `next/script` mit `afterInteractive`. Behalten Sie Einwilligungsprüfung, Lint-Regeln und CSP bei. Erlauben Sie den statischen Platzhalter bei strenger CSP per Nonce oder Hash des Projekts.
 
 **Next.js, App Router**, in `app/layout.tsx`:
 
@@ -18,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' }} />
         <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js" />
       </head>
       <body>{children}</body>
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ```html
 <head>
+  <script>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
 </head>
 ```
@@ -43,6 +45,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       script: [
+        { textContent: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' },
         { src: 'https://a7s.ai/js/a7s.js', defer: true, 'data-site': 'SITE_KEY' },
       ],
     },
@@ -57,6 +60,7 @@ export default defineNuxtConfig({
 **Astro**, im Layout, das den `<head>` rendert. `is:inline` sagt Astro, dass es das Tag unverändert lassen soll:
 
 ```astro
+<script is:inline>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
 <script is:inline defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
 ```
 

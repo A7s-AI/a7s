@@ -121,7 +121,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 
 | 工具 | 返回内容 |
 | --- | --- |
-| `list_sites` | 当前工作区可读站点清单、ID、域名与时区（不消耗月度查询额度）。 |
+| `list_sites` | 当前工作区可读站点清单、ID、域名与时区（不消耗月度查询额度）。 通过工作区 OAuth 或 API 密钥访问时，还会返回可读站点的公开标识 `siteKey` 和 `cookieless` 设置。分享链接不提供这两个字段。 |
 | `get_workspace_overview` | 工作区多站汇总，一次调用对比全部有权限站点的访客、浏览量、AI 访问、AI 引荐真人与收入。 |
 | `get_top_stats` | 独立访客、页面浏览、AI 访问、AI 占比、AI 引荐真人与净收入，支持 `previous` / `dow`（同星期）/ `yoy` 对比。 |
 | `get_session_stats` | 会话次数（Visits）、单次浏览页数、跳出率、平均停留时长、自定义互动事件、平均滚动深度与有效页面停留时长。 |
@@ -190,7 +190,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 
 Agent 连上 A7s MCP 执行巡检时，推荐按这个顺序调工具：
 
-接入一个站点：先调 `list_sites`，项目的域名不在列表里就调 `create_site`；把返回的脚本标签放进项目；部署后用 `get_install_status` 确认事件已到达；再用 `create_funnel` 建好用户同意的漏斗。
+先调 `list_sites`。域名匹配时将 `siteKey` 用作 `data-site`，若 `cookieless` 为真还要添加 `data-cookieless`。只有新站点才调用 `create_site`，需要 OAuth、`site:write` 和建站权限。可写 API 密钥能建漏斗，不能建站。工具不可用时改用控制台。部署后用 `get_install_status` 检查数据，只创建用户已确认的漏斗。
 
 1. 先调 `list_sites`（免费不扣月度配额）拿 `siteId`、域名和时区；
 2. 调 `get_top_stats` + `get_session_stats`（配 `compare: "dow"` 按同星期对比）定性大盘，再按需下钻 `get_breakdown` 或 `get_revenue`；

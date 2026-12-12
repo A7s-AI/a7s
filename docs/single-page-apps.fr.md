@@ -5,11 +5,11 @@ description: Les changements de route sont comptés automatiquement. Où placer 
 
 Le script compte le premier chargement de page et chaque changement de chemin ultérieur effectué via l’API History : la navigation d’un routeur (`history.pushState`) et les boutons Précédent et Suivant du navigateur. Vous n’avez rien à appeler quand la route change, et vous ne devez pas le faire : une page vue envoyée à la main serait comptée deux fois.
 
-Un changement limité à la chaîne de requête, ou à la partie après `#`, sur le même chemin ne constitue pas une nouvelle page. Une application dont les adresses ressemblent à `/#/settings` apparaît donc comme une seule page. Une navigation qui remplace l’entrée courante de l’historique (`history.replaceState`) ne compte pas non plus comme une nouvelle page.
+Un changement limité aux paramètres de requête ne compte pas. Pour les routes comme `/#/settings`, ajoutez `data-hash-routing`. Un nouveau chemin compte même avec `history.replaceState`.
 
 ## Où placer la balise
 
-Ajoutez la balise une seule fois, dans la partie de l’application qui produit le `<head>` de chaque page.
+Dans le `<head>` commun, insérez une seule fois l’amorce de mise en file, puis le script avec `defer`. Dans Next.js, ne déplacez pas un seul des deux vers `next/script` avec `afterInteractive`. Conservez les vérifications du consentement, les règles de lint et la CSP. Si elle est stricte, autorisez l’amorce statique avec le nonce ou le hachage du projet.
 
 **Next.js, App Router**, dans `app/layout.tsx` :
 
@@ -18,6 +18,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en">
       <head>
+        <script dangerouslySetInnerHTML={{ __html: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' }} />
         <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js" />
       </head>
       <body>{children}</body>
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
 
 ```html
 <head>
+  <script>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
   <script defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
 </head>
 ```
@@ -43,6 +45,7 @@ export default defineNuxtConfig({
   app: {
     head: {
       script: [
+        { textContent: 'window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};' },
         { src: 'https://a7s.ai/js/a7s.js', defer: true, 'data-site': 'SITE_KEY' },
       ],
     },
@@ -57,6 +60,7 @@ export default defineNuxtConfig({
 **Astro**, dans la mise en page qui produit le `<head>`. `is:inline` indique à Astro de laisser la balise telle quelle :
 
 ```astro
+<script is:inline>window.a7s=window.a7s||function(){(window.a7s.q=window.a7s.q||[]).push(arguments)};</script>
 <script is:inline defer data-site="SITE_KEY" src="https://a7s.ai/js/a7s.js"></script>
 ```
 
