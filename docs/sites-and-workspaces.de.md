@@ -55,7 +55,7 @@ Jedes Website-Dashboard bleibt auf einer einzigen schnellen Seite und umfasst:
 - **Interaktive Diagramme:** Klicken und ziehen Sie über das Haupt-Zeitreihendiagramm, um direkt in einen eigenen Zeitraum zu zoomen, oder vergleichen Sie mit dem vorherigen Zeitraum, demselben **Wochentag** (`compare=dow`) oder dem Vorjahr.
 - **Live-Auto-Refresh:** Alle Bereiche des Dashboards aktualisieren sich gemeinsam im Hintergrund: in Echtzeit alle 30 Sekunden, für heute und die letzten 24 Stunden jede Minute, für längere Zeiträume bis heute alle 5 Minuten. Ein abgeschlossener Zeitraum ändert sich nicht mehr und wird deshalb nicht aktualisiert. In der Werkzeugleiste lässt es sich jederzeit pausieren.
 - **Tastenkürzel:** Drücken Sie `⌘K` (oder `Ctrl+K`), um zwischen Websites, Zeiträumen und Aktionen zu springen, oder `?` für alle Tastenkürzel.
-- **Ask AI:** Klicken Sie in der Dashboard-Symbolleiste auf **Ask AI**, um ein 19-teiliges Live-Markdown-Diagnosepaket (optional mit schreibgeschütztem API-Schlüssel und `curl`-Leitfaden) zum direkten Einfügen in ChatGPT, Claude oder Cursor zu exportieren. Siehe [MCP-Server](/de/docs/mcp).
+- Mit **Ask AI** exportierst du die aktuelle Ansicht als Markdown. Prüfe den Inhalt und entferne Schlüssel vor der Weitergabe. [MCP](/de/docs/mcp)
 
 ## Tariflimits
 

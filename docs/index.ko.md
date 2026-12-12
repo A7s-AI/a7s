@@ -29,7 +29,7 @@ Google 계정이나 이메일로 받은 코드로 [회원가입](/ko/auth/regist
 
 `SITE_KEY`를 사이트 키로 바꾸세요. 페이지가 로드되는 동안 코드에서 `a7s()`를 호출한다면, [스크립트 태그](/ko/docs/script)에 있는 한 줄짜리 스텁을 태그 앞에 넣으세요. 보통은 공통 레이아웃이나 템플릿 하나가 모든 페이지의 `<head>`를 렌더링하므로, 태그는 그곳에 한 번만 넣으면 됩니다. 태그가 하는 일은 [스크립트 태그](/ko/docs/script)에서, 주요 프레임워크에서 태그를 넣을 위치는 [싱글 페이지 앱](/ko/docs/single-page-apps)에서 설명합니다.
 
-이 단계는 코딩 에이전트에게 맡길 수도 있습니다. [에이전트로 설치하기](/ko/docs/install-with-an-agent)에 Claude Code, Codex, Cursor에 붙여 넣을 프롬프트가 있습니다.
+이 단계는 코딩 에이전트에게 맡길 수도 있습니다. [에이전트로 설치하기](/ko/docs/install-with-an-agent)에 Claude Code, Codex, Antigravity에 붙여 넣을 프롬프트가 있습니다.
 
 ## 4. 작동 확인하기
 

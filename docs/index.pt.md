@@ -29,7 +29,7 @@ Coloque a tag dentro do `<head>` em todas as páginas do site:
 
 Troque `SITE_KEY` pela sua chave. Se o seu código chama `a7s()` enquanto as páginas ainda estão carregando, coloque antes da tag o stub de uma linha descrito em [A tag de script](/pt/docs/script). Um layout ou template compartilhado costuma renderizar um único `<head>` para todas as páginas, então a tag vai ali, uma vez só. [A tag de script](/pt/docs/script) explica o que ela faz, e [Aplicações de página única](/pt/docs/single-page-apps) mostra onde colocá-la nos frameworks mais comuns.
 
-Você também pode passar esta etapa para um agente de programação: [Instalar com um agente](/pt/docs/install-with-an-agent) traz um prompt para o Claude Code, o Codex ou o Cursor.
+Você também pode passar esta etapa para um agente de programação: [Instalar com um agente](/pt/docs/install-with-an-agent) traz um prompt para o Claude Code, o Codex ou o Antigravity.
 
 ## 4. Confira se funciona
 

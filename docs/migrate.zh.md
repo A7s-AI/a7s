@@ -3,7 +3,7 @@ title: 从其他工具迁移
 description: 同时面向开发者与编程 Agent 可直接执行的完整迁移手册：GA4、Plausible、Umami、Fathom、Simple Analytics、Matomo 一键历史导入、双计并行与 MCP 自动对账。
 ---
 
-把老网站迁移到 A7s，从设计第一天起就保证**人能直接看懂、AI Agent（Claude Code、Codex、Cursor、OpenClaw）读完也能端到端直接执行**，而且历史曲线不断档。下面每篇指南都严格遵循**安全两阶段协议**：
+把老网站迁移到 A7s，从设计第一天起就保证**人能直接看懂、AI Agent（Claude Code、Codex、Antigravity、OpenClaw）读完也能端到端直接执行**，而且历史曲线不断档。下面每篇指南都严格遵循**安全两阶段协议**：
 
 1. **阶段一：导入历史数据 + 代码双计并行。** 先把旧统计工具积累的历史数据一键导进 A7s（自动填入防双计切分日期），再在原脚本旁挂上 A7s 脚本并镜像互动事件，**暂不删除任何旧代码**。
 2. **阶段二：自动对账 + 确认切换。** 跑满 24–72 小时，通过仪表盘或 A7s MCP / HTTP API 对比核验无误后，等你明确拍板再让 Agent 清理旧工具代码。
@@ -31,7 +31,7 @@ A7s 在所有套餐（含永久免费版）下都**永久保留按日汇总历�
 
 A7s 每一篇文档在末尾加 `.md` 都是纯 Markdown（例如 `https://a7s.ai/zh/docs/migrate.md`、`https://a7s.ai/zh/docs/migrate/umami.md`），完整机器索引在 `https://a7s.ai/llms.txt`。
 
-如果你是帮用户执行迁移的 AI Agent（Claude Code / Codex / Cursor / OpenClaw），请严格按以下 5 步执行：
+如果你是帮用户执行迁移的 AI Agent（Claude Code / Codex / Antigravity / OpenClaw），请严格按以下 5 步执行：
 
 1. **先扫代码库识别旧统计工具**：检查项目里使用的是 GA4（`gtag.js` / GTM）、Plausible、Umami、Fathom、Simple Analytics、Matomo、PostHog、Vercel 还是 Cloudflare，并读取对应专属文档 `https://a7s.ai/zh/docs/migrate/<provider>.md`。
 2. **确认必需参数（严禁猜测）**：

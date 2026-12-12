@@ -1,14 +1,14 @@
 ---
 title: MCP server & Ask AI
-description: Ask Claude, ChatGPT, Cursor, Codex, or OpenClaw about your traffic, AI crawlers, Search Console SEO radars, Cloudflare edge errors, payment revenue, and SEO & AI Growth Intelligence — via 46 native MCP tools or 1-click Ask AI.
+description: Bring the dashboard into your agent. Keep the same dates and filters, choose a change, and check the result.
 ---
 
-A7s gives your AI assistant **two native ways** to read live telemetry and run SEO & AI growth checks:
+Set a date range and a source on your dashboard, then choose **Ask AI**. For example, filter for visitors from ChatGPT and look for a drop during signup. After shipping a change, check the same source and goal over a comparable period.
 
-1. **MCP server (`https://a7s.ai/mcp`)** — **46 live tools** over OAuth 2.1 or a workspace API key (**23** core analytics, site setup & funnel, workspace overview, session quality, GSC, Cloudflare & annotation tools + **23** Growth Intelligence SEO & AI tools), ready for Claude Code, Cursor, Codex, VS Code, Claude Desktop, OpenClaw, and ChatGPT.
-2. **Ask AI (zero-setup dashboard packet)** — click **Ask AI** in any site bar to chat with the built-in Copilot or copy/download a **19-section** live Markdown brief (with 4 analysis presets) and optionally mint & embed a read-only `stats:read` API key inside a `curl` playbook.
+- **MCP** lets your agent query reports as you work. Connect `https://a7s.ai/mcp`, choose a workspace, and grant access.
+- **Ask AI** exports a Markdown brief for the current view. The public demo offers an example and a prompt with sample data. Members can also use the built-in Copilot.
 
-![A7s Ask AI dialog with 4 analysis presets, 19-section packet export, and read-only API key](./media/ask-ai-dialog-en.png)
+![Ask AI analysis presets and data export](./media/ask-ai-dialog-en.png)
 
 Both read the exact same numbers as the dashboard and the [HTTP API](/docs/api). Read access (`stats:read`) is the default; write and credit-spending tools are strictly opt-in.
 
@@ -23,6 +23,13 @@ Verified on the [Glama MCP Connectors directory](https://glama.ai/mcp/connectors
 [![A7s.ai (A7s Analytics) MCP connector](https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a7s/a7s)
 
 [Traffic quality](/docs/traffic-quality) · `get_breakdown` + `dimension: "quality"` · `get_top_stats` + `filters: [{"dimension":"quality","operator":"is","value":"trusted"}]`
+
+## Check the effect of a product change
+
+1. Open the [public demo](/share/demo), choose the last seven days and select ChatGPT in Sources.
+2. Open Ask AI, select the conversion preset and copy the example for your agent. It uses simulated data and needs no workspace key.
+3. On your own site, track signup and choose an entry page. Ask your agent to propose one change and a success metric. Review it before shipping.
+4. Mark the release date. Compare signup rates and sample sizes for the same source, page and goal. A before-and-after comparison shows a change. Use a randomized test to establish causality.
 
 ## Connect MCP
 
@@ -44,19 +51,17 @@ Then run `/mcp` in Claude Code, choose `a7s`, and sign in.
 
 In ChatGPT, add a connector with the URL `https://a7s.ai/mcp` and OAuth authentication under **Settings → Apps & Connectors** (with developer mode enabled).
 
-### Cursor
+### Antigravity
 
-In `~/.cursor/mcp.json` (all projects) or `.cursor/mcp.json` (one project):
+In the MCP settings, add A7s to `mcp_config.json`. Leave your other servers in place. [Antigravity MCP settings](https://antigravity.google/docs/ide/mcp)
 
 ```json
 {
   "mcpServers": {
-    "a7s": { "url": "https://a7s.ai/mcp" }
+    "a7s": { "serverUrl": "https://a7s.ai/mcp" }
   }
 }
 ```
-
-Cursor shows a sign-in button for the server in its MCP settings.
 
 ### VS Code
 

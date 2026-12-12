@@ -36,7 +36,7 @@ GA4 loads via `gtag.js` (`googletagmanager.com/gtag/js?id=G-…`) or Google Tag 
 
 ## 3. Agent-executable migration prompt
 
-Paste this into Claude Code, Codex, Cursor, or OpenClaw (replace `SITE_KEY` and `SITE_ID`):
+Paste this into Claude Code, Codex, Antigravity, or OpenClaw (replace `SITE_KEY` and `SITE_ID`):
 
 ```text
 My A7s site key is SITE_KEY and my A7s GA4 import URL is https://a7s.ai/dashboard/sites/SITE_ID/settings#ga4-import.

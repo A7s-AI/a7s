@@ -1,9 +1,9 @@
 ---
 title: MCP 서버
-description: Claude, ChatGPT, Cursor 같은 MCP 클라이언트에서 트래픽을 물어보면 실제 숫자로 답합니다.
+description: Claude, ChatGPT, Antigravity 같은 MCP 클라이언트에서 트래픽을 물어보면 실제 숫자로 답합니다.
 ---
 
-A7s는 MCP 서버를 운영합니다. 그래서 AI 어시스턴트가 사이트에 관한 질문에 실제 숫자로 답할 수 있습니다. 어제 몇 명이 왔는지, 어떤 AI가 어떤 페이지를 읽었는지, 어떤 유입 경로가 매출을 가져오는지 같은 질문입니다. 대시보드, [API](/ko/docs/api)와 같은 숫자로 답하며, 아무것도 변경할 수 없습니다.
+A7s MCP 서버에서 에이전트는 대시보드와 같은 보고서를 조회합니다. 기본 권한은 읽기 전용이며, 쓰기와 크레딧 사용에는 별도의 승인이 필요합니다.
 
 서버 주소는 다음과 같습니다.
 
@@ -37,19 +37,17 @@ claude mcp add --transport http a7s https://a7s.ai/mcp
 
 ChatGPT에서 URL은 `https://a7s.ai/mcp`, 인증 방식은 OAuth로 커넥터를 추가하세요. 위치는 **설정 → 앱 및 커넥터**(Settings → Apps & Connectors)이며, 고급 설정에서 개발자 모드를 먼저 켜야 합니다. ChatGPT가 로그인 페이지를 엽니다.
 
-### Cursor
+### Antigravity
 
-`~/.cursor/mcp.json`(모든 프로젝트) 또는 `.cursor/mcp.json`(프로젝트 하나)에 다음을 넣으세요.
+MCP 설정에서 `mcp_config.json` 파일을 열고 기존 서버를 유지한 채 `mcpServers`에 A7s를 추가하세요. [Antigravity 설정](https://antigravity.google/docs/ide/mcp)
 
 ```json
 {
   "mcpServers": {
-    "a7s": { "url": "https://a7s.ai/mcp" }
+    "a7s": { "serverUrl": "https://a7s.ai/mcp" }
   }
 }
 ```
-
-Cursor의 MCP 설정에 이 서버의 로그인 버튼이 나타납니다.
 
 ### VS Code
 
@@ -87,7 +85,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
   --header "Authorization: Bearer a7s_…"
 ```
 
-Cursor에서는 다음과 같습니다.
+Antigravity에서는 다음과 같습니다.
 
 ```json
 {

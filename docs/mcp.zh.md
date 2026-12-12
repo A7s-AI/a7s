@@ -1,14 +1,14 @@
 ---
 title: MCP 服务与 Ask AI
-description: 通过 46 个原生 MCP 工具或一键 Ask AI 情报包，让 Claude Code、Cursor、Codex、OpenClaw 与 ChatGPT 直接读取你的流量、AI 爬虫、GSC SEO 雷达、Cloudflare 边缘、支付收入并调用 SEO & AI 增长智能工具。
+description: 让 Agent 查询和看板一致的报表。保留日期和筛选条件，找到增长机会，并在改动后检查结果。
 ---
 
-A7s 为你的 AI 助手提供**两条原生接入通路**：
+在看板上选好日期和来源，点击 **问 AI**，就能把这份报表交给 Agent。比如，筛选来自 ChatGPT 的访客，让 Agent 对比注册前后的流失情况。改动上线后，保留相同的来源和目标，用相同长度的时间窗口复查。
 
-1. **原生 MCP 服务（`https://a7s.ai/mcp`）**：内置 **46 个实时工具**（**23** 个核心流量、站点接入与漏斗、多站总览、会话质量、GSC、Cloudflare 与标注工具 + **23** 个 SEO & AI 增长智能工具），支持 OAuth 2.1 一键授权或工作区 API 密钥，开箱适配 Claude Code、Cursor、Codex、VS Code、Claude Desktop、OpenClaw 与 ChatGPT。
-2. **Ask AI（免配置全量数据包 + 内置 Copilot）**：在任意站点看板右上角点 **Ask AI**，既可以直接与内置 Copilot 对话，也能一键复制或下载包含 **19 个实时数据模块**的 Markdown 情报包（4 套分析预设），并可选一键生成只读 `stats:read` 密钥直接写入 `curl` 自主钻取手册。
+- **MCP** 适合反复查询。连接 `https://a7s.ai/mcp`，选择工作区并授权。
+- **问 AI** 可以导出当前视图的 Markdown 简报。公开演示站提供分析示例和可复制的上下文，成员看板还可使用内置 Copilot。
 
-![A7s Ask AI 弹窗：4 套分析预设、19 模块 Markdown 情报包与只读密钥内嵌](./media/ask-ai-dialog-zh.png)
+![问 AI 的分析选项与数据导出](./media/ask-ai-dialog-zh.png)
 
 两者返回的数据与网页看板及 [HTTP API](/zh/docs/api) 完全同源。默认权限严格只读（`stats:read`），写入与消耗积分的高级工具全部需要你显式勾选开启。
 
@@ -23,6 +23,13 @@ https://a7s.ai/mcp
 [![A7s.ai (A7s Analytics) MCP connector](https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a7s/a7s)
 
 [流量质量](/zh/docs/traffic-quality) · `get_breakdown` + `dimension: "quality"` · `get_top_stats` + `filters: [{"dimension":"quality","operator":"is","value":"trusted"}]`
+
+## 验证一次产品改动
+
+1. 在[公开演示](/zh/share/demo)中选择最近 7 天，再在来源里点击 ChatGPT。
+2. 点「问 AI」，选择「转化与目标诊断」，查看示例并复制给 Agent。演示使用模拟数据，不需要你的工作区密钥。
+3. 在自己的站点记录注册事件，选定一个入口页。请 Agent 列出值得测试的改动和衡量指标，由你确认再上线。
+4. 记录上线日期。按同一来源、同一页面和目标复查转化率，并核对样本量。前后对比只能提示变化，若要验证因果关系，可另做随机对照实验。
 
 ## 连接 MCP
 
@@ -44,14 +51,14 @@ claude mcp add --transport http a7s https://a7s.ai/mcp
 
 在 **Settings → Apps & Connectors**（开启开发者模式）中新增 OAuth 连接器，地址填 `https://a7s.ai/mcp`。
 
-### Cursor
+### Antigravity
 
-写入 `~/.cursor/mcp.json`（全局）或 `.cursor/mcp.json`（单项目）：
+在 MCP 设置中打开 `mcp_config.json`，将 a7s 加入已有的 `mcpServers`，保留其他服务。[Antigravity 配置说明](https://antigravity.google/docs/ide/mcp)
 
 ```json
 {
   "mcpServers": {
-    "a7s": { "url": "https://a7s.ai/mcp" }
+    "a7s": { "serverUrl": "https://a7s.ai/mcp" }
   }
 }
 ```

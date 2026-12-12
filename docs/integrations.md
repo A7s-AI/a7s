@@ -16,7 +16,7 @@ Connect external data sources once in **Settings → Integrations** (`/settings/
 
 ## Connect automatically with an AI agent
 
-If you use **Claude Code (with Chrome DevTools / browser MCP)**, **OpenClaw**, **Cursor**, **Codex**, or any AI agent that can operate a browser, you can hand the entire setup over with one prompt. Copy the prompt below, paste it into your agent, and step in only if your browser asks you to sign in or complete 2FA.
+If you use **Claude Code (with Chrome DevTools / browser MCP)**, **OpenClaw**, **Antigravity**, **Codex**, or any AI agent that can operate a browser, you can hand the entire setup over with one prompt. Copy the prompt below, paste it into your agent, and step in only if your browser asks you to sign in or complete 2FA.
 
 ```text
 Help me connect my A7s workspace integrations in the browser.

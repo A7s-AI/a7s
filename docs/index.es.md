@@ -29,7 +29,7 @@ Pon la etiqueta dentro de `<head>` en todas las páginas del sitio:
 
 Sustituye `SITE_KEY` por tu clave. Si tu código llama a `a7s()` mientras las páginas aún se están cargando, pon antes el código auxiliar de una línea que aparece en [La etiqueta de script](/es/docs/script). Normalmente, una plantilla o un layout compartido genera un solo `<head>` para todas las páginas, así que la etiqueta va ahí una vez. [La etiqueta de script](/es/docs/script) explica qué hace, y [Aplicaciones de una sola página](/es/docs/single-page-apps) muestra dónde va en los frameworks más comunes.
 
-También puedes encargarle este paso a un agente de programación: [Instalar con un agente](/es/docs/install-with-an-agent) tiene unas instrucciones para Claude Code, Codex o Cursor.
+También puedes encargarle este paso a un agente de programación: [Instalar con un agente](/es/docs/install-with-an-agent) tiene unas instrucciones para Claude Code, Codex o Antigravity.
 
 ## 4. Comprueba que funciona
 

@@ -1,9 +1,9 @@
 ---
 title: 에이전트로 설치하기
-description: Claude Code, Codex, Cursor에 붙여 넣으면 프로젝트에 A7s를 추가해 주는 프롬프트입니다.
+description: Claude Code, Codex, Antigravity에 붙여 넣으면 프로젝트에 A7s를 추가해 주는 프롬프트입니다.
 ---
 
-아래 프롬프트를 Claude Code, Codex 또는 Cursor에 붙여 넣고 두 곳의 `SITE_KEY`를 사이트 설치 페이지에 표시된 공개 키(`s_…`)로 바꾸세요. 쿠키리스 모드나 프록시를 사용한다면 설치 페이지에서 설정한 태그를 복사하세요. 에이전트가 인터넷에 연결되지 않아도 기본 설치는 가능합니다.
+아래 프롬프트를 Claude Code, Codex 또는 Antigravity에 붙여 넣고 두 곳의 `SITE_KEY`를 사이트 설치 페이지에 표시된 공개 키(`s_…`)로 바꾸세요. 쿠키리스 모드나 프록시를 사용한다면 설치 페이지에서 설정한 태그를 복사하세요. 에이전트가 인터넷에 연결되지 않아도 기본 설치는 가능합니다.
 
 ```text
 제 A7s 사이트 키는 SITE_KEY입니다. 이 프로젝트에 A7s 웹 분석을 추가해 주세요.

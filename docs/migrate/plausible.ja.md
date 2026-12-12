@@ -30,7 +30,7 @@ Plausible はブラウザに何も保存しません（日次でハッシュを�
 
 ## 方法 1 · AI エージェントで一気通貫に移行する（ブラウザ ＋ コード）
 
-**Claude Code（Chrome DevTools / ブラウザ MCP 併用）**、**OpenClaw**、**Cursor**、または **Codex** をお使いなら、下のプロンプトを 1 つ貼り付けるだけで、ブラウザ上での Plausible `.zip` 履歴のエクスポート・インポート**と**、コードベースへの A7s 並行計測の追加の**両方**を自動化できます。すでにサイトを作成済みであれば `SITE_KEY` を置き換えてください（未作成ならエージェントに A7s で作成させることもできます）。
+**Claude Code（Chrome DevTools / ブラウザ MCP 併用）**、**OpenClaw**、**Antigravity**、または **Codex** をお使いなら、下のプロンプトを 1 つ貼り付けるだけで、ブラウザ上での Plausible `.zip` 履歴のエクスポート・インポート**と**、コードベースへの A7s 並行計測の追加の**両方**を自動化できます。すでにサイトを作成済みであれば `SITE_KEY` を置き換えてください（未作成ならエージェントに A7s で作成させることもできます）。
 
 ```text
 Help me migrate my site end-to-end from Plausible (Cloud or self-hosted CE) to A7s. Execute Phase 1 now (historical .zip export/import + side-by-side code dual-tracking), run checks, and STOP before removing Plausible.
@@ -107,7 +107,7 @@ node scripts/import-plausible.mjs \
 A7s の **設定** からキーと OAuth 接続を管理できます。
 
 - **API キー**：`/settings/apikeys`（`a7s_k_…` キーの作成・失効、およびクイック MCP コピーコマンド）。[API](/ja/docs/api)を参照してください。
-- **連携済みアプリ（MCP）**：`/settings/connected-apps`（Claude Code、Cursor、ChatGPT 向けの OAuth セッション）。[MCP サーバー](/ja/docs/mcp)を参照してください。
+- **連携済みアプリ（MCP）**：`/settings/connected-apps`（Claude Code、Antigravity、ChatGPT 向けの OAuth セッション）。[MCP サーバー](/ja/docs/mcp)を参照してください。
 
 `https://a7s.ai/mcp` に接続したら、24〜72 時間の並行運用後に下の検証プロンプトをエージェントに貼り付けてください。
 

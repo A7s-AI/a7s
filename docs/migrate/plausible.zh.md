@@ -30,7 +30,7 @@ Plausible 不在浏览器存数据（每天重置哈希）。A7s 默认保存一
 
 ## 方式一 · 交给 AI Agent 一条龙迁移（浏览器导历史 + 代码双计）
 
-如果你使用 **Claude Code（搭配 Chrome DevTools / 浏览器 MCP）**、**OpenClaw**、**Cursor** 或 **Codex**，直接复制下面这段完整提示词发给它，即可把**浏览器里导出并导入 Plausible 历史 `.zip`** 和 **代码库双计改造** 一次性搞定（仅在需要登录或 2FA 时停下来请你确认）。如果已在 A7s 建好站点，把 `SITE_KEY` 换成你的公钥即可；没建也可以让 Agent 帮你直接建。
+如果你使用 **Claude Code（搭配 Chrome DevTools / 浏览器 MCP）**、**OpenClaw**、**Antigravity** 或 **Codex**，直接复制下面这段完整提示词发给它，即可把**浏览器里导出并导入 Plausible 历史 `.zip`** 和 **代码库双计改造** 一次性搞定（仅在需要登录或 2FA 时停下来请你确认）。如果已在 A7s 建好站点，把 `SITE_KEY` 换成你的公钥即可；没建也可以让 Agent 帮你直接建。
 
 ```text
 请帮我把站点从 Plausible（云版或自建 CE）端到端一键迁移到 A7s。现在只执行第一阶段（浏览器导出并导入历史 .zip + 代码库双计并行），跑完类型检查与测试后停下来汇报，绝对不要删除 Plausible。
@@ -107,7 +107,7 @@ node scripts/import-plausible.mjs \
 在 A7s 后台左侧 **设置（Settings）** 里即可管理两种接入方式：
 
 - **API 密钥（`/settings/apikeys`）**：创建/吊销 `a7s_k_…` 只读密钥，页面顶部同时提供 MCP 快速复制指令。详见 [API 文档](/zh/docs/api)。
-- **已连接的应用（`/settings/connected-apps`）**：管理已通过 `https://a7s.ai/mcp` 完成 OAuth 授权的 Claude Code、Cursor、ChatGPT 连接。详见 [MCP 服务](/zh/docs/mcp)。
+- **已连接的应用（`/settings/connected-apps`）**：管理已通过 `https://a7s.ai/mcp` 完成 OAuth 授权的 Claude Code、Antigravity、ChatGPT 连接。详见 [MCP 服务](/zh/docs/mcp)。
 
 双计跑满 24–72 小时后，直接把下面这段话发给连好 A7s MCP 的 Agent：
 

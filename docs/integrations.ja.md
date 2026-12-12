@@ -16,7 +16,7 @@ description: Google Search Console、Cloudflare、Google Analytics 4、および
 
 ## AI エージェントで自動的に接続する
 
-**Claude Code（Chrome DevTools / ブラウザ MCP 併用）**、**OpenClaw**、**Cursor**、**Codex** など、ブラウザを操作できる AI エージェントをお使いなら、1 つのプロンプトで設定作業を丸ごと任せられます。下のプロンプトをコピーしてエージェントに貼り付けてください。ブラウザでログインや 2 段階認証（2FA）を求められたときだけ、ご自身で操作します。
+**Claude Code（Chrome DevTools / ブラウザ MCP 併用）**、**OpenClaw**、**Antigravity**、**Codex** など、ブラウザを操作できる AI エージェントをお使いなら、1 つのプロンプトで設定作業を丸ごと任せられます。下のプロンプトをコピーしてエージェントに貼り付けてください。ブラウザでログインや 2 段階認証（2FA）を求められたときだけ、ご自身で操作します。
 
 ```text
 Help me connect my A7s workspace integrations in the browser.

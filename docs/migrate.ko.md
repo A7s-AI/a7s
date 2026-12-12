@@ -3,7 +3,7 @@ title: 다른 도구에서 이전하기
 description: 사이트, 맞춤 이벤트, 과거 데이터를 A7s로 옮기고 API 또는 MCP로 병행 검증할 수 있는 사람과 에이전트용 실전 가이드입니다.
 ---
 
-A7s로의 이전은 사람과 코딩 에이전트(Claude Code, Cursor, Codex) 모두가 쉽게 진행할 수 있도록 설계되었습니다. 아래의 모든 가이드에는 기능 매핑 표와 바로 붙여 넣을 수 있는 프롬프트가 포함되어 있으며, **안전한 두 단계**로 사이트를 이전합니다.
+A7s로의 이전은 사람과 코딩 에이전트(Claude Code, Antigravity, Codex) 모두가 쉽게 진행할 수 있도록 설계되었습니다. 아래의 모든 가이드에는 기능 매핑 표와 바로 붙여 넣을 수 있는 프롬프트가 포함되어 있으며, **안전한 두 단계**로 사이트를 이전합니다.
 
 1. **병행 운영(이중 추적).** 에이전트가 현재 분석 도구 옆에 A7s를 추가하고 상호작용 이벤트를 양쪽에 미러링합니다. 아직 아무것도 제거하지 않습니다.
 2. **검증 후 전환.** 과거 데이터를 가져오고 며칠 동안 수치를 비교(직접 또는 A7s MCP / API로 자동 비교)한 뒤, 에이전트에게 이전 도구 제거를 요청합니다.
@@ -14,7 +14,7 @@ A7s의 모든 문서 페이지는 주소 끝에 `.md`를 붙여 순수 Markdown�
 
 에이전트는 읽기 전용 분석 액세스로 이전 결과를 자동 검증할 수도 있습니다.
 
-- **MCP 서버(`https://a7s.ai/mcp`)**: OAuth로 Claude Code, Cursor, VS Code 또는 ChatGPT를 연결하고 **설정 → 연결된 앱**(`/settings/connected-apps`)에서 승인된 클라이언트를 관리하세요. [MCP 서버](/ko/docs/mcp)를 참고하세요.
+- **MCP 서버(`https://a7s.ai/mcp`)**: OAuth로 Claude Code, Antigravity, VS Code 또는 ChatGPT를 연결하고 **설정 → 연결된 앱**(`/settings/connected-apps`)에서 승인된 클라이언트를 관리하세요. [MCP 서버](/ko/docs/mcp)를 참고하세요.
 - **API 키(`a7s_k_…`)**: 스크립트, CI 정합성 검사, 비-OAuth MCP 클라이언트를 위해 **설정 → API 키**(`/settings/apikeys`)에서 워크스페이스 API 키를 생성, 확인, 철회할 수 있습니다. [API](/ko/docs/api)를 참고하세요.
 
 ## 현재 사용 중인 도구 선택
@@ -99,7 +99,7 @@ A7s는 모든 요금제에서 일별 합계 데이터를 영구 보관하며 **�
 - **Umami**: 원본 `website_event` CSV(`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_name`) 1개만 올려도 브라우저에서 최대 8개 일별 집계 테이블로 자동 분해해 가져오며, 요약 CSV도 지원합니다.
 - **Fathom · Simple Analytics · Matomo**: 내보낸 CSV를 바로 업로드(쉼표 `,` 및 세미콜론 `;` 구분자, `uniques`, `nb_uniq_visitors`, `pathname`, 국가명 자동 인식).
 
-### AI 에이전트 실행 플레이북 (Claude Code · Codex · Cursor)
+### AI 에이전트 실행 플레이북 (Claude Code · Codex · Antigravity)
 
 1. 코드베이스에서 기존 분석 도구를 확인하고 `https://a7s.ai/ko/docs/migrate/<provider>.md` 원문을 읽습니다.
 2. **1A단계**: `/ko/dashboard/sites/<siteId>/settings#ga4-import`(GA4) 또는 `#import-history`(Plausible/Umami/Fathom/Simple Analytics/Matomo)에서 과거 데이터를 가져옵니다(로그인·2FA·CAPTCHA 발생 시 즉시 일시 중지).

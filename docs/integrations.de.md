@@ -16,7 +16,7 @@ Verbinden Sie externe Datenquellen einmalig unter **Einstellungen → Integratio
 
 ## Automatisch mit einem KI-Agenten verbinden
 
-Wenn Sie **Claude Code (mit Chrome DevTools / Browser-MCP)**, **OpenClaw**, **Cursor**, **Codex** oder einen anderen KI-Agenten nutzen, der einen Browser bedienen kann, können Sie die gesamte Einrichtung mit einem einzigen Prompt übergeben. Kopieren Sie den folgenden Prompt, fügen Sie ihn in Ihren Agenten ein und greifen Sie nur ein, wenn der Browser Sie zur Anmeldung oder 2FA auffordert.
+Wenn Sie **Claude Code (mit Chrome DevTools / Browser-MCP)**, **OpenClaw**, **Antigravity**, **Codex** oder einen anderen KI-Agenten nutzen, der einen Browser bedienen kann, können Sie die gesamte Einrichtung mit einem einzigen Prompt übergeben. Kopieren Sie den folgenden Prompt, fügen Sie ihn in Ihren Agenten ein und greifen Sie nur ein, wenn der Browser Sie zur Anmeldung oder 2FA auffordert.
 
 ```text
 Help me connect my A7s workspace integrations in the browser.

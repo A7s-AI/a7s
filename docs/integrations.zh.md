@@ -16,7 +16,7 @@ description: 接入 Google Search Console、Cloudflare、Google Analytics 4 与 
 
 ## 交给 AI Agent 自动操作浏览器接入
 
-如果你使用 **Claude Code（搭配 Chrome DevTools / 浏览器 MCP）**、**OpenClaw**、**Cursor**、**Codex** 或任何能控制浏览器的 AI Agent，复制下面这段提示词直接发给它，即可自动完成全部连接与校验。只有遇到登录、账号选择或二次验证（2FA）时，Agent 才会停下来请你亲自操作。
+如果你使用 **Claude Code（搭配 Chrome DevTools / 浏览器 MCP）**、**OpenClaw**、**Antigravity**、**Codex** 或任何能控制浏览器的 AI Agent，复制下面这段提示词直接发给它，即可自动完成全部连接与校验。只有遇到登录、账号选择或二次验证（2FA）时，Agent 才会停下来请你亲自操作。
 
 ```text
 请帮我在浏览器里完成 A7s 工作区的数据集成接入。

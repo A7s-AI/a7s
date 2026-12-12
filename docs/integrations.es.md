@@ -16,7 +16,7 @@ Conecta fuentes de datos externas una sola vez en **Configuración → Integraci
 
 ## Conectar automáticamente con un agente de IA
 
-Si utilizas **Claude Code (con Chrome DevTools / MCP de navegador)**, **OpenClaw**, **Cursor**, **Codex** o cualquier agente de IA capaz de manejar un navegador, puedes delegar toda la configuración con un solo prompt. Copia el prompt de abajo, pégalo en tu agente e intervén únicamente si el navegador te pide iniciar sesión o completar la autenticación en dos pasos (2FA).
+Si utilizas **Claude Code (con Chrome DevTools / MCP de navegador)**, **OpenClaw**, **Antigravity**, **Codex** o cualquier agente de IA capaz de manejar un navegador, puedes delegar toda la configuración con un solo prompt. Copia el prompt de abajo, pégalo en tu agente e intervén únicamente si el navegador te pide iniciar sesión o completar la autenticación en dos pasos (2FA).
 
 ```text
 Help me connect my A7s workspace integrations in the browser.

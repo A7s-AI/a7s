@@ -1,9 +1,9 @@
 ---
 title: Instalar com um agente
-description: Um prompt para o Claude Code, o Codex ou o Cursor que adiciona o A7s ao seu projeto.
+description: Um prompt para o Claude Code, o Codex ou o Antigravity que adiciona o A7s ao seu projeto.
 ---
 
-Cole este prompt no Claude Code, Codex ou Cursor. Substitua as duas ocorrências de `SITE_KEY` pela chave pública (`s_…`) da página de instalação do site. Se usar o modo sem cookies ou um proxy, copie a tag configurada nessa página. O agente consegue fazer a instalação básica sem acesso à internet.
+Cole este prompt no Claude Code, Codex ou Antigravity. Substitua as duas ocorrências de `SITE_KEY` pela chave pública (`s_…`) da página de instalação do site. Se usar o modo sem cookies ou um proxy, copie a tag configurada nessa página. O agente consegue fazer a instalação básica sem acesso à internet.
 
 ```text
 A chave do meu site no A7s é SITE_KEY. Adicione a análise web do A7s a este projeto.

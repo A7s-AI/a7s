@@ -30,7 +30,7 @@ Plausible은 브라우저에 아무것도 저장하지 않습니다(매일 해�
 
 ## 방법 1 · AI 에이전트로 원스톱 이전하기(브라우저 + 코드)
 
-**Claude Code(Chrome DevTools / 브라우저 MCP 포함)**, **OpenClaw**, **Cursor** 또는 **Codex**를 사용 중이라면 아래 프롬프트 하나만 붙여 넣어 브라우저에서 Plausible `.zip` 과거 데이터를 내보내고 가져오는 작업**과** 코드베이스에 A7s 병행 추적을 추가하는 작업을 **모두** 자동화할 수 있습니다. 이미 사이트를 생성했다면 `SITE_KEY`를 바꾸세요(아직 만들지 않았다면 에이전트가 A7s에서 생성하게 할 수도 있습니다).
+**Claude Code(Chrome DevTools / 브라우저 MCP 포함)**, **OpenClaw**, **Antigravity** 또는 **Codex**를 사용 중이라면 아래 프롬프트 하나만 붙여 넣어 브라우저에서 Plausible `.zip` 과거 데이터를 내보내고 가져오는 작업**과** 코드베이스에 A7s 병행 추적을 추가하는 작업을 **모두** 자동화할 수 있습니다. 이미 사이트를 생성했다면 `SITE_KEY`를 바꾸세요(아직 만들지 않았다면 에이전트가 A7s에서 생성하게 할 수도 있습니다).
 
 ```text
 Help me migrate my site end-to-end from Plausible (Cloud or self-hosted CE) to A7s. Execute Phase 1 now (historical .zip export/import + side-by-side code dual-tracking), run checks, and STOP before removing Plausible.
@@ -107,7 +107,7 @@ node scripts/import-plausible.mjs \
 A7s의 **설정**에서 키와 OAuth 연결을 관리하세요.
 
 - **API 키**: `/settings/apikeys`(`a7s_k_…` 키 생성/철회 및 빠른 MCP 복사 명령). [API](/ko/docs/api)를 참고하세요.
-- **연결된 앱(MCP)**: `/settings/connected-apps`(Claude Code, Cursor, ChatGPT용 OAuth 세션). [MCP 서버](/ko/docs/mcp)를 참고하세요.
+- **연결된 앱(MCP)**: `/settings/connected-apps`(Claude Code, Antigravity, ChatGPT용 OAuth 세션). [MCP 서버](/ko/docs/mcp)를 참고하세요.
 
 `https://a7s.ai/mcp`에 연결한 뒤 24–72시간 병행 추적을 마쳤다면 아래 검증 프롬프트를 에이전트에 붙여 넣으세요.
 

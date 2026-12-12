@@ -3,7 +3,7 @@ title: 他のツールからの移行
 description: サイト、カスタムイベント、過去データを A7s へ移行し、API や MCP で並行検証できる、人と AI エージェント向けの実践ガイド。
 ---
 
-A7s への移行は、人間にもコーディングエージェント（Claude Code、Cursor、Codex）にも扱いやすいように設計されています。以下の各ガイドには、機能対応表とそのまま貼り付けて使えるプロンプトが含まれており、**安全な 2 段階**でサイトを移行できます。
+A7s への移行は、人間にもコーディングエージェント（Claude Code、Antigravity、Codex）にも扱いやすいように設計されています。以下の各ガイドには、機能対応表とそのまま貼り付けて使えるプロンプトが含まれており、**安全な 2 段階**でサイトを移行できます。
 
 1. **並行運用（デュアルトラッキング）。** エージェントが現在のアクセス解析ツールの隣に A7s を追加し、インタラクティブなイベントを両方にミラーリングします。この段階では何も削除しません。
 2. **検証と切り替え。** 過去データをインポートし、数日間かけて数値を比較（手動、または A7s MCP / API 経由で自動比較）したうえで、エージェントに古いツールの削除を依頼します。
@@ -14,7 +14,7 @@ A7s のすべてのドキュメントページは、末尾に `.md` を付ける
 
 エージェントは、読み取り専用の分析アクセスを使って移行結果を自動検証することもできます。
 
-- **MCP サーバー（`https://a7s.ai/mcp`）**：Claude Code、Cursor、VS Code、ChatGPT を OAuth で接続し、**設定 → 連携済みアプリ**（`/settings/connected-apps`）で認可済みクライアントを管理できます。[MCP サーバー](/ja/docs/mcp)を参照してください。
+- **MCP サーバー（`https://a7s.ai/mcp`）**：Claude Code、Antigravity、VS Code、ChatGPT を OAuth で接続し、**設定 → 連携済みアプリ**（`/settings/connected-apps`）で認可済みクライアントを管理できます。[MCP サーバー](/ja/docs/mcp)を参照してください。
 - **API キー（`a7s_k_…`）**：スクリプト、CI での数値整合チェック、OAuth 非対応の MCP クライアント向けに、**設定 → API キー**（`/settings/apikeys`）でワークスペースの API キーを作成・確認・失効できます。[API](/ja/docs/api)を参照してください。
 
 ## 現在お使いのツールを選ぶ
@@ -61,7 +61,7 @@ A7s はすべてのプランで日次集計データを無期限に保持して�
 - **Umami**：`website_event` の生イベント CSV（`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_name`）を 1 ファイルアップロードするだけで、ブラウザ内で最大 8 つの日次集計テーブルへ自動分解して取り込み。集計 CSV にも対応。
 - **Fathom / Simple Analytics / Matomo**：CSV をそのままアップロード（カンマ `,` / セミコロン `;` 区切り、`uniques`、`nb_uniq_visitors`、`pathname`、国名を自動判別）。
 
-### AI エージェント実行プレイブック（Claude Code / Codex / Cursor）
+### AI エージェント実行プレイブック（Claude Code / Codex / Antigravity）
 
 1. リポジトリ内の現行ツールを検出し、`https://a7s.ai/ja/docs/migrate/<provider>.md` を読み込む。
 2. **Phase 1A**：`/ja/dashboard/sites/<siteId>/settings#ga4-import`（GA4）または `#import-history`（Plausible/Umami/Fathom/Simple Analytics/Matomo）から履歴を取り込む（ログイン・2FA・CAPTCHA 時は即座に一時停止）。

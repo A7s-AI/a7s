@@ -1,9 +1,9 @@
 ---
 title: MCP-Server
-description: Fragen Sie Claude, ChatGPT, Cursor oder einen anderen MCP-Client nach Ihrem Traffic, mit echten Zahlen.
+description: Fragen Sie Claude, ChatGPT, Antigravity oder einen anderen MCP-Client nach Ihrem Traffic, mit echten Zahlen.
 ---
 
-A7s betreibt einen MCP-Server, damit ein KI-Assistent Fragen zu Ihren Websites mit echten Zahlen beantworten kann: wie viele Menschen gestern kamen, welche KI-Systeme eine Seite gelesen haben, welche Quellen Umsatz bringen. Er antwortet mit denselben Zahlen wie das Dashboard und die [API](/de/docs/api) und kann nichts ändern.
+A7s stellt deinem Agenten dieselben Berichte wie im Dashboard zur Verfügung. Standardmäßig ist der Zugriff schreibgeschützt. Schreibzugriff und der Verbrauch von Guthaben erfordern eigene Berechtigungen.
 
 Die Adresse des Servers lautet:
 
@@ -37,19 +37,17 @@ Führen Sie dann in Claude Code `/mcp` aus, wählen Sie a7s und melden Sie sich 
 
 Fügen Sie in ChatGPT einen Konnektor mit der URL `https://a7s.ai/mcp` und OAuth als Authentifizierung hinzu: unter **Einstellungen → Apps und Konnektoren (Apps & Connectors)**, nachdem Sie in den erweiterten Einstellungen den Entwicklermodus eingeschaltet haben. ChatGPT öffnet die Anmeldeseite.
 
-### Cursor
+### Antigravity
 
-In `~/.cursor/mcp.json` (alle Projekte) oder `.cursor/mcp.json` (ein Projekt):
+Ergänze A7s in der Datei `mcp_config.json` unter `mcpServers`. Behalte deine anderen Server bei. [Antigravity MCP](https://antigravity.google/docs/ide/mcp)
 
 ```json
 {
   "mcpServers": {
-    "a7s": { "url": "https://a7s.ai/mcp" }
+    "a7s": { "serverUrl": "https://a7s.ai/mcp" }
   }
 }
 ```
-
-Cursor zeigt in seinen MCP-Einstellungen für den Server eine Schaltfläche zum Anmelden.
 
 ### VS Code
 
@@ -87,7 +85,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
   --header "Authorization: Bearer a7s_…"
 ```
 
-oder in Cursor:
+oder in Antigravity:
 
 ```json
 {

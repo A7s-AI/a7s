@@ -29,7 +29,7 @@ Setzen Sie das Tag auf jeder Seite der Website in den `<head>`:
 
 Ersetzen Sie `SITE_KEY` durch Ihren Schlüssel. Wenn Ihr Code `a7s()` aufruft, während Seiten noch laden, setzen Sie den einzeiligen Platzhalter aus [Das Skript-Tag](/de/docs/script) davor. Meist rendert ein gemeinsames Layout oder Template den `<head>` für alle Seiten; dann gehört das Tag einmal dorthin. [Das Skript-Tag](/de/docs/script) erklärt, was es tut, und [Single-Page-Apps](/de/docs/single-page-apps) zeigt, wohin es in gängigen Frameworks gehört.
 
-Sie können diesen Schritt auch einem Coding-Agenten überlassen: [Installation per Agent](/de/docs/install-with-an-agent) enthält einen Prompt für Claude Code, Codex oder Cursor.
+Sie können diesen Schritt auch einem Coding-Agenten überlassen: [Installation per Agent](/de/docs/install-with-an-agent) enthält einen Prompt für Claude Code, Codex oder Antigravity.
 
 ## 4. Prüfen, ob es funktioniert
 

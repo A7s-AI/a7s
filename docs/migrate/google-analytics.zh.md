@@ -34,7 +34,7 @@ description: 一键 Google OAuth（或上传 GA4 CSV）导入 GA4 历史数据�
 
 ## 3. 贴给 Agent 直接执行的迁移指令
 
-直接粘贴给 Claude Code、Codex、Cursor 或 OpenClaw（替换 `SITE_KEY` 和 `SITE_ID`）：
+直接粘贴给 Claude Code、Codex、Antigravity 或 OpenClaw（替换 `SITE_KEY` 和 `SITE_ID`）：
 
 ```text
 我的 A7s 站点标识是 SITE_KEY，GA4 导入页是 https://a7s.ai/zh/dashboard/sites/SITE_ID/settings#ga4-import。

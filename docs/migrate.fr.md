@@ -3,7 +3,7 @@ title: Migrer depuis un autre outil
 description: Guides prêts pour humains et agents IA afin de transférer votre site, vos événements personnalisés et votre historique vers A7s, avec vérification en parallèle via API ou MCP.
 ---
 
-Le passage à A7s est conçu autant pour les humains que pour les agents de code (Claude Code, Cursor, Codex). Chaque guide ci-dessous comprend un tableau de correspondance des fonctionnalités et un prompt prêt à coller qui migre votre site en **deux étapes sûres** :
+Le passage à A7s est conçu autant pour les humains que pour les agents de code (Claude Code, Antigravity, Codex). Chaque guide ci-dessous comprend un tableau de correspondance des fonctionnalités et un prompt prêt à coller qui migre votre site en **deux étapes sûres** :
 
 1. **En parallèle (double suivi).** L’agent ajoute A7s à côté de votre outil d’analyse actuel et duplique les événements interactifs vers les deux outils. Rien n’est encore supprimé.
 2. **Vérification et bascule.** Importez vos données historiques, comparez les chiffres sur quelques jours (manuellement ou automatiquement via le MCP / l’API d’A7s), puis demandez à l’agent de retirer l’ancien outil.
@@ -14,7 +14,7 @@ Chaque page de documentation d’A7s est disponible en Markdown brut en ajoutant
 
 Les agents peuvent également vérifier automatiquement votre migration grâce à un accès analytique en lecture seule :
 
-- **Serveur MCP (`https://a7s.ai/mcp`)** : connectez Claude Code, Cursor, VS Code ou ChatGPT via OAuth et gérez les clients autorisés dans **Paramètres → Applications connectées** (`/settings/connected-apps`). Voir [Serveur MCP](/fr/docs/mcp).
+- **Serveur MCP (`https://a7s.ai/mcp`)** : connectez Claude Code, Antigravity, VS Code ou ChatGPT via OAuth et gérez les clients autorisés dans **Paramètres → Applications connectées** (`/settings/connected-apps`). Voir [Serveur MCP](/fr/docs/mcp).
 - **Clés API (`a7s_k_…`)** : créez, consultez ou révoquez les clés API de l’espace de travail dans **Paramètres → Clés API** (`/settings/apikeys`) pour vos scripts, contrôles de parité CI ou clients MCP sans OAuth. Voir [API](/fr/docs/api).
 
 ## Choisissez votre outil actuel
@@ -61,7 +61,7 @@ Dans **Paramètres du site** (`#ga4-import` et `#import-history`), A7s importe l
 - **Umami** : déposez un seul CSV brut `website_event` (`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_name`) — A7s l’agrège et le découpe automatiquement dans le navigateur en jusqu’à 8 tables journalières ; les CSV résumés sont aussi pris en charge.
 - **Fathom, Simple Analytics et Matomo** : import CSV direct (séparateurs `,` et `;`, `uniques`, `nb_uniq_visitors`, `pathname`, noms de pays).
 
-### Playbook exécutable par un Agent IA (Claude Code, Codex, Cursor)
+### Playbook exécutable par un Agent IA (Claude Code, Codex, Antigravity)
 
 1. Détectez l’outil existant dans le dépôt et lisez `https://a7s.ai/fr/docs/migrate/<provider>.md`.
 2. **Phase 1A** : importez l’historique via `/fr/dashboard/sites/<siteId>/settings#ga4-import` (GA4) ou `#import-history` (Plausible/Umami/Fathom/Simple Analytics/Matomo) ; mettez en pause en cas de connexion, 2FA ou CAPTCHA.

@@ -3,7 +3,7 @@ title: Migrate from another tool
 description: Human- and agent-executable playbooks to import historical data from GA4, Plausible, Umami, Fathom, Simple Analytics, or Matomo and migrate your code cleanly to A7s.
 ---
 
-Moving to A7s is designed so **either you or your coding agent** (Claude Code, Codex, Cursor, OpenClaw) can complete the migration end to end without losing a single day of history. Every guide below follows a **two-stage safety protocol**:
+Moving to A7s is designed so **either you or your coding agent** (Claude Code, Codex, Antigravity, OpenClaw) can complete the migration end to end without losing a single day of history. Every guide below follows a **two-stage safety protocol**:
 
 1. **Stage 1 — Import history + side-by-side dual-tracking.** Import past traffic into A7s first (with automatic cutover-date protection so live traffic is never double-counted), then add the A7s snippet beside your current tool and mirror interactive events to both. Nothing is deleted yet.
 2. **Stage 2 — Verify & cut over.** Compare numbers for 24–72 hours (in the dashboard or automatically via A7s MCP / HTTP API), then remove the old analytics snippet only after explicit approval.
@@ -27,7 +27,7 @@ A7s keeps daily aggregated history **forever on every plan** and accepts histori
 - **Automatic cutover guard (`beforeDate`)**: Once your site receives its first live A7s event, `#ga4-import` and `#import-history` automatically pre-fill **Skip dates on/after** with that local date so dual-tracking days are never double-counted.
 - **SHA-256 idempotent deduplication**: Re-uploading the exact same CSV or re-running an import never double-counts existing rows in ClickHouse.
 
-## Agent-executable playbook (for Claude Code, Codex, Cursor & browser agents)
+## Agent-executable playbook (for Claude Code, Codex, Antigravity & browser agents)
 
 Every documentation page is served as raw Markdown by appending `.md` (for example `https://a7s.ai/docs/migrate.md`, `https://a7s.ai/docs/migrate/umami.md`), and the full machine index lives at `https://a7s.ai/llms.txt`.
 

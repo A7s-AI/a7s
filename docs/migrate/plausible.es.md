@@ -30,7 +30,7 @@ Plausible no guarda nada en el navegador (reinicio diario del hash). A7s utiliza
 
 ## Opción 1 · Migración de principio a fin con un agente de IA (Navegador + Código)
 
-Si utilizas **Claude Code (con Chrome DevTools / MCP de navegador)**, **OpenClaw**, **Cursor** o **Codex**, pega este único prompt para automatizar **tanto** la exportación e importación de tu historial `.zip` de Plausible en el navegador **como** la incorporación de A7s en paralelo en tu base de código. Sustituye `SITE_KEY` si ya creaste el sitio (o deja que el agente lo cree en A7s).
+Si utilizas **Claude Code (con Chrome DevTools / MCP de navegador)**, **OpenClaw**, **Antigravity** o **Codex**, pega este único prompt para automatizar **tanto** la exportación e importación de tu historial `.zip` de Plausible en el navegador **como** la incorporación de A7s en paralelo en tu base de código. Sustituye `SITE_KEY` si ya creaste el sitio (o deja que el agente lo cree en A7s).
 
 ```text
 Help me migrate my site end-to-end from Plausible (Cloud or self-hosted CE) to A7s. Execute Phase 1 now (historical .zip export/import + side-by-side code dual-tracking), run checks, and STOP before removing Plausible.
@@ -107,7 +107,7 @@ node scripts/import-plausible.mjs \
 Gestiona tus claves y conexiones OAuth en A7s dentro de **Configuración**:
 
 - **Claves API**: `/settings/apikeys` (crear/revocar claves `a7s_k_…`, además de comandos rápidos de copia para MCP). Consulta [API](/es/docs/api).
-- **Aplicaciones conectadas (MCP)**: `/settings/connected-apps` (sesiones OAuth para Claude Code, Cursor, ChatGPT). Consulta [Servidor MCP](/es/docs/mcp).
+- **Aplicaciones conectadas (MCP)**: `/settings/connected-apps` (sesiones OAuth para Claude Code, Antigravity, ChatGPT). Consulta [Servidor MCP](/es/docs/mcp).
 
 Una vez conectado a `https://a7s.ai/mcp`, pega este prompt de verificación en tu agente tras 24–72 horas de doble seguimiento:
 

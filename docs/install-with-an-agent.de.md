@@ -1,9 +1,9 @@
 ---
 title: Installation per Agent
-description: Ein Prompt für Claude Code, Codex oder Cursor, der A7s in Ihr Projekt einbaut.
+description: Ein Prompt für Claude Code, Codex oder Antigravity, der A7s in Ihr Projekt einbaut.
 ---
 
-Fügen Sie diesen Prompt in Claude Code, Codex oder Cursor ein. Ersetzen Sie beide Vorkommen von `SITE_KEY` durch den öffentlichen Schlüssel (`s_…`) auf der Installationsseite Ihrer Website. Bei cookielosem Betrieb oder einem Proxy übernehmen Sie das dort konfigurierte Tag. Die Grundinstallation funktioniert auch ohne Internetzugriff des Agenten.
+Fügen Sie diesen Prompt in Claude Code, Codex oder Antigravity ein. Ersetzen Sie beide Vorkommen von `SITE_KEY` durch den öffentlichen Schlüssel (`s_…`) auf der Installationsseite Ihrer Website. Bei cookielosem Betrieb oder einem Proxy übernehmen Sie das dort konfigurierte Tag. Die Grundinstallation funktioniert auch ohne Internetzugriff des Agenten.
 
 ```text
 Mein A7s-Website-Schlüssel ist SITE_KEY. Binde die Webanalyse von A7s in dieses Projekt ein.

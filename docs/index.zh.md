@@ -3,7 +3,7 @@ title: 快速开始
 description: 几分钟把 A7s 装到网站上，看到真人和 AI 分开计数。
 ---
 
-A7s 把网站的访客分成两类来数：用浏览器的真人，和读你页面的 AI。它还会告诉你哪些 AI 助手把人带了过来；如果你上报了付款，还能看到每个来源带来多少收入。
+先接入网站，看看访客从哪里来。接着记录注册、付款等关键事件，找出值得改进的环节。你和 Agent 都可以查询同一份报表，改动上线后再回来对比效果。
 
 [看哪些访问发生了可信交互 →](/zh/docs/traffic-quality)
 
@@ -29,7 +29,7 @@ A7s 把网站的访客分成两类来数：用浏览器的真人，和读你页�
 
 把 `SITE_KEY` 换成你的站点标识。如果你的代码会在页面加载过程中调用 `a7s()`，请在它前面加上[脚本标签](/zh/docs/script)里那一行占位代码。通常网站有一个公共的布局或模板来渲染所有页面的 `<head>`，在那里加一次就够了。[脚本标签](/zh/docs/script)讲了它做什么，[单页应用](/zh/docs/single-page-apps)列出了常见框架里该放在哪儿。
 
-这一步也可以交给编程 Agent：[交给 Agent 安装](/zh/docs/install-with-an-agent)里有一段可以直接贴给 Claude Code、Codex 或 Cursor 的话。
+这一步也可以交给编程 Agent：[交给 Agent 安装](/zh/docs/install-with-an-agent)里有一段可以直接贴给 Claude Code、Codex 或 Antigravity 的话。
 
 ## 4. 确认已经生效
 
@@ -52,7 +52,7 @@ A7s 把网站的访客分成两类来数：用浏览器的真人，和读你页�
 - [自定义事件](/zh/docs/custom-events)：注册、下载，以及其他你想统计的动作。
 - [收入归因](/zh/docs/revenue)：零代码接入 Stripe / Creem / Waffo / Dodo Payments（含 365 天回填），或用接口上报每笔订单。
 - [数据集成](/zh/docs/integrations)：接入 Google Search Console（16 个月 + 4 大 SEO 雷达）、Cloudflare 边缘与 AI 爬虫、GA4 一键历史导入与支付连接器。
-- [MCP 服务与 Ask AI](/zh/docs/mcp)：用 46 个原生 MCP 工具直连 Claude Code / Cursor / Codex / OpenClaw（23 项核心流量、工作区、会话、AI 爬虫、GSC、Cloudflare、收入与标注工具 + 23 项 SEO & AI 增长智能工具），或一键复制 19 模块 Ask AI 情报包与只读密钥。
+- [MCP 与问 AI](/zh/docs/mcp) 可以让 Agent 查询报表，也可以直接复制选定日期和来源的分析简报。
 - [从其他工具迁移](/zh/docs/migrate)：一键导入 GA4（OAuth / CSV）、Plausible（`.zip` / CSV）、Umami（原始事件表自动拆 8 维 / 汇总 CSV）、Fathom、Simple Analytics、Matomo 历史数据，附 Agent 可直接执行的双计迁移手册。
 - [套餐与限额](/zh/docs/plans-and-limits)：哪些流量计入套餐用量。
 - [反馈与支持](/zh/docs/feedback-and-support)：在 GitHub 公开仓库提交 Bug、提功能建议或改进这套文档。

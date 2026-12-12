@@ -3,7 +3,7 @@ title: Getting started
 description: Add A7s to a website in a few minutes and see people and AI counted apart.
 ---
 
-A7s counts the visitors of your website in two groups: people in a browser, and AI systems that read your pages. It shows which AI assistants send people to you and, if you report payments, what each source earns.
+Start by seeing where visitors come from. Track signups and payments to find a step worth improving. You and your agent can check the same reports again after the change goes live.
 
 [See which visits had trusted input →](/docs/traffic-quality)
 
@@ -29,7 +29,7 @@ Put the tag inside `<head>` on every page of the site:
 
 Replace `SITE_KEY` with your key. If your code calls `a7s()` while pages are still loading, put the one-line stub from [The script tag](/docs/script) before it. A shared layout or template usually renders one `<head>` for all pages, so the tag goes there once. [The script tag](/docs/script) explains what it does, and [Single-page apps](/docs/single-page-apps) shows where it goes in common frameworks.
 
-You can also hand this step to a coding agent: [Install with an agent](/docs/install-with-an-agent) has a prompt for Claude Code, Codex or Cursor.
+You can also hand this step to a coding agent: [Install with an agent](/docs/install-with-an-agent) has a prompt for Claude Code, Codex or Antigravity.
 
 ## 4. Check that it works
 
@@ -52,7 +52,7 @@ The script counts people, and AI agents that operate a browser. AI crawlers, and
 - [Custom events](/docs/custom-events): sign-ups, downloads, anything else you want counted.
 - [Revenue](/docs/revenue): connect Stripe, Creem, Waffo, or Dodo Payments with 365-day backfill, or report orders via API.
 - [Integrations](/docs/integrations): connect Google Search Console (16-mo + 4 SEO radars), Cloudflare edge/AI crawlers, GA4 history import, and payments — by hand or with an AI agent.
-- [MCP & Ask AI](/docs/mcp): query all 46 native MCP tools (23 core traffic, workspace, session, AI crawler, Search Console, Cloudflare, revenue & annotation tools + 23 SEO & AI Growth Intelligence tools) from Claude/Cursor/Codex/OpenClaw or export a 19-section Ask AI packet with a 1-click read-only API key.
+- [MCP and Ask AI](/docs/mcp) let you query a report from your agent or copy a brief for the current dates and filters.
 - [Migrate from another tool](/docs/migrate): import historical data in one click from GA4 (OAuth or CSV), Plausible (`.zip` / CSV), Umami (raw event or summary CSV), Fathom, Simple Analytics, or Matomo, and run agent-executable dual-tracking.
 - [Plans and limits](/docs/plans-and-limits): what counts toward your plan.
 - [Feedback and support](/docs/feedback-and-support): report bugs, request features, or edit these docs on GitHub.

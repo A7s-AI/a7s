@@ -16,7 +16,7 @@ description: Google Search Console, Cloudflare, Google Analytics 4 및 Waffo, St
 
 ## AI 에이전트로 자동 연동하기
 
-**Claude Code(Chrome DevTools / 브라우저 MCP 포함)**, **OpenClaw**, **Cursor**, **Codex** 등 브라우저를 조작할 수 있는 AI 에이전트를 사용 중이라면 프롬프트 하나로 전체 설정을 맡길 수 있습니다. 아래 프롬프트를 복사해 에이전트에 붙여 넣고, 브라우저가 로그인이나 2단계 인증(2FA)을 요청할 때만 직접 진행하세요.
+**Claude Code(Chrome DevTools / 브라우저 MCP 포함)**, **OpenClaw**, **Antigravity**, **Codex** 등 브라우저를 조작할 수 있는 AI 에이전트를 사용 중이라면 프롬프트 하나로 전체 설정을 맡길 수 있습니다. 아래 프롬프트를 복사해 에이전트에 붙여 넣고, 브라우저가 로그인이나 2단계 인증(2FA)을 요청할 때만 직접 진행하세요.
 
 ```text
 Help me connect my A7s workspace integrations in the browser.

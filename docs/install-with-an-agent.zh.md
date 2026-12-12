@@ -1,9 +1,9 @@
 ---
 title: 交给 Agent 安装
-description: 一段贴给 Claude Code、Codex 或 Cursor 的话，让它把 A7s 装进你的项目。
+description: 一段贴给 Claude Code、Codex 或 Antigravity 的话，让它把 A7s 装进你的项目。
 ---
 
-把下面的提示词贴给 Claude Code、Codex 或 Cursor，将两处 `SITE_KEY` 换成站点安装页上的公开标识（`s_…`）。如果已配置无 Cookie 模式或代理，请直接使用安装页生成的标签。即使 Agent 不能联网，也能完成基础安装。
+把下面的提示词贴给 Claude Code、Codex 或 Antigravity，将两处 `SITE_KEY` 换成站点安装页上的公开标识（`s_…`）。如果已配置无 Cookie 模式或代理，请直接使用安装页生成的标签。即使 Agent 不能联网，也能完成基础安装。
 
 ```text
 我的 A7s 站点标识是 SITE_KEY。请给这个项目接入 A7s 网站统计。

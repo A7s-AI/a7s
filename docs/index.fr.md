@@ -29,7 +29,7 @@ Placez la balise dans le `<head>` de chaque page du site :
 
 Remplacez `SITE_KEY` par votre clé. Si votre code appelle `a7s()` pendant le chargement des pages, placez avant la balise la ligne d’amorce présentée dans [La balise script](/fr/docs/script). En général, une mise en page ou un modèle commun produit le `<head>` de toutes les pages : la balise s’y ajoute une seule fois. [La balise script](/fr/docs/script) explique ce qu’elle fait, et [Applications monopages](/fr/docs/single-page-apps) indique où la placer dans les frameworks courants.
 
-Vous pouvez aussi confier cette étape à un agent de code : [Installer avec un agent](/fr/docs/install-with-an-agent) propose un prompt pour Claude Code, Codex ou Cursor.
+Vous pouvez aussi confier cette étape à un agent de code : [Installer avec un agent](/fr/docs/install-with-an-agent) propose un prompt pour Claude Code, Codex ou Antigravity.
 
 ## 4. Vérifier que tout fonctionne
 

@@ -3,7 +3,7 @@ title: Umstieg von einem anderen Tool
 description: Leitfäden für Menschen und KI-Agenten, um Website, eigene Ereignisse und historische Daten zu A7s umzuziehen — inklusive Parallelabgleich per API oder MCP.
 ---
 
-Der Umstieg auf A7s ist sowohl für Menschen als auch für Coding-Agenten (Claude Code, Cursor, Codex) ausgelegt. Jeder Leitfaden unten enthält eine Funktionszuordnung und einen direkt kopierbaren Prompt, der Ihre Website in **zwei sicheren Phasen** migriert:
+Der Umstieg auf A7s ist sowohl für Menschen als auch für Coding-Agenten (Claude Code, Antigravity, Codex) ausgelegt. Jeder Leitfaden unten enthält eine Funktionszuordnung und einen direkt kopierbaren Prompt, der Ihre Website in **zwei sicheren Phasen** migriert:
 
 1. **Parallelbetrieb (Dual-Tracking).** Der Agent fügt A7s neben Ihrem bisherigen Analysetool hinzu und spiegelt interaktive Ereignisse an beide. Es wird noch nichts entfernt.
 2. **Prüfen & umschalten.** Importieren Sie Ihre historischen Daten, vergleichen Sie die Zahlen über einige Tage (manuell oder automatisch über A7s MCP / API) und bitten Sie den Agenten anschließend, das alte Tool zu entfernen.
@@ -14,7 +14,7 @@ Jede Dokumentationsseite auf A7s steht durch Anhängen von `.md` als reines Mark
 
 Agenten können Ihre Migration außerdem automatisch mit schreibgeschütztem Analysezugriff prüfen:
 
-- **MCP-Server (`https://a7s.ai/mcp`)**: Verbinden Sie Claude Code, Cursor, VS Code oder ChatGPT per OAuth und verwalten Sie autorisierte Clients unter **Einstellungen → Verbundene Apps** (`/settings/connected-apps`). Siehe [MCP-Server](/de/docs/mcp).
+- **MCP-Server (`https://a7s.ai/mcp`)**: Verbinden Sie Claude Code, Antigravity, VS Code oder ChatGPT per OAuth und verwalten Sie autorisierte Clients unter **Einstellungen → Verbundene Apps** (`/settings/connected-apps`). Siehe [MCP-Server](/de/docs/mcp).
 - **API-Schlüssel (`a7s_k_…`)**: Erstellen, prüfen oder widerrufen Sie Workspace-API-Schlüssel unter **Einstellungen → API-Schlüssel** (`/settings/apikeys`) für Skripte, CI-Abgleiche oder MCP-Clients ohne OAuth. Siehe [API](/de/docs/api).
 
 ## Wählen Sie Ihr aktuelles Tool
@@ -61,7 +61,7 @@ Unter **Website-Einstellungen** (`#ga4-import` und `#import-history`) übernimmt
 - **Umami**: Einzelne `website_event`-Roh-CSV (`created_at`, `session_id`, `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, `event_name`) direkt hochladen — A7s aggregiert sie automatisch im Browser in bis zu 8 Tages-Tabellen; Summen-CSVs funktionieren ebenfalls.
 - **Fathom, Simple Analytics & Matomo**: CSV-Exporte (Komma oder Semikolon `;`, `uniques`, `nb_uniq_visitors`, `pathname`, Ländernamen) direkt hochladen.
 
-### Agent-Ausführungsplan (für Claude Code, Codex & Cursor)
+### Agent-Ausführungsplan (für Claude Code, Codex & Antigravity)
 
 1. Erkenne das aktuelle Tracking-Tool im Code und lies dessen Markdown-Leitfaden unter `https://a7s.ai/de/docs/migrate/<provider>.md`.
 2. **Phase 1A**: Importiere zuerst den Verlauf über `/de/dashboard/sites/<siteId>/settings#ga4-import` (GA4) oder `#import-history` (Plausible/Umami/Fathom/Simple Analytics/Matomo) — pausiere sofort bei Login, 2FA oder CAPTCHA.

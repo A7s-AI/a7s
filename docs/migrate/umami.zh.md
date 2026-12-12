@@ -49,7 +49,7 @@ Umami 不在浏览器里存储任何内容。A7s 默认使用第一方随机标�
 
 ## 3. 贴给 Agent 直接执行的迁移指令
 
-直接粘贴给 Claude Code、Codex、Cursor 或 OpenClaw（替换 `SITE_KEY` 和 `SITE_ID`）：
+直接粘贴给 Claude Code、Codex、Antigravity 或 OpenClaw（替换 `SITE_KEY` 和 `SITE_ID`）：
 
 ```text
 我的 A7s 站点标识是 SITE_KEY，历史导入页是 https://a7s.ai/zh/dashboard/sites/SITE_ID/settings#import-history。
