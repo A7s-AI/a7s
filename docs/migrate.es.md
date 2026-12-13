@@ -43,6 +43,7 @@ A7s conserva los totales diarios agregados para siempre en todos los planes y pe
 - **Desde Plausible**: Exporta el archivo `.zip` de tu sitio en Plausible y suéltalo directamente en A7s. Las 8 tablas principales (`visitors`, `pages`, `sources`, `locations`, `devices`, `browsers`, `operating_systems`, `custom_events`) se descomprimen e importan en un solo clic.
 - **Desde GA4, Umami, Fathom, Matomo o cualquier otra herramienta**: Exporta archivos CSV con resúmenes diarios que incluyan una columna `date` (`YYYY-MM-DD`) más `visitors` / `pageviews` (y una columna de dimensión opcional: `page`, `source`, `country`, `device`, `browser`, `operating_system`, o `name` + `events`), y súbelos en la misma página.
 - **Evitar el doble conteo durante el doble seguimiento**: Establece la fecha opcional **Omitir fechas a partir de** en el primer día en que A7s empezó a recopilar tráfico en vivo. Si vuelves a subir exactamente el mismo archivo, ClickHouse lo deduplica automáticamente.
+- **Totales diarios en fechas importadas y salto en un clic a datos en vivo**: Los rangos que incluyen días importados leen automáticamente de los totales diarios (los días importados suman estimaciones diarias mientras que los días en vivo se deduplican entre días, con filtros y vista por hora en pausa). Desde el aviso del panel del sitio, haz clic en **Ver datos en vivo desde …** para cambiar al rango en vivo con filtros y gráficos por hora.
 
 ## Cuenta con pequeñas diferencias durante el doble seguimiento
 

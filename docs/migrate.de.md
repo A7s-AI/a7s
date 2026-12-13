@@ -43,6 +43,7 @@ A7s bewahrt aggregierte Tagessummen in jedem Tarif dauerhaft auf und unterstütz
 - **Aus Plausible**: Exportieren Sie das `.zip`-Archiv Ihrer Website in Plausible und ziehen Sie das gesamte `.zip` direkt in A7s. Alle 8 Kerntabellen (`visitors`, `pages`, `sources`, `locations`, `devices`, `browsers`, `operating_systems`, `custom_events`) werden mit einem Klick entpackt und importiert.
 - **Aus GA4, Umami, Fathom, Matomo oder jedem anderen Tool**: Exportieren Sie tägliche Übersichts-CSVs mit einer Spalte `date` (`YYYY-MM-DD`) sowie `visitors` / `pageviews` (und optional einer Dimensionsspalte `page`, `source`, `country`, `device`, `browser`, `operating_system` oder `name` + `events`) und laden Sie diese auf derselben Seite hoch.
 - **Doppelzählungen beim Parallelbetrieb vermeiden**: Setzen Sie das optionale Feld **Daten ab diesem Datum überspringen** auf den ersten Tag, an dem A7s Live-Traffic erfasst hat. Ein erneuter Upload derselben Datei wird durch ClickHouse automatisch dedupliziert.
+- **Tagessummen bei importierten Tagen & 1-Klick-Wechsel zu Live-Daten**: Zeiträume, die importierte Tage enthalten, lesen automatisch aus den Tagessummen (importierte Tage summieren tägliche Besucherschätzungen, Live-Tage werden über Tage dedupliziert; Filter und Stundenansicht pausieren). Über den Hinweis im Website-Dashboard wechseln Sie mit einem Klick auf **Nur Live-Daten ab …** direkt in den Live-Zeitraum mit Filtern und Stundendiagrammen.
 
 ## Rechnen Sie im Parallelbetrieb mit kleinen Abweichungen
 

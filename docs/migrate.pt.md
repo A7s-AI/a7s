@@ -43,6 +43,7 @@ O A7s mantém os totais diários agregados para sempre em todos os planos e perm
 - **Do Plausible**: exporte o arquivo `.zip` do seu site no Plausible e envie o `.zip` inteiro diretamente para o A7s. Todas as 8 tabelas principais (`visitors`, `pages`, `sources`, `locations`, `devices`, `browsers`, `operating_systems`, `custom_events`) são descompactadas e importadas em um clique.
 - **Do GA4, Umami, Fathom, Matomo ou qualquer outra ferramenta**: exporte CSVs de resumo diário com uma coluna `date` (`YYYY-MM-DD`) e `visitors` / `pageviews` (além da coluna de dimensão opcional `page`, `source`, `country`, `device`, `browser`, `operating_system`, ou `name` + `events`) e faça o upload na mesma página.
 - **Evitar contagem dupla durante o rastreamento paralelo**: defina o campo opcional **Ignorar datas a partir de** para o primeiro dia em que o A7s começou a coletar tráfego ao vivo. Enviar novamente o mesmo arquivo é deduplicado automaticamente pelo ClickHouse.
+- **Totais diários em datas importadas e troca em um clique para dados ao vivo**: qualquer período que inclua dias importados usa automaticamente os totais diários (dias importados somam estimativas diárias, dias ao vivo são deduplicados no período, e filtros ou visualização por hora ficam em pausa). No aviso do painel do site, clique em **Ver dados ao vivo a partir de …** para ir direto ao período ao vivo com filtros e gráficos por hora.
 
 ## Espere pequenas diferenças no rastreamento paralelo
 

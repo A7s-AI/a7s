@@ -198,11 +198,12 @@ Les réponses sont en JSON et peuvent être réutilisées pendant 30 secondes. 
 | Champ | Signification |
 | --- | --- |
 | `source` | `events` quand les chiffres viennent des événements bruts, avec des nombres exacts de visiteurs uniques ; `daily` quand ils viennent des totaux quotidiens, où les nombres de visiteurs uniques sont des estimations à environ 0,5 % près. |
-| `dailyOnly` | `true` quand la période commence avant les plus anciens événements bruts du site. Une telle période se lit uniquement dans les totaux quotidiens : les filtres, les campagnes et les points horaires sont refusés. |
-| `rawFrom` | Le premier jour qui a des événements bruts, ou `null` quand ils sont conservés sans limite. |
+| `dailyOnly` | `true` quand la période commence avant les plus anciens événements bruts complets du site (en raison de la rétention ou d’un historique importé). Une telle période se lit uniquement dans les totaux quotidiens : les filtres, les campagnes et les points horaires sont refusés. |
+| `rawFrom` | La première date locale (`YYYY-MM-DD`) disposant d’événements bruts complets — selon la rétention, une rétention antérieure plus courte ou des totaux quotidiens importés avant le suivi en direct — ou `null` lorsque les événements bruts couvrent tout l’historique. |
+| `dailyReason` | Optionnel ; présent quand `source` vaut `daily`, omis pour `events`. `retention` (hors fenêtre de rétention de l’offre), `pre_live` (avant les premiers événements bruts complets, ex. historique importé) ou `long_range` (plage sans filtre de plus de 31 jours lue via les totaux quotidiens pour plus de rapidité). |
 | `hasRevenue` | `false` pour un site qui n’a jamais signalé de revenus, afin que les revenus puissent être omis plutôt qu’affichés à 0 $. |
 
-La durée de conservation des événements bruts dépend de l’offre ; voir [Offres et limites](/fr/docs/plans-and-limits). Les totaux quotidiens sont conservés sans limite, quelle que soit l’offre.
+La durée de conservation des événements bruts dépend de l’offre ; voir [Offres et limites](/fr/docs/plans-and-limits). Les totaux quotidiens sont conservés sans limite, quelle que soit l’offre. Au-delà de 31 jours sans filtre, les requêtes passent automatiquement par les totaux quotidiens (`dailyReason: "long_range"`) ; ajouter un filtre revient aux événements bruts exacts. Pour les dates importées d’un autre outil, les estimations journalières sont cumulées par jour tandis que les jours en direct sont dédupliqués sur la période.
 
 ## Tableaux de bord publics et liens de partage
 

@@ -198,11 +198,12 @@ Las respuestas son JSON y se pueden reutilizar durante 30 segundos. Cada respues
 | Campo | Significado |
 | --- | --- |
 | `source` | `events` cuando las cifras salen de los eventos sin procesar, con recuentos únicos exactos; `daily` cuando salen de los totales diarios, cuyos recuentos únicos son estimaciones con un margen de alrededor del 0,5 %. |
-| `dailyOnly` | `true` cuando el intervalo empieza antes de los eventos sin procesar más antiguos del sitio. Ese intervalo se lee solo de los totales diarios: se rechazan los filtros, las campañas y los puntos por hora. |
-| `rawFrom` | El primer día con eventos sin procesar, o `null` cuando se conservan para siempre. |
+| `dailyOnly` | `true` cuando el intervalo empieza antes de los eventos sin procesar completos más antiguos del sitio (por retención o historial importado anterior). Ese intervalo se lee solo de los totales diarios: se rechazan los filtros, las campañas y los puntos por hora. |
+| `rawFrom` | La primera fecha local (`YYYY-MM-DD`) con eventos sin procesar completos — debido a la retención, una retención anterior más corta o totales diarios importados antes del inicio en vivo — o `null` cuando los eventos sin procesar cubren todo el historial. |
+| `dailyReason` | Opcional; presente cuando `source` es `daily` y omitido cuando es `events`. `retention` (fuera de la retención del plan), `pre_live` (anterior a los primeros eventos sin procesar completos, como historial importado) o `long_range` (periodo sin filtros de más de 31 días leído desde totales diarios por velocidad). |
 | `hasRevenue` | `false` para un sitio que nunca ha registrado ingresos, de modo que los ingresos se puedan omitir en lugar de mostrarse como 0 $. |
 
-El tiempo que se conservan los eventos sin procesar depende del plan; consulta [Planes y límites](/es/docs/plans-and-limits). Los totales diarios se conservan para siempre en todos los planes.
+El tiempo que se conservan los eventos sin procesar depende del plan; consulta [Planes y límites](/es/docs/plans-and-limits). Los totales diarios se conservan para siempre en todos los planes. Los periodos sin filtros de más de 31 días usan totales diarios automáticamente (`dailyReason: "long_range"`); añadir cualquier filtro vuelve a eventos sin procesar exactos. En las fechas importadas desde otra herramienta, los visitantes se suman por estimación diaria mientras que los días en vivo se deduplican entre días.
 
 ## Paneles públicos y enlaces para compartir
 

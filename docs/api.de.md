@@ -198,11 +198,12 @@ Antworten sind JSON und dürfen 30 Sekunden lang wiederverwendet werden. Jede An
 | Feld | Bedeutung |
 | --- | --- |
 | `source` | `events`, wenn die Zahlen aus Rohdaten stammen; eindeutige Besucher sind dann exakt gezählt. `daily`, wenn sie aus Tagessummen stammen; eindeutige Besucher sind dann auf etwa ein halbes Prozent genau geschätzt. |
-| `dailyOnly` | `true`, wenn der Zeitraum vor den ältesten Rohdaten der Website beginnt. Ein solcher Zeitraum wird nur aus Tagessummen gelesen: Filter, Kampagnen und stündliche Punkte werden abgelehnt. |
-| `rawFrom` | Der erste Tag mit Rohdaten, oder `null`, wenn sie dauerhaft aufbewahrt werden. |
+| `dailyOnly` | `true`, wenn der Zeitraum vor den ältesten vollständigen Rohdaten der Website beginnt (durch Aufbewahrungsfrist oder früher importierte Historie). Ein solcher Zeitraum wird nur aus Tagessummen gelesen: Filter, Kampagnen und stündliche Punkte werden abgelehnt. |
+| `rawFrom` | Das erste lokale Datum (`YYYY-MM-DD`) mit vollständigen Rohdaten — aufgrund von Aufbewahrungsfrist, früherer kürzerer Aufbewahrung oder vor dem Live-Start importierter Tagessummen — oder `null`, wenn Rohdaten die gesamte Historie abdecken. |
+| `dailyReason` | Optional; vorhanden wenn `source` gleich `daily` ist, fehlt bei `events`. `retention` (älter als die Tarif-Aufbewahrung), `pre_live` (vor dem ersten vollständigen Live-Tag, z. B. importierte Historie) oder `long_range` (ungefilterter Zeitraum über 31 Tage aus Tagessummen für mehr Tempo). |
 | `hasRevenue` | `false` für eine Website, die nie Umsatz gemeldet hat, damit Umsatz weggelassen werden kann, statt als 0 $ zu erscheinen. |
 
-Wie lange Rohdaten aufbewahrt werden, hängt vom Tarif ab; siehe [Tarife und Limits](/de/docs/plans-and-limits). Tagessummen werden in jedem Tarif dauerhaft aufbewahrt.
+Wie lange Rohdaten aufbewahrt werden, hängt vom Tarif ab; siehe [Tarife und Limits](/de/docs/plans-and-limits). Tagessummen werden in jedem Tarif dauerhaft aufbewahrt. Ungefilterte Zeiträume über 31 Tage lesen automatisch Tagessummen (`dailyReason: "long_range"`); jeder Filter wechselt zurück zu exakten Rohdaten. Bei importierten Tagen werden die täglichen Besucherschätzungen summiert, während Live-Tage über Tage hinweg dedupliziert werden.
 
 ## Öffentliche Dashboards und Freigabelinks
 

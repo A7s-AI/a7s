@@ -235,11 +235,12 @@ Answers are JSON, and can be reused for 30 seconds. Every answer about a range t
 | Field | Meaning |
 | --- | --- |
 | `source` | `events` when the numbers come from raw events, with exact unique counts; `daily` when they come from daily totals, whose unique counts are estimates within about half a percent. |
-| `dailyOnly` | `true` when the range starts before the site's oldest raw events. Such a range is read from daily totals only: filters, campaigns and hourly points are refused. |
-| `rawFrom` | The first day with raw events, or `null` when they are kept for good. |
+| `dailyOnly` | `true` when the range starts before the site's oldest complete raw events (due to retention or earlier imported history). Such a range is read from daily totals only: filters, campaigns and hourly points are refused. |
+| `rawFrom` | The first local date (`YYYY-MM-DD`) with complete raw events — due to retention, an earlier shorter retention, or historical daily totals imported before live tracking began — or `null` when raw events cover the full history. |
+| `dailyReason` | Optional; present when `source` is `daily`, omitted when `source` is `events`. `retention` (before plan raw-event retention), `pre_live` (before the first complete raw events, e.g. imported history), or `long_range` (unfiltered range over 31 days served from daily totals for speed). |
 | `hasRevenue` | `false` for a site that has never reported revenue, so that revenue can be left out rather than shown as $0. |
 
-How long raw events are kept depends on the plan; see [Plans and limits](/docs/plans-and-limits). Daily totals are kept for good on every plan.
+How long raw events are kept depends on the plan; see [Plans and limits](/docs/plans-and-limits). Daily totals are kept for good on every plan. Unfiltered ranges longer than 31 days are read from daily totals automatically for speed (`dailyReason: "long_range"`); adding any filter switches back to exact raw events. On dates imported from another analytics tool, multi-day visitor totals sum each imported day's estimate while live days are deduplicated across days.
 
 ## Public dashboards and share links
 

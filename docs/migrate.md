@@ -26,6 +26,7 @@ A7s keeps daily aggregated history **forever on every plan** and accepts histori
 
 - **Automatic cutover guard (`beforeDate`)**: Once your site receives its first live A7s event, `#ga4-import` and `#import-history` automatically pre-fill **Skip dates on/after** with that local date so dual-tracking days are never double-counted.
 - **SHA-256 idempotent deduplication**: Re-uploading the exact same CSV or re-running an import never double-counts existing rows in ClickHouse.
+- **Seamless daily totals & one-click live switch**: Any date range that includes imported dates automatically reads from daily totals (imported days sum daily visitor estimates while live days are deduplicated across days, with filters and hourly buckets paused). From the site dashboard notice, click **View live data from …** to jump straight to your live raw-events range with full filters and hourly charts.
 
 ## Agent-executable playbook (for Claude Code, Codex, Antigravity & browser agents)
 

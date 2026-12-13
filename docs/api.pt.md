@@ -198,11 +198,12 @@ As respostas são em JSON e podem ser reutilizadas por 30 segundos. Toda respost
 | Campo | Significado |
 | --- | --- |
 | `source` | `events` quando os números vêm de eventos brutos, com contagens únicas exatas; `daily` quando vêm de totais diários, cujas contagens únicas são estimativas com margem de cerca de meio por cento. |
-| `dailyOnly` | `true` quando o intervalo começa antes dos eventos brutos mais antigos do site. Esse intervalo é lido apenas dos totais diários: filtros, campanhas e pontos por hora são recusados. |
-| `rawFrom` | O primeiro dia com eventos brutos, ou `null` quando eles são mantidos para sempre. |
+| `dailyOnly` | `true` quando o intervalo começa antes dos eventos brutos completos mais antigos do site (por retenção ou histórico importado anterior). Esse intervalo é lido apenas dos totais diários: filtros, campanhas e pontos por hora são recusados. |
+| `rawFrom` | A primeira data local (`YYYY-MM-DD`) com eventos brutos completos — por retenção, uma retenção anterior menor ou totais diários importados antes da coleta ao vivo — ou `null` quando os eventos brutos cobrem todo o histórico. |
+| `dailyReason` | Opcional; presente quando `source` é `daily` e omitido para `events`. `retention` (fora da retenção do plano), `pre_live` (anterior aos primeiros eventos brutos completos, como histórico importado) ou `long_range` (intervalo sem filtros acima de 31 dias lido dos totais diários por velocidade). |
 | `hasRevenue` | `false` para um site que nunca informou receita, para que a receita possa ser omitida em vez de aparecer como $&nbsp;0. |
 
-O tempo de retenção dos eventos brutos depende do plano; veja [Planos e limites](/pt/docs/plans-and-limits). Os totais diários são mantidos para sempre em todos os planos.
+O tempo de retenção dos eventos brutos depende do plano; veja [Planos e limites](/pt/docs/plans-and-limits). Os totais diários são mantidos para sempre em todos os planos. Intervalos sem filtros acima de 31 dias usam totais diários automaticamente (`dailyReason: "long_range"`); adicionar qualquer filtro volta aos eventos brutos exatos. Em datas importadas de outra ferramenta, os visitantes são somados por estimativa diária enquanto os dias ao vivo são deduplicados no período.
 
 ## Painéis públicos e links de compartilhamento
 
