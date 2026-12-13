@@ -10,7 +10,7 @@ description: 让 Agent 查询和看板一致的报表。保留日期和筛选条
 
 ![问 AI 的分析选项与数据导出](./media/ask-ai-dialog-zh.png)
 
-两者返回的数据与网页看板及 [HTTP API](/zh/docs/api) 完全同源。默认权限严格只读（`stats:read`），写入与消耗积分的高级工具全部需要你显式勾选开启。
+两者返回的数据与网页看板及 [HTTP API](/zh/docs/api) 完全同源。API 密钥默认只有 `stats:read`。OAuth 同意页面分别显示写入与积分消耗的授权选项。
 
 MCP 服务地址：
 
@@ -90,15 +90,21 @@ claude mcp add --transport http a7s https://a7s.ai/mcp
 
 复制或下载静态 Ask AI 数据包**不消耗**工作区的月度 MCP/API 查询额度。
 
-## 授权与三级权限分级
+## 授权范围与用量
 
-A7s 对 MCP 实施 **三级权限分级**，确保 Agent 绝不会在你不知情的情况下修改设置或扣减积分：
+| 授权范围 | 可见范围与行为 |
+| --- | --- |
+| `stats:read` | 可见 20 个核心工具，读取获准的流量、会话、漏斗、安装状态、收入、GSC、Cloudflare 和标注。适用的查询计入每月 MCP/API 查询额度。 |
+| `site:write` | 增加免费写入，可创建标注和漏斗、更新上下文和关键词、保存报告、运行 AEO 抓取及提交 IndexNow。具有添加站点权限的 OAuth 成员还可调用 `create_site`。 |
+| `intelligence:spend` | 增加 9 个计量工具。执行前核对预估和每日 MCP 积分上限并获得同意。预估和实际扣减分开显示。 |
 
-| 权限级别 | 默认状态 | 允许调用范围 |
-| --- | --- | --- |
-| `stats:read` | 默认开启 | 读取全部流量、多站总览、会话质量、AI 读者、收入（若成员有权限）、GSC、Cloudflare、时间线标注、已缓存 AEO 体检、已保存关键词、排名追踪与报告（全部 `0` 积分）。 |
-| `site:write` | API 密钥手动开启 | 添加站点（`create_site`，仅限 OAuth）和漏斗（`create_funnel`）、新增时间线标注（`create_annotation`）、更新站点上下文记忆（`update_site_context`）、保存报告（`save_report`）、维护追踪关键词，以及发起 0 积分检查（`run_aeo_audit`、`submit_indexnow_urls`）。 |
-| `intelligence:spend` | 手动开启 + 日积分上限 | 调用按积分计费的深度 SEO & AI 词研、SERP、排名检查、AI 可见度与 Lighthouse 工具；严格受工作区每日 MCP 积分上限保护。 |
+任一附加权限开放 7 个 Growth 读取工具（含估价）及可零积分同步钱包的 `get_credit_balance`。完整 API 密钥可见 45 个工具，取得两个附加权限且角色允许的 OAuth 成员最多可见 46 个。
+
+OAuth 在工作区角色允许且客户端请求写入时预选写入，付费默认关闭。符合条件的客户端同时请求 `site:write` 和 `intelligence:spend` 时，开启付费会同时选中写入，付费开启期间不能单独关闭写入。客户端只请求其中一项时，只能获得所请求的那一项。没有站点写权限的角色不能取得这两项。API 密钥默认只有 `stats:read`，两项附加权限可分别开启。站点权限、集成和套餐限制仍适用。任何写入均应先征得用户同意。月度查询额度和 A7s 积分分开计算。
+
+为 `explore_ai_prompt` 预估费用时，调用 `estimate_action_credits`，将 `action` 设为 `prompt_explorer_chatgpt`，`quantity` 填单次比较中不同引擎的数量（1–4）。 这个报价是费用上限。每个不同的模型只有返回可用答案或有效的公共 HTTP(S) 引用才计费。重发同一次请求时复用同一个 `idempotency_key` UUID。部分成功后启动新的对比时，请仅选择失败的模型。空白输出和不可用链接不计费。指向有效公开 HTTP(S) 地址的 Markdown 数字引用可以计为可用结果。以相同参数主动发起新比较时，仍会按可用结果重新计费。
+
+`save_report` 保存的报告默认私有，在控制台另行共享。HTML 经 JSON 编码且含引号和转义时最多 245,760 UTF-8 字节，完整 MCP 请求最多 256 KiB。
 
 可随时在 **设置 → 已连接的应用** 撤销 OAuth 客户端，或在 **设置 → API 密钥** 调整密钥权限与每日积分防线。
 
@@ -168,7 +174,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 
 | 工具 | 作用 |
 | --- | --- |
-| `create_site` | 往工作区添加一个网站，返回站点 key 和脚本标签；同一个域名再调用会返回已有站点。需要有权添加站点的人通过 OAuth 授权并开启 `site:write`。绝不返回服务端密钥。 |
+| `create_site` | 往工作区添加一个网站，返回站点 key 和脚本标签；同一个域名再调用会返回已有站点。需要有权添加站点的人通过 OAuth 授权并开启 `site:write`。域名策略可能查询公共 DNS，建站不会验证所有权。请只添加自己控制的域名。绝不返回服务端密钥。 |
 | `get_install_status` | 是否已收到事件：第一条和最近一条事件的时间，以及近 24 小时的事件数。 |
 | `list_funnels` | 站点已保存的漏斗，包括步骤和时间窗口。 |
 | `create_funnel` | 保存一个由 2–8 个页面或事件步骤组成的漏斗（`site:write`）；同名漏斗会直接返回，不会重复创建。 |
@@ -176,11 +182,11 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 
 ### SEO & AI 增长智能（23 个工具）
 
-只读类工具消耗 `0` 积分；付费词研、SERP、排名检查、AI 可见度与审计工具仅在开启 `intelligence:spend` 且显式调用时消耗 A7s 积分，并严格受工作区每日 MCP 积分上限保护。
+AEO 抓取和 IndexNow 是零积分写入。在线 SEO 研究、AI 可见度、Lighthouse 和排名检查需要计量授权。
 
 | 工具 | 返回内容 |
 | --- | --- |
-| `get_credit_balance` / `estimate_action_credits` | 查询工作区剩余 SEO & AI 积分，并在执行前精准预估操作积分成本。 |
+| `get_credit_balance` / `estimate_action_credits` | 读取并同步工作区钱包，或在执行计量工具前估算积分成本。 |
 | `get_site_context` / `update_site_context` | 读取或更新站点上下文记忆（业务定位、目标受众、核心指标与品牌语气）。 |
 | `get_aeo_audit` / `run_aeo_audit` | 读取缓存或发起全新的 AEO / GEO 就绪度审计（`robots.txt`、`llms.txt`、结构化数据与抓取性）。 |
 | `get_ai_visibility_summary` / `run_ai_visibility_check` / `explore_ai_prompt` | 监测与探索品牌在 ChatGPT、Perplexity、Gemini 与 Google AI Overviews 中的提及与引用份额。 |
@@ -188,10 +194,10 @@ claude mcp add --transport http a7s https://a7s.ai/mcp \
 | `list_saved_keywords` / `save_keywords` / `check_serp_and_aio` | 管理关键词库并实时抓取 Google SERP 排名及 AI Overview 引用情况。 |
 | `research_keywords` / `enrich_keywords_metrics` | 拓展长尾关键词并补齐搜索量、CPC 与关键词难度（KD）指标。 |
 | `get_competitor_overview` / `get_backlinks_profile` / `run_page_lighthouse` | 剖析竞品自然流量、外链画像与页面实时 Lighthouse 核心性能评分。 |
-| `submit_indexnow_urls` | 向支持 IndexNow 的搜索引擎（Bing、Yandex 等）主动推送更新 URL。 |
-| `list_reports` / `save_report` | 列出或保存可公开分享的沙箱 HTML 增长智能报告。 |
+| `submit_indexnow_urls` | 向参与的搜索引擎发送完整网址和密钥信息。A7s 可能创建站点密钥，HTTP 202 表示密钥待验证。 |
+| `list_reports` / `save_report` | 列出或保存沙箱 HTML 增长智能报告，分享需在控制台另行设置。 |
 
-所有来自访客的不可信字符串（路径、来源、搜索词、爬虫名）在返回给模型前均做引号隔离、长度截断与防提示词注入封装。
+访客控制的路径、来源、搜索词和爬虫名是不可信数据。文字摘要会引用和截短这些值，结构化结果可能包含完整值。
 
 ## 给 AI Agent 的快速调用顺序
 
@@ -200,9 +206,9 @@ Agent 连上 A7s MCP 执行巡检时，推荐按这个顺序调工具：
 先调 `list_sites`。域名匹配时将 `siteKey` 用作 `data-site`，若 `cookieless` 为真还要添加 `data-cookieless`。只有新站点才调用 `create_site`，需要 OAuth、`site:write` 和建站权限。可写 API 密钥能建漏斗，不能建站。工具不可用时改用控制台。部署后用 `get_install_status` 检查数据，只创建用户已确认的漏斗。
 
 1. 先调 `list_sites`（免费不扣月度配额）拿 `siteId`、域名和时区；
-2. 调 `get_top_stats` + `get_session_stats`（配 `compare: "dow"` 按同星期对比）定性大盘，再按需下钻 `get_breakdown` 或 `get_revenue`；
+2. 用 `get_top_stats` 查看大盘，给 `get_session_stats` 传 `compare: "dow"` 对比同星期，再按需调用 `get_breakdown` 或 `get_revenue`；
 3. 做 SEO / GEO 排障时，组合调用 `get_seo_opportunities` + `get_cloudflare_edge_paths`（`error_4xx`）+ `get_ai_readers`；
-4. 调用任何扣积分工具前，先调 `estimate_action_credits` 与 `get_credit_balance` 核对预算。
+4. 任何写入先征得用户同意。调用计量工具前核对可用的预估和工作区余额，确认费用。
 
 ## 常用提问示例
 

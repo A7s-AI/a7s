@@ -138,6 +138,22 @@ Antigravity에서는 다음과 같습니다.
 - **Cloudflare 엣지 및 AI 크롤러 아카이브 (3종)**: `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
 - **SEO & AI 성장 인텔리전스 (23종)**: `get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`
 
+### 권한 및 사용 한도
+
+| 권한 | 사용 조건과 동작 |
+| --- | --- |
+| `stats:read` | 허용된 분석 데이터를 읽는 기본 도구 20개를 제공합니다. 해당 쿼리는 월간 MCP/API 쿼리 한도에 포함됩니다. |
+| `site:write` | 주석, 퍼널, 사이트 맥락, 키워드, 보고서, AEO 크롤링 및 IndexNow 작업을 크레딧 없이 실행합니다. `create_site`에는 OAuth와 사이트 추가 권한이 필요합니다. |
+| `intelligence:spend` | 크레딧을 사용하는 도구 9개를 추가합니다. 실행 전 예상 비용과 MCP 일일 한도를 확인하고 승인을 받으세요. 예상 비용과 실제 차감액을 따로 표시합니다. |
+
+추가 권한 중 하나만 있어도 비용 추정을 포함한 Growth 읽기 도구 7개를 사용할 수 있습니다. `get_credit_balance`는 크레딧 없이 잔액을 동기화할 수 있습니다. 모든 권한이 있는 API 키는 45개, 두 추가 권한을 가진 적격 OAuth 사용자는 최대 46개를 볼 수 있습니다.
+
+OAuth에서 워크스페이스 역할이 쓰기를 허용하고 클라이언트가 요청하면 쓰기가 기본 선택됩니다. 크레딧 지출은 처음에 꺼져 있습니다. 권한이 있는 클라이언트가 `site:write`와 `intelligence:spend`를 모두 요청하면 지출을 켤 때 쓰기도 선택되며 지출을 켠 동안에는 쓰기를 끌 수 없습니다. 둘 중 하나만 요청하면 요청한 범위만 부여할 수 있습니다. 사이트 쓰기 권한이 없는 역할에는 두 범위 모두 부여되지 않습니다. API 키는 `stats:read`로 시작하며 두 추가 범위를 각각 켤 수 있습니다. 사이트 접근, 연동 및 요금제 조건은 계속 적용됩니다. 쓰기 전에 승인을 받으세요. 월간 쿼리 한도와 A7s 크레딧은 별개입니다.
+
+`explore_ai_prompt`의 비용을 추정하려면 `estimate_action_credits`에서 `action`을 `prompt_explorer_chatgpt`로 지정하고 `quantity`에 한 번의 비교에 사용할 서로 다른 엔진 수(1~4)를 입력하세요. 이 견적은 최대 금액입니다. 사용 가능한 답변 또는 유효한 공개 HTTP(S) 인용을 반환한 모델에만 크레딧이 청구됩니다. 같은 요청을 다시 보낼 때는 동일한 `idempotency_key` UUID를 사용하세요. 일부만 성공한 후 새로 비교할 때는 실패한 모델만 선택하세요. 빈 출력과 사용할 수 없는 링크는 과금 대상이 아닙니다. 유효한 공개 HTTP(S) 주소를 가리키는 번호가 매겨진 Markdown 인용은 사용 가능한 결과로 인정됩니다. 같은 입력으로 새 비교를 실행하면 사용 가능한 결과에 대해 다시 크레딧이 청구될 수 있습니다.
+
+`save_report`로 저장한 보고서는 대시보드에서 별도로 공유하기 전까지 비공개입니다. 따옴표와 이스케이프를 포함한 JSON 인코딩 HTML 문자열은 UTF-8 245,760바이트, MCP 요청 전체는 256 KiB까지 허용됩니다.
+
 ### Ask AI (19개 섹션 실시간 Markdown 패킷 + 읽기 전용 API 키)
 
 대시보드 상단 **Ask AI**에서 내장 Copilot과 바로 대화하거나 4가지 프리셋의 **19개 섹션 Markdown 패킷**(선택형 `stats:read` 키 포함)을 원클릭으로 복사할 수 있습니다.

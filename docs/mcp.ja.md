@@ -138,6 +138,22 @@ Antigravity では次のとおりです。
 - **Cloudflare エッジ & AI クローラー（3 種）**：`get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
 - **SEO & AI 成長インテリジェンス（23 種）**：`get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`
 
+### 権限と利用枠
+
+| 権限 | 利用条件と動作 |
+| --- | --- |
+| `stats:read` | 許可された分析データを読む基本ツール 20 種。対象のクエリは MCP/API の月間クエリ枠に含まれます。 |
+| `site:write` | 注釈、ファネル、サイト情報、キーワード、レポート、AEO クロール、IndexNow の書き込みをクレジット消費なしで実行します。`create_site` には OAuth とサイト追加権限が必要です。 |
+| `intelligence:spend` | クレジットを消費する 9 種。実行前に見積もりと MCP の日次上限を確認し、承認を得てください。見積もりと実際の消費は別々に表示されます。 |
+
+追加権限のいずれかで、見積もりを含む Growth 読み取りツール 7 種が使え、`get_credit_balance` はクレジット消費なしで残高を同期できます。全権限の API キーは 45 種、両方の追加権限を持つ適格な OAuth ユーザーは最大 46 種を利用できます。
+
+OAuth では、ワークスペースのロールが書き込みを許可し、クライアントが要求した場合に、書き込みが初期選択されます。クレジット消費は初期状態で無効です。権限のあるクライアントが `site:write` と `intelligence:spend` の両方を要求した場合、消費を有効にすると書き込みも選択され、消費が有効な間は解除できません。どちらか一方だけを要求したクライアントが取得できるのは、そのスコープだけです。サイトへの書き込みができないロールには、どちらも付与されません。API キーは `stats:read` から始まり、追加のスコープは個別に有効化できます。サイトへのアクセス、連携、プランの条件は引き続き適用されます。書き込みの前に承認を得てください。月間クエリ枠と A7s クレジットは別です。
+
+`explore_ai_prompt` の見積もりには `estimate_action_credits` を使用します。`action` に `prompt_explorer_chatgpt` を指定し、`quantity` に 1 回の比較で使う異なるエンジン数 (1〜4) を指定します。 この見積もりは上限です。利用可能な回答または有効な公開 HTTP(S) の引用を返したモデルにのみ課金されます。同じリクエストを再送するときは同じ `idempotency_key` UUID を使います。一部成功の後で新しく比較する場合は、失敗したモデルだけを選択してください。空白の出力や利用できないリンクは課金対象外です。有効な公開 HTTP(S) アドレスを指す番号付き Markdown 引用は、利用可能な結果に含まれます。同じ入力で新しい比較を実行すると、利用可能な結果に応じて再度課金されることがあります。
+
+`save_report` で保存したレポートはダッシュボードから共有するまで非公開です。JSON にした HTML 文字列は引用符とエスケープを含めて UTF-8 で最大 245,760 バイトです。MCP リクエスト全体の上限は 256 KiB です。
+
 ### Ask AI（19 セクション Markdown パケット + 読取専用 API キー）
 
 ダッシュボード右上の **Ask AI** から内蔵 Copilot に直接質問するか、4 プリセット・**19 セクションのライブ Markdown パケット**（任意の `stats:read` キー埋め込み可）をワンクリックでコピーできます。

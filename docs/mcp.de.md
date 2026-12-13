@@ -138,6 +138,22 @@ Der Katalog umfasst insgesamt **46 Tools** einschließlich der oben genannten. D
 - **Cloudflare Edge & KI-Crawler-Archiv (3 Tools)**: `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
 - **SEO & AI Growth Intelligence (23 Tools)**: `get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`
 
+### Berechtigungen und Kontingente
+
+| Berechtigung | Verfügbarkeit und Verhalten |
+| --- | --- |
+| `stats:read` | 20 Kern-Tools zum Lesen freigegebener Analysedaten. Berechtigte Abfragen zählen zum monatlichen MCP/API-Abfragekontingent. |
+| `site:write` | Schreibzugriffe für 0 Credits: Annotationen, Funnels, Kontext, Keywords, Berichte, AEO-Crawls und IndexNow. `create_site` erfordert OAuth und die Berechtigung zum Hinzufügen von Websites. |
+| `intelligence:spend` | 9 kostenpflichtige Tools. Vor der Ausführung Schätzung und tägliches MCP-Credit-Limit prüfen und Zustimmung einholen. Schätzung und tatsächliche Abbuchung werden getrennt angezeigt. |
+
+Eine der beiden zusätzlichen Berechtigungen schaltet 7 Growth-Lesetools einschließlich Kostenschätzung frei. `get_credit_balance` kann das Guthaben für 0 Credits synchronisieren. Ein voll berechtigter API-Schlüssel sieht 45 Tools, ein berechtigter OAuth-Nutzer mit beiden Zusatzberechtigungen bis zu 46.
+
+Bei OAuth ist Schreiben vorausgewählt, wenn die Rolle im Workspace es erlaubt und der Client es anfragt. Ausgaben sind zunächst deaktiviert. Fordert ein berechtigter Client `site:write` und `intelligence:spend` gleichzeitig an, wird beim Aktivieren von Ausgaben auch Schreiben ausgewählt und bleibt dabei aktiviert. Fordert der Client nur einen der beiden Scopes an, kann er nur diesen erhalten. Rollen ohne Schreibzugriff auf Websites erhalten keinen der beiden Scopes. API-Schlüssel beginnen mit `stats:read`. Die Zusatzberechtigungen lassen sich dort einzeln aktivieren. Website-Zugriff, Integrationen und Tarif gelten weiterhin. Hole vor Schreibzugriffen Zustimmung ein. Das monatliche Abfragekontingent und A7s Credits sind getrennt.
+
+Für eine Schätzung zu `explore_ai_prompt` verwende `estimate_action_credits` mit `action: "prompt_explorer_chatgpt"` und der Anzahl unterschiedlicher Engines (1–4) eines Vergleichs als `quantity`. Diese Schätzung ist der Höchstbetrag. Jedes unterschiedliche Modell kostet nur dann Credits, wenn es eine brauchbare Antwort oder eine gültige öffentliche HTTP(S)-Quellenangabe liefert. Verwende beim erneuten Senden derselben Anfrage dieselbe `idempotency_key`-UUID. Wähle für einen neuen Vergleich nach einem Teilerfolg nur die fehlgeschlagenen Modelle. Leere Ausgaben und unbrauchbare Links zählen nicht. Ein nummerierter Markdown-Quellenverweis zählt, wenn er auf eine gültige öffentliche HTTP(S)-Adresse verweist. Ein neuer Vergleich mit denselben Eingaben kann erneut Credits für brauchbare Ergebnisse kosten.
+
+Mit `save_report` gespeicherte Berichte bleiben privat, bis sie im Dashboard freigegeben werden. Die JSON-kodierte HTML-Zeichenfolge darf einschließlich Anführungszeichen und Escape-Sequenzen 245.760 UTF-8-Bytes belegen. Die gesamte MCP-Anfrage ist auf 256 KiB begrenzt.
+
 ### Ask AI (19-teiliges Live-Markdown-Paket + Nur-Lese-API-Schlüssel)
 
 Klicke im Dashboard auf **Ask AI**, um direkt mit dem integrierten Copilot zu chatten oder ein **19-teiliges Markdown-Paket** mit 4 Analyse-Presets und optionalem `stats:read`-API-Schlüssel für eigene `curl`-Abfragen deines Agenten zu kopieren.

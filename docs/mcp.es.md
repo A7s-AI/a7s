@@ -138,6 +138,22 @@ El catálogo incluye **46 herramientas** en total, incluidas las anteriores. Las
 - **Cloudflare Edge y archivo de bots IA (3)**: `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
 - **Growth Intelligence SEO e IA (23)**: `get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`
 
+### Permisos y cuotas
+
+| Permiso | Disponibilidad y comportamiento |
+| --- | --- |
+| `stats:read` | 20 herramientas básicas para consultar datos analíticos autorizados. Las consultas aplicables cuentan para la cuota mensual de consultas MCP/API. |
+| `site:write` | Escrituras sin créditos: anotaciones, embudos, contexto, palabras clave, informes, auditorías AEO e IndexNow. `create_site` requiere OAuth y permiso para añadir sitios. |
+| `intelligence:spend` | 9 herramientas sujetas a consumo. Consulta la estimación y el límite diario de créditos de MCP y solicita aprobación antes de ejecutarlas. La estimación y el cargo real se muestran por separado. |
+
+Cualquiera de los dos permisos adicionales habilita 7 herramientas de lectura de Growth, incluida la estimación. `get_credit_balance` puede sincronizar el saldo sin consumir créditos. Una clave API con todos los permisos ve 45 herramientas y una cuenta OAuth autorizada con ambos permisos adicionales puede ver hasta 46.
+
+En OAuth, la escritura está preseleccionada si el rol del espacio de trabajo la permite y el cliente la solicita. El gasto está desactivado inicialmente. Si un cliente autorizado pide tanto `site:write` como `intelligence:spend`, al activar el gasto se selecciona también la escritura y permanece seleccionada mientras el gasto siga activo. Si solo pide uno de los dos permisos, solo puede recibir ese permiso. Un rol sin permiso de escritura en sitios no puede recibir ninguno de los dos. Las claves API empiezan con `stats:read` y permiten habilitar cada permiso adicional por separado. Se aplican el acceso al sitio, las integraciones y el plan. Pide aprobación antes de escribir. Las consultas mensuales y los créditos A7s se contabilizan por separado.
+
+Para estimar el coste de `explore_ai_prompt`, usa `estimate_action_credits` con `action: "prompt_explorer_chatgpt"` y el número de motores distintos (de 1 a 4) de una comparación como `quantity`. La estimación es el máximo. Solo se cobra cada modelo distinto si devuelve una respuesta útil o una cita HTTP(S) pública válida. Reutiliza el mismo UUID `idempotency_key` al reenviar la misma solicitud. Si inicias otra comparación tras un éxito parcial, selecciona solo los modelos fallidos. Las respuestas en blanco y los enlaces inutilizables no cuentan. Una cita numerada en Markdown cuenta si apunta a una dirección HTTP(S) pública válida. Una nueva comparación con los mismos datos puede volver a cobrar por los resultados útiles.
+
+Los informes de `save_report` son privados hasta que se comparten desde el panel. La cadena HTML codificada en JSON, con comillas y escapes, admite hasta 245.760 bytes UTF-8. La solicitud MCP completa admite 256 KiB.
+
 ### Ask AI (paquete Markdown de 19 secciones + clave API de solo lectura)
 
 Haz clic en **Ask AI** en cualquier panel para chatear con el Copilot integrado o copiar un **paquete Markdown de 19 secciones** con 4 presets y una clave `stats:read` opcional incrustada.
