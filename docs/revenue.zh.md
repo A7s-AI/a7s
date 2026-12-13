@@ -21,7 +21,7 @@ description: 零代码一键接入 Stripe、Creem、Waffo 或 Dodo Payments（�
 | --- | --- | --- |
 | **Waffo Pancake** | 零密钥 RSA 验签 + 自动注册 Webhook 与每 6 小时对账 | 365 天（最高 25,000 笔） |
 | **Dodo Payments** | 粘贴 Live API Key → 自动注册 `payment.succeeded` / `refund.succeeded` 并保存 `whsec_…` | 365 天 + 每 6 小时同步 |
-| **Stripe** | Webhook（`checkout.session.completed`、`invoice.paid`、`charge.refunded`）+ 可选只读 Restricted Key | 365 天 + 每 6 小时同步 |
+| **Stripe** | Webhook（`charge.succeeded`、`charge.refunded`）+ 可选只读 Restricted Key（在有匹配发票/Checkout 数据及权限时辅助识别续费与补充收款归因） | 365 天 + 每 6 小时同步 |
 | **Creem** | HMAC-SHA256 验签 Webhook（`checkout.completed`、`subscription.paid`、`refund.created`）+ 可选 API Key | 365 天 + 每 6 小时同步 |
 
 详细配置步骤与一键浏览器 Agent 提示词见 [数据集成](/zh/docs/integrations#waffo-stripe-creem-dodo-payments)。

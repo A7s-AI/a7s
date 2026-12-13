@@ -21,7 +21,7 @@ Open `/dashboard/sites/<siteId>/settings#payments` and pick your provider:
 | --- | --- | --- |
 | **Waffo Pancake** | Zero-secret RSA signature verification + automatic webhook registration & 6h reconciliation | 365 days (up to 25K orders) |
 | **Dodo Payments** | Paste Live API Key → auto-registers `payment.succeeded` & `refund.succeeded` webhook + saves `whsec_…` | 365 days + 6h auto-sync |
-| **Stripe** | Webhook (`checkout.session.completed`, `invoice.paid`, `charge.refunded`) + optional read-only Restricted Key | 365 days + 6h auto-sync |
+| **Stripe** | Webhook (`charge.succeeded`, `charge.refunded`) + optional read-only Restricted Key (helps classify renewals & supplement charge attribution when matching Invoice/Checkout data and permissions are available) | 365 days + 6h auto-sync |
 | **Creem** | HMAC-SHA256 verified webhook (`checkout.completed`, `subscription.paid`, `refund.created`) + optional API Key | 365 days + 6h auto-sync |
 
 See [Integrations](/docs/integrations#waffo-stripe-creem-dodo-payments) for exact step-by-step setup and a 1-click browser-agent prompt.

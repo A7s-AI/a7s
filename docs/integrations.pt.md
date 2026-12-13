@@ -150,9 +150,11 @@ A Waffo Pancake oferece dois modos de configuração:
 | Provedor | Eventos para assinar | Verificação de assinatura | Histórico via API |
 | --- | --- | --- | --- |
 | **Waffo Pancake** | `order.completed`, `subscription.payment_succeeded`, `refund.succeeded` | **Nenhum segredo necessário** (chave pública RSA oficial embutida) | 365 dias + sincronização automática a cada 6 h (webhook automático pela central de integrações) |
-| **Stripe** | `invoice.paid`, `charge.succeeded`, `charge.refunded` | Segredo de assinatura do webhook (`whsec_…`) | 365 dias + sincronização automática a cada 6 h via chave restrita de produção |
+| **Stripe** | `charge.succeeded`, `charge.refunded` | Segredo de assinatura do webhook (`whsec_…`) | 365 dias + sincronização automática a cada 6 h via chave restrita de produção |
 | **Creem** | `checkout.completed`, `subscription.paid`, `refund.created` | Segredo de assinatura do webhook (`whsec_…`, `creem-signature`) | 365 dias + sincronização automática a cada 6 h via Live API Key |
 | **Dodo Payments** | `payment.succeeded`, `refund.succeeded` | Standard Webhooks (`whsec_…`, salvo automaticamente com a chave de API) | 365 dias + sincronização automática a cada 6 h (webhook automático via Live API Key) |
+
+> **Dica do Stripe:** Assine apenas `charge.succeeded` e `charge.refunded`. Quando houver dados e permissões compatíveis de faturas e Checkout, adicionar a chave restrita somente leitura também ajuda a classificar renovações de assinatura e complementa a atribuição de cobranças (reembolsos leem diretamente os metadados de Charge/Refund).
 
 5. Confira o inspetor **Entregas recentes de webhooks** logo abaixo das configurações do conector para verificar em tempo real a validação de assinatura, os valores registrados e as atribuições encontradas.
 

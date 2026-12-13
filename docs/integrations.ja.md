@@ -150,9 +150,11 @@ Waffo Pancake では 2 つの接続モードを選べます。
 | プロバイダ | 購読するイベント | 署名検証 | API バックフィル |
 | --- | --- | --- | --- |
 | **Waffo Pancake** | `order.completed`, `subscription.payment_succeeded`, `refund.succeeded` | **設定不要**（公式 RSA 公開鍵を内蔵） | 365 日 + 6 時間ごと自動同期（ワークスペース連携画面から Webhook 自動登録） |
-| **Stripe** | `invoice.paid`, `charge.succeeded`, `charge.refunded` | Webhook 署名シークレット（`whsec_…`） | 365 日 + 6 時間ごと自動同期（本番制限キー経由） |
+| **Stripe** | `charge.succeeded`, `charge.refunded` | Webhook 署名シークレット（`whsec_…`） | 365 日 + 6 時間ごと自動同期（本番制限キー経由） |
 | **Creem** | `checkout.completed`, `subscription.paid`, `refund.created` | Webhook 署名シークレット（`whsec_…`、`creem-signature`） | 365 日 + 6 時間ごと自動同期（本番 API キー経由） |
 | **Dodo Payments** | `payment.succeeded`, `refund.succeeded` | Standard Webhooks（`whsec_…`、API キー保存時に自動取得） | 365 日 + 6 時間ごと自動同期（本番 API キーで Webhook 自動登録） |
+
+> **Stripe ヒント：** 購読するイベントは `charge.succeeded` と `charge.refunded` のみにしてください。対応する Invoice / Checkout Session のデータと権限がある場合、読み取り専用の本番制限キー（Restricted Key）を設定すると、サブスクリプション更新の判定補助や決済の帰属補完も利用できます（返金は Charge / Refund のメタデータを直接参照します）。
 
 5. コネクタ設定のすぐ下にある **最近の Webhook 配信** インスペクタを確認し、署名検証の結果、記録された金額、帰属ヒット状況をリアルタイムで検証します。
 

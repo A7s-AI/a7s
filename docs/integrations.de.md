@@ -150,9 +150,11 @@ Waffo Pancake unterstützt zwei Einrichtungsmodi:
 | Anbieter | Zu abonnierende Events | Signaturprüfung | API-Backfill |
 | --- | --- | --- | --- |
 | **Waffo Pancake** | `order.completed`, `subscription.payment_succeeded`, `refund.succeeded` | **Nicht erforderlich** (integrierter offizieller RSA-Public-Key) | 365 Tage + 6-Std.-Auto-Sync (Auto-Webhook über Workspace-Hub) |
-| **Stripe** | `invoice.paid`, `charge.succeeded`, `charge.refunded` | Webhook-Signatur-Secret (`whsec_…`) | 365 Tage + 6-Std.-Auto-Sync über Live Restricted Key |
+| **Stripe** | `charge.succeeded`, `charge.refunded` | Webhook-Signatur-Secret (`whsec_…`) | 365 Tage + 6-Std.-Auto-Sync über Live Restricted Key |
 | **Creem** | `checkout.completed`, `subscription.paid`, `refund.created` | Webhook-Signatur-Secret (`whsec_…`, `creem-signature`) | 365 Tage + 6-Std.-Auto-Sync über Live API Key |
 | **Dodo Payments** | `payment.succeeded`, `refund.succeeded` | Standard Webhooks (`whsec_…`, mit API-Schlüssel automatisch gespeichert) | 365 Tage + 6-Std.-Auto-Sync (Auto-Webhook über Live API Key) |
+
+> **Stripe-Hinweis:** Abonnieren Sie nur `charge.succeeded` und `charge.refunded`. Wenn passende Rechnungs-/Checkout-Daten und Berechtigungen vorhanden sind, unterstützt der schreibgeschützte Restricted Key zusätzlich die Verlängerungs-Klassifizierung und ergänzt die Zuordnung für Zahlungen (Erstattungen lesen die Charge-/Refund-Metadaten direkt).
 
 5. Prüfen Sie den Inspektor **Letzte Webhook-Auslieferungen** direkt unter den Connector-Einstellungen, um Signaturprüfungen, erfasste Beträge und Attributions-Treffer in Echtzeit zu überprüfen.
 

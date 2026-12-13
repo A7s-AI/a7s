@@ -150,9 +150,11 @@ Waffo Pancake은 두 가지 설정 방식을 지원합니다.
 | 결제사 | 구독할 이벤트 | 서명 검증 | API 백필 |
 | --- | --- | --- | --- |
 | **Waffo Pancake** | `order.completed`, `subscription.payment_succeeded`, `refund.succeeded` | **별도 설정 불필요**(공식 RSA 공개 키 내장) | 365일 + 6시간 자동 동기화(워크스페이스 연동 허브에서 웹훅 자동 등록) |
-| **Stripe** | `invoice.paid`, `charge.succeeded`, `charge.refunded` | 웹훅 서명 시크릿(`whsec_…`) | 365일 + 6시간 자동 동기화(라이브 제한 키 사용) |
+| **Stripe** | `charge.succeeded`, `charge.refunded` | 웹훅 서명 시크릿(`whsec_…`) | 365일 + 6시간 자동 동기화(라이브 제한 키 사용) |
 | **Creem** | `checkout.completed`, `subscription.paid`, `refund.created` | 웹훅 서명 시크릿(`whsec_…`, `creem-signature`) | 365일 + 6시간 자동 동기화(라이브 API 키 사용) |
 | **Dodo Payments** | `payment.succeeded`, `refund.succeeded` | Standard Webhooks(`whsec_…`, API 키 저장 시 자동 저장) | 365일 + 6시간 자동 동기화(라이브 API 키로 웹훅 자동 등록) |
+
+> **Stripe 팁:** `charge.succeeded`와 `charge.refunded` 이벤트만 구독하세요. 일치하는 인보이스·Checkout 데이터와 권한이 있는 경우, 읽기 전용 제한 API 키(Restricted Key)를 등록하면 구독 갱신 판별 보조와 결제 귀속 보완도 함께 지원됩니다(환불은 Charge/Refund 메타데이터를 직접 읽습니다).
 
 5. 커넥터 설정 바로 아래의 **최근 웹훅 전송 내역** 검사기에서 실시간 서명 검증 상태, 기록된 금액, 귀속 적중 여부를 바로 확인할 수 있습니다.
 

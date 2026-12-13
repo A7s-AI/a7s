@@ -150,9 +150,11 @@ Waffo Pancake supports two setup modes:
 | Provider | Events to subscribe | Signing verification | API Backfill |
 | --- | --- | --- | --- |
 | **Waffo Pancake** | `order.completed`, `subscription.payment_succeeded`, `refund.succeeded` | **None required** (built-in official RSA public key) | 365 days + 6h auto-sync (auto-webhook via Workspace Hub) |
-| **Stripe** | `invoice.paid`, `charge.succeeded`, `charge.refunded` | Webhook signing secret (`whsec_…`) | 365 days + 6h auto-sync via Live Restricted Key |
+| **Stripe** | `charge.succeeded`, `charge.refunded` | Webhook signing secret (`whsec_…`) | 365 days + 6h auto-sync via Live Restricted Key |
 | **Creem** | `checkout.completed`, `subscription.paid`, `refund.created` | Webhook signing secret (`whsec_…`, `creem-signature`) | 365 days + 6h auto-sync via Live API Key |
 | **Dodo Payments** | `payment.succeeded`, `refund.succeeded` | Standard Webhooks (`whsec_…`, auto-saved with API key) | 365 days + 6h auto-sync (auto-webhook via Live API Key) |
+
+> **Stripe tip:** Subscribe only to `charge.succeeded` and `charge.refunded`. When matching Invoice/Checkout data and permissions are available, adding the read-only Restricted Key also helps classify subscription renewals and supplements charge attribution (refunds read Charge/Refund metadata directly).
 
 5. Check the **Recent webhook deliveries** inspector directly below the connector settings to verify live signature checks, recorded amounts, and attribution hits in real time.
 

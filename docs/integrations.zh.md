@@ -149,9 +149,11 @@ Waffo Pancake 支持两种接入方式：
 | 支付平台 | 需要订阅的事件 | 验签方式 | 历史回补与自动对账 |
 | --- | --- | --- | --- |
 | **Waffo Pancake** | `order.completed`, `subscription.payment_succeeded`, `refund.succeeded` | **无需填写**（内置官方 RSA 公钥自动验签） | 365 天历史回补 + 每 6 小时同步（支持工作区多店一键自动装 Webhook） |
-| **Stripe** | `invoice.paid`, `charge.succeeded`, `charge.refunded` | Webhook 签名密钥（`whsec_…`） | 365 天历史回补 + 每 6 小时同步（只读受限 API Key） |
+| **Stripe** | `charge.succeeded`, `charge.refunded` | Webhook 签名密钥（`whsec_…`） | 365 天历史回补 + 每 6 小时同步（只读受限 API Key） |
 | **Creem** | `checkout.completed`, `subscription.paid`, `refund.created` | Webhook 签名密钥（`whsec_…`，`creem-signature`） | 365 天历史回补 + 每 6 小时同步（生产 API Key） |
 | **Dodo Payments** | `payment.succeeded`, `refund.succeeded` | Standard Webhooks（`whsec_…`，填 API Key 时自动获取） | 365 天历史回补 + 每 6 小时同步（自动注册 Webhook） |
+
+> **Stripe 提示**：只需订阅 `charge.succeeded` 与 `charge.refunded`。同时配置只读受限 API Key（Restricted Key）可在有匹配发票/Checkout 数据及权限时，辅助识别订阅续费并补充收款归因（退款归因直接读取 Charge/Refund 元数据）。
 
 4. 配置完成后，直接在页面下方的 **最近 Webhook 投递记录** 诊断面板即可实时查看每笔推送的验签状态、入账金额与归因命中情况。
 
