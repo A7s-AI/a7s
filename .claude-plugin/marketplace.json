@@ -2,18 +2,19 @@
   "name": "a7s",
   "owner": {
     "name": "A7s (RAPHAEL AI PTE. LTD.)",
-    "url": "https://github.com/A7s-AI"
+    "url": "https://a7s.ai"
   },
   "metadata": {
     "description": "Official A7s offline web telemetry auditors, AI crawler readiness tools, migration inventory planner, and remote MCP plugin.",
-    "version": "1.1.0"
+    "version": "1.1.2"
   },
   "plugins": [
     {
       "name": "a7s-analytics",
       "source": "./",
       "description": "Offline static code auditors for web telemetry bugs, AI crawler readiness (robots.txt/llms.txt), legacy analytics migration inventories, and 4-quadrant SEO/edge/revenue triage — standalone or paired with A7s remote MCP.",
-      "version": "1.1.0",
+      "version": "1.1.2",
+      "homepage": "https://a7s.ai",
       "license": "MIT",
       "keywords": [
         "analytics",
