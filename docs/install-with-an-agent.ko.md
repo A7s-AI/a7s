@@ -40,3 +40,7 @@ Read https://a7s.ai/agent.md?site=SITE_KEY and follow it to set up A7s in this p
 - 배포한 뒤 브라우저에서 사이트를 열면 대시보드에 방문이 나타납니다.
 
 직접 설치하고 싶다면 [빠른 시작](/ko/docs)을 따라 하세요.
+
+## 새 프로젝트를 처음부터 시작하시나요?
+
+아직 기존 웹사이트가 없고 코딩 에이전트로 새 제품을 처음부터 만들고 싶다면 MIT 오픈소스 [a7S Builder](https://builder.a7s.ai/ko/?utm_source=a7s_docs&utm_medium=docs&utm_campaign=docs_install_with_agent&utm_content=ko)([GitHub](https://github.com/A7s-AI/a7s-builder))를 사용해 보세요. Cloudflare Workers, D1, R2, 결제 연동 및 A7s 분석 루프가 기본으로 포함되어 있으며, 에이전트 플레이북은 `https://builder.a7s.ai/start.md` 에서 확인할 수 있습니다.

@@ -40,3 +40,7 @@ O guia em inglês orienta o agente a responder no seu idioma e pedir sua aprova�
 - Depois do deploy, abra o site em um navegador: a visita aparece no painel.
 
 Se preferir fazer à mão, siga [Como começar](/pt/docs).
+
+## Começando um novo projeto do zero?
+
+Se você ainda não tem um site e quer que o seu agente de código crie um novo produto do zero, use o [a7S Builder](https://builder.a7s.ai/pt/?utm_source=a7s_docs&utm_medium=docs&utm_campaign=docs_install_with_agent&utm_content=pt) (código aberto MIT · [GitHub](https://github.com/A7s-AI/a7s-builder) · Guia para agentes: `https://builder.a7s.ai/start.md`). Ele já vem pronto com Cloudflare Workers, D1, R2, integrações de pagamento e a análise do A7s configurados.

@@ -155,6 +155,10 @@ Looking to migrate from another tool? Explore our live-tested **[32+ Alternative
 - **Enterprise, Platform & Replay**: [vs GA4](https://a7s.ai/vs/google-analytics) · [vs Matomo](https://a7s.ai/vs/matomo) · [vs Piwik PRO](https://a7s.ai/vs/piwik-pro) · [vs Vercel Analytics](https://a7s.ai/vs/vercel-analytics) · [vs Cloudflare Analytics](https://a7s.ai/vs/cloudflare-web-analytics) · [vs Microsoft Clarity](https://a7s.ai/vs/microsoft-clarity) · [vs Hotjar](https://a7s.ai/vs/hotjar)
 - **AI Search / GEO & Asia**: [vs Peec AI](https://a7s.ai/vs/peec-ai) · [vs Otterly.AI](https://a7s.ai/vs/otterly-ai) · [vs Profound](https://a7s.ai/vs/profound) · [vs Semrush AI Visibility](https://a7s.ai/vs/semrush) · [vs Baidu Tongji](https://a7s.ai/vs/baidu-tongji) · [vs 51.la](https://a7s.ai/vs/51la)
 
+### Related Open-Source Project: a7S Builder
+
+Building a new site or AI product from scratch? Use MIT open-source **[a7S Builder](https://builder.a7s.ai/?utm_source=github&utm_medium=readme&utm_campaign=a7s_docs_readme)** — our agent-native full-stack generator with Cloudflare Workers/D1/R2 (`cf` CLI), Stripe/Dodo/Waffo payments, 8 languages, and A7s.ai analytics wired in out of the box ([GitHub](https://github.com/A7s-AI/a7s-builder) · Agent playbook: `https://builder.a7s.ai/start.md`).
+
 ---
 
 <a id="chinese"></a>
@@ -199,6 +203,10 @@ A7s 核心服务端与分析引擎代码不开源，但我们把 **MIT 开源的
 - **中文接入与迁移文档**：https://a7s.ai/zh/docs/migrate
 - **版本更新日志**：[CHANGELOG.md](./CHANGELOG.md) · 公网版本接口：https://a7s.ai/api/version
 - **提交 Issue 反馈**：https://github.com/A7s-AI/a7s/issues/new/choose
+
+### 相关开源项目：a7S Builder
+
+如果要从零搭建新网站或出海 AI 产品，可以直接使用 MIT 开源的 **[a7S Builder](https://builder.a7s.ai/zh/?utm_source=github&utm_medium=readme&utm_campaign=a7s_docs_readme&utm_content=zh)** —— 面向编程 Agent 的全栈生成器，开箱内置 Cloudflare Workers / D1 / R2（`cf` CLI）、Stripe / Dodo / Waffo 支付、8 语国际化与 A7s.ai 统计闭环（[GitHub 仓库](https://github.com/A7s-AI/a7s-builder) · Agent 启动手册见 `https://builder.a7s.ai/start.md` ）。
 
 ---
 

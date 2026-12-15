@@ -40,3 +40,7 @@ Das englische Playbook weist den Agenten an, in Ihrer Sprache zu antworten und e
 - Öffnen Sie die Website nach dem Deployment im Browser: Der Besuch erscheint im Dashboard.
 
 Wenn Sie es lieber von Hand erledigen, folgen Sie den [ersten Schritten](/de/docs).
+
+## Ein neues Projekt von Grund auf starten?
+
+Wenn Sie noch keine bestehende Website haben und Ihr Coding-Agent ein neues Produkt von Grund auf erstellen soll, nutzen Sie das MIT-quelloffene [a7S Builder](https://builder.a7s.ai/de/?utm_source=a7s_docs&utm_medium=docs&utm_campaign=docs_install_with_agent&utm_content=de) ([GitHub](https://github.com/A7s-AI/a7s-builder) · Agent-Playbook: `https://builder.a7s.ai/start.md`). Cloudflare Workers, D1, R2, Zahlungsintegrationen und A7s-Analyse sind direkt vorkonfiguriert.
