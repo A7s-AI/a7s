@@ -20,16 +20,18 @@ Works completely offline against any local web repository with zero external dep
 
 ### 1. Run the offline AI crawler & GEO auditor
 
-Execute the bundled read-only Node.js script from the repository root:
+Run the bundled read-only Node.js script [scripts/audit-ai-crawlers.mjs](scripts/audit-ai-crawlers.mjs) (Node.js 18+; zero external dependencies, offline only).
+
+`<skill-dir>` is the directory containing this `SKILL.md` (shown on the **"Base directory for this skill"** line when loaded from an installed Copilot CLI or Agent Skills plugin, e.g. `~/.copilot/installed-plugins/<marketplace>/a7s-analytics/skills/ai-crawler-readiness`). Pass the target repository path (`.` when your shell is at the user's repo root) as the argument — do **not** run a bare relative `scripts/audit-ai-crawlers.mjs` path inside the target repository:
 
 ```bash
-node scripts/audit-ai-crawlers.mjs .
+node "<skill-dir>/scripts/audit-ai-crawlers.mjs" .
 ```
 
 Use `--json` for structured output:
 
 ```bash
-node scripts/audit-ai-crawlers.mjs . --json
+node "<skill-dir>/scripts/audit-ai-crawlers.mjs" . --json
 ```
 
 ### 2. Inspect policy gaps against the crawler reference matrix
@@ -53,7 +55,7 @@ Only if the user has authorized the A7s MCP server (`stats:read`, `0` credits):
 
 ### 4. Propose targeted patches & re-run
 
-Present explicit diffs (`robots.txt`, `llms.txt`, layout metadata, or redirect rules) for user confirmation, then re-run `node scripts/audit-ai-crawlers.mjs .` to confirm all high/medium findings clear.
+Present explicit diffs (`robots.txt`, `llms.txt`, layout metadata, or redirect rules) for user confirmation, then re-run `node "<skill-dir>/scripts/audit-ai-crawlers.mjs" .` to confirm all high/medium findings clear.
 
 ## Limitations
 

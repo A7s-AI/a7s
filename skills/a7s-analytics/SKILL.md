@@ -18,16 +18,18 @@ Scan a local web repository to build a complete, line-numbered inventory of inst
 
 ### 1. Run the bundled analytics inventory script (offline, read-only)
 
-From the target repository root, run:
+Run the bundled read-only Node.js script [scripts/inventory-analytics.mjs](scripts/inventory-analytics.mjs) (Node.js 18+; zero external dependencies).
+
+`<skill-dir>` is the directory containing this `SKILL.md` (shown on the **"Base directory for this skill"** line when loaded from an installed Copilot CLI or Agent Skills plugin, e.g. `~/.copilot/installed-plugins/<marketplace>/a7s-analytics/skills/a7s-analytics`). Pass the target repository path (`.` when your shell is at the user's repo root) as the argument — do **not** run a bare relative `scripts/inventory-analytics.mjs` path inside the target repository:
 
 ```bash
-node scripts/inventory-analytics.mjs .
+node "<skill-dir>/scripts/inventory-analytics.mjs" .
 ```
 
 Pass `--json` for structured output when generating automated migration checklists:
 
 ```bash
-node scripts/inventory-analytics.mjs . --json
+node "<skill-dir>/scripts/inventory-analytics.mjs" . --json
 ```
 
 The script inspects `package.json` dependencies, HTML/JSX/template mounts, and event call sites across 11 analytics providers without executing project code or touching the network.
@@ -51,7 +53,7 @@ Before modifying any file, walk through the generated inventory:
 After 24–72 hours of dual-tracking:
 
 - Compare live metrics via the bundled A7s remote MCP (`https://a7s.ai/mcp`, read-only `stats:read` default: `list_sites` -> `get_top_stats` -> `get_breakdown`) or exported CSVs, accounting for human-vs-AI separation and multi-day visitor deduplication.
-- Only after the user explicitly approves cutover, remove the legacy scripts, NPM packages, event calls, and unused environment variables identified in Step 1, then re-run `node scripts/inventory-analytics.mjs .` to confirm zero leftover legacy references.
+- Only after the user explicitly approves cutover, remove the legacy scripts, NPM packages, event calls, and unused environment variables identified in Step 1, then re-run `node "<skill-dir>/scripts/inventory-analytics.mjs" .` to confirm zero leftover legacy references.
 
 ## Security & Cost Guardrails
 

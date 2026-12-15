@@ -19,16 +19,18 @@ Audit a local web codebase for instrumentation bugs and privacy leaks before the
 
 ### 1. Run the bundled read-only static auditor
 
-Execute the zero-dependency Node.js script bundled with this skill from the target repository root (it reads source/config files only and never executes project code):
+Run the bundled zero-dependency Node.js script [scripts/audit-telemetry.js](scripts/audit-telemetry.js) (Node.js 18+; reads source and web config files only, never executes project code, and never accesses the network).
+
+`<skill-dir>` is the directory containing this `SKILL.md` (shown on the **"Base directory for this skill"** line when loaded from an installed Copilot CLI or Agent Skills plugin, e.g. `~/.copilot/installed-plugins/<marketplace>/a7s-analytics/skills/telemetry-code-audit`). Pass the target repository path (`.` when your shell is at the user's repo root) as the argument — do **not** run a bare relative `scripts/audit-telemetry.js` path inside the target repository:
 
 ```bash
-node scripts/audit-telemetry.js .
+node "<skill-dir>/scripts/audit-telemetry.js" .
 ```
 
 Pass `--json` when you need machine-readable findings to cross-reference with other checks or CI annotations:
 
 ```bash
-node scripts/audit-telemetry.js . --json
+node "<skill-dir>/scripts/audit-telemetry.js" . --json
 ```
 
 ### 2. Triage findings by rule
@@ -47,7 +49,7 @@ Review every finding reported by `scripts/audit-telemetry.js` directly in the re
 
 1. Inspect surrounding component or middleware context before editing (confirm whether multi-file script mounts are actually mutually exclusive route groups).
 2. Present concrete diffs for user confirmation before applying destructive edits or secret rotations.
-3. Re-run `node scripts/audit-telemetry.js .` after applying fixes and verify that all high/medium findings are resolved alongside the project's own typecheck/build.
+3. Re-run `node "<skill-dir>/scripts/audit-telemetry.js" .` after applying fixes and verify that all high/medium findings are resolved alongside the project's own typecheck/build.
 
 ## Limitations
 
