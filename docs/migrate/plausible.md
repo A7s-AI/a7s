@@ -41,7 +41,7 @@ My A7s site key (if already created): SITE_KEY
 Phase 1A — Historical data migration in the browser (when browser tools are available):
 1. Open my Plausible dashboard in the browser (if sign-in or 2FA is needed, pause and ask me to sign in). Go to Site Settings -> Imports & Exports -> Export and download the full .zip export archive.
 2. Open https://a7s.ai/dashboard (pause if I need to sign in). Open the matching site (or create it first and note its s_xxxxxxxx site key), then go to Site Settings -> Import history (#import-history).
-3. Verify the auto-filled "Skip dates on/after" cutover date (set to the first local day A7s received live events so dual-tracking never double-counts), upload the downloaded .zip directly (no manual unzipping — A7s imports all 8 core tables with SHA-256 deduplication), click Import, and wait until every table shows OK.
+3. Verify the auto-filled "Skip dates on/after" cutover date (set to the first local day A7s received live events so dual-tracking never double-counts), upload the downloaded .zip directly (no manual unzipping — A7s imports all 8 core tables in append-only mode and skips existing daily entries by date/dimension/key), click Import, and wait until every table shows OK.
 
 Phase 1B — Side-by-side dual-tracking in code (do NOT remove Plausible yet):
 1. Locate where the Plausible <script> tag is loaded (e.g. app/layout.tsx, app/[locale]/layout.tsx, index.html, or base template). Next to it, add these lines once in this order:
@@ -75,7 +75,7 @@ Strict safety rules:
 2. In A7s, open your site → **Settings → Import history (Plausible ZIP / CSV)** (`/dashboard/sites/<siteId>/settings#import-history`).
 3. **Automatic cutover date protection:** If A7s has already received live events for this site, **Skip dates on/after** is pre-filled automatically with the site's first local live date so the switchover day is never double-counted.
 4. Click **Choose ZIP or CSV** and select the downloaded `.zip` archive directly (no manual unzipping needed).
-5. A7s automatically unpacks and imports all 8 supported tables into ClickHouse `daily_stats`:
+5. A7s automatically unpacks and imports all 8 supported tables into daily historical summaries:
    - `imported_visitors_*.csv` → daily visitors & pageviews
    - `imported_pages_*.csv` → top pages
    - `imported_sources_*.csv` → acquisition sources (`Direct / None` → `Direct`)
@@ -85,20 +85,11 @@ Strict safety rules:
    - `imported_operating_systems_*.csv` → operating systems
    - `imported_custom_events_*.csv` → custom events / goals
    *(Auxiliary files `imported_entry_pages`, `imported_exit_pages`, and `imported_custom_props` are safely skipped.)*
-6. Click **Import** — imported history appears immediately on Last 7d / 30d / 12m / All time views. Re-uploading the same file is automatically deduplicated by ClickHouse SHA-256 tokens.
+6. Click **Import** — imported history appears immediately on Last 7d / 30d / 12m / All time views. CSV imports are **append-only** and automatically skip existing `(date, dimension, key)` entries (they never double-count or overwrite prior rows; if you ever need to replace already-imported CSV data for a specific table or date range, do not re-upload an edited CSV over existing rows — email `support@a7s.ai` for a clean targeted replacement).
 
-### Very large self-hosted Plausible exports (> 15 MB CSV)
+### Very large Plausible exports (> 15 MB or > 150,000 rows per CSV)
 
-If your site has millions of historical rows, run the bundled CLI importer with `CLICKHOUSE_URL` and `DATABASE_URL` pointed at your A7s instance:
-
-```sh
-node scripts/import-plausible.mjs \
-  --site s_xxxxxxxx \
-  --zip ./example_com_20261209.zip \
-  --before auto
-```
-
-`--before auto` inspects `events` for the site's first live local date and skips that day and later automatically. Use `--dry-run` first to preview row counts.
+Browser uploads accept up to **15 MB** and **150,000 rows** per CSV file. If an individual CSV exceeds that limit, split it by date range (for example, by year or quarter, keeping the header row in each file) and upload the chunks in sequence — append-only row-level deduplication merges them safely without duplicates. For multi-million-row exports that are impractical to split manually, reach out to `support@a7s.ai` and we can assist with a bulk import.
 
 ---
 

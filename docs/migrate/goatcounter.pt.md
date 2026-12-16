@@ -5,7 +5,7 @@ description: Guia e prompt em duas etapas para migrar do GoatCounter para o A7s 
 
 ## Importar dados históricos e migração
 
-Exporte os CSVs diários do GoatCounter e envie diretamente em **Configurações do site → `#import-history`**. O A7s reconhece colunas automaticamente, protege a data de corte e remove duplicatas via SHA-256.
+Exporte os CSVs diários do GoatCounter e envie diretamente em **Configurações do site → `#import-history`**. O A7s reconhece colunas automaticamente, protege a data de corte e ignora entradas existentes linha por linha (somente anexação).
 
 GoatCounter loads `count.js` from `gc.zgo.at` (`3.25 KB` gzip measured) and tracks custom events via `window.goatcounter.count({ path, event: true })`.
 

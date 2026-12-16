@@ -5,7 +5,7 @@ description: Mixpanel から A7s へ安全に二段階移行するためのエ�
 
 ## 履歴データのインポートと移行
 
-Mixpanel から日次 CSV をエクスポートし、**サイト設定 → `#import-history`** にアップロードしてください。A7s は列名を自動認識し、切替日の二重計測防止と SHA-256 重複排除を自動適用します。
+Mixpanel から日次 CSV をエクスポートし、**サイト設定 → `#import-history`** にアップロードしてください。A7s は列名を自動認識し、切替日の二重計測防止と追記専用の行単位重複排除を自動適用します。
 
 Mixpanel ships a `40.92 KB` gzip (`128.6 KB` raw) browser SDK using `mixpanel.track(name, props)` and `mixpanel.identify()`.
 

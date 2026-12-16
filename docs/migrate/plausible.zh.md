@@ -41,7 +41,7 @@ Plausible 不在浏览器存数据（每天重置哈希）。A7s 默认保存一
 阶段 1A — 浏览器端迁移历史数据（如当前具备浏览器工具）：
 1. 打开我的 Plausible 后台（如果尚未登录或需要 2FA，暂停请我亲自登录），进入对应站点的 Site Settings → Imports & Exports → Export，点击下载完整的 .zip 导出包。
 2. 打开 https://a7s.ai/dashboard（如需登录先暂停）。进入对应站点（如尚未创建则先创建并记下 s_xxxxxxxx 站点公钥），打开 站点设置 → 导入历史数据（#import-history）。
-3. 核对系统自动预填的「跳过该日期及之后」切分日期（已自动对齐 A7s 首次收到实时数据的本地日期，避免双计当天重复叠加），直接上传整个 .zip（无需手动解压，A7s 自动导入全部 8 张核心表并按 SHA-256 去重），点击「开始导入」并等待全部表显示 OK。
+3. 核对系统自动预填的「跳过该日期及之后」切分日期（已自动对齐 A7s 首次收到实时数据的本地日期，避免双计当天重复叠加），直接上传整个 .zip（无需手动解压，A7s 以仅追加模式自动导入全部 8 张核心表，并按「日期 + 维度 + 键值」自动跳过已存在的每日记录），点击「开始导入」并等待全部表显示 OK。
 
 阶段 1B — 代码库双计并行接入（绝对不要删除 Plausible）：
 1. 找到挂载 Plausible <script> 的位置（如 app/layout.tsx、app/[locale]/layout.tsx、index.html 或公共模板），在它旁边按顺序加一次这两行：
@@ -75,7 +75,7 @@ Plausible 不在浏览器存数据（每天重置哈希）。A7s 默认保存一
 2. 打开 A7s 对应站点的 **设置 → 导入历史数据（Plausible ZIP / CSV）**（`/dashboard/sites/<siteId>/settings#import-history`）。
 3. **自动切分日期防重复**：如果该站点已经开始接收 A7s 实时流量，系统会自动把 **跳过该日期及之后** 预填为首次收到实时事件的本地日期，避免切换当天历史包与实时数据重复叠加。
 4. 点击 **选择 ZIP 或 CSV**，直接选中下载的 `.zip` 压缩包（无需手动解压）。
-5. A7s 会自动在浏览器内解压并一键导入以下 8 张表到 ClickHouse `daily_stats`：
+5. A7s 会自动在浏览器内解压并一键导入以下 8 张表到每日历史汇总：
    - `imported_visitors_*.csv` → 每日访客与页面浏览
    - `imported_pages_*.csv` → 热门页面
    - `imported_sources_*.csv` → 流量来源（自动规范 `Direct / None` → `Direct`）
@@ -85,20 +85,11 @@ Plausible 不在浏览器存数据（每天重置哈希）。A7s 默认保存一
    - `imported_operating_systems_*.csv` → 操作系统
    - `imported_custom_events_*.csv` → 自定义事件 / 目标
    *（`imported_entry_pages`、`imported_exit_pages`、`imported_custom_props` 等辅助表会自动跳过。）*
-6. 点击 **开始导入**，完成后缓存即时刷新，在仪表盘切换「最近 30 天 / 最近 12 个月 / 全部时间」即可立刻看到历史曲线。重复上传同一文件会自动按 SHA-256 去重。
+6. 点击 **开始导入**，完成后仪表盘即时更新，切换「最近 30 天 / 最近 12 个月 / 全部时间」即可立刻看到历史曲线。CSV 导入为**仅追加模式**，会按 `(日期, 维度, 键值)` 自动跳过已存在的每日记录（既不会重复累加，也不会覆盖已有行；若日后需要替换某张表或某段日期已导入的历史 CSV，请勿直接重新上传修改后的文件，请联系 `support@a7s.ai` 协助定向清理或替换）。
 
-### 超大自建 Plausible 导出包（单表 > 15 MB）
+### 超大 Plausible 导出包（单张 CSV > 15 MB 或超过 150,000 行）
 
-若历史明细极大（例如百万行以上），可直接用仓库内置的 CLI 批量导入脚本直写 ClickHouse（无 HTTP 体积限制，同样支持幂等去重）：
-
-```sh
-node scripts/import-plausible.mjs \
-  --site s_xxxxxxxx \
-  --zip ./example_com_20261209.zip \
-  --before auto
-```
-
-`--before auto` 会自动查询该站点第一条实时事件日期并跳过当天及之后的数据；可先加 `--dry-run` 预演行数。
+浏览器单张 CSV 上传上限为 **15 MB**、**150,000 行**。若某张 CSV 超出限制，可按时间段（例如按年或按季度，每份保留表头）拆分为多个 CSV 后依次上传——仅追加模式与行级去重会安全拼接、不会重复计数。若历史明细极大（百万行以上）不便手工拆分，可直接联系 `support@a7s.ai` 协助批量导入。
 
 ---
 

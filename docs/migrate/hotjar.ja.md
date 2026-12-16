@@ -5,7 +5,7 @@ description: Hotjar (Contentsquare) から A7s へ安全に二段階移行する
 
 ## 履歴データのインポートと移行
 
-Hotjar (Contentsquare) から日次 CSV をエクスポートし、**サイト設定 → `#import-history`** にアップロードしてください。A7s は列名を自動認識し、切替日の二重計測防止と SHA-256 重複排除を自動適用します。
+Hotjar (Contentsquare) から日次 CSV をエクスポートし、**サイト設定 → `#import-history`** にアップロードしてください。A7s は列名を自動認識し、切替日の二重計測防止と追記専用の行単位重複排除を自動適用します。
 
 Hotjar / Contentsquare injects heavy `~35–55 KB+` cookie-based replay tags (`static.hotjar.com` / `t.contentsquare.net`) and triggers events via `hj('event', name)`.
 

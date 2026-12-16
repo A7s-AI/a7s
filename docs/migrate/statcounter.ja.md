@@ -5,7 +5,7 @@ description: Statcounter から A7s へ安全に二段階移行するための�
 
 ## 履歴データのインポートと移行
 
-Statcounter から日次 CSV をエクスポートし、**サイト設定 → `#import-history`** にアップロードしてください。A7s は列名を自動認識し、切替日の二重計測防止と SHA-256 重複排除を自動適用します。
+Statcounter から日次 CSV をエクスポートし、**サイト設定 → `#import-history`** にアップロードしてください。A7s は列名を自動認識し、切替日の二重計測防止と追記専用の行単位重複排除を自動適用します。
 
 Statcounter loads `counter.js` (`18.65 KB` gzip / `55 KB` raw measured) along with `sc_project` and `sc_security` globals.
 

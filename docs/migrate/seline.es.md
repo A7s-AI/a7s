@@ -5,7 +5,7 @@ description: Guía y prompt en dos pasos para migrar de Seline a A7s sin perder 
 
 ## Importar datos históricos y migración
 
-Exporta tus CSV diarios desde Seline y súbelos directamente en **Configuración del sitio → `#import-history`**. A7s detecta columnas automáticamente, protege la fecha de corte y evita duplicados con SHA-256.
+Exporta tus CSV diarios desde Seline y súbelos directamente en **Configuración del sitio → `#import-history`**. A7s detecta columnas automáticamente, protege la fecha de corte y omite entradas existentes fila por fila (solo anexado).
 
 Seline loads `seline.js` from `cdn.seline.com` (`1.88 KB` gzip measured) and tracks events via `seline.track(name, data)` and `data-sln-event`.
 

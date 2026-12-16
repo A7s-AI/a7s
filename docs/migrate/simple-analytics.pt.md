@@ -5,7 +5,7 @@ description: A prompt that moves a site from Simple Analytics to A7s, including 
 
 ## Importar histórico via CSV
 
-Exporte seus CSVs diários e envie diretamente em **Configurações do site → `#import-history`**. O A7s reconhece colunas, delimitadores `,`/`;` e nomes de países automaticamente com proteção de data de corte e deduplicação SHA-256.
+Exporte seus CSVs diários e envie diretamente em **Configurações do site → `#import-history`**. O A7s reconhece colunas, delimitadores `,`/`;` e nomes de países automaticamente com proteção de data de corte e deduplicação linha por linha (somente anexação).
 
 Simple Analytics loads `latest.js` (and optionally `auto-events.js`) and sends custom events through `window.sa_event(name, metadata)`.
 

@@ -33,7 +33,7 @@ Self-hosted Postgres quick export example:
 
 You can also upload daily summary CSVs containing `date` + `visitors` / `pageviews` (and an optional dimension column such as `url_path`, `referrer_domain`, `country`, `device`, `browser`, `os`, or `event_name`).
 
-**Cutover safety**: Confirm the auto-filled **Skip dates on/after** date (the first local day A7s received live events) before clicking **Import**. Re-uploading the same file is automatically deduplicated via SHA-256.
+**Cutover safety**: Confirm the auto-filled **Skip dates on/after** date (the first local day A7s received live events) before clicking **Import**. CSV imports are append-only and automatically skip existing `(date, dimension, key)` entries without double-counting or overwriting prior rows.
 
 ## 2. How Umami maps to A7s
 

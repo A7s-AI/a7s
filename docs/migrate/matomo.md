@@ -5,7 +5,7 @@ description: A prompt that moves a site from Matomo to A7s, mapping `_paq.push` 
 
 ## 1. Import Matomo historical CSV data
 
-Export daily CSV reports from Matomo and upload them directly under **Site Settings → Import history** (`/dashboard/sites/<siteId>/settings#import-history`). A7s natively parses both `,` and European `;` delimiters, recognizes Matomo headers (`nb_uniq_visitors`, `nb_visits`, `nb_pageviews`, country names), applies automatic cutover-date protection (`Skip dates on/after`), and deduplicates repeat uploads via SHA-256.
+Export daily CSV reports from Matomo and upload them directly under **Site Settings → Import history** (`/dashboard/sites/<siteId>/settings#import-history`). A7s natively parses both `,` and European `;` delimiters, recognizes Matomo headers (`nb_uniq_visitors`, `nb_visits`, `nb_pageviews`, country names), applies automatic cutover-date protection (`Skip dates on/after`), and skips existing `(date, dimension, key)` entries via append-only row-level deduplication.
 
 ## 2. How Matomo maps to A7s
 

@@ -5,7 +5,7 @@ description: Guide et prompt en deux étapes pour migrer de OpenPanel vers A7s a
 
 ## Importer l’historique et migrer
 
-Exportez vos CSV quotidiens depuis OpenPanel et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et déduplique par SHA-256.
+Exportez vos CSV quotidiens depuis OpenPanel et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et ignore les entrées existantes ligne par ligne (ajout uniquement).
 
 OpenPanel loads `op1.js` from `openpanel.dev` (`3.58 KB` gzip measured) or `@openpanel/web` and tracks events via `op.track(name, props)`.
 

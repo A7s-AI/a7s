@@ -5,7 +5,7 @@ description: Guía y prompt en dos pasos para migrar de Pirsch Analytics a A7s s
 
 ## Importar datos históricos y migración
 
-Exporta tus CSV diarios desde Pirsch Analytics y súbelos directamente en **Configuración del sitio → `#import-history`**. A7s detecta columnas automáticamente, protege la fecha de corte y evita duplicados con SHA-256.
+Exporta tus CSV diarios desde Pirsch Analytics y súbelos directamente en **Configuración del sitio → `#import-history`**. A7s detecta columnas automáticamente, protege la fecha de corte y omite entradas existentes fila por fila (solo anexado).
 
 Pirsch loads `pa.js` from `api.pirsch.io` (`3.37 KB` gzip measured) and tracks custom events via `pirsch(name, { meta })` or `data-pirsch-event` attributes.
 

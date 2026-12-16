@@ -5,7 +5,7 @@ description: Zweistufiger Migrations-Prompt für den sauberen Wechsel von Seline
 
 ## Historische Daten & Umstieg
 
-Exportiere deine Tages-CSVs aus Seline und lade sie direkt unter **Website-Einstellungen → `#import-history`** hoch. A7s erkennt Spaltennamen und Datumsformate automatisch, schützt den Stichtag vor Doppelzählung und dedupliziert per SHA-256.
+Exportiere deine Tages-CSVs aus Seline und lade sie direkt unter **Website-Einstellungen → `#import-history`** hoch. A7s erkennt Spaltennamen und Datumsformate automatisch, schützt den Stichtag vor Doppelzählung und überspringt bestehende Einträge zeilenweise (Append-only).
 
 Seline loads `seline.js` from `cdn.seline.com` (`1.88 KB` gzip measured) and tracks events via `seline.track(name, data)` and `data-sln-event`.
 

@@ -41,7 +41,7 @@ My A7s site key (if already created): SITE_KEY
 Phase 1A — Historical data migration in the browser (when browser tools are available):
 1. Open my Plausible dashboard in the browser (if sign-in or 2FA is needed, pause and ask me to sign in). Go to Site Settings -> Imports & Exports -> Export and download the full .zip export archive.
 2. Open https://a7s.ai/dashboard (pause if I need to sign in). Open the matching site (or create it first and note its s_xxxxxxxx site key), then go to Site Settings -> Import history (#import-history).
-3. Verify the auto-filled "Skip dates on/after" cutover date (set to the first local day A7s received live events so dual-tracking never double-counts), upload the downloaded .zip directly (no manual unzipping — A7s imports all 8 core tables with SHA-256 deduplication), click Import, and wait until every table shows OK.
+3. Verify the auto-filled "Skip dates on/after" cutover date (set to the first local day A7s received live events so dual-tracking never double-counts), upload the downloaded .zip directly (no manual unzipping — A7s imports all 8 core tables in append-only mode and skips existing daily entries by date/dimension/key), click Import, and wait until every table shows OK.
 
 Phase 1B — Side-by-side dual-tracking in code (do NOT remove Plausible yet):
 1. Locate where the Plausible <script> tag is loaded (e.g. app/layout.tsx, app/[locale]/layout.tsx, index.html, or base template). Next to it, add these lines once in this order:
@@ -75,7 +75,7 @@ Strict safety rules:
 2. Öffnen Sie in A7s Ihre Website → **Einstellungen → Verlauf importieren (Plausible ZIP / CSV)** (`/dashboard/sites/<siteId>/settings#import-history`).
 3. **Automatischer Stichtagsschutz:** Hat A7s für diese Website bereits Live-Ereignisse empfangen, wird **Daten ab diesem Datum überspringen** automatisch mit dem ersten lokalen Live-Tag der Website vorausgefüllt, sodass der Umstellungstag niemals doppelt gezählt wird.
 4. Klicken Sie auf **ZIP oder CSV auswählen** und wählen Sie das heruntergeladene `.zip`-Archiv direkt aus (kein manuelles Entpacken erforderlich).
-5. A7s entpackt und importiert alle 8 unterstützten Tabellen automatisch in `daily_stats` in ClickHouse:
+5. A7s entpackt und importiert alle 8 unterstützten Tabellen automatisch in tägliche Verlaufszusammenfassungen:
    - `imported_visitors_*.csv` → tägliche Besucher & Seitenaufrufe
    - `imported_pages_*.csv` → Top-Seiten
    - `imported_sources_*.csv` → Akquisitionsquellen (`Direct / None` → `Direct`)
@@ -85,20 +85,11 @@ Strict safety rules:
    - `imported_operating_systems_*.csv` → Betriebssysteme
    - `imported_custom_events_*.csv` → eigene Ereignisse / Ziele
    *(Hilfsdateien wie `imported_entry_pages`, `imported_exit_pages` und `imported_custom_props` werden sicher übersprungen.)*
-6. Klicken Sie auf **Importieren** — der importierte Verlauf erscheint sofort in den Ansichten Letzte 7 T / 30 T / 12 M / Gesamtzeitraum. Ein erneuter Upload derselben Datei wird automatisch über ClickHouse-SHA-256-Tokens dedupliziert.
+6. Klicken Sie auf **Importieren** — der importierte Verlauf erscheint sofort in den Ansichten Letzte 7 T / 30 T / 12 M / Gesamtzeitraum. CSV-Importe arbeiten im **Nur-Anfügen-Modus (Append-only)** und überspringen bestehende Einträge zeilenweise nach `(Datum, Dimension, Schlüssel)` (bestehende Zeilen werden weder doppelt gezählt noch überschrieben; falls Sie bereits importierte CSV-Daten für eine bestimmte Tabelle oder einen Zeitraum ersetzen müssen, laden Sie keine geänderte CSV über bestehende Zeilen hoch, sondern kontaktieren Sie `support@a7s.ai` für einen sauberen gezielten Austausch).
 
-### Sehr große Self-Hosted-Exporte aus Plausible (> 15 MB CSV)
+### Sehr große Plausible-Exporte (> 15 MB oder > 150.000 Zeilen pro CSV)
 
-Wenn Ihre Website Millionen historischer Zeilen umfasst, führen Sie den mitgelieferten CLI-Importer mit auf Ihre A7s-Instanz gesetzten Variablen `CLICKHOUSE_URL` und `DATABASE_URL` aus:
-
-```sh
-node scripts/import-plausible.mjs \
-  --site s_xxxxxxxx \
-  --zip ./example_com_20261209.zip \
-  --before auto
-```
-
-`--before auto` prüft `events` auf den ersten lokalen Live-Tag der Website und überspringt diesen Tag sowie alle späteren automatisch. Nutzen Sie zuerst `--dry-run`, um eine Vorschau der Zeilenzahlen zu erhalten.
+Uploads im Browser unterstützen bis zu **15 MB** und **150.000 Zeilen** pro CSV-Datei. Überschreitet eine einzelne CSV dieses Limit, teilen Sie sie nach Zeitraum auf (z. B. pro Jahr oder Quartal, jeweils mit Kopfzeile) und laden Sie die Teile nacheinander hoch — der Nur-Anfügen-Modus mit zeilenweiser Deduplizierung fügt sie sicher ohne Duplikate zusammen. Bei Exporten mit mehreren Millionen Zeilen wenden Sie sich an `support@a7s.ai`, damit wir beim Massenimport helfen können.
 
 ---
 

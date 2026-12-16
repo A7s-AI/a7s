@@ -5,7 +5,7 @@ description: Guía y prompt en dos pasos para migrar de OpenPanel a A7s sin perd
 
 ## Importar datos históricos y migración
 
-Exporta tus CSV diarios desde OpenPanel y súbelos directamente en **Configuración del sitio → `#import-history`**. A7s detecta columnas automáticamente, protege la fecha de corte y evita duplicados con SHA-256.
+Exporta tus CSV diarios desde OpenPanel y súbelos directamente en **Configuración del sitio → `#import-history`**. A7s detecta columnas automáticamente, protege la fecha de corte y omite entradas existentes fila por fila (solo anexado).
 
 OpenPanel loads `op1.js` from `openpanel.dev` (`3.58 KB` gzip measured) or `@openpanel/web` and tracks events via `op.track(name, props)`.
 

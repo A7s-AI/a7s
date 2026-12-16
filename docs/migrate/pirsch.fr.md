@@ -5,7 +5,7 @@ description: Guide et prompt en deux étapes pour migrer de Pirsch Analytics ver
 
 ## Importer l’historique et migrer
 
-Exportez vos CSV quotidiens depuis Pirsch Analytics et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et déduplique par SHA-256.
+Exportez vos CSV quotidiens depuis Pirsch Analytics et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et ignore les entrées existantes ligne par ligne (ajout uniquement).
 
 Pirsch loads `pa.js` from `api.pirsch.io` (`3.37 KB` gzip measured) and tracks custom events via `pirsch(name, { meta })` or `data-pirsch-event` attributes.
 

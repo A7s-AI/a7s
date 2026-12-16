@@ -5,7 +5,7 @@ description: Zweistufiger Migrations-Prompt für den sauberen Wechsel von GoatCo
 
 ## Historische Daten & Umstieg
 
-Exportiere deine Tages-CSVs aus GoatCounter und lade sie direkt unter **Website-Einstellungen → `#import-history`** hoch. A7s erkennt Spaltennamen und Datumsformate automatisch, schützt den Stichtag vor Doppelzählung und dedupliziert per SHA-256.
+Exportiere deine Tages-CSVs aus GoatCounter und lade sie direkt unter **Website-Einstellungen → `#import-history`** hoch. A7s erkennt Spaltennamen und Datumsformate automatisch, schützt den Stichtag vor Doppelzählung und überspringt bestehende Einträge zeilenweise (Append-only).
 
 GoatCounter loads `count.js` from `gc.zgo.at` (`3.25 KB` gzip measured) and tracks custom events via `window.goatcounter.count({ path, event: true })`.
 

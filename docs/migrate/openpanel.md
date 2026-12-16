@@ -5,7 +5,7 @@ description: A two-stage human- and agent-executable playbook to move from OpenP
 
 ## 1. Import OpenPanel historical data
 
-Export historical CSV summaries from OpenPanel and upload them at **Site Settings → Import history** (`/dashboard/sites/<siteId>/settings#import-history`). A7s automatically sets the cutover date and deduplicates rows via SHA-256.
+Export historical CSV summaries from OpenPanel and upload them at **Site Settings → Import history** (`/dashboard/sites/<siteId>/settings#import-history`). A7s automatically sets the cutover date and skips existing `(date, dimension, key)` entries via append-only row-level deduplication.
 
 ## 2. How OpenPanel maps to A7s
 

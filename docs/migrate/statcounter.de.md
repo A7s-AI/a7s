@@ -5,7 +5,7 @@ description: Zweistufiger Migrations-Prompt für den sauberen Wechsel von Statco
 
 ## Historische Daten & Umstieg
 
-Exportiere deine Tages-CSVs aus Statcounter und lade sie direkt unter **Website-Einstellungen → `#import-history`** hoch. A7s erkennt Spaltennamen und Datumsformate automatisch, schützt den Stichtag vor Doppelzählung und dedupliziert per SHA-256.
+Exportiere deine Tages-CSVs aus Statcounter und lade sie direkt unter **Website-Einstellungen → `#import-history`** hoch. A7s erkennt Spaltennamen und Datumsformate automatisch, schützt den Stichtag vor Doppelzählung und überspringt bestehende Einträge zeilenweise (Append-only).
 
 Statcounter loads `counter.js` (`18.65 KB` gzip / `55 KB` raw measured) along with `sc_project` and `sc_security` globals.
 

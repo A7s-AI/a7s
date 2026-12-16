@@ -5,7 +5,7 @@ description: A prompt that moves a site from Matomo to A7s, mapping `_paq.push` 
 
 ## Importar histórico via CSV
 
-Exporte seus CSVs diários e envie diretamente em **Configurações do site → `#import-history`**. O A7s reconhece colunas, delimitadores `,`/`;` e nomes de países automaticamente com proteção de data de corte e deduplicação SHA-256.
+Exporte seus CSVs diários e envie diretamente em **Configurações do site → `#import-history`**. O A7s reconhece colunas, delimitadores `,`/`;` e nomes de países automaticamente com proteção de data de corte e deduplicação linha por linha (somente anexação).
 
 Matomo queues calls through `window._paq.push([...])` for page views, link tracking, custom events (`trackEvent`), and orders (`trackEcommerceOrder`).
 

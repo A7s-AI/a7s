@@ -5,7 +5,7 @@ description: Guía y prompt en dos pasos para migrar de Amplitude a A7s sin perd
 
 ## Importar datos históricos y migración
 
-Exporta tus CSV diarios desde Amplitude y súbelos directamente en **Configuración del sitio → `#import-history`**. A7s detecta columnas automáticamente, protege la fecha de corte y evita duplicados con SHA-256.
+Exporta tus CSV diarios desde Amplitude y súbelos directamente en **Configuración del sitio → `#import-history`**. A7s detecta columnas automáticamente, protege la fecha de corte y omite entradas existentes fila por fila (solo anexado).
 
 Amplitude loads a `34.69 KB` gzip (`129.2 KB` raw) browser SDK using `amplitude.track(name, props)` and `amplitude.identify()`.
 

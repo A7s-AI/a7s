@@ -5,7 +5,7 @@ description: Guide et prompt en deux étapes pour migrer de Cabin Analytics vers
 
 ## Importer l’historique et migrer
 
-Exportez vos CSV quotidiens depuis Cabin Analytics et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et déduplique par SHA-256.
+Exportez vos CSV quotidiens depuis Cabin Analytics et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et ignore les entrées existantes ligne par ligne (ajout uniquement).
 
 Cabin loads `hello.js` from `scripts.withcabin.com` (`1.93 KB` gzip measured) and tracks events via `cabin.event(name)`.
 

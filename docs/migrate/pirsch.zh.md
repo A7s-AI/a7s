@@ -5,7 +5,7 @@ description: 分两阶段把网站统计从 Pirsch Analytics 零丢数迁移到 
 
 ## 1. 导入 Pirsch Analytics 历史数据
 
-从 Pirsch 后台（**Settings → Export**）导出按日 CSV，在 A7s 打开 **站点设置 → 导入历史数据**（`/zh/dashboard/sites/<siteId>/settings#import-history`）直接上传即可。A7s 自动识别日期、访客、路径与来源，并自动填入防双计切分日期与 SHA-256 幂等去重。
+从 Pirsch 后台（**Settings → Export**）导出按日 CSV，在 A7s 打开 **站点设置 → 导入历史数据**（`/zh/dashboard/sites/<siteId>/settings#import-history`）直接上传即可。A7s 自动识别日期、访客、路径与来源，并自动填入防双计切分日期与仅追加行级去重（按 `(日期, 维度, 键值)` 自动跳过已存在记录）。
 
 ## 2. Pirsch Analytics 与 A7s 能力对照
 

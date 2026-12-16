@@ -5,7 +5,7 @@ description: Guide et prompt en deux étapes pour migrer de Amplitude vers A7s a
 
 ## Importer l’historique et migrer
 
-Exportez vos CSV quotidiens depuis Amplitude et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et déduplique par SHA-256.
+Exportez vos CSV quotidiens depuis Amplitude et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et ignore les entrées existantes ligne par ligne (ajout uniquement).
 
 Amplitude loads a `34.69 KB` gzip (`129.2 KB` raw) browser SDK using `amplitude.track(name, props)` and `amplitude.identify()`.
 

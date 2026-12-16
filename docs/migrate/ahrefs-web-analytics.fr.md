@@ -5,7 +5,7 @@ description: Guide et prompt en deux étapes pour migrer de Ahrefs Web Analytics
 
 ## Importer l’historique et migrer
 
-Exportez vos CSV quotidiens depuis Ahrefs Web Analytics et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et déduplique par SHA-256.
+Exportez vos CSV quotidiens depuis Ahrefs Web Analytics et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et ignore les entrées existantes ligne par ligne (ajout uniquement).
 
 Ahrefs Web Analytics loads `analytics.js` from `analytics.ahrefs.com` (`2.81 KB` gzip measured) with a `data-key` attribute and `window.AhrefsAnalytics.sendEvent(name, props)`.
 

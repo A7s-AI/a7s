@@ -5,7 +5,7 @@ description: A prompt that moves a site from Matomo to A7s, mapping `_paq.push` 
 
 ## 履歴 CSV のワンクリックインポート
 
-日次 CSV をエクスポートし、**サイト設定 → `#import-history`** からそのままアップロードしてください。列名・区切り文字（`,` / `;`）・国名を自動判別し、切替日保護と SHA-256 重複排除で安全に取り込みます。
+日次 CSV をエクスポートし、**サイト設定 → `#import-history`** からそのままアップロードしてください。列名・区切り文字（`,` / `;`）・国名を自動判別し、切替日保護と追記専用の行単位重複排除で安全に取り込みます。
 
 Matomo queues calls through `window._paq.push([...])` for page views, link tracking, custom events (`trackEvent`), and orders (`trackEcommerceOrder`).
 

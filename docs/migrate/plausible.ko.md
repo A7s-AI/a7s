@@ -41,7 +41,7 @@ My A7s site key (if already created): SITE_KEY
 Phase 1A — Historical data migration in the browser (when browser tools are available):
 1. Open my Plausible dashboard in the browser (if sign-in or 2FA is needed, pause and ask me to sign in). Go to Site Settings -> Imports & Exports -> Export and download the full .zip export archive.
 2. Open https://a7s.ai/dashboard (pause if I need to sign in). Open the matching site (or create it first and note its s_xxxxxxxx site key), then go to Site Settings -> Import history (#import-history).
-3. Verify the auto-filled "Skip dates on/after" cutover date (set to the first local day A7s received live events so dual-tracking never double-counts), upload the downloaded .zip directly (no manual unzipping — A7s imports all 8 core tables with SHA-256 deduplication), click Import, and wait until every table shows OK.
+3. Verify the auto-filled "Skip dates on/after" cutover date (set to the first local day A7s received live events so dual-tracking never double-counts), upload the downloaded .zip directly (no manual unzipping — A7s imports all 8 core tables in append-only mode and skips existing daily entries by date/dimension/key), click Import, and wait until every table shows OK.
 
 Phase 1B — Side-by-side dual-tracking in code (do NOT remove Plausible yet):
 1. Locate where the Plausible <script> tag is loaded (e.g. app/layout.tsx, app/[locale]/layout.tsx, index.html, or base template). Next to it, add these lines once in this order:
@@ -75,7 +75,7 @@ Strict safety rules:
 2. A7s에서 사이트를 열고 **설정 → 기록 가져오기(Plausible ZIP / CSV)**(`/dashboard/sites/<siteId>/settings#import-history`)로 이동합니다.
 3. **기준일 자동 보호:** A7s가 이미 이 사이트의 실시간 이벤트를 수신했다면 전환일 중복 집계를 방지하기 위해 사이트의 첫 실시간 수집 날짜(사이트 현지 날짜)가 **지정일 이후 건너뛰기**에 자동으로 채워집니다.
 4. **ZIP 또는 CSV 선택**을 클릭하고 다운로드한 `.zip` 아카이브를 그대로 선택합니다(수동 압축 해제는 필요 없습니다).
-5. A7s가 지원하는 8개 테이블을 모두 자동으로 풀어 ClickHouse `daily_stats`로 가져옵니다.
+5. A7s가 지원하는 8개 테이블을 모두 자동으로 풀어 일별 과거 요약 데이터로 가져옵니다.
    - `imported_visitors_*.csv` → 일별 방문자 및 페이지뷰
    - `imported_pages_*.csv` → 상위 페이지
    - `imported_sources_*.csv` → 유입 경로(`Direct / None` → `Direct`)
@@ -85,20 +85,11 @@ Strict safety rules:
    - `imported_operating_systems_*.csv` → 운영체제
    - `imported_custom_events_*.csv` → 맞춤 이벤트 / 목표
    *(보조 파일인 `imported_entry_pages`, `imported_exit_pages`, `imported_custom_props`는 안전하게 건너뜁니다.)*
-6. **가져오기**를 클릭하면 가져온 기록이 최근 7일 / 30일 / 12개월 / 전체 기간 보기에 즉시 표시됩니다. 같은 파일을 다시 업로드해도 ClickHouse SHA-256 토큰으로 자동 중복 제거됩니다.
+6. **가져오기**를 클릭하면 가져온 기록이 최근 7일 / 30일 / 12개월 / 전체 기간 보기에 즉시 표시됩니다. CSV 가져오기는 **추가 전용(append-only)** 방식으로 동작하며 기존 `(날짜, 차원, 키)` 행을 자동으로 건너뜁니다(기존 행을 중복 집계하거나 덮어쓰지 않습니다. 이미 가져온 특정 테이블이나 기간의 CSV 기록을 교체해야 한다면 수정된 CSV를 그대로 재업로드하지 말고 `support@a7s.ai`로 문의해 주세요).
 
-### 초대용량 자체 호스팅 Plausible 내보내기(CSV 15 MB 초과)
+### 초대용량 Plausible 내보내기(CSV당 15 MB 또는 150,000행 초과)
 
-사이트에 수백만 행의 과거 데이터가 있다면 `CLICKHOUSE_URL`과 `DATABASE_URL`을 A7s 인스턴스에 맞춘 뒤 기본 제공 CLI 임포터를 실행하세요.
-
-```sh
-node scripts/import-plausible.mjs \
-  --site s_xxxxxxxx \
-  --zip ./example_com_20261209.zip \
-  --before auto
-```
-
-`--before auto`는 `events` 테이블에서 사이트의 첫 실시간 현지 날짜를 확인해 그날과 이후 날짜를 자동으로 건너뜁니다. 먼저 행 수를 미리 보려면 `--dry-run`을 사용하세요.
+브라우저 업로드는 CSV 파일당 최대 **15 MB**, **150,000행**까지 지원합니다. 개별 CSV가 이 제한을 초과하면 기간별(예: 연도별 또는 분기별, 각 파일에 헤더 행 유지)로 분할해 순서대로 업로드하세요. 추가 전용 행 단위 중복 제거로 중복 없이 안전하게 병합됩니다. 수백만 행 규모라 직접 분할하기 어렵다면 `support@a7s.ai`로 연락해 주시면 대량 가져오기를 도와드립니다.
 
 ---
 

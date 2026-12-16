@@ -5,7 +5,7 @@ description: A two-stage human- and agent-executable playbook to move from Pirsc
 
 ## 1. Import Pirsch Analytics historical data
 
-Export your daily CSVs from Pirsch (**Settings → Export** or API CSV export) and upload them under **Site Settings → Import history** (`/dashboard/sites/<siteId>/settings#import-history`). A7s auto-detects date, visitors, views, paths, and referrers with automatic cutover protection (`Skip dates on/after`) and SHA-256 deduplication.
+Export your daily CSVs from Pirsch (**Settings → Export** or API CSV export) and upload them under **Site Settings → Import history** (`/dashboard/sites/<siteId>/settings#import-history`). A7s auto-detects date, visitors, views, paths, and referrers with automatic cutover protection (`Skip dates on/after`) and append-only row-level deduplication.
 
 ## 2. How Pirsch Analytics maps to A7s
 

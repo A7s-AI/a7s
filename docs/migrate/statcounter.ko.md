@@ -5,7 +5,7 @@ description: Statcounter에서 A7s로 안전하게 2단계 마이그레이션하
 
 ## 과거 데이터 가져오기 및 마이그레이션
 
-Statcounter에서 일별 CSV를 내보내 **사이트 설정 → `#import-history`** 에 업로드하세요. A7s가 컬럼을 자동 인식하고 전환일 중복 집계 방지 및 SHA-256 중복 제거를 적용합니다.
+Statcounter에서 일별 CSV를 내보내 **사이트 설정 → `#import-history`** 에 업로드하세요. A7s가 컬럼을 자동 인식하고 전환일 중복 집계 방지 및 추가 전용 행 단위 중복 제거를 적용합니다.
 
 Statcounter loads `counter.js` (`18.65 KB` gzip / `55 KB` raw measured) along with `sc_project` and `sc_security` globals.
 

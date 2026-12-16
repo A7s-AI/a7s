@@ -55,7 +55,7 @@ Zwei Analysetools stimmen selten bis auf den einzelnen Besucher überein:
 
 ## 1-Klick-Verlaufsimport (GA4, Plausible, Umami, Fathom, Simple Analytics, Matomo)
 
-Unter **Website-Einstellungen** (`#ga4-import` und `#import-history`) übernimmt A7s den Verlauf aller gängigen Tools inklusive automatischem Stichtags-Schutz (`Skip dates on/after`) und SHA-256-Deduplizierung:
+Unter **Website-Einstellungen** (`#ga4-import` und `#import-history`) übernimmt A7s den Verlauf aller gängigen Tools inklusive automatischem Stichtags-Schutz (`Skip dates on/after`) und zeilenweiser Nur-Anfügen-Deduplizierung (bereits vorhandene `(Datum, Dimension, Schlüssel)`-Einträge werden übersprungen und nicht überschrieben):
 
 - **Google Analytics 4**: 1-Klick-Google-OAuth-Import (bis zu 2 Jahre, 7 Dimensionen) oder GA4-CSV-Upload (`#`-Kommentare, `YYYYMMDD` & Ländernamen werden automatisch erkannt).
 - **Plausible**: Das gesamte `.zip`-Exportarchiv direkt hochladen (alle 8 Kerntabellen automatisch).

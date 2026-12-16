@@ -5,7 +5,7 @@ description: Guide et prompt en deux étapes pour migrer de Statcounter vers A7s
 
 ## Importer l’historique et migrer
 
-Exportez vos CSV quotidiens depuis Statcounter et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et déduplique par SHA-256.
+Exportez vos CSV quotidiens depuis Statcounter et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et ignore les entrées existantes ligne par ligne (ajout uniquement).
 
 Statcounter loads `counter.js` (`18.65 KB` gzip / `55 KB` raw measured) along with `sc_project` and `sc_security` globals.
 

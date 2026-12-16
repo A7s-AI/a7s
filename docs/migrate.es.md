@@ -55,7 +55,7 @@ Dos herramientas de analítica rara vez coinciden hasta el último visitante:
 
 ## Importación histórica en un clic (GA4, Plausible, Umami, Fathom, Simple Analytics, Matomo)
 
-En **Ajustes del sitio** (`#ga4-import` y `#import-history`), A7s importa el historial de las principales herramientas con protección automática de fecha de corte (`Skip dates on/after`) y deduplicación SHA-256:
+En **Ajustes del sitio** (`#ga4-import` y `#import-history`), A7s importa el historial de las principales herramientas con protección automática de fecha de corte (`Skip dates on/after`) y deduplicación fila por fila en modo solo anexado (omite entradas `(fecha, dimensión, clave)` existentes sin sobrescribirlas):
 
 - **Google Analytics 4**: Importación directa con Google OAuth en 1 clic (hasta 2 años y 7 dimensiones) o subida de CSV de GA4 (omite comentarios `#`, convierte `YYYYMMDD` y nombres de países).
 - **Plausible**: Sube directamente el archivo `.zip` completo (descomprime e importa las 8 tablas principales automáticamente).

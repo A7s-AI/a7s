@@ -5,7 +5,7 @@ description: Guía y prompt en dos pasos para migrar de Hotjar (Contentsquare) a
 
 ## Importar datos históricos y migración
 
-Exporta tus CSV diarios desde Hotjar (Contentsquare) y súbelos directamente en **Configuración del sitio → `#import-history`**. A7s detecta columnas automáticamente, protege la fecha de corte y evita duplicados con SHA-256.
+Exporta tus CSV diarios desde Hotjar (Contentsquare) y súbelos directamente en **Configuración del sitio → `#import-history`**. A7s detecta columnas automáticamente, protege la fecha de corte y omite entradas existentes fila por fila (solo anexado).
 
 Hotjar / Contentsquare injects heavy `~35–55 KB+` cookie-based replay tags (`static.hotjar.com` / `t.contentsquare.net`) and triggers events via `hj('event', name)`.
 

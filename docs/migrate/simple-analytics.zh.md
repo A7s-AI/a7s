@@ -5,7 +5,7 @@ description: 一段话，让 Agent 把网站从 Simple Analytics 迁到 A7s，�
 
 ## 1. 一键导入 Simple Analytics 历史 CSV 数据
 
-从 Simple Analytics 导出按日 CSV 文件，在 A7s 打开 **站点设置 → 导入历史数据**（`/zh/dashboard/sites/<siteId>/settings#import-history`）直接上传。A7s 自动识别 `path`、`referrer`、`country_code`、`device_type`、`browser_name`、`os_name`、`visitors` 与 `pageviews`，并自带防双计切分日期与 SHA-256 幂等去重。
+从 Simple Analytics 导出按日 CSV 文件，在 A7s 打开 **站点设置 → 导入历史数据**（`/zh/dashboard/sites/<siteId>/settings#import-history`）直接上传。A7s 自动识别 `path`、`referrer`、`country_code`、`device_type`、`browser_name`、`os_name`、`visitors` 与 `pageviews`，并自带防双计切分日期与仅追加行级去重（按 `(日期, 维度, 键值)` 自动跳过已存在记录）。
 
 ## 2. Simple Analytics 与 A7s 能力对照
 

@@ -5,7 +5,7 @@ description: 一段话，让 Agent 把网站从 Matomo 迁到 A7s，映射 `_paq
 
 ## 1. 一键导入 Matomo 历史 CSV 数据
 
-从 Matomo 导出按日 CSV 报表，进入 A7s **站点设置 → 导入历史数据**（`/zh/dashboard/sites/<siteId>/settings#import-history`）直接上传。A7s 原生兼容逗号 `,` 与欧洲常用分号 `;` 分隔，自动识别 `nb_uniq_visitors`、`nb_visits`、`nb_pageviews` 与英文国家全名，并自带防双计切分日期与 SHA-256 幂等去重。
+从 Matomo 导出按日 CSV 报表，进入 A7s **站点设置 → 导入历史数据**（`/zh/dashboard/sites/<siteId>/settings#import-history`）直接上传。A7s 原生兼容逗号 `,` 与欧洲常用分号 `;` 分隔，自动识别 `nb_uniq_visitors`、`nb_visits`、`nb_pageviews` 与英文国家全名，并自带防双计切分日期与仅追加行级去重（按 `(日期, 维度, 键值)` 自动跳过已存在记录）。
 
 ## 2. Matomo 与 A7s 能力对照
 

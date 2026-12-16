@@ -5,7 +5,7 @@ description: Guide et prompt en deux étapes pour migrer de Mixpanel vers A7s av
 
 ## Importer l’historique et migrer
 
-Exportez vos CSV quotidiens depuis Mixpanel et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et déduplique par SHA-256.
+Exportez vos CSV quotidiens depuis Mixpanel et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et ignore les entrées existantes ligne par ligne (ajout uniquement).
 
 Mixpanel ships a `40.92 KB` gzip (`128.6 KB` raw) browser SDK using `mixpanel.track(name, props)` and `mixpanel.identify()`.
 

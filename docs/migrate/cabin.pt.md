@@ -5,7 +5,7 @@ description: Guia e prompt em duas etapas para migrar do Cabin Analytics para o 
 
 ## Importar dados históricos e migração
 
-Exporte os CSVs diários do Cabin Analytics e envie diretamente em **Configurações do site → `#import-history`**. O A7s reconhece colunas automaticamente, protege a data de corte e remove duplicatas via SHA-256.
+Exporte os CSVs diários do Cabin Analytics e envie diretamente em **Configurações do site → `#import-history`**. O A7s reconhece colunas automaticamente, protege a data de corte e ignora entradas existentes linha por linha (somente anexação).
 
 Cabin loads `hello.js` from `scripts.withcabin.com` (`1.93 KB` gzip measured) and tracks events via `cabin.event(name)`.
 

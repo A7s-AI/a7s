@@ -5,7 +5,7 @@ description: A prompt that moves a site from Fathom Analytics to A7s, events and
 
 ## 1. Import Fathom historical CSV data
 
-Export your daily CSVs from Fathom (totals, pages, referrers, devices, browsers, or countries) and upload them directly under **Site Settings → Import history** (`/dashboard/sites/<siteId>/settings#import-history`). A7s natively recognizes Fathom column names (`uniques`, `pageviews`, `pathname`, `referrer_hostname`, country names), strips full URLs to clean paths, applies the automatic cutover date (`Skip dates on/after`) to prevent double counting, and deduplicates repeat uploads via SHA-256.
+Export your daily CSVs from Fathom (totals, pages, referrers, devices, browsers, or countries) and upload them directly under **Site Settings → Import history** (`/dashboard/sites/<siteId>/settings#import-history`). A7s natively recognizes Fathom column names (`uniques`, `pageviews`, `pathname`, `referrer_hostname`, country names), strips full URLs to clean paths, applies the automatic cutover date (`Skip dates on/after`) to prevent double counting, and skips existing `(date, dimension, key)` entries via append-only row-level deduplication.
 
 ## 2. How Fathom maps to A7s
 

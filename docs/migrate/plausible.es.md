@@ -41,7 +41,7 @@ My A7s site key (if already created): SITE_KEY
 Phase 1A — Historical data migration in the browser (when browser tools are available):
 1. Open my Plausible dashboard in the browser (if sign-in or 2FA is needed, pause and ask me to sign in). Go to Site Settings -> Imports & Exports -> Export and download the full .zip export archive.
 2. Open https://a7s.ai/dashboard (pause if I need to sign in). Open the matching site (or create it first and note its s_xxxxxxxx site key), then go to Site Settings -> Import history (#import-history).
-3. Verify the auto-filled "Skip dates on/after" cutover date (set to the first local day A7s received live events so dual-tracking never double-counts), upload the downloaded .zip directly (no manual unzipping — A7s imports all 8 core tables with SHA-256 deduplication), click Import, and wait until every table shows OK.
+3. Verify the auto-filled "Skip dates on/after" cutover date (set to the first local day A7s received live events so dual-tracking never double-counts), upload the downloaded .zip directly (no manual unzipping — A7s imports all 8 core tables in append-only mode and skips existing daily entries by date/dimension/key), click Import, and wait until every table shows OK.
 
 Phase 1B — Side-by-side dual-tracking in code (do NOT remove Plausible yet):
 1. Locate where the Plausible <script> tag is loaded (e.g. app/layout.tsx, app/[locale]/layout.tsx, index.html, or base template). Next to it, add these lines once in this order:
@@ -75,7 +75,7 @@ Strict safety rules:
 2. En A7s, abre tu sitio → **Configuración → Importar historial (ZIP / CSV de Plausible)** (`/dashboard/sites/<siteId>/settings#import-history`).
 3. **Protección automática de fecha de corte:** Si A7s ya ha recibido eventos en vivo para este sitio, **Omitir fechas a partir de** se rellena automáticamente con el primer día local con datos en vivo del sitio, de modo que el día del cambio nunca se cuente dos veces.
 4. Haz clic en **Elegir ZIP o CSV** y selecciona directamente el archivo `.zip` descargado (no hace falta descomprimirlo manualmente).
-5. A7s descomprime e importa automáticamente las 8 tablas admitidas en `daily_stats` de ClickHouse:
+5. A7s descomprime e importa automáticamente las 8 tablas admitidas en resúmenes históricos diarios:
    - `imported_visitors_*.csv` → visitantes y páginas vistas diarias
    - `imported_pages_*.csv` → páginas principales
    - `imported_sources_*.csv` → fuentes de adquisición (`Direct / None` → `Direct`)
@@ -85,20 +85,11 @@ Strict safety rules:
    - `imported_operating_systems_*.csv` → sistemas operativos
    - `imported_custom_events_*.csv` → eventos personalizados / objetivos
    *(Los archivos auxiliares `imported_entry_pages`, `imported_exit_pages` y `imported_custom_props` se omiten de forma segura.)*
-6. Haz clic en **Importar**: el historial importado aparece al instante en las vistas de Últimos 7 d / 30 d / 12 m / Todo el periodo. Volver a subir el mismo archivo se deduplica automáticamente mediante tokens SHA-256 de ClickHouse.
+6. Haz clic en **Importar**: el historial importado aparece al instante en las vistas de Últimos 7 d / 30 d / 12 m / Todo el periodo. Las importaciones CSV funcionan en **modo solo anexado (append-only)** y omiten automáticamente las entradas `(fecha, dimensión, clave)` que ya existen (nunca duplican ni sobrescriben filas existentes; si alguna vez necesitas reemplazar datos CSV ya importados de una tabla o rango de fechas concreto, no subas un CSV modificado encima — escribe a `support@a7s.ai` para realizar un reemplazo limpio y dirigido).
 
-### Exportaciones autoalojadas de Plausible muy grandes (> 15 MB por CSV)
+### Exportaciones de Plausible muy grandes (> 15 MB o > 150.000 filas por CSV)
 
-Si tu sitio tiene millones de filas históricas, ejecuta el importador CLI incluido con `CLICKHOUSE_URL` y `DATABASE_URL` apuntando a tu instancia de A7s:
-
-```sh
-node scripts/import-plausible.mjs \
-  --site s_xxxxxxxx \
-  --zip ./example_com_20261209.zip \
-  --before auto
-```
-
-`--before auto` inspecciona `events` para detectar el primer día local con datos en vivo del sitio y omite automáticamente ese día y los posteriores. Usa `--dry-run` primero para previsualizar el recuento de filas.
+Las cargas desde el navegador admiten hasta **15 MB** y **150.000 filas** por archivo CSV. Si un CSV supera ese límite, divídelo por rango de fechas (por ejemplo, por año o trimestre, conservando la fila de encabezado en cada parte) y sube los archivos uno tras otro: la deduplicación fila por fila en modo solo anexado los combina sin duplicados. Para exportaciones de varios millones de filas, escríbenos a `support@a7s.ai` y te ayudaremos con la importación masiva.
 
 ---
 

@@ -5,7 +5,7 @@ description: Guide et prompt en deux étapes pour migrer de Piwik PRO vers A7s a
 
 ## Importer l’historique et migrer
 
-Exportez vos CSV quotidiens depuis Piwik PRO et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et déduplique par SHA-256.
+Exportez vos CSV quotidiens depuis Piwik PRO et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et ignore les entrées existantes ligne par ligne (ajout uniquement).
 
 Piwik PRO loads Tag Manager + Consent Manager + Analytics containers from `*.containers.piwik.pro` and tracks events via `_paq.push(['trackEvent', ...])`.
 

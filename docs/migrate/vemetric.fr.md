@@ -5,7 +5,7 @@ description: Guide et prompt en deux étapes pour migrer de Vemetric vers A7s av
 
 ## Importer l’historique et migrer
 
-Exportez vos CSV quotidiens depuis Vemetric et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et déduplique par SHA-256.
+Exportez vos CSV quotidiens depuis Vemetric et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et ignore les entrées existantes ligne par ligne (ajout uniquement).
 
 Vemetric loads `main.js` from `cdn.vemetric.com` (`2.57 KB` gzip measured) and tracks events via `vmtr.trackEvent(name, { eventData })` or `data-vmtrc`.
 

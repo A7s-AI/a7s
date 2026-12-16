@@ -5,7 +5,7 @@ description: Guide et prompt en deux étapes pour migrer de Swetrix vers A7s ave
 
 ## Importer l’historique et migrer
 
-Exportez vos CSV quotidiens depuis Swetrix et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et déduplique par SHA-256.
+Exportez vos CSV quotidiens depuis Swetrix et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et ignore les entrées existantes ligne par ligne (ajout uniquement).
 
 Swetrix loads `swetrix.js` from `swetrix.org` (`6.54 KB` gzip measured) and tracks events via `swetrix.track({ ev, meta })`.
 

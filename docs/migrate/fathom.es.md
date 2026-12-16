@@ -5,7 +5,7 @@ description: A prompt that moves a site from Fathom Analytics to A7s, events and
 
 ## Importar historial en CSV
 
-Exporta tus CSV diarios y súbelos directamente en **Ajustes del sitio → `#import-history`**. A7s detecta columnas, delimitadores `,`/`;` y nombres de países automáticamente, protege la fecha de corte y aplica deduplicación SHA-256.
+Exporta tus CSV diarios y súbelos directamente en **Ajustes del sitio → `#import-history`**. A7s detecta columnas, delimitadores `,`/`;` y nombres de países automáticamente, protege la fecha de corte y omite entradas existentes fila por fila (solo anexado).
 
 Fathom loads `script.js` from `cdn.usefathom.com` (or a custom domain) and tracks goals via `fathom.trackEvent(name, { _value })` (where `_value` is usually in cents).
 

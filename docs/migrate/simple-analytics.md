@@ -5,7 +5,7 @@ description: A prompt that moves a site from Simple Analytics to A7s, including 
 
 ## 1. Import Simple Analytics historical CSV data
 
-Export daily CSV files from Simple Analytics and upload them directly under **Site Settings → Import history** (`/dashboard/sites/<siteId>/settings#import-history`). A7s auto-detects `path`, `referrer`, `country_code`, `device_type`, `browser_name`, `os_name`, `visitors`, and `pageviews`, applies automatic cutover-date protection (`Skip dates on/after`), and deduplicates repeat uploads via SHA-256.
+Export daily CSV files from Simple Analytics and upload them directly under **Site Settings → Import history** (`/dashboard/sites/<siteId>/settings#import-history`). A7s auto-detects `path`, `referrer`, `country_code`, `device_type`, `browser_name`, `os_name`, `visitors`, and `pageviews`, applies automatic cutover-date protection (`Skip dates on/after`), and skips existing `(date, dimension, key)` entries via append-only row-level deduplication.
 
 ## 2. How Simple Analytics maps to A7s
 

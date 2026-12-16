@@ -5,7 +5,7 @@ description: A prompt that moves a site from Simple Analytics to A7s, including 
 
 ## 履歴 CSV のワンクリックインポート
 
-日次 CSV をエクスポートし、**サイト設定 → `#import-history`** からそのままアップロードしてください。列名・区切り文字（`,` / `;`）・国名を自動判別し、切替日保護と SHA-256 重複排除で安全に取り込みます。
+日次 CSV をエクスポートし、**サイト設定 → `#import-history`** からそのままアップロードしてください。列名・区切り文字（`,` / `;`）・国名を自動判別し、切替日保護と追記専用の行単位重複排除で安全に取り込みます。
 
 Simple Analytics loads `latest.js` (and optionally `auto-events.js`) and sends custom events through `window.sa_event(name, metadata)`.
 

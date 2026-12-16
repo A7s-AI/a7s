@@ -5,7 +5,7 @@ description: Guide et prompt en deux étapes pour migrer de Clicky Web Analytics
 
 ## Importer l’historique et migrer
 
-Exportez vos CSV quotidiens depuis Clicky Web Analytics et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et déduplique par SHA-256.
+Exportez vos CSV quotidiens depuis Clicky Web Analytics et importez-les dans **Paramètres du site → `#import-history`**. A7s détecte automatiquement les colonnes, protège la date de bascule et ignore les entrées existantes ligne par ligne (ajout uniquement).
 
 Clicky loads legacy scripts from `static.getclicky.com` and logs custom goals via `clicky.goal(id, revenue)` and `clicky.log(href, title, type)`.
 

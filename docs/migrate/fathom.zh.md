@@ -5,7 +5,7 @@ description: 一段话，让 Agent 把网站从 Fathom Analytics 迁到 A7s，�
 
 ## 1. 一键导入 Fathom 历史 CSV 数据
 
-从 Fathom 后台导出按日 CSV（总流量、页面、来源、设备、浏览器或国家/地区），在 A7s 打开 **站点设置 → 导入历史数据**（`/zh/dashboard/sites/<siteId>/settings#import-history`）直接上传即可。A7s 原生识别 Fathom 的列名（`uniques`、`pageviews`、`pathname`、`referrer_hostname` 与英文国家全名），自动提取干净路径并自动填入防双计切分日期，重复上传按 SHA-256 幂等去重。
+从 Fathom 后台导出按日 CSV（总流量、页面、来源、设备、浏览器或国家/地区），在 A7s 打开 **站点设置 → 导入历史数据**（`/zh/dashboard/sites/<siteId>/settings#import-history`）直接上传即可。A7s 原生识别 Fathom 的列名（`uniques`、`pageviews`、`pathname`、`referrer_hostname` 与英文国家全名），自动提取干净路径并自动填入防双计切分日期，并按 `(日期, 维度, 键值)` 以仅追加模式自动跳过已存在记录。
 
 ## 2. Fathom 与 A7s 能力对照
 
