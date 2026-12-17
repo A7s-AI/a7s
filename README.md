@@ -1,10 +1,10 @@
 <div align="center">
 
 <a href="https://a7s.ai">
-  <img src="https://raw.githubusercontent.com/A7s-AI/.github/main/assets/logo.png" alt="A7s Logo" width="68" height="68" />
+  <img src="https://raw.githubusercontent.com/A7s-AI/.github/main/assets/logo.png" alt="A7s Analytics Logo" width="68" height="68" />
 </a>
 
-<h1>A7s — Official Agent Skills, Telemetry Auditors &amp; Docs</h1>
+<h1>A7s Analytics — Official Agent Skills, Telemetry Auditors &amp; Docs</h1>
 
 <p>
   <strong>Web analytics built for the AI agent era — humans, AI, and revenue on one clean page.</strong><br/>
@@ -30,7 +30,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/A7s-AI/.github/main/assets/hero-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/A7s-AI/.github/main/assets/hero-light.png" />
-    <img src="https://raw.githubusercontent.com/A7s-AI/.github/main/assets/hero-light.png" alt="A7s — Web analytics for the AI agent era" width="100%" />
+    <img src="https://raw.githubusercontent.com/A7s-AI/.github/main/assets/hero-light.png" alt="A7s Analytics — Web Analytics for the AI Agent Era" width="100%" />
   </picture>
 </a>
 
@@ -52,7 +52,7 @@ Disguised browser automation can pass the filters in [Plausible](https://plausib
 
 ## About This Repository
 
-The A7s core platform (`a7s.ai`) is proprietary software, while **our official Agent Skill &amp; MCP Plugin, all 8-language documentation, and community issue tracking live publicly right here**:
+The A7s Analytics core platform (`a7s.ai`) is proprietary software, while **our official Agent Skill &amp; MCP Plugin, all 8-language documentation, and community issue tracking live publicly right here**:
 
 1. **Install the Official Agent Skill &amp; Plugin (`MIT`)**: Teach Claude Code, Codex, Cursor, GitHub Copilot, Gemini CLI, or OpenCode to install `a7s-privacy.js`, run safe two-stage migrations (GA4 / Plausible / Umami / Fathom / Matomo), and audit traffic, AI crawlers, GSC SEO radars, Cloudflare `4xx`/`5xx`, and revenue via our **remote MCP server** (`https://a7s.ai/mcp`, Official MCP Registry `ai.a7s/a7s`).
 2. **Report Bugs & Request Features**: Found an edge case, integration request, or dashboard bug? [Open an Issue](https://github.com/A7s-AI/a7s/issues/new/choose).
@@ -147,7 +147,7 @@ Every documentation slug has an English base file (`docs/<slug>.md`) alongside f
 
 Every live documentation page includes an **Edit on GitHub** link localized to the exact language file currently being viewed. See **[CONTRIBUTING.md](./CONTRIBUTING.md)** for full instructions on editing multi-language pages and embedding screenshots or `.mp4` / `.webm` walkthrough videos.
 
-### Compare A7s vs 32 Analytics & AI Visibility Tools
+### Compare A7s Analytics vs 32 Analytics & AI Visibility Tools
 
 Looking to migrate from another tool? Explore our live-tested **[32+ Alternatives Hub (`a7s.ai/alternatives`)](https://a7s.ai/alternatives)** (with measured script gzip sizes, real 2026 pricing, and live screenshots) or jump straight into top head-to-head comparisons & agent-executable migration playbooks:
 
@@ -156,23 +156,23 @@ Looking to migrate from another tool? Explore our live-tested **[32+ Alternative
 - **Enterprise, Platform & Replay**: [vs GA4](https://a7s.ai/vs/google-analytics) · [vs Matomo](https://a7s.ai/vs/matomo) · [vs Piwik PRO](https://a7s.ai/vs/piwik-pro) · [vs Vercel Analytics](https://a7s.ai/vs/vercel-analytics) · [vs Cloudflare Analytics](https://a7s.ai/vs/cloudflare-web-analytics) · [vs Microsoft Clarity](https://a7s.ai/vs/microsoft-clarity) · [vs Hotjar](https://a7s.ai/vs/hotjar)
 - **AI Search / GEO & Asia**: [vs Peec AI](https://a7s.ai/vs/peec-ai) · [vs Otterly.AI](https://a7s.ai/vs/otterly-ai) · [vs Profound](https://a7s.ai/vs/profound) · [vs Semrush AI Visibility](https://a7s.ai/vs/semrush) · [vs Baidu Tongji](https://a7s.ai/vs/baidu-tongji) · [vs 51.la](https://a7s.ai/vs/51la)
 
-### Related Open-Source Project: a7S Builder
+### Related Open-Source Project: A7s Builder
 
-Building a new site or AI product from scratch? Use MIT open-source **[a7S Builder](https://builder.a7s.ai/?utm_source=github&utm_medium=readme&utm_campaign=a7s_docs_readme)** — our agent-native full-stack generator with Cloudflare Workers/D1/R2 (`cf` CLI), Stripe/Dodo/Waffo payments, 8 languages, and A7s.ai analytics wired in out of the box ([GitHub](https://github.com/A7s-AI/a7s-builder) · Agent playbook: `https://builder.a7s.ai/start.md`).
+Building a new site or AI product from scratch? **Build with A7s Builder. Grow with A7s Analytics.** Use MIT open-source **[A7s Builder](https://builder.a7s.ai/?utm_source=github&utm_medium=readme&utm_campaign=a7s_docs_readme)** — our agent-native full-stack generator with Cloudflare Workers/D1/R2 (`cf` CLI), Stripe/Dodo/Waffo payments, 8 languages, and A7s Analytics wired in out of the box ([GitHub](https://github.com/A7s-AI/a7s-builder) · Agent playbook: `https://builder.a7s.ai/start.md`).
 
 ---
 
 <a id="chinese"></a>
 
-## 中文说明 · A7s 官方 Agent Skill、文档与社区 Issue 仓库
+## 中文说明 · A7s Analytics 官方 Agent Skill、文档与社区 Issue 仓库
 
 [网址隐私保护](./docs/privacy-options.zh.md)支持在浏览器中移除不需要的查询参数和井号片段，保留选定的推广字段，遮盖动态路径，或通过同步回调取消事件。请换用 `a7s-privacy.js` 或 `a7s-quality-privacy.js` 并重新部署。现有标签保持原有行为，无 Cookie 模式可独立设置。
 
 [试试流量质量的交互示例](https://a7s.ai/zh/docs/traffic-quality)。伪装浏览器通过过滤后，Plausible、GA4 和 A7s 都可能将它计入真人访客。换用[增强版脚本](./docs/traffic-quality.zh.md)，可以按可信交互筛选整段访问，同时保留首个落地页和来源。
 
-欢迎来到 **[A7s](https://a7s.ai)**（为 AI Agent 时代而生的网站统计工具）的公开仓库！
+欢迎来到 **[A7s Analytics](https://a7s.ai)**（为 AI Agent 时代而生的网站统计工具）的公开仓库！
 
-A7s 核心服务端与分析引擎代码不开源，但我们把 **MIT 开源的官方 Agent Skill 与多客户端插件（[`skills/a7s-analytics/`](./skills/a7s-analytics)）、全套 8 语种官方文档（含图文与视频资源）以及产品 Issue 反馈入口** 全部公开放在这里：
+A7s Analytics 核心服务端与分析引擎代码不开源，但我们把 **MIT 开源的官方 Agent Skill 与多客户端插件（[`skills/a7s-analytics/`](./skills/a7s-analytics)）、全套 8 语种官方文档（含图文与视频资源）以及产品 Issue 反馈入口** 全部公开放在这里：
 
 1. **一键安装官方 Agent Skill & MCP 插件（MIT 开源）**：
    ```bash
@@ -198,16 +198,16 @@ A7s 核心服务端与分析引擎代码不开源，但我们把 **MIT 开源的
 
 ### 常用链接
 
-- **A7s 官网**：https://a7s.ai
+- **A7s Analytics 官网**：https://a7s.ai
 - **32 家竞品一手实测对比总览**：https://a7s.ai/zh/alternatives（含 [对比 Plausible](https://a7s.ai/zh/vs/plausible) · [对比 GA4](https://a7s.ai/zh/vs/google-analytics) · [对比 Fathom](https://a7s.ai/zh/vs/fathom) · [对比 Umami](https://a7s.ai/zh/vs/umami) · [对比 PostHog](https://a7s.ai/zh/vs/posthog) · [对比 DataFast](https://a7s.ai/zh/vs/datafast) · [对比百度统计](https://a7s.ai/zh/vs/baidu-tongji) · [对比 Peec AI](https://a7s.ai/zh/vs/peec-ai)）
 - **中文在线实时演示站（免登录）**：https://a7s.ai/zh/share/demo
 - **中文接入与迁移文档**：https://a7s.ai/zh/docs/migrate
 - **版本更新日志**：[CHANGELOG.md](./CHANGELOG.md) · 公网版本接口：https://a7s.ai/api/version
 - **提交 Issue 反馈**：https://github.com/A7s-AI/a7s/issues/new/choose
 
-### 相关开源项目：a7S Builder
+### 相关开源项目：A7s Builder
 
-如果要从零搭建新网站或出海 AI 产品，可以直接使用 MIT 开源的 **[a7S Builder](https://builder.a7s.ai/zh/?utm_source=github&utm_medium=readme&utm_campaign=a7s_docs_readme&utm_content=zh)** —— 面向编程 Agent 的全栈生成器，开箱内置 Cloudflare Workers / D1 / R2（`cf` CLI）、Stripe / Dodo / Waffo 支付、8 语国际化与 A7s.ai 统计闭环（[GitHub 仓库](https://github.com/A7s-AI/a7s-builder) · Agent 启动手册见 `https://builder.a7s.ai/start.md` ）。
+如果要从零搭建新网站或出海 AI 产品，**用 A7s Builder 做出产品，用 A7s Analytics 看懂增长。** 直接使用 MIT 开源的 **[A7s Builder](https://builder.a7s.ai/zh/?utm_source=github&utm_medium=readme&utm_campaign=a7s_docs_readme&utm_content=zh)** —— 面向编程 Agent 的全栈生成器，开箱内置 Cloudflare Workers / D1 / R2（`cf` CLI）、Stripe / Dodo / Waffo 支付、8 语国际化与 A7s Analytics 统计闭环（[GitHub 仓库](https://github.com/A7s-AI/a7s-builder) · Agent 启动手册见 `https://builder.a7s.ai/start.md` ）。
 
 ---
 

@@ -43,4 +43,4 @@ Si vous préférez le faire vous-même, suivez le [Démarrage rapide](/fr/docs).
 
 ## Démarrer un nouveau projet de zéro ?
 
-Si vous n’avez pas encore de site et souhaitez que votre agent de code crée un nouveau produit de zéro, utilisez [a7S Builder (open-source MIT)](https://builder.a7s.ai/fr/?utm_source=a7s_docs&utm_medium=docs&utm_campaign=docs_install_with_agent&utm_content=fr) ([GitHub](https://github.com/A7s-AI/a7s-builder) · Guide agent : `https://builder.a7s.ai/start.md`). Il intègre d’emblée Cloudflare Workers, D1, R2, les paiements et le suivi A7s.
+Si vous n’avez pas encore de site et souhaitez que votre agent de code crée un nouveau produit de zéro, utilisez [A7s Builder (open-source MIT)](https://builder.a7s.ai/fr/?utm_source=a7s_docs&utm_medium=docs&utm_campaign=docs_install_with_agent&utm_content=fr) ([GitHub](https://github.com/A7s-AI/a7s-builder) · Guide agent : `https://builder.a7s.ai/start.md`). Il intègre d’emblée Cloudflare Workers, D1, R2, les paiements et le suivi A7s.

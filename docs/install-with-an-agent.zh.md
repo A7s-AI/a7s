@@ -43,4 +43,4 @@ Read https://a7s.ai/agent.md?site=SITE_KEY and follow it to set up A7s in this p
 
 ## 正在从零搭建新项目？
 
-如果你还没有现成网站，准备让编程 Agent 从头构建一个新产品，可以直接使用 [MIT 开源的 a7S Builder](https://builder.a7s.ai/zh/?utm_source=a7s_docs&utm_medium=docs&utm_campaign=docs_install_with_agent&utm_content=zh)（[GitHub](https://github.com/A7s-AI/a7s-builder)）。它开箱内置 Cloudflare Workers、D1、R2、支付集成与 A7s 统计闭环，Agent 启动手册见 `https://builder.a7s.ai/start.md` 。
+如果你还没有现成网站，准备让编程 Agent 从头构建一个新产品，可以直接使用 [MIT 开源的 A7s Builder](https://builder.a7s.ai/zh/?utm_source=a7s_docs&utm_medium=docs&utm_campaign=docs_install_with_agent&utm_content=zh)（[GitHub](https://github.com/A7s-AI/a7s-builder)）。它开箱内置 Cloudflare Workers、D1、R2、支付集成与 A7s 统计闭环，Agent 启动手册见 `https://builder.a7s.ai/start.md` 。

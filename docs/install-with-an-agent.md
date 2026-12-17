@@ -43,4 +43,4 @@ If you would rather do it by hand, follow [Getting started](/docs).
 
 ## Starting a new project from scratch?
 
-If you do not have an existing site yet and want your coding agent to build a new product from zero, use [MIT open-source a7S Builder](https://builder.a7s.ai/?utm_source=a7s_docs&utm_medium=docs&utm_campaign=docs_install_with_agent&utm_content=en) ([GitHub](https://github.com/A7s-AI/a7s-builder) · Agent playbook: `https://builder.a7s.ai/start.md`). It ships with Cloudflare Workers, D1, R2, payment integrations, and A7s analytics ready out of the box.
+If you do not have an existing site yet and want your coding agent to build a new product from zero, use [MIT open-source A7s Builder](https://builder.a7s.ai/?utm_source=a7s_docs&utm_medium=docs&utm_campaign=docs_install_with_agent&utm_content=en) ([GitHub](https://github.com/A7s-AI/a7s-builder) · Agent playbook: `https://builder.a7s.ai/start.md`). It ships with Cloudflare Workers, D1, R2, payment integrations, and A7s analytics ready out of the box.

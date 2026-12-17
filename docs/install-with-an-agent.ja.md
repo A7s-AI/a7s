@@ -43,4 +43,4 @@ Read https://a7s.ai/agent.md?site=SITE_KEY and follow it to set up A7s in this p
 
 ## 新しいプロジェクトをゼロから始めますか？
 
-まだサイトがなく、コーディングエージェントに新しいプロダクトをゼロから構築させたい場合は、MIT オープンソースの [a7S Builder](https://builder.a7s.ai/ja/?utm_source=a7s_docs&utm_medium=docs&utm_campaign=docs_install_with_agent&utm_content=ja)（[GitHub](https://github.com/A7s-AI/a7s-builder)）をご利用ください。Cloudflare Workers、D1、R2、決済連携、A7s の計測ループを標準で備えています。エージェント向け手順書は `https://builder.a7s.ai/start.md` を参照してください。
+まだサイトがなく、コーディングエージェントに新しいプロダクトをゼロから構築させたい場合は、MIT オープンソースの [A7s Builder](https://builder.a7s.ai/ja/?utm_source=a7s_docs&utm_medium=docs&utm_campaign=docs_install_with_agent&utm_content=ja)（[GitHub](https://github.com/A7s-AI/a7s-builder)）をご利用ください。Cloudflare Workers、D1、R2、決済連携、A7s の計測ループを標準で備えています。エージェント向け手順書は `https://builder.a7s.ai/start.md` を参照してください。
