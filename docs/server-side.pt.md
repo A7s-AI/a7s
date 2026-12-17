@@ -9,7 +9,7 @@ Rastreadores de empresas de IA e assistentes que carregam uma página para respo
 
 ## Como funciona
 
-O seu código examina cada requisição. Quando o user agent parece automatizado, ele envia um registro curto ao A7s:
+O seu código examina cada requisição. Quando o user agent parece automatizado ou a requisição traz um cabeçalho `Signature-Agent` com a URL de um agente, ele envia um registro curto ao A7s:
 
 ```http
 POST https://a7s.ai/api/collect
@@ -27,8 +27,9 @@ Content-Type: application/json
 | `ip` | O endereço IP do cliente. |
 | `r` | O cabeçalho `Referer`, ou uma string vazia. |
 | `st` | O status da resposta. Envie `0`, ou omita o campo, quando o seu código roda antes de a resposta existir. |
+| `sa` | Cabeçalho `Signature-Agent` opcional (até 256 caracteres, sem caracteres de controle; `signatureAgent` também é aceito) para auxiliar na classificação de agentes de IA. |
 
-Uma requisição leva até 500 eventos e no máximo 256 KB. O A7s responde `202` com o que manteve, por exemplo `{"accepted": 3, "dropped": 0}`. Mais de 600 requisições por minuto para um mesmo site recebem `429`, com um cabeçalho `Retry-After`, venham de onde vierem; por isso um servidor cujo endereço outros clientes compartilham (um Cloudflare Worker, uma função serverless) tem a sua própria cota. Requisições com uma chave secreta errada recebem `401`, e `429` quando um mesmo endereço envia mais de 60 delas em um minuto.
+Uma requisição leva até 500 eventos e no máximo 256 KB. O A7s responde `202` com o que manteve, por exemplo `{"accepted": 3, "dropped": 0}`. Mais de 600 requisições por minuto para um mesmo site recebem `429`, com um cabeçalho `Retry-After`, venham de onde vierem; por isso um servidor cujo endereço outros clientes compartilham (um Cloudflare Worker, uma função serverless) tem a sua própria cota. Sites de alto tráfego que se aproximam de 600 requisições automatizadas por minuto podem agrupar até 500 eventos por requisição em um servidor persistente ou usar a [integração com a Cloudflare](/pt/docs/integrations#cloudflare). Requisições com uma chave secreta errada recebem `401`, e `429` quando um mesmo endereço envia mais de 60 delas em um minuto.
 
 O mesmo endpoint aceita pagamentos, renovações e reembolsos, na mesma requisição se você quiser; veja [Receita](/pt/docs/revenue).
 
@@ -40,11 +41,11 @@ O cabeçalho `Authorization` usa a chave secreta do site (`a7s_sk_…`). O paine
 
 ## O que os exemplos enviam
 
-Todos os exemplos abaixo usam os mesmos dois padrões. `AUTOMATED` reconhece os user agents que vale a pena enviar e nenhum navegador comum; o A7s classifica o que chega com a sua própria lista, mais longa. `ASSET` ignora imagens, scripts e estilos, mas não `robots.txt`, sitemaps ou `llms.txt`, que os rastreadores de IA leem.
+Todos os exemplos abaixo usam as mesmas regras. `AUTOMATED` reconhece os user agents que vale a pena enviar e nenhum navegador comum; o A7s classifica o que chega com a sua própria lista, mais longa. `SIGNATURE_AGENT` também deixa passar requisições com uma URL entre aspas em `Signature-Agent` (limpa e encaminhada como `sa`), evitando perder agentes de IA que usam um `User-Agent` de navegador comum. Todos os exemplos reportam apenas requisições `GET` e `HEAD` e enviam por padrão `origin + pathname` sem parâmetros de consulta. `ASSET` ignora imagens, scripts e estilos, mas mantém `robots.txt`, sitemaps e `llms.txt`, que os rastreadores de IA leem. `SKIP_PATH` ignora endpoints `/api/` e sondas comuns de scanners de vulnerabilidades, e o exemplo de Next.js também ignora requisições prefetch do roteador.
 
 Integre o exemplo adequado ao middleware existente e preserve o roteamento e as verificações de acesso. Use `waitUntil` apenas se o ambiente oferecer suporte. O Express usa `finish`. O envio ocorre em segundo plano, com limite de cinco segundos, e os erros são ignorados.
 
-Use apenas o IP do cliente definido pela plataforma ou por um proxy confiável que impeça falsificações. O exemplo de Next.js pressupõe que a Vercel define `x-forwarded-for`. Adapte essa linha a outras plataformas sem usar `request.ip`. No Hono, passe uma função que leia o endereço verificado do ambiente. Se o endereço for desconhecido, pule o envio.
+Use apenas um IP de cliente de valor único definido pela plataforma de hospedagem ou por um proxy reverso confiável que impeça falsificações, e rejeite valores com vírgulas ou espaços em branco. Nunca recorra ao primeiro item de `X-Forwarded-For`. O exemplo de Next.js lê o cabeçalho de valor único `x-real-ip` da Vercel em implantações expostas diretamente à Internet; se o seu site estiver atrás da nuvem laranja da Cloudflare, use o exemplo de Cloudflare Worker; em implantações auto-hospedadas, leia o cabeçalho de valor único sobrescrito incondicionalmente pelo seu proxy reverso externo (por exemplo `A7S_TRUSTED_IP_HEADER` / `x-trusted-client-ip`) em vez de `request.ip` (veja os [modelos de proxy first-party](/pt/docs/script)). No Hono, passe uma função que leia o endereço único confiável do ambiente. Se o endereço estiver ausente ou não for um valor único, pule o envio.
 
 ## Next.js
 
@@ -56,12 +57,38 @@ import { NextResponse, type NextFetchEvent, type NextRequest } from 'next/server
 const AUTOMATED =
   /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
 const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
+const SIGNATURE_AGENT = /"https?:\/\/[^"]+"/i;
+const SKIP_PATH =
+  /^\/(?:api(?:\/|$)|\.env(?:\.|$)|\.git(?:\/|$)|wp-login\.php|wp-admin(?:\/|$)|xmlrpc\.php|phpmyadmin(?:\/|$))/i;
 
 export function proxy(request: NextRequest, event: NextFetchEvent) {
   const key = process.env.A7S_SECRET_KEY;
+  const method = request.method;
+  const isPrefetch =
+    Boolean(request.headers.get('next-router-prefetch')) ||
+    Boolean(request.headers.get('next-router-segment-prefetch')) ||
+    /prefetch/i.test(request.headers.get('purpose') ?? '') ||
+    /prefetch/i.test(request.headers.get('sec-purpose') ?? '');
+  const { origin, pathname } = request.nextUrl;
   const ua = request.headers.get('user-agent') ?? '';
-  const ip = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim();
-  if (key && ip && AUTOMATED.test(ua) && !ASSET.test(request.nextUrl.pathname)) {
+  const sa = (request.headers.get('signature-agent') ?? '')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .trim()
+    .slice(0, 256);
+  // Vercel exposto diretamente à Internet (nunca recorra a x-forwarded-for.split(',')[0]).
+  // Atrás da nuvem laranja da Cloudflare, use o exemplo de Cloudflare Worker; em auto-hospedagem, leia o cabeçalho único sobrescrito pelo proxy.
+  const ip = request.headers.get('x-real-ip')?.trim();
+  const singleIp = ip && !ip.includes(',') && !/\s/.test(ip) ? ip : '';
+
+  if (
+    key &&
+    singleIp &&
+    (method === 'GET' || method === 'HEAD') &&
+    !isPrefetch &&
+    !ASSET.test(pathname) &&
+    !SKIP_PATH.test(pathname) &&
+    (AUTOMATED.test(ua) || SIGNATURE_AGENT.test(sa))
+  ) {
     event.waitUntil(
       fetch('https://a7s.ai/api/collect', {
         method: 'POST',
@@ -70,11 +97,12 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
           events: [
             {
               t: Math.floor(Date.now() / 1000),
-              u: request.url,
+              u: `${origin}${pathname}`,
               ua,
-              ip,
+              ip: singleIp,
               r: request.headers.get('referer') ?? '',
               st: 0, // a página ainda não foi renderizada
+              ...(sa ? { sa } : {}),
             },
           ],
         }),
@@ -97,12 +125,32 @@ export const config = {
 const AUTOMATED =
   /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
 const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
+const SIGNATURE_AGENT = /"https?:\/\/[^"]+"/i;
+const SKIP_PATH =
+  /^\/(?:api(?:\/|$)|\.env(?:\.|$)|\.git(?:\/|$)|wp-login\.php|wp-admin(?:\/|$)|xmlrpc\.php|phpmyadmin(?:\/|$))/i;
 
 export function a7s(key = process.env.A7S_SECRET_KEY) {
   return (req, res, next) => {
+    const method = req.method;
+    const host = req.get('host');
+    const pathname = req.originalUrl.split('?')[0] || req.path;
     const ua = req.get('user-agent') ?? '';
-    const ip = req.ip;
-    if (key && ip && AUTOMATED.test(ua) && !ASSET.test(req.path)) {
+    const sa = (req.get('signature-agent') ?? '')
+      .replace(/[\u0000-\u001f\u007f]/g, ' ')
+      .trim()
+      .slice(0, 256);
+    const ip = req.ip?.trim();
+    const singleIp = ip && !ip.includes(',') && !/\s/.test(ip) ? ip : '';
+
+    if (
+      key &&
+      host &&
+      singleIp &&
+      (method === 'GET' || method === 'HEAD') &&
+      !ASSET.test(pathname) &&
+      !SKIP_PATH.test(pathname) &&
+      (AUTOMATED.test(ua) || SIGNATURE_AGENT.test(sa))
+    ) {
       const t = Math.floor(Date.now() / 1000);
       res.on('finish', () => {
         fetch('https://a7s.ai/api/collect', {
@@ -112,11 +160,12 @@ export function a7s(key = process.env.A7S_SECRET_KEY) {
             events: [
               {
                 t,
-                u: `${req.protocol}://${req.get('host')}${req.originalUrl}`,
+                u: `${req.protocol}://${host}${pathname}`,
                 ua,
-                ip,
+                ip: singleIp,
                 r: req.get('referer') ?? '',
                 st: res.statusCode,
+                ...(sa ? { sa } : {}),
               },
             ],
           }),
@@ -135,7 +184,7 @@ import express from 'express';
 import { a7s } from './a7s.js';
 
 const app = express();
-// app.set('trust proxy', 1); // atrás de um proxy, para que req.ip seja o endereço do cliente
+// app.set('trust proxy', 1); // informe o número exato de proxies confiáveis (nunca `true`) para que req.ip seja o endereço do cliente
 app.use(a7s());
 ```
 
@@ -150,21 +199,33 @@ import { env } from 'hono/adapter';
 const AUTOMATED =
   /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
 const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
+const SIGNATURE_AGENT = /"https?:\/\/[^"]+"/i;
+const SKIP_PATH =
+  /^\/(?:api(?:\/|$)|\.env(?:\.|$)|\.git(?:\/|$)|wp-login\.php|wp-admin(?:\/|$)|xmlrpc\.php|phpmyadmin(?:\/|$))/i;
 
 export const a7s = (
   clientIp: (c: Context) => string | undefined,
 ): MiddlewareHandler => async (c, next) => {
   await next();
+  const method = c.req.method;
+  if (method !== 'GET' && method !== 'HEAD') return;
   const key = env<{ A7S_SECRET_KEY?: string }>(c).A7S_SECRET_KEY;
+  if (!key) return;
+  const url = new URL(c.req.url);
+  if (ASSET.test(url.pathname) || SKIP_PATH.test(url.pathname)) return;
   const ua = c.req.header('user-agent') ?? '';
-  if (!key || !AUTOMATED.test(ua) || ASSET.test(c.req.path)) return;
+  const sa = (c.req.header('signature-agent') ?? '')
+    .replace(/[\u0000-\u001f\u007f]/g, ' ')
+    .trim()
+    .slice(0, 256);
+  if (!AUTOMATED.test(ua) && !SIGNATURE_AGENT.test(sa)) return;
   let ip: string | undefined;
   try {
-    ip = clientIp(c);
+    ip = clientIp(c)?.trim();
   } catch {
     return;
   }
-  if (!ip) return;
+  if (!ip || ip.includes(',') || /\s/.test(ip)) return;
   const sent = fetch('https://a7s.ai/api/collect', {
     method: 'POST',
     headers: { Authorization: `Bearer ${key}`, 'Content-Type': 'application/json' },
@@ -172,11 +233,12 @@ export const a7s = (
       events: [
         {
           t: Math.floor(Date.now() / 1000),
-          u: c.req.url,
+          u: `${url.origin}${url.pathname}`,
           ua,
           ip,
           r: c.req.header('referer') ?? '',
           st: c.res.status,
+          ...(sa ? { sa } : {}),
         },
       ],
     }),
@@ -207,14 +269,31 @@ Um Worker em uma rota à frente do seu site (por exemplo `example.com/*`) repass
 const AUTOMATED =
   /bot|crawl|spider|slurp|scrap|fetch|preview|headless|python|curl|wget|http-?client|okhttp|axios|undici|go-http|java\/|ChatGPT|OpenAI|Claude|Anthropic|Perplexity|GoogleOther|Bytespider|meta-external|Mistral|cohere|DeepSeek/i;
 const ASSET = /\.(?:js|mjs|css|map|png|jpe?g|gif|webp|avif|svg|ico|woff2?|ttf|mp4|webm)$/i;
+const SIGNATURE_AGENT = /"https?:\/\/[^"]+"/i;
+const SKIP_PATH =
+  /^\/(?:api(?:\/|$)|\.env(?:\.|$)|\.git(?:\/|$)|wp-login\.php|wp-admin(?:\/|$)|xmlrpc\.php|phpmyadmin(?:\/|$))/i;
 
 export default {
   async fetch(request, env, ctx) {
     const response = await fetch(request);
+    if (request.method !== 'GET' && request.method !== 'HEAD') return response;
+    const url = new URL(request.url);
     const ua = request.headers.get('user-agent') ?? '';
-    const { pathname } = new URL(request.url);
-    const ip = request.headers.get('cf-connecting-ip');
-    if (env.A7S_SECRET_KEY && ip && AUTOMATED.test(ua) && !ASSET.test(pathname)) {
+    const sa = (request.headers.get('signature-agent') ?? '')
+      .replace(/[\u0000-\u001f\u007f]/g, ' ')
+      .trim()
+      .slice(0, 256);
+    // Mantenha "Overwrite headers" do Cloudflare Pseudo IPv4 desativado para que cf-connecting-ip permaneça o IP real do cliente.
+    const ip = request.headers.get('cf-connecting-ip')?.trim();
+    const singleIp = ip && !ip.includes(',') && !/\s/.test(ip) ? ip : '';
+
+    if (
+      env.A7S_SECRET_KEY &&
+      singleIp &&
+      !ASSET.test(url.pathname) &&
+      !SKIP_PATH.test(url.pathname) &&
+      (AUTOMATED.test(ua) || SIGNATURE_AGENT.test(sa))
+    ) {
       ctx.waitUntil(
         fetch('https://a7s.ai/api/collect', {
           method: 'POST',
@@ -226,11 +305,12 @@ export default {
             events: [
               {
                 t: Math.floor(Date.now() / 1000),
-                u: request.url,
+                u: `${url.origin}${url.pathname}`,
                 ua,
-                ip,
+                ip: singleIp,
                 r: request.headers.get('referer') ?? '',
                 st: response.status,
+                ...(sa ? { sa } : {}),
               },
             ],
           }),
