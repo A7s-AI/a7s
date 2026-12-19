@@ -13,7 +13,7 @@ Audit a local web codebase for instrumentation bugs and privacy leaks before the
 - Before shipping analytics changes in a pull request, or when diagnosing inflated pageviews, broken bounce rates, or missing events.
 - When reviewing whether custom event calls (`a7s`, `gtag`, `plausible`, `umami.track`, `posthog.capture`, `fathom.trackEvent`) leak personal data (`email`, `phone`, `userId`, names, tokens).
 - When checking first-party analytics proxies (`data-api`, Next.js `rewrites`, Nginx/Cloudflare proxy) and `Content-Security-Policy` headers.
-- Do **not** use for server-side APM or OpenTelemetry distributed tracing.
+- Do **not** use for server-side APM or OpenTelemetry distributed tracing, or as a general backend, desktop, or multi-language secret scanner (such as auditing Rust, Go, or Java source files for hardcoded secrets, log leaks, or git-tracked `.env` files — use a dedicated secret scanner or language-specific security auditor for those).
 
 ## Workflow
 
@@ -53,5 +53,6 @@ Review every finding reported by `scripts/audit-telemetry.js` directly in the re
 
 ## Limitations
 
-- Static pattern matching inspects source and web config files up to 512 KB, skips test/fixture directories, and never reads local credential files; dynamically assembled strings or third-party tag manager containers configured only in a web UI are outside static visibility.
+- Static pattern matching inspects supported web source and config files up to 512 KB, skips build and dependency directories (including `node_modules/`, `dist/`, `build/`, and `target/`) as well as test/fixture directories, and never reads local credential files; dynamically assembled strings or third-party tag manager containers configured only in a web UI are outside static visibility.
+- Zero findings in a non-web repository only indicates that no web telemetry rules matched — it does **not** mean backend or non-web code passed a general secret or security audit.
 - Verify runtime network payloads in browser DevTools after deployment for tag-manager-injected scripts.

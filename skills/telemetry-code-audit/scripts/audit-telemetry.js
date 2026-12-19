@@ -33,6 +33,7 @@ const IGNORED_DIRS = new Set([
   'dist',
   'build',
   'out',
+  'target',
   'coverage',
   '.turbo',
   '.cache',
@@ -380,20 +381,40 @@ function auditRepository(targetDir) {
   const counts = { high: 0, medium: 0, low: 0, info: 0 };
   for (const f of findings) counts[f.severity]++;
 
+  const detectedProviders = Object.keys(scriptMounts);
+  /** @type {string[]} */
+  const notes = [];
+  if (files.length === 0) {
+    notes.push(
+      'No supported web source or config files were found. This auditor only checks web analytics instrumentation and related privacy/CSP rules; it does not perform general backend or non-web secret scanning (e.g. Rust, Go, Java).'
+    );
+  } else if (detectedProviders.length === 0 && findings.length === 0) {
+    notes.push(
+      'No web analytics scripts were detected across the scanned web/config files. This auditor is scoped to web telemetry and privacy rules and does not perform general backend or non-web secret scanning.'
+    );
+  }
+
   return {
     root: absRoot,
+    scope: 'web-telemetry',
     scannedFiles: files.length,
-    detectedProviders: Object.keys(scriptMounts),
+    detectedProviders,
     summary: counts,
+    notes,
     findings,
   };
 }
 
+/**
+ * Format an audit report as Markdown.
+ * @param {ReturnType<typeof auditRepository>} report
+ */
 function formatMarkdown(report) {
   const lines = [
     `# Telemetry Code Audit Report`,
     ``,
     `- **Repository**: \`${report.root}\``,
+    `- **Scope**: Web analytics & telemetry only (not a general backend/non-web secret scanner)`,
     `- **Files scanned**: ${report.scannedFiles}`,
     `- **Detected analytics scripts**: ${report.detectedProviders.length ? report.detectedProviders.join(', ') : 'none'}`,
     `- **Findings**: ${report.summary.high} high · ${report.summary.medium} medium · ${report.summary.low} low · ${report.summary.info} info`,
@@ -401,7 +422,17 @@ function formatMarkdown(report) {
   ];
 
   if (report.findings.length === 0) {
-    lines.push('No telemetry bugs, PII leaks, or secret exposures detected.');
+    if (report.scannedFiles === 0) {
+      lines.push(
+        'No supported web source or config files were found in this repository. This auditor only covers web telemetry and privacy checks (it does not scan non-web languages such as Rust/Go/Java for general backend secrets).'
+      );
+    } else if (report.detectedProviders.length === 0) {
+      lines.push(
+        `No web telemetry bugs, PII leaks, or analytics secret exposures detected across ${report.scannedFiles} scanned web/config file(s) (no web analytics scripts detected). Note: this auditor is scoped to web analytics stacks and does not perform general backend or non-web secret scanning.`
+      );
+    } else {
+      lines.push('No web telemetry bugs, PII leaks, or analytics secret exposures detected.');
+    }
     return lines.join('\n');
   }
 
