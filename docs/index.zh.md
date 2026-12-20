@@ -49,6 +49,9 @@ description: 几分钟把 A7s 装到网站上，看到真人和 AI 分开计数�
 
 ## 接下来
 
+- [WordPress 集成](/zh/docs/wordpress)：复制经过实测的 PHP 代码片段，排除已登录用户、预览和 Feed，并兼容页面缓存。
+- [访客路径](/zh/docs/visitor-journey) 与 [与其他工具对数](/zh/docs/comparing-numbers)：查看单次会话的入口页与出口页，排查与其他统计工具的口径差异。
+- [SEO 与 AI 增长智能](/zh/docs/seo-and-ai)：运行异步实时 Lighthouse 审计（含 Core Web Vitals 与一键 Copy Fix Prompt），或免登录体验只读 [SEO & AI 演示站](/zh/share/demo/seo-ai)。
 - [自定义事件](/zh/docs/custom-events)：注册、下载，以及其他你想统计的动作。
 - [收入归因](/zh/docs/revenue)：零代码接入 Stripe / Creem / Waffo / Dodo Payments（含 365 天回填），或用接口上报每笔订单。
 - [数据集成](/zh/docs/integrations)：接入 Google Search Console（16 个月 + 4 大 SEO 雷达）、Cloudflare 边缘与 AI 爬虫、GA4 一键历史导入与支付连接器。

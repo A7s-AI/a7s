@@ -49,6 +49,9 @@ Google 계정이나 이메일로 받은 코드로 [회원가입](/ko/auth/regist
 
 ## 다음 단계
 
+- [WordPress](/ko/docs/wordpress): 로그인 사용자·미리보기·피드를 제외하고 페이지 캐시와 함께 동작하는 검증된 PHP 스니펫.
+- [방문자 여정](/ko/docs/visitor-journey) 및 [다른 도구와 수치 비교](/ko/docs/comparing-numbers): 세션별 진입·이탈 페이지를 확인하고 다른 도구와의 차이를 점검합니다.
+- [SEO 및 AI 그로스 인텔리전스](/ko/docs/seo-and-ai): Core Web Vitals와 Copy Fix Prompt를 지원하는 비동기 Live Lighthouse 감사와 읽기 전용 [SEO & AI 데모](/ko/share/demo/seo-ai)를 확인하세요.
 - [맞춤 이벤트](/ko/docs/custom-events): 회원가입, 다운로드 등 집계하고 싶은 모든 행동.
 - [매출](/ko/docs/revenue): 구매자를 데려온 유입 경로 옆에 결제를 표시합니다.
 - [연동](/ko/docs/integrations): Google Search Console, Cloudflare, GA4 및 Stripe·Creem·Waffo를 직접 또는 AI 에이전트로 연결합니다.

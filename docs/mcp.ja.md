@@ -154,6 +154,8 @@ OAuth では、ワークスペースのロールが書き込みを許可し、�
 
 `save_report` で保存したレポートはダッシュボードから共有するまで非公開です。JSON にした HTML 文字列は引用符とエスケープを含めて UTF-8 で最大 245,760 バイトです。MCP リクエスト全体の上限は 256 KiB です。
 
+`run_page_lighthouse` は公開 HTTP(S) `url` と `strategy`（`mobile` または `desktop`、既定は `mobile`）を受け取り、カテゴリ別スコア・Core Web Vitals（LCP / FCP / CLS / TBT / Speed Index）・失敗した監査詳細を返します。新規計測は **4 クレジット**（同一ワークスペースの 24 時間キャッシュヒット時は **0 クレジット**、失敗・タイムアウト時は非課金）です。詳細は [SEO & AI グロースインテリジェンス](/ja/docs/seo-and-ai) を参照してください。カスタム OAuth 2.1 クライアントが明示的な `resource` パラメータを指定する場合は `https://a7s.ai/mcp` を対象にしてください。
+
 ### Ask AI（19 セクション Markdown パケット + 読取専用 API キー）
 
 ダッシュボード右上の **Ask AI** から内蔵 Copilot に直接質問するか、4 プリセット・**19 セクションのライブ Markdown パケット**（任意の `stats:read` キー埋め込み可）をワンクリックでコピーできます。

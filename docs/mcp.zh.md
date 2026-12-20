@@ -106,6 +106,10 @@ OAuth 在工作区角色允许且客户端请求写入时预选写入，付费�
 
 `save_report` 保存的报告默认私有，在控制台另行共享。HTML 经 JSON 编码且含引号和转义时最多 245,760 UTF-8 字节，完整 MCP 请求最多 256 KiB。
 
+`run_page_lighthouse` 接收公开 HTTP(S) `url` 与 `strategy`（`mobile` 或 `desktop`，默认 `mobile`），返回四项评分、Core Web Vitals（LCP、FCP、CLS、TBT、Speed Index）及失败审计详情；每次新检测消耗 **4 积分**，同一工作区 24 小时内命中热缓存消耗 **0 积分**，检测失败或超时不扣积分。仪表盘完整流程与 Copy Fix Prompt 见 [SEO 与 AI 增长智能](/zh/docs/seo-and-ai)。
+
+如果自定义 OAuth 2.1 客户端显式传递 `resource` 参数，目标资源须绑定为 `https://a7s.ai/mcp`。
+
 可随时在 **设置 → 已连接的应用** 撤销 OAuth 客户端，或在 **设置 → API 密钥** 调整密钥权限与每日积分防线。
 
 ### 使用 API 密钥
@@ -193,7 +197,7 @@ AEO 抓取和 IndexNow 是零积分写入。在线 SEO 研究、AI 可见度、L
 | `get_rank_tracking` / `add_rank_keywords` / `run_rank_check` | 管理目标词排名追踪队列，持续监测并按需即时刷新 Google 自然搜索排名变化。 |
 | `list_saved_keywords` / `save_keywords` / `check_serp_and_aio` | 管理关键词库并实时抓取 Google SERP 排名及 AI Overview 引用情况。 |
 | `research_keywords` / `enrich_keywords_metrics` | 拓展长尾关键词并补齐搜索量、CPC 与关键词难度（KD）指标。 |
-| `get_competitor_overview` / `get_backlinks_profile` / `run_page_lighthouse` | 剖析竞品自然流量、外链画像与页面实时 Lighthouse 核心性能评分。 |
+| `get_competitor_overview` / `get_backlinks_profile` / `run_page_lighthouse` | 剖析竞品自然流量、外链画像与页面实时 Lighthouse 评分、Core Web Vitals 及失败审计项（每次 4 积分；24h 工作区缓存 0 积分；失败不扣费）。 |
 | `submit_indexnow_urls` | 向参与的搜索引擎发送完整网址和密钥信息。A7s 可能创建站点密钥，HTTP 202 表示密钥待验证。 |
 | `list_reports` / `save_report` | 列出或保存沙箱 HTML 增长智能报告，分享需在控制台另行设置。 |
 

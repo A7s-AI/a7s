@@ -2,6 +2,82 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.20.8 (2026-12-20)
+
+### Highlights & Improvements
+- Faster dashboard and Stats API responses through optimized daily rollup, traffic quality, and Google Search Console queries, extended stats answer caching (preserving query parameter order), and Brotli/gzip JSON compression.
+
+### Fixes
+- Refresh cached Cloudflare and Search Console dashboard views accurately after manual or scheduled syncs.
+
+## v2026.12.20.5 (2026-12-20)
+
+### Highlights & Improvements
+- Added a read-only **SEO & AI showcase** for the official public demo at [`/share/demo/seo-ai`](https://a7s.ai/share/demo/seo-ai): explore all six Growth Intelligence modules (AI Visibility, Keywords & SEO, Rank Tracking, AEO & Speed, Reports & Memory, Copilot) and copy Lighthouse Fix Prompts on simulated `demo.a7s.ai` data without signing in.
+
+## v2026.12.20.4 (2026-12-20)
+
+### Highlights & Improvements
+- Improved **SEO & AI discoverability and Lighthouse shortcuts** across the workspace: renamed the audit tab to **AEO & Speed**, added a site header **Analytics / SEO & AI** mode switcher with a pinned **Live Lighthouse Audit** shortcut, and added section anchors (`#ai-bots`, `#lighthouse`, `#findings`, `#indexnow`).
+- Added direct SEO & AI and Lighthouse entry points in the Sites list, waiting-for-first-event screen, AI Traffic panel, Cloudflare panel, Copilot Lighthouse artifact cards, and the `⌘K` command palette.
+
+## v2026.12.20.3 (2026-12-20)
+
+### Highlights & Improvements
+- Published the tested 8-language [WordPress integration guide](https://a7s.ai/docs/wordpress) featuring a drop-in PHP snippet that excludes logged-in users (with optional role filtering), post previews, Customizer previews, feeds, and embeds, along with page-caching guidance and self-check steps.
+
+## v2026.12.20.1 (2026-12-20)
+
+### Highlights & Improvements
+- Upgraded **Visitor Journey** so every session displays its **Entry → exit** pages and referrer computed across the full session lookback (even when older events exceed the 250-event display limit), shows all timestamps in the site's timezone, and replaces `0s` with `—` on unmeasured single-page sessions.
+- Published 8-language [Visitor journey](https://a7s.ai/docs/visitor-journey) and [Comparing with other tools](https://a7s.ai/docs/comparing-numbers) documentation.
+
+## v2026.12.19.4 (2026-12-19)
+
+### Highlights & Improvements
+- Added a **Core Web Vitals strip** (LCP, FCP, CLS, TBT, and Speed Index with health ratings), prioritized **actionable issues list** (Critical/Warning severity, estimated time and byte savings, and resource evidence), and one-click **Copy Fix Prompt** (full page, single issue, and preview dialog) to Live Lighthouse audits.
+
+## v2026.12.19.3 (2026-12-19)
+
+### Highlights & Improvements
+- Upgraded **Live Lighthouse audits** to asynchronous background execution and polling so slower pages finish reliably without losing progress when switching tabs, persisted the latest Mobile and Desktop results per site, highlighted 24-hour warm-cache hits (`0 credits` vs. `4 credits` for fresh runs), and ensured upstream timeouts or temporary outages deduct no credits.
+
+## v2026.12.17.3 (2026-12-17)
+
+### Highlights & Improvements
+- Unified **A7s Analytics** and **A7s Builder** branding across all 8 languages and set the default dashboard view to **Humans**.
+
+## v2026.12.17.1 (2026-12-17)
+
+### Highlights & Improvements
+- Hardened server-side `/api/collect` examples across documentation, tutorials, and `/agent.md` with `Signature-Agent` forwarding, HTTP method and path filtering, and single trusted client IP handling.
+
+## v2026.12.16.3 (2026-12-16)
+
+### Highlights & Improvements
+- Persisted user language preferences across navigation and streamlined the default 1-line tracking snippet and coding-agent setup prompt.
+
+## v2026.12.14.4 (2026-12-14)
+
+### Highlights & Improvements
+- Added restrained GitHub feedback and version-prefilled bug-report links across the site footer, settings, and error states.
+- Published 8-language illustrated engineering tutorials covering `robots.txt` vs. WAF AI crawler audits and SaaS revenue attribution diagnostics.
+
+## v2026.12.13.11 (2026-12-13)
+
+### Highlights & Improvements
+- Added plan-tiered 24-hour setup event diagnostics per site and improved Google Search Console daily sync health reporting.
+
+### Fixes
+- Deduplicated Stripe revenue against charge records with monotonic refund handling.
+- Updated AI prompt comparisons (`explore_ai_prompt`) to charge only models that return a usable answer or valid public HTTP(S) citation.
+
+## v2026.12.13.1 (2026-12-13)
+
+### Highlights & Improvements
+- Launched browser-side [URL privacy filtering](https://a7s.ai/docs/privacy-options) (`a7s-privacy.js` and `a7s-quality-privacy.js`) with query and fragment stripping, dynamic path masking (`data-mask-paths`), UTM allowlists, and `data-before-send` hooks.
+- Added private browser-based analytics helper tools at [`/tools`](https://a7s.ai/tools).
+
 ## v2026.12.12.7 (2026-12-12)
 
 ### Fixes

@@ -49,6 +49,9 @@ Das Skript zählt Menschen sowie KI-Agenten, die einen Browser bedienen. KI-Craw
 
 ## Nächste Schritte
 
+- [WordPress](/de/docs/wordpress): Das getestete PHP-Snippet schließt angemeldete Nutzer, Vorschauen und Feeds sauber aus und funktioniert mit Seiten-Caching.
+- [Besucherpfad](/de/docs/visitor-journey) und [Zahlen vergleichen](/de/docs/comparing-numbers): Einstiegs- und Ausstiegsseiten einzelner Sitzungen prüfen und Abweichungen zu anderen Tools einordnen.
+- [SEO & AI Growth Intelligence](/de/docs/seo-and-ai): Asynchrone Live-Lighthouse-Audits mit Core Web Vitals und Copy Fix Prompt nutzen oder die schreibgeschützte [SEO & AI-Demo](/de/share/demo/seo-ai) erkunden.
 - [Eigene Ereignisse](/de/docs/custom-events): Registrierungen, Downloads und alles andere, was Sie zählen möchten.
 - [Umsatz](/de/docs/revenue): Zahlungen neben der Quelle, die den jeweiligen Käufer gebracht hat.
 - [Integrationen](/de/docs/integrations): Google Search Console, Cloudflare, GA4 und Stripe/Creem/Waffo/Dodo Payments verbinden — manuell oder per KI-Agent.

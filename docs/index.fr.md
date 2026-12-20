@@ -49,6 +49,9 @@ Le script compte les humains, ainsi que les agents IA qui pilotent un navigateur
 
 ## Pour aller plus loin
 
+- [WordPress](/fr/docs/wordpress) : copiez l’extrait PHP testé pour exclure les utilisateurs connectés, aperçus et flux tout en restant compatible avec le cache de pages.
+- [Parcours visiteur](/fr/docs/visitor-journey) et [Comparer avec d’autres outils](/fr/docs/comparing-numbers) : consultez les pages d’entrée et de sortie de chaque session et expliquez les écarts avec d’autres outils.
+- [SEO & Intelligence de croissance IA](/fr/docs/seo-and-ai) : lancez des audits Live Lighthouse asynchrones avec Core Web Vitals et Copy Fix Prompt, ou parcourez la [démo SEO & AI](/fr/share/demo/seo-ai).
 - [Événements personnalisés](/fr/docs/custom-events) : inscriptions, téléchargements, tout ce que vous voulez compter d’autre.
 - [Revenus](/fr/docs/revenue) : les paiements, rattachés à la source qui a amené chaque acheteur.
 - [Intégrations](/fr/docs/integrations) : connectez Google Search Console, Cloudflare, GA4 et Stripe/Creem/Waffo/Dodo Payments — manuellement ou via un agent IA.

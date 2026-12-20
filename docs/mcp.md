@@ -108,6 +108,10 @@ For a quote on `explore_ai_prompt`, call `estimate_action_credits` with `action:
 
 Reports saved with `save_report` are private until shared separately in the dashboard. The JSON-encoded HTML string (quotes and escapes included) is limited to 245,760 UTF-8 bytes. The complete MCP request is limited to 256 KiB.
 
+`run_page_lighthouse` accepts a public HTTP(S) `url` and `strategy` (`mobile` or `desktop`, default `mobile`), returns category scores, Core Web Vitals (LCP, FCP, CLS, TBT, Speed Index), and failed audit details, and costs **4 credits** per fresh check (**0 credits** on a 24-hour workspace cache hit; no credits are deducted if the check fails or times out). See [SEO & AI Growth Intelligence](/docs/seo-and-ai) for dashboard workflows and Copy Fix Prompts.
+
+Custom OAuth 2.1 clients requesting an explicit `resource` parameter must target `https://a7s.ai/mcp`.
+
 Manage OAuth grants anytime under **Settings → Connected apps** and API key scopes/credit guardrails under **Settings → API Keys**.
 
 ### With an API key
@@ -195,7 +199,7 @@ AEO crawls and IndexNow are zero-credit writes. Live SEO research, AI Visibility
 | `get_rank_tracking` / `add_rank_keywords` / `run_rank_check` | Track daily/on-demand Google search positions for target keywords and monitor rank movements over time. |
 | `list_saved_keywords` / `save_keywords` / `check_serp_and_aio` | Manage saved keyword lists and check live Google SERP ranks plus AI Overview citations. |
 | `research_keywords` / `enrich_keywords_metrics` | Discover keyword ideas and fetch search volume, CPC, and keyword difficulty metrics. |
-| `get_competitor_overview` / `get_backlinks_profile` / `run_page_lighthouse` | Inspect competitor domains, backlink profiles, and live Lighthouse Core Web Vitals scores. |
+| `get_competitor_overview` / `get_backlinks_profile` / `run_page_lighthouse` | Inspect competitor domains, backlink profiles, and live Lighthouse scores, Core Web Vitals, and failed audits (4 credits; 0 credits on a 24h workspace cache hit; no charge on failure). |
 | `submit_indexnow_urls` | Send complete URLs and key details to participating search engines. A7s may create a site key. A 202 receipt means key validation is pending. |
 | `list_reports` / `save_report` | List or save sandboxed HTML Growth Intelligence reports. Sharing a report is a separate dashboard action. |
 

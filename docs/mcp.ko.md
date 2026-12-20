@@ -154,6 +154,8 @@ OAuth에서 워크스페이스 역할이 쓰기를 허용하고 클라이언트�
 
 `save_report`로 저장한 보고서는 대시보드에서 별도로 공유하기 전까지 비공개입니다. 따옴표와 이스케이프를 포함한 JSON 인코딩 HTML 문자열은 UTF-8 245,760바이트, MCP 요청 전체는 256 KiB까지 허용됩니다.
 
+`run_page_lighthouse`는 공개 HTTP(S) `url`과 `strategy`(`mobile` 또는 `desktop`, 기본값 `mobile`)를 받아 카테고리 점수, Core Web Vitals(LCP·FCP·CLS·TBT·Speed Index) 및 실패한 감사 상세를 반환합니다. 신규 검사는 **4 크레딧**이 소모되며, 동일 워크스페이스의 24시간 캐시 적중 시 **0 크레딧**, 실패나 시간 초과 시에는 크레딧이 차감되지 않습니다. 자세한 내용은 [SEO 및 AI 그로스 인텔리전스](/ko/docs/seo-and-ai)를 참고하세요. 사용자 지정 OAuth 2.1 클라이언트가 명시적 `resource` 파라미터를 지정할 경우 대상은 `https://a7s.ai/mcp`여야 합니다.
+
 ### Ask AI (19개 섹션 실시간 Markdown 패킷 + 읽기 전용 API 키)
 
 대시보드 상단 **Ask AI**에서 내장 Copilot과 바로 대화하거나 4가지 프리셋의 **19개 섹션 Markdown 패킷**(선택형 `stats:read` 키 포함)을 원클릭으로 복사할 수 있습니다.

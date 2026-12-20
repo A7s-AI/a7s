@@ -49,6 +49,9 @@ The script counts people, and AI agents that operate a browser. AI crawlers, and
 
 ## Next
 
+- [WordPress](/docs/wordpress): copy the tested PHP snippet to exclude logged-in users, previews, and feeds cleanly alongside page caching.
+- [Visitor journey](/docs/visitor-journey) and [Comparing with other tools](/docs/comparing-numbers): inspect each anonymous session's entry and exit pages, and reconcile numbers with other tools.
+- [SEO & AI Growth Intelligence](/docs/seo-and-ai): run asynchronous Live Lighthouse checks with Core Web Vitals and Copy Fix Prompts, or browse the read-only [SEO & AI demo](/share/demo/seo-ai).
 - [Custom events](/docs/custom-events): sign-ups, downloads, anything else you want counted.
 - [Revenue](/docs/revenue): connect Stripe, Creem, Waffo, or Dodo Payments with 365-day backfill, or report orders via API.
 - [Integrations](/docs/integrations): connect Google Search Console (16-mo + 4 SEO radars), Cloudflare edge/AI crawlers, GA4 history import, and payments — by hand or with an AI agent.

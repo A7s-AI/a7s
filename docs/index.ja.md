@@ -49,6 +49,9 @@ Google アカウントか、メールで届くコードを使って[新規登録
 
 ## 次のステップ
 
+- [WordPress](/ja/docs/wordpress)：ログイン済みユーザー・プレビュー・フィードを除外し、ページキャッシュと両立する検証済み PHP スニペット。
+- [訪問者ジャーニー](/ja/docs/visitor-journey)と[他ツールとの数値比較](/ja/docs/comparing-numbers)：セッションごとの入口・出口ページを確認し、他ツールとの差異を切り分けます。
+- [SEO & AI グロースインテリジェンス](/ja/docs/seo-and-ai)：Core Web Vitals と Copy Fix Prompt を備えた非同期 Live Lighthouse 計測や、読み取り専用 [SEO & AI デモ](/ja/share/demo/seo-ai)を試せます。
 - [カスタムイベント](/ja/docs/custom-events)：新規登録やダウンロードなど、数えたいあらゆる操作。
 - [収益](/ja/docs/revenue)：支払いを、それぞれの購入者を連れてきた流入元と並べて表示します。
 - [連携](/ja/docs/integrations)：Google Search Console・Cloudflare・GA4・Stripe / Creem / Waffo を手動または AI エージェントで連携します。

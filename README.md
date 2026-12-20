@@ -44,6 +44,12 @@
 
 [URL privacy](./docs/privacy-options.md) removes unneeded query parameters and fragments in the browser. Choose which campaign fields to keep, mask dynamic paths and skip an event with a synchronous callback. Use `a7s-privacy.js` or `a7s-quality-privacy.js`. Existing tags stay compatible until you replace and redeploy them. Configure cookieless mode independently.
 
+## SEO & AI Growth Intelligence, Live Lighthouse & Fix Prompts
+
+Switch any site to **SEO & AI** to audit `robots.txt` AI crawlers, `/llms.txt`, and JSON-LD, run asynchronous **Live Lighthouse** audits with Core Web Vitals and prioritized issues, and **Copy Fix Prompt** straight into Claude Code, Codex, or Cursor. Read the [SEO & AI guide](./docs/seo-and-ai.md) or explore the read-only [SEO & AI showcase (`demo.a7s.ai`)](https://a7s.ai/share/demo/seo-ai) without signing in.
+
+New guides: [WordPress (exclude logged-in users)](./docs/wordpress.md) · [Visitor journey (entry → exit pages)](./docs/visitor-journey.md) · [Comparing with other tools](./docs/comparing-numbers.md)
+
 ## See which visits included trusted input
 
 Disguised browser automation can pass the filters in [Plausible](https://plausible.io/docs/bot-traffic-filtering), [GA4](https://support.google.com/analytics/answer/18765056?hl=en) and A7s. [Try the Traffic quality example](https://a7s.ai/docs/traffic-quality) or [read the setup guide](./docs/traffic-quality.md). One optional script lets you investigate suspicious Direct traffic and filter whole visits without losing the landing page.
@@ -200,7 +206,8 @@ A7s Analytics 核心服务端与分析引擎代码不开源，但我们把 **MIT
 
 - **A7s Analytics 官网**：https://a7s.ai
 - **32 家竞品一手实测对比总览**：https://a7s.ai/zh/alternatives（含 [对比 Plausible](https://a7s.ai/zh/vs/plausible) · [对比 GA4](https://a7s.ai/zh/vs/google-analytics) · [对比 Fathom](https://a7s.ai/zh/vs/fathom) · [对比 Umami](https://a7s.ai/zh/vs/umami) · [对比 PostHog](https://a7s.ai/zh/vs/posthog) · [对比 DataFast](https://a7s.ai/zh/vs/datafast) · [对比百度统计](https://a7s.ai/zh/vs/baidu-tongji) · [对比 Peec AI](https://a7s.ai/zh/vs/peec-ai)）
-- **中文在线实时演示站（免登录）**：https://a7s.ai/zh/share/demo
+- **中文在线实时演示站（免登录）**：https://a7s.ai/zh/share/demo · [SEO & AI 只读演示](https://a7s.ai/zh/share/demo/seo-ai)
+- **新功能与热门文档**：[SEO & AI 与实时 Lighthouse（Copy Fix Prompt）](./docs/seo-and-ai.zh.md) · [WordPress 排除登录用户实测指南](./docs/wordpress.zh.md) · [访客路径（入口 → 出口页）](./docs/visitor-journey.zh.md) · [与其他工具对数](./docs/comparing-numbers.zh.md)
 - **中文接入与迁移文档**：https://a7s.ai/zh/docs/migrate
 - **版本更新日志**：[CHANGELOG.md](./CHANGELOG.md) · 公网版本接口：https://a7s.ai/api/version
 - **提交 Issue 反馈**：https://github.com/A7s-AI/a7s/issues/new/choose

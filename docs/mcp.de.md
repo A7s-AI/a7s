@@ -154,6 +154,8 @@ Für eine Schätzung zu `explore_ai_prompt` verwende `estimate_action_credits` m
 
 Mit `save_report` gespeicherte Berichte bleiben privat, bis sie im Dashboard freigegeben werden. Die JSON-kodierte HTML-Zeichenfolge darf einschließlich Anführungszeichen und Escape-Sequenzen 245.760 UTF-8-Bytes belegen. Die gesamte MCP-Anfrage ist auf 256 KiB begrenzt.
 
+`run_page_lighthouse` prüft eine öffentliche HTTP(S)-`url` (`mobile` oder `desktop`, Standard `mobile`), liefert Kategorie-Scores, Core Web Vitals (LCP, FCP, CLS, TBT, Speed Index) sowie fehlgeschlagene Audit-Details und kostet **4 Credits** pro neuer Prüfung (**0 Credits** bei einem 24-Stunden-Workspace-Cache-Treffer; bei Fehlern oder Zeitüberschreitungen werden keine Credits abgezogen). Siehe [SEO & AI Growth Intelligence](/de/docs/seo-and-ai). Eigene OAuth-2.1-Clients mit explizitem `resource`-Parameter müssen `https://a7s.ai/mcp` adressieren.
+
 ### Ask AI (19-teiliges Live-Markdown-Paket + Nur-Lese-API-Schlüssel)
 
 Klicke im Dashboard auf **Ask AI**, um direkt mit dem integrierten Copilot zu chatten oder ein **19-teiliges Markdown-Paket** mit 4 Analyse-Presets und optionalem `stats:read`-API-Schlüssel für eigene `curl`-Abfragen deines Agenten zu kopieren.

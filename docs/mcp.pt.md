@@ -154,6 +154,8 @@ Para estimar o custo de `explore_ai_prompt`, chame `estimate_action_credits` com
 
 Relatórios salvos com `save_report` ficam privados até serem compartilhados separadamente no painel. A string HTML em JSON, incluindo aspas e escapes, tem limite de 245.760 bytes UTF-8. A solicitação MCP inteira tem limite de 256 KiB.
 
+`run_page_lighthouse` audita uma `url` pública HTTP(S) (`mobile` ou `desktop`, padrão `mobile`), retorna notas por categoria, Core Web Vitals (LCP, FCP, CLS, TBT, Speed Index) e auditorias com falha, e custa **4 créditos** por verificação nova (**0 créditos** em acerto de cache de 24 horas no espaço de trabalho; falhas ou tempo limite excedido não descontam créditos). Veja [SEO e Inteligência de Crescimento IA](/pt/docs/seo-and-ai). Clientes OAuth 2.1 personalizados que enviarem um parâmetro `resource` explícito devem apontar para `https://a7s.ai/mcp`.
+
 ### Ask AI (pacote Markdown de 19 seções + chave API somente leitura)
 
 Clique em **Ask AI** no painel para conversar com o Copilot integrado ou copiar um **pacote Markdown de 19 seções** com 4 presets e chave `stats:read` opcional.

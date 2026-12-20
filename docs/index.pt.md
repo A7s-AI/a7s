@@ -49,6 +49,9 @@ O script conta pessoas e agentes de IA que operam um navegador. Rastreadores de 
 
 ## Próximos passos
 
+- [WordPress](/pt/docs/wordpress): copie o trecho PHP testado para excluir usuários conectados, pré-visualizações e feeds junto com o cache de páginas.
+- [Jornada do visitante](/pt/docs/visitor-journey) e [Comparar com outras ferramentas](/pt/docs/comparing-numbers): veja páginas de entrada e saída de cada sessão e entenda diferenças entre ferramentas.
+- [SEO e Inteligência de Crescimento IA](/pt/docs/seo-and-ai): execute auditorias Live Lighthouse assíncronas com Core Web Vitals e Copy Fix Prompt, ou abra a [demo de SEO & AI](/pt/share/demo/seo-ai).
 - [Eventos personalizados](/pt/docs/custom-events): cadastros, downloads e qualquer outra coisa que você queira contar.
 - [Receita](/pt/docs/revenue): pagamentos ao lado da origem que trouxe cada comprador.
 - [Integrações](/pt/docs/integrations): conecte Google Search Console, Cloudflare, GA4 e Stripe/Creem/Waffo/Dodo Payments, manualmente ou com um agente de IA.
