@@ -42,4 +42,4 @@ Schreiben Sie an [support@a7s.ai](mailto:support@a7s.ai) für alle privaten Anli
 - Übertragung von Workspaces, Kontowiederherstellung oder Löschanfragen
 - Sicherheitslücken oder Anfragen mit vertraulichen Daten
 
-> **Keine Geheimnisse in öffentlichen Issues:** Fügen Sie niemals Workspace-API-Schlüssel (`a7s_sk_...`), OAuth-Tokens, Webhook-Secrets oder private Freigabe-Tokens (`#auth=a7s_share_...`) in GitHub-Issues oder Pull Requests ein.
+> **Keine Geheimnisse in öffentlichen Issues:** Fügen Sie niemals Server-Secret-Keys (`a7s_sk_...`), Workspace-API-Schlüssel (`a7s_...`), OAuth-Tokens, Webhook-Secrets oder private Freigabe-Tokens (`#auth=a7s_share_...`) in GitHub-Issues oder Pull Requests ein.

@@ -16,6 +16,8 @@ Ao comparar, compare visualizações com visualizações e confira se está na v
 
 É a causa de diferença mais comum em sites WordPress. **A A7s não sabe se alguém está conectado ao WordPress.** Quando você ou sua equipe navegam pelo site conectados, ou abrem a pré-visualização de um post, a A7s conta essas visualizações como qualquer outra.
 
+A A7s também não tem uma configuração por site para excluir endereços IP ou usuários conectados: por projeto, ela não armazena os endereços IP dos visitantes nem tem como saber quem está conectado ao seu site.
+
 Os plugins de estatísticas do WordPress costumam deixá-las de fora por padrão:
 
 - O **Jetpack Stats** não conta usuários conectados, a menos que você escolha funções para contar, e não conta pré-visualizações de posts.
@@ -63,6 +65,7 @@ As mesmas perguntas valem para o Google Analytics: se ele espera o consentimento
 1. Escolha **um dia completo** já encerrado e coloque a A7s e a outra ferramenta no **mesmo fuso horário e nas mesmas datas**.
 2. Compare **visualizações com visualizações**, na visão **Pessoas** da A7s. Deixe de lado as contagens de visitantes.
 3. Anote quais navegadores seus estão conectados ao WordPress e se a outra ferramenta exclui usuários conectados ou administradores.
-4. Abra uma **janela anônima** sem bloqueador de conteúdo e sem login. Visite três páginas. Veja quantas visualizações cada ferramenta registra; na A7s, em **Tempo real**.
+4. Abra uma **janela anônima** sem bloqueador de conteúdo e sem login. Visite três páginas. Veja quantas visualizações cada ferramenta registra; na A7s, em **Tempo real** — clique na visita no fluxo ao vivo para abrir a [Jornada do visitante](/pt/docs/visitor-journey) e conferir a página de entrada, a de saída e a duração.
 5. Repita com um bloqueador de conteúdo ativo e com uma aba aberta em segundo plano.
-6. Se nos perguntar sobre uma diferença, diga qual ferramenta, qual métrica, quais datas e fuso horário e quais exclusões a outra ferramenta tem configuradas. Escreva para [support@a7s.ai](mailto:support@a7s.ai).
+6. Se a diferença parecer um pico de visitas diretas de página única ou possível automação, confira [Qualidade do tráfego](/pt/docs/traffic-quality) para separar visitas com interação confiável de tráfego direto suspeito de automação.
+7. Se nos perguntar sobre uma diferença, diga qual ferramenta, qual métrica, quais datas e fuso horário e quais exclusões a outra ferramenta tem configuradas. Escreva para [support@a7s.ai](mailto:support@a7s.ai).

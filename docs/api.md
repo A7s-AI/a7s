@@ -230,7 +230,11 @@ A payment carries its source, channel, landing page and country only: under a fi
 
 ## Answers
 
-Answers are JSON, and can be reused for 30 seconds. Every answer about a range tells you, in `meta`:
+Answers are JSON. Responses of 1 KiB or more support `Accept-Encoding: br` (preferred) and `gzip` — send `Accept-Encoding: br, gzip` (or `curl --compressed`) to reduce transfer size on large breakdowns and time series.
+
+Successful answers are cached briefly for fast repeat reads: client `Cache-Control` allows reuse for 30 seconds on authenticated requests (and `no-store` for password-protected share links). On the server, realtime endpoints refresh within 10 seconds, active ranges including today refresh within 15–60 seconds, and closed historical ranges or Search Console / Cloudflare views stay cached longer and invalidate automatically after new imports or syncs. Traffic quality breakdowns always revalidate without serving stale snapshots.
+
+Every answer about a range tells you, in `meta`:
 
 | Field | Meaning |
 | --- | --- |

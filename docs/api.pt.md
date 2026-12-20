@@ -193,7 +193,11 @@ Um pagamento carrega só a origem, o canal, a página de entrada e o país: com 
 
 ## Respostas
 
-As respostas são em JSON e podem ser reutilizadas por 30 segundos. Toda resposta sobre um intervalo informa, em `meta`:
+As respostas são em JSON. Respostas de 1 KiB ou mais oferecem suporte a `Accept-Encoding: br` (preferencial) e `gzip` — envie `Accept-Encoding: br, gzip` (ou `curl --compressed`) para reduzir o volume transferido em detalhamentos grandes e séries temporais.
+
+Respostas bem-sucedidas ficam em cache por pouco tempo para acelerar leituras repetidas: o `Cache-Control` permite reutilização no cliente por 30 segundos em requisições autenticadas (e `no-store` para links de compartilhamento protegidos por senha). No servidor, os endpoints em tempo real atualizam em até ~10 segundos, intervalos que incluem o dia atual atualizam entre 15 e 60 segundos, e intervalos históricos encerrados ou visões do Search Console / Cloudflare permanecem em cache por mais tempo, sendo invalidados automaticamente após novas importações ou sincronizações. Os detalhamentos de qualidade do tráfego são sempre revalidados, sem retornar instantâneos desatualizados.
+
+Toda resposta sobre um intervalo informa, em `meta`:
 
 | Campo | Significado |
 | --- | --- |

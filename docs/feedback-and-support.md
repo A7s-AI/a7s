@@ -42,4 +42,4 @@ Write to [support@a7s.ai](mailto:support@a7s.ai) for anything private:
 - Workspace ownership transfers, account recovery, or data deletion requests
 - Security vulnerabilities or anything that involves private data
 
-> **Keep secrets out of public issues:** never paste workspace API keys (`a7s_sk_...`), OAuth tokens, webhook signing secrets, or private share tokens (`#auth=a7s_share_...`) into GitHub issues or pull requests.
+> **Keep secrets out of public issues:** never paste server secret keys (`a7s_sk_...`), workspace API keys (`a7s_...`), OAuth tokens, webhook signing secrets, or private share tokens (`#auth=a7s_share_...`) into GitHub issues or pull requests.

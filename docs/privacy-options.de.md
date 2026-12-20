@@ -50,7 +50,9 @@ window.filterA7s = function (event) {
 };
 ```
 
-Die Funktion erhält `name`, `url`, `referrer` und `props` nach der Filterung. Lassen Sie den Namen unverändert. Sie können die absolute URL innerhalb desselben Ursprungs oder die Eigenschaften ändern und das Ereignis zurückgeben. Anschließend werden URLs erneut gefiltert. `null` oder `false` verwirft das Ereignis. Auch bei fehlender Funktion, Fehler, Promise oder ungültiger Rückgabe entfällt die Übermittlung.
+Die Funktion erhält `name`, `url`, `referrer` und `props` nach der Filterung. Lassen Sie den Namen unverändert. Sie können die absolute URL innerhalb desselben Ursprungs oder die Eigenschaften ändern und das Ereignis zurückgeben. Anschließend werden URLs erneut gefiltert. `null` oder `false` verwirft das Ereignis.
+
+> **Warnung:** Bei fehlender Funktion, einem Fehler, einem Promise oder einer ungültigen Rückgabe entfällt die Übermittlung stillschweigend. **Definieren Sie diese Funktion niemals nur für angemeldete Nutzer — sonst werden alle nicht angemeldeten Besucher übersprungen und die gesamte Website wird nicht mehr gezählt.** Definieren Sie die Funktion auf jeder Seite so, dass sie für normale Besucher das Ereignis und für auszuschließende Besuche `null` zurückgibt.
 
 ## Anfragen prüfen
 

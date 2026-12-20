@@ -89,17 +89,17 @@ Add everything after the first line (`<?php`) to the end of your theme's `functi
 
 ### With a code snippets plugin
 
-In a plugin for PHP snippets, create a PHP snippet, paste everything after the first line (`<?php`), let it run everywhere and activate it. We tested this with Code Snippets 4.2.0; other snippet plugins are not verified.
+In a plugin for PHP snippets, create a PHP snippet, paste everything after the first line (`<?php`), let it run everywhere and activate it. We tested this with Code Snippets 4.2.0; similar plugins such as WPCode work much the same way but have not been individually verified, so be sure to verify using the **Check it** steps below.
 
 ## Decide per user
 
-To decide for each logged-in user, add a filter. It receives whether the user would be left out and the user. This one counts administrators and leaves out every other logged-in user:
+To decide for each logged-in user, add a filter. It receives the default decision (`$skip`, initially derived from `$a7s_skip_roles`) and the user. This example returns an explicit boolean so it counts administrators and leaves out every other logged-in user, even if `$a7s_skip_roles` lists only specific roles (returning `$skip` instead would preserve that list's decision):
 
 ```php
 add_filter(
 	'a7s_skip_logged_in_user',
 	function ( $skip, $user ) {
-		return in_array( 'administrator', (array) $user->roles, true ) ? false : $skip;
+		return ! in_array( 'administrator', (array) $user->roles, true );
 	},
 	10,
 	2

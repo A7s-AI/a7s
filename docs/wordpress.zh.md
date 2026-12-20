@@ -89,17 +89,17 @@ A7s 每个页面只运行一次，所以两个标签并不会把一次访问算�
 
 ### 用代码片段插件
 
-在 PHP 代码片段类插件里新建一个 PHP 片段，粘贴代码第一行（`<?php`）之后的全部内容，设为在所有地方运行并启用。我们用 Code Snippets 4.2.0 测试过；其他代码片段插件未验证。
+在 PHP 代码片段类插件里新建一个 PHP 片段，粘贴代码第一行（`<?php`）之后的全部内容，设为在所有地方运行并启用。我们用 Code Snippets 4.2.0 测试过；WPCode 等常见同类插件用法类似但尚未逐一实测，请务必按下方「自查」步骤验证。
 
 ## 按用户逐个决定
 
-如果想对每个已登录用户单独决定，可以加一个过滤器。它会收到「该用户是否会被排除」和用户对象。下面这段会统计管理员，排除其他所有已登录用户：
+如果想对每个已登录用户单独决定，可以加一个过滤器。它会收到默认判定结果（`$skip`，初始值来自 `$a7s_skip_roles`）和用户对象。下面这段显式返回布尔值，因此即使上面配置了 `$a7s_skip_roles` 角色列表，也会统计管理员并排除其他所有已登录用户（如果返回 `$skip`，则只会沿用该列表的排除结果）：
 
 ```php
 add_filter(
 	'a7s_skip_logged_in_user',
 	function ( $skip, $user ) {
-		return in_array( 'administrator', (array) $user->roles, true ) ? false : $skip;
+		return ! in_array( 'administrator', (array) $user->roles, true );
 	},
 	10,
 	2

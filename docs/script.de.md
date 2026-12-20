@@ -85,6 +85,14 @@ localStorage.setItem('a7s_ignore', 'true');
 
 Ab dann sendet dieser Browser nichts mehr für diese Website. Entfernen Sie den Eintrag, um wieder gezählt zu werden.
 
+A7s hat keine Website-Einstellung zum Ausschließen von IP-Adressen oder angemeldeten Nutzern. Um Ihr Team oder angemeldete Nutzer geräteübergreifend auszuschließen:
+
+- **WordPress:** Nutzen Sie das getestete Snippet in der [WordPress-Anleitung](/de/docs/wordpress), um das Tag für angemeldete Nutzer, Vorschauen und Feeds wegzulassen.
+- **Andere serverseitige Frameworks** (z. B. Rails, Django, Laravel oder Next.js SSR): Geben Sie das A7s-`<script>`-Tag in Ihrem Layout für angemeldete Nutzer serverseitig gar nicht erst aus.
+- **Clientseitige Filterung:** Verwenden Sie `data-before-send` unter [Datenschutzoptionen](/de/docs/privacy-options), um für auszuschließende Besuche `null` zurückzugeben (definieren Sie die Funktion auf jeder Seite).
+
+Weitere Hinweise zu Ausschlüssen und zur Prüfung finden Sie unter [Vergleich mit anderen Tools](/de/docs/comparing-numbers).
+
 ## Ein Proxy auf Ihrer eigenen Domain
 
 Manche Content-Blocker stoppen Anfragen an Drittanbieter-Analysedomains. Wenn Sie Skript und Event-Endpunkt über Ihre eigene Domain ausliefern möchten, richten Sie das Tag auf Ihre Proxy-Pfade aus:

@@ -193,7 +193,11 @@ Eine Zahlung trägt nur ihre Quelle, ihren Kanal, ihre Einstiegsseite und ihr La
 
 ## Antworten
 
-Antworten sind JSON und dürfen 30 Sekunden lang wiederverwendet werden. Jede Antwort zu einem Zeitraum sagt Ihnen in `meta`:
+Antworten sind JSON. Ab einer Größe von 1 KiB unterstützen Antworten `Accept-Encoding: br` (bevorzugt) und `gzip` — senden Sie `Accept-Encoding: br, gzip` (oder `curl --compressed`), um die Übertragungsgröße bei großen Ranglisten und Zeitreihen zu verringern.
+
+Erfolgreiche Antworten werden kurzzeitig zwischengespeichert, um wiederholte Abfragen zu beschleunigen: `Cache-Control` erlaubt bei authentifizierten Anfragen eine clientseitige Wiederverwendung für 30 Sekunden (und setzt `no-store` für passwortgeschützte Freigabelinks). Serverseitig aktualisieren sich Echtzeit-Endpunkte innerhalb von etwa 10 Sekunden, laufende Zeiträume einschließlich heute innerhalb von 15–60 Sekunden, und abgeschlossene historische Zeiträume sowie Search-Console- oder Cloudflare-Ansichten bleiben länger im Cache und werden nach neuen Importen oder Synchronisierungen automatisch ungültig. Aufschlüsselungen nach Traffic-Qualität werden stets neu validiert und liefern keine veralteten Momentaufnahmen.
+
+Jede Antwort zu einem Zeitraum sagt Ihnen in `meta`:
 
 | Feld | Bedeutung |
 | --- | --- |

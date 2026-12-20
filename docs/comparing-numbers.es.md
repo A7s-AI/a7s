@@ -16,6 +16,8 @@ Al comparar, compara páginas vistas con páginas vistas y asegúrate de estar e
 
 Es la causa de diferencia más habitual en sitios WordPress. **A7s no sabe si alguien ha iniciado sesión en WordPress.** Cuando tú o tu equipo navegáis por el sitio con la sesión iniciada, o abrís la vista previa de una entrada, A7s cuenta esas páginas vistas como cualquier otra.
 
+A7s tampoco tiene un ajuste a nivel de sitio para excluir direcciones IP o usuarios con sesión iniciada: por diseño no guarda las IP de los visitantes ni conoce el estado de inicio de sesión de tu sitio.
+
 Los plugins de estadísticas de WordPress suelen dejarlas fuera de forma predeterminada:
 
 - **Jetpack Stats** no cuenta a los usuarios con sesión iniciada salvo que elijas roles para contar, y no cuenta las vistas previas de entradas.
@@ -63,6 +65,7 @@ Las mismas preguntas valen para Google Analytics: si espera el consentimiento, s
 1. Elige **un día completo** ya terminado y pon A7s y la otra herramienta en **la misma zona horaria y las mismas fechas**.
 2. Compara **páginas vistas con páginas vistas**, en la vista **Personas** de A7s. Deja de lado los recuentos de visitantes.
 3. Anota cuáles de tus navegadores tienen la sesión de WordPress iniciada y si la otra herramienta excluye a usuarios con sesión iniciada o administradores.
-4. Abre una **ventana privada** sin bloqueador de contenido y sin iniciar sesión. Visita tres páginas. Comprueba cuántas páginas vistas registra cada herramienta; en A7s, en **Tiempo real**.
+4. Abre una **ventana privada** sin bloqueador de contenido y sin iniciar sesión. Visita tres páginas. Comprueba cuántas páginas vistas registra cada herramienta; en A7s, en **Tiempo real** — haz clic en la visita del flujo en vivo para abrir su [Recorrido del visitante](/es/docs/visitor-journey) y comprobar la página de entrada, la de salida y la duración.
 5. Repite con un bloqueador de contenido activo y con una pestaña abierta en segundo plano.
-6. Si nos preguntas por una diferencia, dinos qué herramienta, qué métrica, qué fechas y zona horaria, y qué exclusiones tiene configuradas la otra herramienta. Escribe a [support@a7s.ai](mailto:support@a7s.ai).
+6. Si la diferencia parece deberse a visitas directas de una sola página o posible automatización, revisa [Calidad del tráfico](/es/docs/traffic-quality) para separar las visitas con interacción de confianza del tráfico directo sospechoso de ser automatizado.
+7. Si nos preguntas por una diferencia, dinos qué herramienta, qué métrica, qué fechas y zona horaria, y qué exclusiones tiene configuradas la otra herramienta. Escribe a [support@a7s.ai](mailto:support@a7s.ai).

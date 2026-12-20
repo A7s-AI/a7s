@@ -33,7 +33,7 @@ Para cada sesión, la más reciente primero:
 
 Todas las horas se muestran en la zona horaria del sitio, que el recorrido indica arriba. Puedes cambiarla en la configuración del sitio.
 
-El recorrido mira 30 días atrás en el plan Free, 365 días en Indie y 90 días en Pro, y lista los últimos 250 eventos del visitante en ese periodo. Si tiene más, el recorrido lo indica. Los eventos más antiguos quedan fuera, pero las páginas de entrada y salida, las duraciones y los totales siguen abarcando cada sesión completa.
+El recorrido mira 30 días atrás en el plan Free, 365 días en Indie y 90 días en Pro, y lista los últimos 250 eventos del visitante en ese periodo. Si tiene más, el recorrido lo indica. Los eventos más antiguos quedan fuera, pero las páginas de entrada y salida, las duraciones y los totales siguen abarcando cada sesión completa. Cuando se recortan eventos, la fuente de la primera visita mostrada arriba se basa en el evento (o pedido) más antiguo de la lista.
 
 ## Qué no muestra
 

@@ -50,7 +50,9 @@ window.filterA7s = function (event) {
 };
 ```
 
-A função recebe `name`, `url`, `referrer` e `props` após a filtragem. Mantenha o nome. Você pode alterar a URL absoluta da mesma origem ou as propriedades e devolver o evento. A URL é filtrada novamente. Devolva `null` ou `false` para cancelar. Se a função estiver ausente, falhar ou devolver uma promessa ou um resultado inválido, o evento será ignorado.
+A função recebe `name`, `url`, `referrer` e `props` após a filtragem. Mantenha o nome. Você pode alterar a URL absoluta da mesma origem ou as propriedades e devolver o evento. A URL é filtrada novamente. Devolva `null` ou `false` para cancelar.
+
+> **Aviso:** Se a função estiver ausente, lançar erro ou devolver uma Promise ou um resultado inválido, o envio é ignorado silenciosamente. **Nunca defina essa função apenas para usuários conectados — caso contrário, todos os visitantes não conectados terão o envio ignorado e o site inteiro deixará de ser contado.** Defina-a em todas as páginas para devolver o evento para visitantes comuns e `null` para visitas que você deseja excluir.
 
 ## Verificar as solicitações
 

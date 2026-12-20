@@ -33,7 +33,7 @@ Para cada sessão, a mais recente primeiro:
 
 Todos os horários aparecem no fuso horário do site, que a jornada informa no topo. Altere-o nas configurações do site.
 
-A jornada olha 30 dias para trás no plano Free, 365 dias no Indie e 90 dias no Pro, e lista os últimos 250 eventos do visitante nesse período. Quando há mais, a jornada avisa. Os eventos mais antigos ficam de fora, mas as páginas de entrada e saída, as durações e os totais continuam cobrindo cada sessão inteira.
+A jornada olha 30 dias para trás no plano Free, 365 dias no Indie e 90 dias no Pro, e lista os últimos 250 eventos do visitante nesse período. Quando há mais, a jornada avisa. Os eventos mais antigos ficam de fora, mas as páginas de entrada e saída, as durações e os totais continuam cobrindo cada sessão inteira. Quando há truncamento, a fonte da primeira visita exibida no topo baseia-se no evento (ou pedido) mais antigo listado.
 
 ## O que não mostra
 

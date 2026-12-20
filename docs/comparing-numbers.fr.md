@@ -16,6 +16,8 @@ Pour comparer, comparez des vues avec des vues, dans la vue Humains.
 
 C'est la cause d'écart la plus fréquente sur les sites WordPress. **A7s ne sait pas si quelqu'un est connecté à WordPress.** Quand vous ou votre équipe parcourez le site en étant connectés, ou ouvrez l'aperçu d'un article, A7s compte ces vues comme les autres.
 
+A7s ne propose pas non plus de réglage par site pour exclure des adresses IP ou les utilisateurs connectés : par conception, A7s ne stocke pas les adresses IP des visiteurs et ignore l'état de connexion de votre site.
+
 Les extensions de statistiques WordPress les excluent généralement par défaut :
 
 - **Jetpack Stats** ne compte pas les utilisateurs connectés, sauf si vous choisissez des rôles à compter, et ne compte pas les aperçus d'articles.
@@ -63,6 +65,7 @@ Les mêmes questions s'appliquent à Google Analytics : attend-il le consentemen
 1. Choisissez **une journée complète** terminée et réglez A7s et l'autre outil sur **le même fuseau horaire et les mêmes dates**.
 2. Comparez **des vues avec des vues**, dans la vue **Humains** d'A7s. Laissez les nombres de visiteurs de côté.
 3. Notez lesquels de vos navigateurs sont connectés à WordPress, et si l'autre outil exclut les utilisateurs connectés ou les administrateurs.
-4. Ouvrez une **fenêtre privée** sans bloqueur de contenu et sans être connecté. Visitez trois pages. Vérifiez combien de vues chaque outil enregistre ; dans A7s, sous **Temps réel**.
+4. Ouvrez une **fenêtre privée** sans bloqueur de contenu et sans être connecté. Visitez trois pages. Vérifiez combien de vues chaque outil enregistre ; dans A7s, sous **Temps réel** — cliquez sur la visite dans le flux en direct pour ouvrir son [Parcours du visiteur](/fr/docs/visitor-journey) et vérifier la page d'entrée, la page de sortie et la durée.
 5. Recommencez avec un bloqueur de contenu activé, puis avec un onglet ouvert en arrière-plan.
-6. Si vous nous interrogez sur un écart, indiquez l'outil, la mesure, les dates et le fuseau horaire, et les exclusions configurées dans l'autre outil. Écrivez à [support@a7s.ai](mailto:support@a7s.ai).
+6. Si l'écart ressemble à un pic d'accès directs d'une seule page ou à un trafic automatisé suspect, consultez [Qualité du trafic](/fr/docs/traffic-quality) pour distinguer les visites avec interaction de confiance du trafic direct suspecté d'automatisation.
+7. Si vous nous interrogez sur un écart, indiquez l'outil, la mesure, les dates et le fuseau horaire, et les exclusions configurées dans l'autre outil. Écrivez à [support@a7s.ai](mailto:support@a7s.ai).

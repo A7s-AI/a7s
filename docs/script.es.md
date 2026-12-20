@@ -85,6 +85,14 @@ localStorage.setItem('a7s_ignore', 'true');
 
 A partir de ese momento ese navegador no enviará nada para el sitio. Elimina esa entrada para volver a contarte.
 
+A7s no tiene un ajuste a nivel de sitio para excluir direcciones IP o usuarios con sesión iniciada. Para excluir a tu equipo o a usuarios con sesión iniciada en todos los dispositivos:
+
+- **WordPress:** usa el fragmento probado de la [guía de WordPress](/es/docs/wordpress) para omitir la etiqueta en usuarios con sesión iniciada, vistas previas y feeds.
+- **Otros frameworks renderizados en servidor** (como Rails, Django, Laravel o Next.js SSR): omite la etiqueta `<script>` de A7s en tu plantilla cuando la solicitud pertenezca a un usuario autenticado.
+- **Filtrado en el navegador:** usa `data-before-send` en [Opciones de privacidad](/es/docs/privacy-options) para devolver `null` en las visitas excluidas (define la función en todas las páginas).
+
+Consulta [Comparar con otras herramientas](/es/docs/comparing-numbers) para ver todos los detalles de exclusión y cómo comprobarlo.
+
 ## Un proxy en tu propio dominio
 
 Algunos bloqueadores de contenido detienen las solicitudes enviadas directamente a dominios de analítica de terceros. Para servir tanto el script como el endpoint de eventos desde tu propio origen, apunta la etiqueta a las rutas de tu proxy:

@@ -50,7 +50,9 @@ window.filterA7s = function (event) {
 };
 ```
 
-The function receives `name`, `url`, `referrer` and `props` after filtering. Keep the name unchanged. Return the event with any changes to its same-origin absolute URL or properties. The URL rules run again. Returning `null` or `false` cancels the event. A missing function, an error, a Promise or an invalid result also skips delivery.
+The function receives `name`, `url`, `referrer` and `props` after filtering. Keep the name unchanged. Return the event with any changes to its same-origin absolute URL or properties. The URL rules run again. Returning `null` or `false` cancels the event.
+
+> **Warning:** A missing function, a thrown error, a Promise, or an invalid return value silently skips delivery. **Never define this function only for logged-in users — otherwise every logged-out visitor will skip delivery and the entire site will stop being counted.** Define it on every page so it returns the event for ordinary visitors and `null` for visits you want to exclude.
 
 ## Check the actual requests
 

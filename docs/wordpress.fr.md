@@ -89,17 +89,17 @@ Ajoutez tout ce qui suit la première ligne (`<?php`) à la fin du `functions.ph
 
 ### Avec une extension d'extraits de code
 
-Dans une extension d'extraits PHP, créez un extrait PHP, collez tout ce qui suit la première ligne (`<?php`), faites-le s'exécuter partout et activez-le. Nous l'avons testé avec Code Snippets 4.2.0 ; les autres extensions d'extraits ne sont pas vérifiées.
+Dans une extension d'extraits PHP, créez un extrait PHP, collez tout ce qui suit la première ligne (`<?php`), faites-le s'exécuter partout et activez-le. Nous l'avons testé avec Code Snippets 4.2.0 ; les extensions similaires comme WPCode fonctionnent de façon comparable mais n'ont pas été vérifiées une à une — vérifiez donc toujours avec les étapes de la section **Vérifier** ci-dessous.
 
 ## Décider par utilisateur
 
-Pour décider pour chaque utilisateur connecté, ajoutez un filtre. Il reçoit l'information indiquant si l'utilisateur serait exclu, et l'utilisateur. Celui-ci compte les administrateurs et exclut tous les autres utilisateurs connectés :
+Pour décider pour chaque utilisateur connecté, ajoutez un filtre. Il reçoit la décision par défaut (`$skip`, initialement calculée à partir de `$a7s_skip_roles`) et l'utilisateur. Cet exemple renvoie un booléen explicite afin de compter les administrateurs et d'exclure tous les autres utilisateurs connectés, même si `$a7s_skip_roles` ne liste que certains rôles (renvoyer `$skip` conserverait seulement le résultat de cette liste) :
 
 ```php
 add_filter(
 	'a7s_skip_logged_in_user',
 	function ( $skip, $user ) {
-		return in_array( 'administrator', (array) $user->roles, true ) ? false : $skip;
+		return ! in_array( 'administrator', (array) $user->roles, true );
 	},
 	10,
 	2

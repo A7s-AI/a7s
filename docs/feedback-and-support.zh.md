@@ -42,4 +42,4 @@ A7s 的全套官方文档（覆盖 8 种语言）与公开问题追踪托管在 
 - 工作区所有权变更、账号找回或隐私数据删除请求
 - 安全漏洞披露或任何不宜公开讨论的敏感情况
 
-> **安全提醒：**切勿在公开的 GitHub Issue 或 Pull Request 中粘贴工作区 API 密钥（`a7s_sk_...`）、OAuth 令牌、Webhook 签名密钥或私有分享令牌（`#auth=a7s_share_...`）。
+> **安全提醒：**切勿在公开的 GitHub Issue 或 Pull Request 中粘贴服务端采集密钥（`a7s_sk_...`）、工作区 API 密钥（`a7s_...`）、OAuth 令牌、Webhook 签名密钥或私有分享令牌（`#auth=a7s_share_...`）。

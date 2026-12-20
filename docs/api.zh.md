@@ -230,7 +230,11 @@ filter=country:is:US&filter=page:contains:/docs&filter=page:is_not:/admin
 
 ## 返回结果
 
-返回的都是 JSON，可以缓存 30 秒。凡是涉及时段的返回结果，都会在 `meta` 里说明：
+接口返回 JSON。响应体达到或超过 1 KiB 时自动支持压缩协商（优先 `br`，回退 `gzip`）；调用大体积明细或时间序列接口时，建议发送 `Accept-Encoding: br, gzip`（或使用 `curl --compressed`）以减少传输体积。
+
+成功响应会做短时缓存以加速重复读取：带凭证请求的 `Cache-Control` 允许客户端复用 30 秒（带密码的分享链接始终为 `no-store`）。服务端实时接口约 10 秒刷新，包含当日的范围约 15–60 秒刷新，已完结历史日期以及 Search Console / Cloudflare 视图缓存时间更长，并在新数据导入或同步完成后自动失效。流量质量分组始终重新校验，不返回陈旧快照。
+
+凡是涉及时段的返回结果，都会在 `meta` 里说明：
 
 | 字段 | 含义 |
 | --- | --- |

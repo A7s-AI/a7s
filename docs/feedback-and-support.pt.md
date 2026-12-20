@@ -42,4 +42,4 @@ Escreva para [support@a7s.ai](mailto:support@a7s.ai) para assuntos privados:
 - Transferência de workspace, recuperação de conta ou pedidos de exclusão de dados
 - Vulnerabilidades de segurança ou qualquer tema com dados confidenciais
 
-> **Não exponha segredos em issues públicas:** nunca cole chaves de API de workspace (`a7s_sk_...`), tokens OAuth, segredos de assinatura de webhook ou tokens privados de links compartilhados (`#auth=a7s_share_...`) em issues ou pull requests no GitHub.
+> **Não exponha segredos em issues públicas:** nunca cole chaves secretas de servidor (`a7s_sk_...`), chaves de API de workspace (`a7s_...`), tokens OAuth, segredos de assinatura de webhook ou tokens privados de links compartilhados (`#auth=a7s_share_...`) em issues ou pull requests no GitHub.

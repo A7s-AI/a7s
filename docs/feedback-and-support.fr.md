@@ -42,4 +42,4 @@ Chaque page de `a7s.ai/fr/docs` — y compris son endpoint `.md` destiné aux ag
 - Transfert d’espace de travail, récupération de compte ou demande de suppression de données
 - Faille de sécurité ou tout sujet impliquant des données confidentielles
 
-> **Ne partagez aucun secret dans un ticket public :** ne collez jamais de clé API d’espace de travail (`a7s_sk_...`), de jeton OAuth, de secret de signature de webhook ni de jeton de lien de partage privé (`#auth=a7s_share_...`) dans un ticket ou une pull request GitHub.
+> **Ne partagez aucun secret dans un ticket public :** ne collez jamais de clé secrète serveur (`a7s_sk_...`), de clé API d’espace de travail (`a7s_...`), de jeton OAuth, de secret de signature de webhook ni de jeton de lien de partage privé (`#auth=a7s_share_...`) dans un ticket ou une pull request GitHub.

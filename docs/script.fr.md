@@ -85,6 +85,14 @@ localStorage.setItem('a7s_ignore', 'true');
 
 Dès lors, ce navigateur n’envoie plus rien pour le site. Supprimez l’entrée pour être de nouveau compté.
 
+A7s ne dispose pas de réglage par site pour exclure des adresses IP ou les utilisateurs connectés. Pour exclure votre équipe ou les utilisateurs connectés sur tous les appareils :
+
+- **WordPress :** utilisez l’extrait testé du [guide WordPress](/fr/docs/wordpress) pour ne pas afficher la balise aux utilisateurs connectés, ni sur les aperçus et les flux.
+- **Autres frameworks rendus côté serveur** (comme Rails, Django, Laravel ou Next.js SSR) : n’émettez tout simplement pas la balise `<script>` A7s dans votre gabarit pour les utilisateurs connectés.
+- **Filtrage côté navigateur :** utilisez `data-before-send` dans [Options de confidentialité](/fr/docs/privacy-options) pour renvoyer `null` pour les visites à exclure (définissez la fonction sur chaque page).
+
+Voir [Comparer avec d'autres outils](/fr/docs/comparing-numbers) pour tous les détails sur les exclusions et leur vérification.
+
 ## Un proxy sur votre propre domaine
 
 Certains bloqueurs de contenu arrêtent les requêtes adressées directement aux domaines d’analyse tiers. Pour servir à la fois le script et le point de collecte depuis votre propre origine, pointez la balise vers les chemins de votre proxy :

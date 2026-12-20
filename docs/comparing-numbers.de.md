@@ -16,6 +16,8 @@ Vergleichen Sie Aufrufe mit Aufrufen und achten Sie darauf, die Ansicht Menschen
 
 Das ist auf WordPress-Websites die häufigste Ursache. **A7s weiß nicht, ob jemand in WordPress angemeldet ist.** Wenn Sie oder Ihr Team die Website angemeldet besuchen oder eine Beitragsvorschau öffnen, zählt A7s diese Aufrufe wie alle anderen.
 
+A7s hat außerdem keine Website-Einstellung, um IP-Adressen oder angemeldete Nutzer auszuschließen: A7s speichert keine Besucher-IP-Adressen und kennt den Anmeldestatus Ihrer Website nicht.
+
 WordPress-Statistik-Plugins lassen sie in der Standardeinstellung meist weg:
 
 - **Jetpack Stats** zählt angemeldete Nutzer nicht, solange Sie keine Rollen zum Zählen auswählen, und zählt keine Beitragsvorschauen.
@@ -63,6 +65,7 @@ Dieselben Fragen gelten für Google Analytics: Wartet es auf eine Einwilligung, 
 1. Wählen Sie **einen vollen, abgeschlossenen Tag** und stellen Sie A7s und das andere Tool auf **dieselbe Zeitzone und dieselben Daten**.
 2. Vergleichen Sie **Aufrufe mit Aufrufen** in der A7s-Ansicht **Menschen**. Lassen Sie Besucherzahlen beiseite.
 3. Notieren Sie, welche Ihrer Browser in WordPress angemeldet sind und ob das andere Tool angemeldete Nutzer oder Administratoren auslässt.
-4. Öffnen Sie ein **privates Fenster** ohne Inhaltsblocker und ohne Anmeldung. Besuchen Sie drei Seiten. Prüfen Sie, wie viele Aufrufe jedes Tool erfasst, in A7s unter **Echtzeit**.
+4. Öffnen Sie ein **privates Fenster** ohne Inhaltsblocker und ohne Anmeldung. Besuchen Sie drei Seiten. Prüfen Sie, wie viele Aufrufe jedes Tool erfasst, in A7s unter **Echtzeit** — klicken Sie im Live-Stream auf den Besuch, um seinen [Besucherpfad](/de/docs/visitor-journey) zu öffnen und Einstiegsseite, Ausstiegsseite sowie Dauer zu prüfen.
 5. Wiederholen Sie das mit eingeschaltetem Inhaltsblocker und mit einem im Hintergrund geöffneten Tab.
-6. Wenn Sie uns zu einem Unterschied fragen, nennen Sie das Tool, die Kennzahl, Daten und Zeitzone und die Ausschlusseinstellungen des anderen Tools. Schreiben Sie an [support@a7s.ai](mailto:support@a7s.ai).
+6. Wenn der Unterschied wie eine Spitze bei einseitigen Direktzugriffen oder mutmaßlicher Automatisierung aussieht, prüfen Sie [Traffic-Qualität](/de/docs/traffic-quality), um Besuche mit vertrauenswürdiger Eingabe von verdächtigem Direct-Traffic zu trennen.
+7. Wenn Sie uns zu einem Unterschied fragen, nennen Sie das Tool, die Kennzahl, Daten und Zeitzone und die Ausschlusseinstellungen des anderen Tools. Schreiben Sie an [support@a7s.ai](mailto:support@a7s.ai).

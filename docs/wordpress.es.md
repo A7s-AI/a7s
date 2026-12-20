@@ -89,17 +89,17 @@ Añade todo lo que va después de la primera línea (`<?php`) al final del `func
 
 ### Con un plugin de fragmentos de código
 
-En un plugin de fragmentos PHP, crea un fragmento PHP, pega todo lo que va después de la primera línea (`<?php`), haz que se ejecute en todas partes y actívalo. Lo probamos con Code Snippets 4.2.0; otros plugins de fragmentos no están verificados.
+En un plugin de fragmentos PHP, crea un fragmento PHP, pega todo lo que va después de la primera línea (`<?php`), haz que se ejecute en todas partes y actívalo. Lo probamos con Code Snippets 4.2.0; otros plugins similares como WPCode funcionan de forma parecida pero no se han verificado uno por uno, así que comprueba siempre el resultado con los pasos de **Compruébalo** más abajo.
 
 ## Decidir por usuario
 
-Para decidir para cada usuario con sesión iniciada, añade un filtro. Recibe si el usuario quedaría fuera y el usuario. Este cuenta a los administradores y deja fuera a todos los demás usuarios con sesión iniciada:
+Para decidir para cada usuario con sesión iniciada, añade un filtro. Recibe la decisión inicial (`$skip`, calculada a partir de `$a7s_skip_roles`) y el usuario. Este ejemplo devuelve un booleano explícito para contar a los administradores y dejar fuera a todos los demás usuarios con sesión iniciada, incluso si `$a7s_skip_roles` solo enumera algunos roles (devolver `$skip` mantendría únicamente el resultado de esa lista):
 
 ```php
 add_filter(
 	'a7s_skip_logged_in_user',
 	function ( $skip, $user ) {
-		return in_array( 'administrator', (array) $user->roles, true ) ? false : $skip;
+		return ! in_array( 'administrator', (array) $user->roles, true );
 	},
 	10,
 	2

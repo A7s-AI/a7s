@@ -85,6 +85,14 @@ localStorage.setItem('a7s_ignore', 'true');
 
 A partir daí, esse navegador não envia nada para o site. Remova o item para voltar a ser contado.
 
+A A7s não tem uma configuração por site para excluir endereços IP ou usuários conectados. Para excluir sua equipe ou usuários conectados em todos os dispositivos:
+
+- **WordPress:** use o trecho testado no [guia de WordPress](/pt/docs/wordpress) para omitir a tag para usuários conectados, pré-visualizações e feeds.
+- **Outros frameworks renderizados no servidor** (como Rails, Django, Laravel ou Next.js SSR): não emita a tag `<script>` da A7s no template quando a requisição for de um usuário conectado.
+- **Filtragem no navegador:** use `data-before-send` em [Opções de privacidade](/pt/docs/privacy-options) para devolver `null` nas visitas excluídas (defina a função em todas as páginas).
+
+Veja [Comparar com outras ferramentas](/pt/docs/comparing-numbers) para todos os detalhes de exclusão e como conferir a configuração.
+
 ## Um proxy no seu próprio domínio
 
 Alguns bloqueadores de conteúdo barram requisições enviadas diretamente a domínios de análise de terceiros. Para servir tanto o script quanto o endpoint de eventos a partir da sua própria origem, aponte a tag para os caminhos do seu proxy:

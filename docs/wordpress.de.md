@@ -89,17 +89,17 @@ Fügen Sie alles nach der ersten Zeile (`<?php`) am Ende der `functions.php` Ihr
 
 ### Mit einem Plugin für Code-Snippets
 
-Legen Sie in einem Plugin für PHP-Snippets ein PHP-Snippet an, fügen Sie alles nach der ersten Zeile (`<?php`) ein, lassen Sie es überall ausführen und aktivieren Sie es. Getestet haben wir das mit Code Snippets 4.2.0; andere Snippet-Plugins sind nicht geprüft.
+Legen Sie in einem Plugin für PHP-Snippets ein PHP-Snippet an, fügen Sie alles nach der ersten Zeile (`<?php`) ein, lassen Sie es überall ausführen und aktivieren Sie es. Getestet haben wir das mit Code Snippets 4.2.0; ähnliche Plugins wie WPCode funktionieren ganz ähnlich, wurden aber nicht einzeln geprüft — prüfen Sie die Einbindung daher unbedingt mit den Schritten unter **Prüfen** weiter unten.
 
 ## Pro Nutzer entscheiden
 
-Um für jeden angemeldeten Nutzer einzeln zu entscheiden, fügen Sie einen Filter hinzu. Er erhält, ob der Nutzer ausgelassen würde, und den Nutzer. Dieser zählt Administratoren und lässt alle anderen angemeldeten Nutzer aus:
+Um für jeden angemeldeten Nutzer einzeln zu entscheiden, fügen Sie einen Filter hinzu. Er erhält die Standardentscheidung (`$skip`, zunächst aus `$a7s_skip_roles` abgeleitet) und den Nutzer. Dieses Beispiel gibt ausdrücklich einen Wahrheitswert zurück, sodass Administratoren gezählt und alle anderen angemeldeten Nutzer ausgelassen werden — selbst wenn `$a7s_skip_roles` nur bestimmte Rollen nennt (würden Sie stattdessen `$skip` zurückgeben, bliebe es bei der Entscheidung dieser Liste):
 
 ```php
 add_filter(
 	'a7s_skip_logged_in_user',
 	function ( $skip, $user ) {
-		return in_array( 'administrator', (array) $user->roles, true ) ? false : $skip;
+		return ! in_array( 'administrator', (array) $user->roles, true );
 	},
 	10,
 	2

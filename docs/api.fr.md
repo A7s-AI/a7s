@@ -193,7 +193,11 @@ Un paiement ne porte que sa source, son canal, sa page d’entrée et son pays 
 
 ## Réponses
 
-Les réponses sont en JSON et peuvent être réutilisées pendant 30 secondes. Chaque réponse portant sur une période indique, dans `meta` :
+Les réponses sont en JSON. À partir de 1 Kio, elles prennent en charge `Accept-Encoding: br` (préféré) et `gzip` — envoyez `Accept-Encoding: br, gzip` (ou utilisez `curl --compressed`) pour réduire le volume transféré sur les répartitions volumineuses et les séries temporelles.
+
+Les réponses réussies sont brièvement mises en cache pour accélérer les lectures répétées : `Cache-Control` autorise une réutilisation côté client pendant 30 secondes pour les requêtes authentifiées (et `no-store` pour les liens de partage protégés par mot de passe). Côté serveur, les routes temps réel se rafraîchissent sous 10 secondes, les plages incluant la journée en cours sous 15 à 60 secondes, et les plages historiques clôturées ainsi que les vues Search Console / Cloudflare restent en cache plus longtemps tout en étant invalidées automatiquement après de nouveaux imports ou synchronisations. Les répartitions de qualité du trafic sont toujours revalidées sans renvoyer d’instantané obsolète.
+
+Chaque réponse portant sur une période indique, dans `meta` :
 
 | Champ | Signification |
 | --- | --- |

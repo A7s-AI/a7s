@@ -193,7 +193,11 @@ Un pago lleva solo su fuente, su canal, su página de entrada y su país: con un
 
 ## Respuestas
 
-Las respuestas son JSON y se pueden reutilizar durante 30 segundos. Cada respuesta sobre un intervalo de fechas te indica, en `meta`:
+Las respuestas son JSON. A partir de 1 KiB admiten `Accept-Encoding: br` (preferido) y `gzip`: envía `Accept-Encoding: br, gzip` (o usa `curl --compressed`) para reducir el tamaño transferido en desgloses grandes y series temporales.
+
+Las respuestas exitosas se almacenan brevemente en caché para acelerar lecturas repetidas: `Cache-Control` permite que el cliente las reutilice durante 30 segundos en solicitudes autenticadas (y `no-store` en enlaces compartidos con contraseña). En el servidor, los endpoints en tiempo real se actualizan cada ~10 segundos, los rangos que incluyen el día actual cada 15–60 segundos, y los rangos históricos cerrados o las vistas de Search Console / Cloudflare permanecen más tiempo en caché y se invalidan automáticamente tras nuevas importaciones o sincronizaciones. Los desgloses de calidad del tráfico siempre se revalidan sin devolver instantáneas obsoletas.
+
+Cada respuesta sobre un intervalo de fechas te indica, en `meta`:
 
 | Campo | Significado |
 | --- | --- |

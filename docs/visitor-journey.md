@@ -33,7 +33,7 @@ For each session, newest first:
 
 All times are shown in the site's timezone, which the journey names at the top. Change it in the site settings.
 
-The journey looks back 30 days on the Free plan, 365 days on Indie and 90 days on Pro, and lists the visitor's latest 250 events in that period. When a visitor has more, the journey says so. Older events are left out, but entry and exit pages, durations and totals still cover each whole session.
+The journey looks back 30 days on the Free plan, 365 days on Indie and 90 days on Pro, and lists the visitor's latest 250 events in that period. When a visitor has more, the journey says so. Older events are left out, but entry and exit pages, durations and totals still cover each whole session. When events are truncated, the first source shown at the top is based on the earliest listed event (or order).
 
 ## What it does not show
 

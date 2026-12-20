@@ -89,17 +89,17 @@ Adicione tudo o que vem depois da primeira linha (`<?php`) ao fim do `functions.
 
 ### Com um plugin de trechos de código
 
-Num plugin de trechos PHP, crie um trecho PHP, cole tudo o que vem depois da primeira linha (`<?php`), deixe-o rodar em todo lugar e ative-o. Testamos com o Code Snippets 4.2.0; outros plugins de trechos não foram verificados.
+Num plugin de trechos PHP, crie um trecho PHP, cole tudo o que vem depois da primeira linha (`<?php`), deixe-o rodar em todo lugar e ative-o. Testamos com o Code Snippets 4.2.0; plugins semelhantes como o WPCode funcionam de forma parecida, mas não foram verificados um a um — confirme sempre seguindo os passos em **Confira** abaixo.
 
 ## Decidir por usuário
 
-Para decidir para cada usuário conectado, adicione um filtro. Ele recebe se o usuário seria deixado de fora e o próprio usuário. Este conta administradores e deixa de fora todos os outros usuários conectados:
+Para decidir para cada usuário conectado, adicione um filtro. Ele recebe a decisão inicial (`$skip`, calculada a partir de `$a7s_skip_roles`) e o próprio usuário. Este exemplo devolve um booleano explícito para contar administradores e deixar de fora todos os outros usuários conectados, mesmo que `$a7s_skip_roles` liste apenas algumas funções (devolver `$skip` manteria somente o resultado dessa lista):
 
 ```php
 add_filter(
 	'a7s_skip_logged_in_user',
 	function ( $skip, $user ) {
-		return in_array( 'administrator', (array) $user->roles, true ) ? false : $skip;
+		return ! in_array( 'administrator', (array) $user->roles, true );
 	},
 	10,
 	2

@@ -85,6 +85,14 @@ localStorage.setItem('a7s_ignore', 'true');
 
 From then on that browser sends nothing for the site. Remove the item to be counted again.
 
+A7s does not have a site-level setting to exclude IP addresses or logged-in users. To leave out your team or logged-in users across devices:
+
+- **WordPress:** use the tested snippet in the [WordPress guide](/docs/wordpress) to omit the tag for logged-in users, previews and feeds.
+- **Other server-rendered frameworks** (such as Rails, Django, Laravel or Next.js SSR): skip rendering the A7s `<script>` tag in your layout when the current request is authenticated.
+- **Client-side filtering:** use `data-before-send` in [Privacy options](/docs/privacy-options) to return `null` for excluded visits (define the function on every page).
+
+See [Comparing with other tools](/docs/comparing-numbers) for full exclusion details and how to verify your setup.
+
 ## A proxy on your own domain
 
 Some content blockers stop requests sent directly to third-party analytics domains. To serve both the script and the event endpoint from your own origin, point the tag at your proxy paths:

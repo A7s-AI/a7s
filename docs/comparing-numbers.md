@@ -16,6 +16,8 @@ When you compare, compare pageviews with pageviews, and make sure you are lookin
 
 This is the most common source of a difference on WordPress sites. **A7s does not know whether someone is logged in to WordPress.** When you or your team browse the site while logged in, or open a preview of a post, A7s counts those pageviews like any other.
 
+A7s also has no site-level setting to exclude IP addresses or logged-in users: by design it does not store visitor IP addresses and cannot see who is signed in to your site.
+
 WordPress statistics plugins usually leave them out by default:
 
 - **Jetpack Stats** does not count logged-in users unless you choose roles to count, and does not count post previews.
@@ -63,6 +65,7 @@ The same questions apply to Google Analytics: check whether it waits for consent
 1. Pick **one full day** that has ended, and set A7s and the other tool to the **same timezone and the same dates**.
 2. Compare **pageviews with pageviews**, in the A7s **Humans** view. Leave visitor counts aside.
 3. Note which of your browsers are logged in to WordPress, and whether the other tool leaves out logged-in users or administrators.
-4. Open a **private window** without any content blocker, not logged in. Visit three pages. Check how many pageviews each tool records, in A7s under **Real time**.
+4. Open a **private window** without any content blocker, not logged in. Visit three pages. Check how many pageviews each tool records, in A7s under **Real time** — click the visit in the live stream to open its [Visitor journey](/docs/visitor-journey) and verify the entry page, exit page and duration.
 5. Repeat with a content blocker on, and with a tab opened in the background.
-6. If you ask us about a difference, tell us which tool, which metric, which dates and timezone, and which exclusion settings the other tool has. Write to [support@a7s.ai](mailto:support@a7s.ai).
+6. If the gap looks like a spike of single-page Direct visits or suspected automation, check [Traffic quality](/docs/traffic-quality) to separate visits with trusted browser input from suspected automated traffic.
+7. If you ask us about a difference, tell us which tool, which metric, which dates and timezone, and which exclusion settings the other tool has. Write to [support@a7s.ai](mailto:support@a7s.ai).

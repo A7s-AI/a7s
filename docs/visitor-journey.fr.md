@@ -33,7 +33,7 @@ Pour chaque session, la plus récente d'abord :
 
 Toutes les heures sont affichées dans le fuseau horaire du site, que le parcours indique en haut. Modifiez-le dans les paramètres du site.
 
-Le parcours remonte 30 jours avec l'offre Free, 365 jours avec Indie et 90 jours avec Pro, et liste les 250 derniers événements du visiteur sur cette période. S'il en a davantage, le parcours le signale. Les événements plus anciens sont omis, mais les pages d'entrée et de sortie, les durées et les totaux portent toujours sur chaque session entière.
+Le parcours remonte 30 jours avec l'offre Free, 365 jours avec Indie et 90 jours avec Pro, et liste les 250 derniers événements du visiteur sur cette période. S'il en a davantage, le parcours le signale. Les événements plus anciens sont omis, mais les pages d'entrée et de sortie, les durées et les totaux portent toujours sur chaque session entière. En cas de troncature, la source de la première visite affichée en haut repose sur le plus ancien événement (ou la plus ancienne commande) de la liste.
 
 ## Ce qu'il n'affiche pas
 
