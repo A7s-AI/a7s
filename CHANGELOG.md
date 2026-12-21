@@ -2,6 +2,14 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.21.9 (2026-12-21)
+
+### Highlights & Improvements
+- Increased the default **Visitor journey** lookback window on **Pro** from 90 days to **365 days**, matching Indie (see [Visitor journey](https://a7s.ai/docs/visitor-journey)).
+
+### Documentation
+- Updated the [Privacy Policy](https://a7s.ai/privacy) (dated 2026-12-21) to explicitly list **session summary retention** alongside raw events (30 days on Free, 365 days on Indie, and until deleted on Pro) and clarify the retention window for first-touch revenue attribution caching (90 days, or 400 days after the visitor's last recorded or synchronized payment).
+
 ## v2026.12.21.8 (2026-12-21)
 
 ### Highlights & Improvements

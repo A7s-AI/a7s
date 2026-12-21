@@ -33,7 +33,7 @@ Für jede Sitzung, die neueste zuerst:
 
 Alle Zeiten stehen in der Zeitzone der Website, die oben im Besucherpfad genannt wird. Sie ändern sie in den Einstellungen der Website.
 
-Der Besucherpfad reicht im Free-Tarif 30 Tage zurück, in Indie 365 Tage und in Pro 90 Tage, und listet die letzten 250 Ereignisse der Person in diesem Zeitraum. Hat sie mehr, wird das angezeigt. Ältere Ereignisse fehlen dann, aber Einstiegs- und Ausstiegsseiten, Dauer und Summen gelten weiter für die ganze Sitzung. Wenn Ereignisse gekürzt werden, richtet sich die oben angezeigte erste Quelle nach dem ältesten aufgeführten Ereignis (oder der ältesten Bestellung).
+Der Besucherpfad reicht im Free-Tarif 30 Tage zurück, in Indie und Pro 365 Tage, und listet die letzten 250 Ereignisse der Person in diesem Zeitraum. Hat sie mehr, wird das angezeigt. Ältere Ereignisse fehlen dann, aber Einstiegs- und Ausstiegsseiten, Dauer und Summen gelten weiter für die ganze Sitzung. Wenn Ereignisse gekürzt werden, richtet sich die oben angezeigte erste Quelle nach dem ältesten aufgeführten Ereignis (oder der ältesten Bestellung).
 
 ## Was er nicht zeigt
 
