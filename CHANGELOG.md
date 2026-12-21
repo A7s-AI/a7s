@@ -2,6 +2,35 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.21.8 (2026-12-21)
+
+### Highlights & Improvements
+- Aligned **session summary retention** with each workspace's plan retention schedule (30 days on Free, 365 days on Indie, and until deleted on Pro), automatically updating historical summaries on plan changes to match the [Privacy Policy](https://a7s.ai/privacy).
+
+### Documentation
+- Applied five 8-language documentation updates across [WordPress](https://a7s.ai/docs/wordpress), [Visitor journey](https://a7s.ai/docs/visitor-journey), [Tracking script](https://a7s.ai/docs/script), [Privacy options](https://a7s.ai/docs/privacy-options), [Comparing with other tools](https://a7s.ai/docs/comparing-numbers), [Feedback & support](https://a7s.ai/docs/feedback-and-support), and the [Stats API](https://a7s.ai/docs/api): fixed the `a7s_skip_logged_in_user` role-filter example, clarified first-source display when journeys exceed the 250-event truncation limit, documented exclusion options and warned against defining `data-before-send` only for logged-in users, distinguished server secret keys (`a7s_sk_...`) from workspace API keys (`a7s_...`), and detailed API Brotli/gzip compression and cache refresh behavior.
+- Published the 8-language illustrated engineering tutorial on [auditing static analytics tags and 5-second delay blind spots before migrating](https://a7s.ai/blog/analytics-migration-duplicate-tags-delay-audit).
+
+## v2026.12.21.5 (2026-12-21)
+
+### Highlights & Improvements
+- Faster dashboard, workspace overview, and MCP query performance by combining filtered deep-link initial loads and secondary panel fetches (Search Console, Cloudflare, and Funnels) into fewer round trips, streamlining authenticated site access checks, and reusing short-lived cached stats responses on authorized MCP reads.
+
+### Fixes
+- Fixed a dashboard loading stall that could occur when combining the **Revenue** metric with an unsupported filter dimension or when an initial prefetch encountered an error; the view now falls back cleanly instead of stalling.
+
+## v2026.12.21.4 (2026-12-21)
+
+### Highlights & Improvements
+- Faster mobile homepage loading by rendering a lightweight snapshot of the hero dashboard preview first and loading the live interactive demo on demand (when tapped, scrolled into view, or opened via `#preview`).
+- Added a one-click **Copy view link** action in the dashboard menu and shared filter bar to copy the current filtered view URL directly.
+- Reduced overhead for the dashboard live-visitor indicator and live SVG badges by introducing a lightweight count-only realtime view (`?view=count` on the Stats API `realtime` endpoint).
+
+## v2026.12.21.1 (2026-12-21)
+
+### Documentation
+- Published the 8-language [SEO & AI Growth Intelligence guide](https://a7s.ai/docs/seo-and-ai) and updated navigation, [MCP documentation](https://a7s.ai/docs/mcp), `/agent.md`, and `/llms.txt` to surface the new guides and read-only [`/share/demo/seo-ai`](https://a7s.ai/share/demo/seo-ai) showcase.
+
 ## v2026.12.20.8 (2026-12-20)
 
 ### Highlights & Improvements
@@ -41,6 +70,11 @@ Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET ht
 
 ### Highlights & Improvements
 - Upgraded **Live Lighthouse audits** to asynchronous background execution and polling so slower pages finish reliably without losing progress when switching tabs, persisted the latest Mobile and Desktop results per site, highlighted 24-hour warm-cache hits (`0 credits` vs. `4 credits` for fresh runs), and ensured upstream timeouts or temporary outages deduct no credits.
+
+## v2026.12.19.2 (2026-12-19)
+
+### Fixes
+- Enforced OAuth 2.1 access token target resource binding on `/mcp` so tokens explicitly scoped to another resource are rejected; custom OAuth clients passing a `resource` parameter must target `https://a7s.ai/mcp`.
 
 ## v2026.12.17.3 (2026-12-17)
 
