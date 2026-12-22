@@ -15,7 +15,7 @@ Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET ht
 ## v2026.12.22.4 (2026-12-22)
 
 ### Highlights & Improvements
-- Added up to two setup reminder emails for workspaces that added a site without receiving data yet (excluding workspaces with a connected data source), including a copy-ready prompt for coding agents. All reminder emails now support one-click unsubscribe with an undo option; sign-in codes, invitations, billing, and usage notifications are unaffected.
+- Added up to two setup reminder emails for workspaces that added a site without receiving data yet, including a copy-ready prompt for coding agents. All reminder emails now support one-click unsubscribe with an undo option; sign-in codes, invitations, billing, and usage notifications are unaffected.
 
 ## v2026.12.22.3 (2026-12-22)
 
