@@ -2,6 +2,33 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.22.7 (2026-12-22)
+
+### Highlights & Improvements
+- Faster first open from the sites list: reports for sites with existing data start loading immediately without waiting for the site summary, and hovering or focusing a site row prefetches its summary, headline metrics, and main chart (skipped when data saver is enabled or while switching workspaces).
+
+## v2026.12.22.5 (2026-12-22)
+
+### Highlights & Improvements
+- Added **Data stopped** detection for sites that previously received visitor data: the sites list marks interrupted sites with the last date data arrived, and workspace members see an installation-check prompt when opening the site dashboard. Detection adapts to each site's recent traffic pace to avoid flagging quiet weekends or low-traffic sites.
+
+## v2026.12.22.4 (2026-12-22)
+
+### Highlights & Improvements
+- Added up to two setup reminder emails for workspaces that added a site without receiving data yet (excluding workspaces with a connected data source), including a copy-ready prompt for coding agents. All reminder emails now support one-click unsubscribe with an undo option; sign-in codes, invitations, billing, and usage notifications are unaffected.
+
+## v2026.12.22.3 (2026-12-22)
+
+### Fixes
+- Fixed an issue where the email sign-in button stayed unavailable on login and sign-up pages when the security check failed to load.
+
+## v2026.12.22.2 (2026-12-22)
+
+### Fixes
+- Made the selected installation method clearly visible on the install page.
+- Stopped labeling new or quiet sites without comparable prior history as **Surge**.
+- Gave the sites list, add-site page, and install page their own browser tab titles.
+
 ## v2026.12.21.9 (2026-12-21)
 
 ### Highlights & Improvements
