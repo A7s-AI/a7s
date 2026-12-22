@@ -2,6 +2,20 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.22.10 (2026-12-22)
+
+### Fixes
+- Aligned the sites list comparison with the single-site dashboard so an in-progress period compares up to the same local time of day instead of comparing a partial today against a full yesterday. MCP workspace overview exposes the cutoff timestamp in `previousUntil`.
+- Restricted chart anomaly markers to complete days after a site has data, preventing false spikes on newly connected sites and false dips on an unfinished today.
+- Extended the Google and GitHub sign-in return window from 5 minutes to 1 hour so taking longer on the provider page no longer fails sign-in.
+
+## v2026.12.22.9 (2026-12-22)
+
+### Fixes
+- Stopped showing inflated growth or decline percentages on the sites list and single-site dashboard when the previous period is incomplete (for example, on newly connected sites), and noted the date a site began sending data on the single-site page.
+- Computed workspace total comparisons using only sites with complete data across both periods, showing the change only when those sites account for the majority of current visitors.
+- Updated MCP workspace overview outputs to include `previousComplete` (per-site completeness) and `totals.comparable` (the comparable visitor pair to use for workspace-level change).
+
 ## v2026.12.22.7 (2026-12-22)
 
 ### Highlights & Improvements
