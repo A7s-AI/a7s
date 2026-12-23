@@ -2,6 +2,13 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.23.1 (2026-12-23)
+
+### Fixes
+- Stopped the dashboard and login page from bouncing signed-in users back and forth when a session check fails. A failed check is retried once automatically; if it still fails, you stay on the page with options to retry or sign in again.
+- Kept open dashboard pages and unsaved inputs intact instead of clearing to a blank screen when a session check fails after returning to the tab.
+- Stopped unsaved name edits in profile settings from reverting to the previous name.
+
 ## v2026.12.22.10 (2026-12-22)
 
 ### Fixes
