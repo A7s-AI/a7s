@@ -25,7 +25,7 @@ description: 一键 Google OAuth（或上传 GA4 CSV）导入 GA4 历史数据�
 
 | GA4 | A7s |
 | --- | --- |
-| `gtag.js`（约 50 KB） | `a7s-privacy.js` |
+| `gtag.js`（约 150 KB） | `a7s-privacy.js` |
 | 自动页面浏览与 SPA 路由 | 自动页面浏览与 SPA 路由 |
 | 增强型衡量（出站点击、文件下载、滚动深度、表单提交） | 原生可选属性：`data-outbound-links`、`data-file-downloads`、`data-scroll-depth`、`data-form-submissions` |
 | `gtag('event', 'sign_up', { method: 'email' })` | `a7s('sign_up', { method: 'email' })` |

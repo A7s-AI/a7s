@@ -27,7 +27,7 @@ GA4 loads via `gtag.js` (`googletagmanager.com/gtag/js?id=G-…`) or Google Tag 
 
 | GA4 | A7s |
 | --- | --- |
-| the `gtag.js` snippet (~50 KB) | `a7s-privacy.js` |
+| the `gtag.js` snippet (~150 KB) | `a7s-privacy.js` |
 | automatic page views & SPA history changes | automatic page views & SPA route changes |
 | enhanced measurement (outbound clicks, file downloads, scroll depth, form submits) | opt-in HTML attributes: `data-outbound-links`, `data-file-downloads`, `data-scroll-depth`, `data-form-submissions` |
 | `gtag('event', 'sign_up', { method: 'email' })` | `a7s('sign_up', { method: 'email' })` |
