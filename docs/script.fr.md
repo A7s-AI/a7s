@@ -18,6 +18,7 @@ La deuxième ligne est la balise : placez-la dans le `<head>` de chaque page que
 
 - Il envoie une page vue au chargement d’une page, puis à chaque changement de chemin effectué via l’API History du navigateur, comme le font les applications monopages. Une nouvelle chaîne de requête ou un nouveau `#` sur le même chemin ne constitue pas une nouvelle page (sauf si vous activez `data-hash-routing`). Une page prérendue par le navigateur n’est comptée qu’au moment où quelqu’un la regarde.
 - Il conserve un identifiant aléatoire dans le stockage local du navigateur, pour qu’un visiteur qui revient ne soit compté qu’une fois. [Options de confidentialité](/fr/docs/privacy-options) explique son rôle et comment le désactiver.
+- Si un événement ne peut pas être transmis, il le renvoie et ne le compte qu’une fois. [Options de confidentialité](/fr/docs/privacy-options) explique ce qu’il conserve entre-temps.
 - Il définit `a7s()` pour vos propres événements, pour les paiements et pour l’identifiant de visiteur.
 - Il n’envoie rien depuis `localhost`, `127.0.0.1` ni les autres adresses locales, sauf si la balise porte `data-debug`.
 

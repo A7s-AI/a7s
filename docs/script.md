@@ -18,6 +18,7 @@ The second line is the tag: put it inside `<head>` on every page you want counte
 
 - It sends a page view when a page loads, and again when the path changes through the browser's History API, as single-page apps do. A new query string or `#` on the same path is not a new page (unless you opt in with `data-hash-routing`). A page the browser prerenders counts once someone looks at it.
 - It keeps one random identifier in the browser's local storage, so that a visitor who comes back is counted once. [Privacy options](/docs/privacy-options) explains it and how to turn it off.
+- If an event cannot be delivered, it sends it again and counts it once. [Privacy options](/docs/privacy-options) explains what it keeps meanwhile.
 - It defines `a7s()` for your own events, for payments and for the visitor id.
 - It sends nothing from `localhost`, `127.0.0.1` and other local addresses, unless the tag has `data-debug`.
 

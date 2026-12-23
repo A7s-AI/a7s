@@ -9,7 +9,7 @@ description: 分两阶段把网站统计从 Rybbit 零丢数迁移到 A7s 的人
 
 ## 2. Rybbit 与 A7s 能力对照
 
-Rybbit 从 `app.rybbit.io/api/script.js` 加载脚本（实测 `11.53 KB` gzip，A7s 的 5.9 倍），通过 `window.rybbit.event(name, props)` 上报事件。
+Rybbit 从 `app.rybbit.io/api/script.js` 加载脚本（实测 `11.53 KB` gzip，A7s 的 4.6 倍），通过 `window.rybbit.event(name, props)` 上报事件。
 
 | Rybbit | A7s |
 | --- | --- |

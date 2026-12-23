@@ -18,6 +18,7 @@ A segunda linha é a tag: coloque-a dentro do `<head>` em todas as páginas que 
 
 - Envia uma visualização de página quando uma página carrega e novamente quando o caminho muda pela History API do navegador, como fazem as aplicações de página única. Uma nova query string ou um `#` no mesmo caminho não é uma nova página (a menos que você ative `data-hash-routing`). Uma página pré-renderizada pelo navegador só conta quando alguém a visualiza.
 - Guarda um identificador aleatório no armazenamento local do navegador, para que um visitante que volta seja contado uma vez só. [Opções de privacidade](/pt/docs/privacy-options) explica esse identificador e como desativá-lo.
+- Se um evento não puder ser entregue, ele o envia de novo e o conta uma vez só. [Opções de privacidade](/pt/docs/privacy-options) explica o que ele guarda enquanto isso.
 - Define `a7s()` para os seus próprios eventos, para pagamentos e para o ID do visitante.
 - Não envia nada a partir de `localhost`, `127.0.0.1` e outros endereços locais, a menos que a tag tenha `data-debug`.
 

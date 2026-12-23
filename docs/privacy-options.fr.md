@@ -86,6 +86,12 @@ Ce à quoi vous renoncez : un visiteur qui revient un autre jour compte comme u
 
 Si vous envoyez des événements via un [proxy propriétaire de confiance](/fr/docs/script) avec `X-A7s-Proxy-Token` et `X-A7s-Client-IP`, le mode sans cookie retrouve un hachage quotidien salé fondé sur l’adresse IP réelle de chaque visiteur. Seuls les anciens proxys sans jeton (qui omettent `X-A7s-Proxy-Token`) arrivent avec l’adresse du proxy et fusionnent les visiteurs partageant le même user agent.
 
+## Événements qui n’ont pas pu être transmis
+
+Quand une requête échoue ou que notre serveur répond par une erreur, le script renvoie l’événement : après quelques secondes, puis de moins en moins souvent, et sur la prochaine page de votre site si le visiteur est parti. D’ici là, l’événement attend dans le stockage local sous `a7s_q_` suivi de la clé de votre site, avec un maximum de 30 événements pendant 24 heures au plus. Le filtrage des URL, les masques de chemin et votre fonction d’événement lui ont déjà été appliqués. Chaque événement porte un numéro aléatoire : il n’est compté qu’une fois, même s’il arrive deux fois, et il est compté au moment où il s’est produit.
+
+Avec `data-cookieless`, rien n’est écrit dans le navigateur : les événements attendent uniquement dans la page ouverte. Activer `a7s_ignore` supprime aussi les événements en attente.
+
 ## Garanties de confidentialité du proxy propriétaire de confiance
 
 - **Géolocalisation uniquement locale — jamais envoyée à des API tierces :** Lorsque votre proxy fournit des en-têtes géographiques explicites valides (`X-A7s-Country`, `X-A7s-Region`, `X-A7s-City`), A7s les utilise en priorité. S’ils sont absents — ou si la région/ville doit être complétée au sein du même pays — A7s résout `X-A7s-Client-IP` localement sur nos serveurs via la base intégrée **DB-IP City Lite** (CC BY 4.0, [db-ip.com](https://db-ip.com)). Les adresses IP des visiteurs ne sont jamais transmises à des API externes de géolocalisation.

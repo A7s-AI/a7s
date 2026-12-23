@@ -86,6 +86,12 @@ What you give up: a visitor who returns on another day counts as a new visitor, 
 
 If you send events through a [Trusted First-Party Proxy](/docs/script) with `X-A7s-Proxy-Token` and `X-A7s-Client-IP`, cookieless mode resumes daily salted hashing based on each visitor's real IP address. Only legacy tokenless proxies (which omit `X-A7s-Proxy-Token`) arrive with the proxy's own address and merge visitors whose browsers send the same user agent.
 
+## Events that could not be delivered
+
+When a request fails, or our server answers with an error, the script sends the event again: after a few seconds, then less and less often, and on the visitor's next page on your site if they have left. Until then it waits in local storage under `a7s_q_` and your site key, at most 30 events for at most 24 hours. URL filtering, path masks and your event hook have already been applied to it. Each event carries a random number, so it is counted once even if it arrives twice, and it is counted at the time it happened.
+
+With `data-cookieless` nothing is written to the browser: events wait in the open page only. Setting `a7s_ignore` also deletes events that are waiting.
+
 ## Trusted First-Party Proxy data boundaries
 
 - **Local geolocation only — never sent to third-party APIs:** When your proxy supplies valid explicit geo headers (`X-A7s-Country`, `X-A7s-Region`, `X-A7s-City`), A7s uses them first. When geo headers are omitted — or when region/city need to be filled within the same country — A7s resolves `X-A7s-Client-IP` locally on our servers using the built-in **DB-IP City Lite** database (CC BY 4.0, [db-ip.com](https://db-ip.com)). Visitor IP addresses are never sent to external third-party geolocation APIs.

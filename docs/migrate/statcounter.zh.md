@@ -9,7 +9,7 @@ description: 分两阶段把网站统计从 Statcounter 零丢数迁移到 A7s �
 
 ## 2. Statcounter 与 A7s 能力对照
 
-Statcounter 加载 `counter.js`（实测高达 `18.65 KB` gzip / `55 KB` 源码，A7s 的 9.6 倍）及全局 `sc_project`/`sc_security` 变量。
+Statcounter 加载 `counter.js`（实测高达 `18.65 KB` gzip / `55 KB` 源码，A7s 的 7.4 倍）及全局 `sc_project`/`sc_security` 变量。
 
 | Statcounter | A7s |
 | --- | --- |

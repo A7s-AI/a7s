@@ -18,6 +18,7 @@ Die zweite Zeile ist das Tag: Setzen Sie es auf jeder Seite, die gezählt werden
 
 - Es sendet einen Seitenaufruf, wenn eine Seite lädt, und erneut, wenn sich der Pfad über die History API des Browsers ändert, wie es Single-Page-Apps tun. Ein neuer Query-String oder ein `#` auf demselben Pfad gilt nicht als neue Seite (es sei denn, Sie aktivieren ausdrücklich `data-hash-routing`). Eine vom Browser vorab gerenderte Seite zählt erst, sobald jemand sie ansieht.
 - Es speichert eine zufällige Kennung im Local Storage des Browsers, damit ein wiederkehrender Besucher einmal gezählt wird. [Datenschutzoptionen](/de/docs/privacy-options) erklärt dies und wie Sie es abschalten.
+- Kann ein Ereignis nicht zugestellt werden, sendet es dieses erneut und zählt es einmal. Was es bis dahin aufbewahrt, erklären die [Datenschutzoptionen](/de/docs/privacy-options).
 - Es definiert `a7s()` für Ihre eigenen Ereignisse, für Zahlungen und für die Besucher-ID.
 - Es sendet nichts von `localhost`, `127.0.0.1` und anderen lokalen Adressen, es sei denn, das Tag enthält `data-debug`.
 

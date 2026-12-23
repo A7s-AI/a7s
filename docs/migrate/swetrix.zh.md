@@ -9,7 +9,7 @@ description: 分两阶段把网站统计从 Swetrix 零丢数迁移到 A7s 的�
 
 ## 2. Swetrix 与 A7s 能力对照
 
-Swetrix 从 `swetrix.org` 加载 `swetrix.js`（实测 `6.54 KB` gzip，A7s 的 3.4 倍），通过 `swetrix.track({ ev, meta })` 上报事件。
+Swetrix 从 `swetrix.org` 加载 `swetrix.js`（实测 `6.54 KB` gzip，A7s 的 2.6 倍），通过 `swetrix.track({ ev, meta })` 上报事件。
 
 | Swetrix | A7s |
 | --- | --- |

@@ -86,6 +86,12 @@ Was Sie aufgeben: Ein Besucher, der an einem anderen Tag wiederkommt, zählt als
 
 Wenn Sie Ereignisse über einen [vertrauenswürdigen First-Party-Proxy](/de/docs/script) mit `X-A7s-Proxy-Token` und `X-A7s-Client-IP` senden, arbeitet der cookielose Modus wieder mit dem täglichen gesalzenen Hash auf Basis der echten Besucher-IP. Nur ältere Proxys ohne Token (ohne `X-A7s-Proxy-Token`) übermitteln ausschließlich die Proxy-Adresse und führen Besucher mit gleichem User-Agent zusammen.
 
+## Ereignisse, die nicht zugestellt werden konnten
+
+Schlägt eine Anfrage fehl oder antwortet unser Server mit einem Fehler, sendet das Skript das Ereignis erneut: nach einigen Sekunden, dann in immer größeren Abständen, und wenn der Besucher die Seite verlassen hat, auf seiner nächsten Seite Ihrer Website. Bis dahin wartet es im Local Storage unter `a7s_q_` und Ihrem Website-Schlüssel, höchstens 30 Ereignisse und höchstens 24 Stunden. URL-Filter, Pfadmasken und Ihr Ereignis-Hook sind dann bereits angewendet. Jedes Ereignis trägt eine Zufallszahl. So wird es nur einmal gezählt, auch wenn es zweimal ankommt, und zwar zu dem Zeitpunkt, an dem es stattfand.
+
+Mit `data-cookieless` wird nichts in den Browser geschrieben: Ereignisse warten nur in der geöffneten Seite. Wenn Sie `a7s_ignore` setzen, werden auch wartende Ereignisse gelöscht.
+
 ## Datenschutzgrenzen im vertrauenswürdigen First-Party-Proxy-Modus
 
 - **Ausschließlich lokale Geolokalisierung — keine externen IP-Abfragen:** Sendet Ihr Proxy gültige explizite Geo-Header (`X-A7s-Country`, `X-A7s-Region`, `X-A7s-City`), nutzt A7s diese vorrangig. Fehlen sie — oder müssen Region/Stadt innerhalb desselben Landes ergänzt werden — löst A7s `X-A7s-Client-IP` lokal auf unseren Servern über die integrierte **DB-IP City Lite**-Datenbank (CC BY 4.0, [db-ip.com](https://db-ip.com)) auf. Besucher-IP-Adressen werden niemals an externe Geolokalisierungs-APIs gesendet.

@@ -18,6 +18,7 @@ La segunda línea es la etiqueta: colócala dentro de `<head>` en todas las pág
 
 - Envía una página vista cuando se carga una página, y de nuevo cuando la ruta cambia mediante la History API del navegador, como ocurre en las aplicaciones de una sola página (SPA). Una nueva cadena de consulta o un `#` en la misma ruta no cuenta como una página nueva (salvo que actives `data-hash-routing`). Una página prerrenderizada por el navegador se cuenta cuando alguien la visualiza.
 - Guarda un identificador aleatorio en el almacenamiento local del navegador para que un visitante que regresa se cuente una sola vez. [Opciones de privacidad](/es/docs/privacy-options) explica cómo funciona y cómo desactivarlo.
+- Si un evento no se puede entregar, lo vuelve a enviar y lo cuenta una sola vez. [Opciones de privacidad](/es/docs/privacy-options) explica qué guarda mientras tanto.
 - Define `a7s()` para tus propios eventos, para pagos y para obtener el ID de visitante.
 - No envía nada desde `localhost`, `127.0.0.1` ni otras direcciones locales, salvo que la etiqueta incluya `data-debug`.
 

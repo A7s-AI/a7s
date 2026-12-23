@@ -9,7 +9,7 @@ description: 分两阶段把网站统计从 OpenPanel 零丢数迁移到 A7s 的
 
 ## 2. OpenPanel 与 A7s 能力对照
 
-OpenPanel 从 `openpanel.dev` 加载 `op1.js`（实测 `3.58 KB` gzip，A7s 的 1.8 倍）或 `@openpanel/web`，通过 `op.track(name, props)` 上报事件。
+OpenPanel 从 `openpanel.dev` 加载 `op1.js`（实测 `3.58 KB` gzip，A7s 的 1.4 倍）或 `@openpanel/web`，通过 `op.track(name, props)` 上报事件。
 
 | OpenPanel | A7s |
 | --- | --- |

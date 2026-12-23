@@ -86,6 +86,12 @@ Lo que pierdes: un visitante que vuelve otro día cuenta como un visitante nuevo
 
 Si envías eventos mediante un [proxy de origen propio de confianza](/es/docs/script) con `X-A7s-Proxy-Token` y `X-A7s-Client-IP`, el modo sin cookies vuelve a aplicar el hash diario con sal a partir de la dirección IP real de cada visitante. Solo los proxies antiguos sin token (que omiten `X-A7s-Proxy-Token`) llegan con la dirección del proxy y agrupan a los visitantes que comparten el mismo user agent.
 
+## Eventos que no se pudieron entregar
+
+Cuando una solicitud falla o nuestro servidor responde con un error, el script vuelve a enviar el evento: a los pocos segundos, después cada vez con menos frecuencia y, si el visitante ya se ha ido, en la siguiente página de tu sitio que abra. Mientras tanto espera en el almacenamiento local con el nombre `a7s_q_` y la clave de tu sitio, como máximo 30 eventos y 24 horas. Para entonces ya se le han aplicado el filtrado de URL, las máscaras de ruta y tu función de eventos. Cada evento lleva un número aleatorio, así que se cuenta una sola vez aunque llegue dos veces, y se cuenta en el momento en que ocurrió.
+
+Con `data-cookieless` no se escribe nada en el navegador: los eventos solo esperan en la página abierta. Activar `a7s_ignore` también borra los eventos en espera.
+
 ## Límites de privacidad del proxy de origen propio de confianza
 
 - **Geolocalización solo local, sin APIs externas:** Cuando tu proxy envía cabeceras geográficas explícitas válidas (`X-A7s-Country`, `X-A7s-Region`, `X-A7s-City`), A7s las usa primero. Cuando faltan — o cuando es necesario completar región/ciudad dentro del mismo país — A7s resuelve `X-A7s-Client-IP` localmente en nuestros servidores con la base de datos integrada **DB-IP City Lite** (CC BY 4.0, [db-ip.com](https://db-ip.com)). Nunca se envían direcciones IP de visitantes a APIs externas de geolocalización.

@@ -2,6 +2,11 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.23.3 (2026-12-23)
+
+### Highlights & Improvements
+- The tracking script can now resend events that fail to arrive and counts each one only once; we are turning this on gradually. The script grew by about half a kilobyte (`a7s.js` is now about 2.5 KB gzipped), and Privacy options explains what it keeps in the browser while an event is waiting.
+
 ## v2026.12.23.2 (2026-12-23)
 
 ### Documentation
