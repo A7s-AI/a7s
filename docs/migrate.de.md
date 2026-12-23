@@ -50,7 +50,7 @@ A7s bewahrt aggregierte Tagessummen in jedem Tarif dauerhaft auf und unterstütz
 Zwei Analysetools stimmen selten bis auf den einzelnen Besucher überein:
 
 - **Menschen vs. KI**: A7s trennt menschliche Besucher von KI-Crawlern, Fetchern, Agenten und Bots. Andere Tools verwerfen KI-Traffic komplett oder mischen Headless-Browser in die menschlichen Besucherzahlen.
-- **Eindeutige Besucher über 7–30 Tage**: Cookielose Tools (wie Plausible) setzen Besucher-Hashes täglich um Mitternacht zurück. A7s verwendet standardmäßig eine First-Party-Zufalls-ID, sodass wiederkehrende Besucher über mehrere Tage hinweg dedupliziert werden (Tageswerte bleiben sehr nah beieinander; 30-Tage-Uniques liegen in A7s typischerweise etwas niedriger, sofern Sie nicht den [cookielosen Modus](/de/docs/privacy-options) aktivieren).
+- **Eindeutige Besucher über 7–30 Tage**: Cookielose Tools (wie Plausible) setzen Besucher-Hashes täglich um Mitternacht zurück. A7s verwendet standardmäßig eine First-Party-Zufalls-ID, sodass wiederkehrende Besucher über mehrere Tage hinweg dedupliziert werden. Schon an einem einzelnen Tag können die Besucherzahlen um mehr als 10 % voneinander abweichen, und der Abstand wächst meist mit der Zahl der Tage; nahe beieinander liegen sollten die Aufrufe. Siehe [warum die Besucherzahlen von Plausible abweichen](/de/docs/comparing-numbers#plausible). Im [cookielosen Modus](/de/docs/privacy-options) wechselt auch A7s seine ID täglich.
 - **Vergleichbare Absprungrate**: Spiegeln Sie niemals passive Viewport- oder Impressions-Ereignisse an A7s, wenn Ihr altes Tool sie ignoriert hat — interaktive eigene Ereignisse zählen sowohl in Plausible als auch in A7s als Interaktion.
 
 ## 1-Klick-Verlaufsimport (GA4, Plausible, Umami, Fathom, Simple Analytics, Matomo)

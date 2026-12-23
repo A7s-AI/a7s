@@ -100,8 +100,23 @@ Manage your keys and OAuth connections in A7s under **Settings**:
 - **API Keys**: `/settings/apikeys` (create/revoke `a7s_k_…` keys, plus quick MCP copy commands). See [API](/docs/api).
 - **Connected Apps (MCP)**: `/settings/connected-apps` (OAuth sessions for Claude Code, Antigravity, ChatGPT). See [MCP server](/docs/mcp).
 
-Once connected to `https://a7s.ai/mcp`, paste this verification prompt into your agent after 24–72 hours of dual-tracking:
+Once connected to `https://a7s.ai/mcp`, let both tools run side by side for at least one full day (three to seven are better). Then paste this verification prompt into your agent:
 
 ```text
-Using the A7s MCP server, pull the last 7 days of stats for my site (visitors, pageviews, bounce rate, visit duration, top 10 pages, top 10 sources, and top 10 custom events) and compare them against the Plausible numbers I paste below. Flag any metric diverging by more than 10% and diagnose whether the cause is timezone mismatch, cookieless vs. first-party visitor ID, bot/AI separation, or a missing custom event mapping.
+Using the A7s MCP server, check my A7s setup against the Plausible numbers I paste below.
+
+Scope: use only full days that have ended and on which both tools ran from start to finish, with the same dates and the same timezone in both. In A7s, read the Humans view (lens "human").
+
+1. Pageviews first: compare the total and the top 10 pages by pageviews. Look for a cause only where they differ by more than 5%.
+2. Custom events: compare how many times each event name was recorded (in Plausible, total conversions, not unique ones). Look into every event that is missing in one tool or differs by more than 5%. In A7s, get_breakdown gives visitors per event; for the number of times, use get_timeseries with metric "events" and a filter on that event name.
+3. Visitors: show both numbers without a threshold. Fewer visitors in A7s is normal: Plausible recognizes a visitor by a hash of the IP address and user agent that changes every day, so a person who changes networks or returns on another day counts again. A7s counts each browser once in the whole range, unless cookieless mode is on.
+4. Visits, bounce rate and visit duration: show them without a threshold too. They also depend on how each tool recognizes a visitor.
+
+If A7s is lower in 1 or 2, check first: pages without the A7s tag, a domain or alias missing from the site settings, a7s_ignore set in my own browser, different timezones.
+If A7s is higher in 1 or 2, check first: content blockers that stop Plausible, bots that only one of the tools recognizes.
+Where the numbers are small, a few views can exceed 5%; say so instead of reporting a fault.
+
+Plausible numbers:
 ```
+
+**Fewer visitors in A7s is normal.** Plausible recognizes a visitor by a hash that changes every day, so someone who switches networks or returns on another day counts again. A7s keeps a random ID in the browser and counts each browser once in the whole range. Use pageviews to check your setup, and see [why visitor counts differ from Plausible](/docs/comparing-numbers#plausible).

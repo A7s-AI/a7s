@@ -2,6 +2,11 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.23.2 (2026-12-23)
+
+### Documentation
+- The Plausible migration guide now checks your setup by comparing pageviews and custom events, and a new Plausible section in the docs explains why visitor counts differ between the two tools.
+
 ## v2026.12.23.1 (2026-12-23)
 
 ### Fixes

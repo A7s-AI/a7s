@@ -1,9 +1,9 @@
 ---
 title: Vergleich mit anderen Tools
-description: Warum A7s, Jetpack Stats, WP Statistics und Google Analytics für dieselbe Website unterschiedliche Zahlen zeigen und wie Sie prüfen, woher ein Unterschied kommt.
+description: Warum A7s, Plausible, Jetpack Stats, WP Statistics und Google Analytics für dieselbe Website unterschiedliche Zahlen zeigen und wie Sie prüfen, woher ein Unterschied kommt.
 ---
 
-Zwei Analyse-Tools auf derselben Website stimmen selten überein. Jedes legt anders fest, was als Besuch zählt, wessen Besuche es weglässt, was ein Besucher ist und zu welchem Tag ein Ereignis gehört. Diese Seite nennt die Unterschiede, die wir zwischen A7s und Tools kennen, die oft daneben auf WordPress-Websites laufen, und wie Sie prüfen, welche bei Ihnen zutreffen.
+Zwei Analyse-Tools auf derselben Website stimmen selten überein. Jedes legt anders fest, was als Besuch zählt, wessen Besuche es weglässt, was ein Besucher ist und zu welchem Tag ein Ereignis gehört. Diese Seite nennt die Unterschiede, die wir zwischen A7s und Plausible, Google Analytics sowie Tools kennen, die oft daneben auf WordPress-Websites laufen, und wie Sie prüfen, welche bei Ihnen zutreffen.
 
 ## Was A7s zählt
 
@@ -55,6 +55,18 @@ Darum **lassen sich Besucherzahlen zwischen diesen Tools nicht direkt vergleiche
 - A7s ordnet jedes Ereignis einem Tag in der **Zeitzone der Website** zu (Einstellungen der Website). WordPress-Plugins nutzen die in WordPress eingestellte Zeitzone. Weichen beide ab oder unterscheiden sich die Zeiträume, verschieben sich die Tageswerte.
 - Auf einer Website, die ein oder zwei Tage alt ist, enthalten **Letzte 7 Tage** und **Letzte 30 Tage** dieselben Daten, und wenige Besuche verändern jeden Prozentwert. Warten Sie drei bis sieben volle Tage in der Zeitzone der Website, bevor Sie vergleichen.
 - Manche Tools zeigen neue Daten verzögert. Jetpack weist in seiner Dokumentation darauf hin, dass seine Statistiken nicht sofort aktualisiert werden; die Zahlen des laufenden Tages können dort eine Zeit lang niedriger sein.
+
+## Plausible
+
+Plausible und A7s erkennen Besucher auf unterschiedliche Weise, deshalb beantworten ihre Besucherzahlen verschiedene Fragen. Schon an einem einzelnen Tag kann der Unterschied leicht über 10 % liegen, und meist wächst er mit der Zahl der betrachteten Tage.
+
+- **Wie ein Besucher erkannt wird.** Plausible nutzt [einen Hash aus einem täglichen Salt, der Domain der Website, der IP-Adresse und dem User-Agent](https://plausible.io/data-policy). Das Salt wird alle 24 Stunden ersetzt und gelöscht. A7s nutzt die oben beschriebene zufällige ID und zählt jeden Browser im ganzen Zeitraum einmal.
+- **Warum Plausible mehr Besucher zeigen kann.** Wer im Lauf des Tages das Netzwerk wechselt, zum Beispiel vom WLAN zu mobilen Daten, zählt erneut. Das gilt auch für Personen, die [an einem anderen Tag wiederkommen](https://plausible.io/docs/metrics-definitions): Über 7 oder 30 Tage zählt jemand, der täglich kommt, einmal pro Tag.
+- **Warum Plausible weniger zeigen kann.** Mehrere Personen mit derselben IP-Adresse und derselben Browserversion zählen als eine.
+- **Inhaltsblocker.** EasyPrivacy und die Tracking-Schutz-Liste von AdGuard blockieren Drittanbieter-Anfragen an `plausible.io`. Besucher mit einem solchen Blocker zählt unter Umständen nur A7s. Ein selbst gehostetes Plausible unter Ihrer eigenen Domain fällt nicht unter diese Regel, beide Listen enthalten aber auch Regeln für einige andere Adressen, darunter viele, die mit `plausible.` beginnen.
+- **Bots.** Jedes Tool erkennt Bots auf eigene Weise. Ein selbst gehostetes Plausible kennt nur die Crawler, die in der installierten Version aufgeführt sind; eine ältere Version kann neuere Crawler daher als Besucher zählen.
+
+Vergleichen Sie **Aufrufe mit Aufrufen** und eigene Ereignisse danach, wie oft jeder Name erfasst wurde. Auch Besuche, Absprungrate und Besuchsdauer hängen davon ab, wie ein Besucher erkannt wird, und müssen nicht übereinstimmen. Im [Modus ohne Cookies](/de/docs/privacy-options) wechselt die ID von A7s jeden Tag, was der Zählweise von Plausible näher kommt.
 
 ## Google Analytics
 

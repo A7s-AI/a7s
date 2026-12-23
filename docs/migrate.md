@@ -68,7 +68,7 @@ If you are an AI agent migrating a site for the user, follow this exact checklis
 Two analytics tools rarely match to the exact single visitor:
 
 - **Humans vs. AI**: A7s separates human visitors from AI crawlers, fetchers, agents, and bots. Other tools either drop AI traffic completely or mix headless browsers into human counts.
-- **Unique visitors over 7–30 days**: Cookieless tools (like Plausible or Umami) reset visitor hashes daily or per session. A7s uses a first-party random ID by default so multi-day returning visitors are deduplicated across days (same-day counts stay close; 30-day unique visitors in A7s are typically slightly lower unless you enable [cookieless mode](/docs/privacy-options)).
+- **Unique visitors over 7–30 days**: Cookieless tools (like Plausible or Umami) reset visitor hashes daily or per session. A7s uses a first-party random ID by default so multi-day returning visitors are deduplicated across days. Even on a single day visitor counts can differ by more than 10%, and the gap usually grows with the number of days; pageviews are the numbers that should be close. See [why visitor counts differ from Plausible](/docs/comparing-numbers#plausible). In [cookieless mode](/docs/privacy-options) A7s also changes its ID every day.
 - **Bounce rate parity**: Never mirror passive viewport/impression events into A7s if your old tool skipped them — interactive custom events count as engagement in A7s.
 
 ### More tools (2026 live-tested alternatives & migration guides)

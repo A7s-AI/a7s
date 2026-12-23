@@ -1,9 +1,9 @@
 ---
 title: Comparar con otras herramientas
-description: Por qué A7s, Jetpack Stats, WP Statistics y Google Analytics muestran números distintos para el mismo sitio, y cómo comprobar de dónde viene una diferencia.
+description: Por qué A7s, Plausible, Jetpack Stats, WP Statistics y Google Analytics muestran números distintos para el mismo sitio, y cómo comprobar de dónde viene una diferencia.
 ---
 
-Dos herramientas de analítica en el mismo sitio rara vez coinciden. Cada una decide de forma distinta qué cuenta como visita, qué visitas deja fuera, qué es un visitante y a qué día pertenece un evento. Esta página reúne las diferencias que conocemos entre A7s y herramientas que suelen instalarse junto a él en sitios WordPress, y cómo comprobar cuáles se aplican a ti.
+Dos herramientas de analítica en el mismo sitio rara vez coinciden. Cada una decide de forma distinta qué cuenta como visita, qué visitas deja fuera, qué es un visitante y a qué día pertenece un evento. Esta página reúne las diferencias que conocemos entre A7s y Plausible, Google Analytics y las herramientas que suelen instalarse junto a él en sitios WordPress, y cómo comprobar cuáles se aplican a ti.
 
 ## Qué cuenta A7s
 
@@ -55,6 +55,18 @@ Por eso **los recuentos de visitantes no se pueden comparar directamente entre e
 - A7s asigna cada evento a un día en la **zona horaria del sitio** (configuración del sitio). Los plugins de WordPress usan la zona horaria configurada en WordPress. Si no coinciden, o si los rangos de fechas son distintos, las cifras diarias se desplazan de un día a otro.
 - En un sitio con uno o dos días de vida, **Últimos 7 días** y **Últimos 30 días** contienen los mismos datos, y unas pocas visitas cambian cualquier porcentaje. Espera de tres a siete días completos en la zona horaria del sitio antes de comparar.
 - Algunas herramientas muestran los datos nuevos con retraso. Jetpack indica en su documentación que sus estadísticas no se actualizan al instante, así que las cifras del día pueden ser más bajas allí durante un rato.
+
+## Plausible
+
+Plausible y A7s reconocen a los visitantes de formas distintas, así que sus recuentos responden a preguntas diferentes. En un solo día la diferencia puede superar fácilmente el 10 %, y suele crecer con el número de días que mires.
+
+- **Cómo se reconoce a un visitante.** Plausible usa [un hash de una sal diaria, el dominio del sitio, la dirección IP y el user agent](https://plausible.io/data-policy). La sal se reemplaza y se elimina cada 24 horas. A7s usa el ID aleatorio descrito arriba y cuenta cada navegador una vez en todo el rango.
+- **Por qué Plausible puede mostrar más visitantes.** Quien cambia de red durante el día, por ejemplo de Wi-Fi a datos móviles, se cuenta de nuevo. También quien [vuelve otro día](https://plausible.io/docs/metrics-definitions): en 7 o 30 días, alguien que entra a diario cuenta una vez por cada día.
+- **Por qué Plausible puede mostrar menos.** Varias personas que comparten una dirección IP y usan la misma versión del navegador cuentan como una.
+- **Bloqueadores de contenido.** EasyPrivacy y la lista de protección contra el rastreo de AdGuard bloquean las peticiones de terceros a `plausible.io`. Puede que a los visitantes con un bloqueador así solo los cuente A7s. Esa regla no afecta a un Plausible autoalojado en tu propio dominio, pero ambas listas tienen también reglas para otras direcciones, entre ellas muchas que empiezan por `plausible.`.
+- **Bots.** Cada herramienta reconoce los bots a su manera. Un Plausible autoalojado solo conoce los rastreadores incluidos en la versión instalada, así que una versión antigua puede contar rastreadores más nuevos como visitantes.
+
+Compara **páginas vistas con páginas vistas**, y los eventos personalizados por el número de veces que se registró cada nombre. Las visitas, la tasa de rebote y la duración de la visita también dependen de cómo se reconoce a un visitante, así que no tienen por qué coincidir. En [modo sin cookies](/es/docs/privacy-options) el ID de A7s cambia cada día, lo que se acerca más a la forma de contar de Plausible.
 
 ## Google Analytics
 

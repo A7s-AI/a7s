@@ -1,9 +1,9 @@
 ---
 title: Comparing with other tools
-description: Why A7s, Jetpack Stats, WP Statistics and Google Analytics show different numbers for the same site, and how to check where a difference comes from.
+description: Why A7s, Plausible, Jetpack Stats, WP Statistics and Google Analytics show different numbers for the same site, and how to check where a difference comes from.
 ---
 
-Two analytics tools on the same site rarely agree. Each decides differently what counts as a visit, whose visits to leave out, what a visitor is and which day an event belongs to. This page lists the differences we know of between A7s and tools often installed beside it on WordPress sites, and how to check which ones apply to you.
+Two analytics tools on the same site rarely agree. Each decides differently what counts as a visit, whose visits to leave out, what a visitor is and which day an event belongs to. This page lists the differences we know of between A7s and Plausible, Google Analytics and tools often installed beside it on WordPress sites, and how to check which ones apply to you.
 
 ## What A7s counts
 
@@ -55,6 +55,18 @@ So **visitor counts cannot be compared directly between these tools. Pageviews c
 - A7s assigns each event to a day in the **site's timezone** (site settings). WordPress plugins use the timezone set in WordPress. If the two differ, or the date ranges differ, daily numbers shift from one day to the next.
 - On a site that is a day or two old, **Last 7 days** and **Last 30 days** contain the same data, and a few visits change any percentage. Wait for three to seven full days in the site's timezone before comparing.
 - Some tools show new data with a delay. Jetpack notes in its documentation that its stats are not updated instantly, so today's numbers can be lower there for a while.
+
+## Plausible
+
+Plausible and A7s recognize visitors in different ways, so their visitor counts answer different questions. On a single day the difference can easily exceed 10%, and it usually grows with the number of days you look at.
+
+- **How a visitor is recognized.** Plausible uses [a hash of a daily salt, the site's domain, the IP address and the user agent](https://plausible.io/data-policy). The salt is replaced and deleted every 24 hours. A7s uses the random ID described above and counts each browser once in the whole range.
+- **Why Plausible can show more visitors.** Someone who changes networks during the day, for example from Wi-Fi to mobile data, counts again. So does someone who [comes back on another day](https://plausible.io/docs/metrics-definitions): over 7 or 30 days, a daily reader counts once for each day.
+- **Why Plausible can show fewer.** Several people who share an IP address and use the same browser version count as one.
+- **Content blockers.** EasyPrivacy and AdGuard's tracking protection list block third-party requests to `plausible.io`. Visitors with such a blocker may be counted by A7s only. That rule does not cover a self-hosted Plausible on your own domain, but both lists also have rules for some other addresses, such as many that begin with `plausible.`.
+- **Bots.** Each tool recognizes bots in its own way. A self-hosted Plausible knows only the crawlers listed in the version you run, so an older version can count newer crawlers as visitors.
+
+Compare **pageviews with pageviews**, and custom events by the number of times each name was recorded. Visits, bounce rate and visit duration also depend on how a visitor is recognized, so they need not match. In [cookieless mode](/docs/privacy-options) the A7s ID changes every day, which is closer to how Plausible counts.
 
 ## Google Analytics
 

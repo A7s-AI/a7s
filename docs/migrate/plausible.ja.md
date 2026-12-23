@@ -100,8 +100,23 @@ A7s の **設定** からキーと OAuth 接続を管理できます。
 - **API キー**：`/settings/apikeys`（`a7s_k_…` キーの作成・失効、およびクイック MCP コピーコマンド）。[API](/ja/docs/api)を参照してください。
 - **連携済みアプリ（MCP）**：`/settings/connected-apps`（Claude Code、Antigravity、ChatGPT 向けの OAuth セッション）。[MCP サーバー](/ja/docs/mcp)を参照してください。
 
-`https://a7s.ai/mcp` に接続したら、24〜72 時間の並行運用後に下の検証プロンプトをエージェントに貼り付けてください。
+`https://a7s.ai/mcp` に接続したら、両方のツールを少なくとも丸 1 日（できれば 3〜7 日）並行して動かします。その後、下の検証プロンプトをエージェントに貼り付けてください。
 
 ```text
-Using the A7s MCP server, pull the last 7 days of stats for my site (visitors, pageviews, bounce rate, visit duration, top 10 pages, top 10 sources, and top 10 custom events) and compare them against the Plausible numbers I paste below. Flag any metric diverging by more than 10% and diagnose whether the cause is timezone mismatch, cookieless vs. first-party visitor ID, bot/AI separation, or a missing custom event mapping.
+Using the A7s MCP server, check my A7s setup against the Plausible numbers I paste below.
+
+Scope: use only full days that have ended and on which both tools ran from start to finish, with the same dates and the same timezone in both. In A7s, read the Humans view (lens "human").
+
+1. Pageviews first: compare the total and the top 10 pages by pageviews. Look for a cause only where they differ by more than 5%.
+2. Custom events: compare how many times each event name was recorded (in Plausible, total conversions, not unique ones). Look into every event that is missing in one tool or differs by more than 5%. In A7s, get_breakdown gives visitors per event; for the number of times, use get_timeseries with metric "events" and a filter on that event name.
+3. Visitors: show both numbers without a threshold. Fewer visitors in A7s is normal: Plausible recognizes a visitor by a hash of the IP address and user agent that changes every day, so a person who changes networks or returns on another day counts again. A7s counts each browser once in the whole range, unless cookieless mode is on.
+4. Visits, bounce rate and visit duration: show them without a threshold too. They also depend on how each tool recognizes a visitor.
+
+If A7s is lower in 1 or 2, check first: pages without the A7s tag, a domain or alias missing from the site settings, a7s_ignore set in my own browser, different timezones.
+If A7s is higher in 1 or 2, check first: content blockers that stop Plausible, bots that only one of the tools recognizes.
+Where the numbers are small, a few views can exceed 5%; say so instead of reporting a fault.
+
+Plausible numbers:
 ```
+
+**A7s の訪問者数が少なめになるのは正常です。** Plausible は毎日変わるハッシュで訪問者を識別するため、ネットワークを切り替えた人や別の日に戻ってきた人はもう一度数えられます。A7s はブラウザにランダムな ID を保存し、期間全体で各ブラウザを 1 回だけ数えます。設定の確認には PV を使ってください。詳しくは[訪問者数が Plausible と異なる理由](/ja/docs/comparing-numbers#plausible)をご覧ください。

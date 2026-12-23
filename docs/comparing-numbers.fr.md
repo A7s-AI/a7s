@@ -1,9 +1,9 @@
 ---
 title: Comparer avec d'autres outils
-description: Pourquoi A7s, Jetpack Stats, WP Statistics et Google Analytics affichent des chiffres différents pour le même site, et comment vérifier d'où vient un écart.
+description: Pourquoi A7s, Plausible, Jetpack Stats, WP Statistics et Google Analytics affichent des chiffres différents pour le même site, et comment vérifier d'où vient un écart.
 ---
 
-Deux outils d'analyse sur le même site concordent rarement. Chacun décide à sa façon ce qui compte comme une visite, quelles visites il écarte, ce qu'est un visiteur et à quel jour appartient un événement. Cette page liste les différences que nous connaissons entre A7s et les outils souvent installés à côté sur les sites WordPress, et comment vérifier lesquelles vous concernent.
+Deux outils d'analyse sur le même site concordent rarement. Chacun décide à sa façon ce qui compte comme une visite, quelles visites il écarte, ce qu'est un visiteur et à quel jour appartient un événement. Cette page liste les différences que nous connaissons entre A7s et Plausible, Google Analytics et les outils souvent installés à côté sur les sites WordPress, et comment vérifier lesquelles vous concernent.
 
 ## Ce que compte A7s
 
@@ -55,6 +55,18 @@ C'est pourquoi **les nombres de visiteurs ne se comparent pas directement entre 
 - A7s attribue chaque événement à un jour dans le **fuseau horaire du site** (paramètres du site). Les extensions WordPress utilisent le fuseau horaire réglé dans WordPress. S'ils diffèrent, ou si les périodes diffèrent, les chiffres quotidiens se décalent d'un jour à l'autre.
 - Sur un site âgé d'un ou deux jours, **7 derniers jours** et **30 derniers jours** contiennent les mêmes données, et quelques visites changent n'importe quel pourcentage. Attendez trois à sept jours complets dans le fuseau du site avant de comparer.
 - Certains outils affichent les nouvelles données avec un délai. Jetpack indique dans sa documentation que ses statistiques ne sont pas mises à jour instantanément ; les chiffres du jour peuvent donc y être plus bas pendant un moment.
+
+## Plausible
+
+Plausible et A7s ne reconnaissent pas les visiteurs de la même façon : leurs nombres de visiteurs répondent donc à des questions différentes. Sur une seule journée, l'écart peut facilement dépasser 10 %, et il augmente généralement avec le nombre de jours observés.
+
+- **Comment un visiteur est reconnu.** Plausible utilise [un hachage d'un sel quotidien, du domaine du site, de l'adresse IP et du user agent](https://plausible.io/data-policy). Le sel est remplacé et supprimé toutes les 24 heures. A7s utilise l'identifiant aléatoire décrit plus haut et compte chaque navigateur une seule fois sur toute la période.
+- **Pourquoi Plausible peut afficher plus de visiteurs.** Une personne qui change de réseau dans la journée, par exemple du Wi-Fi aux données mobiles, est comptée à nouveau. C'est aussi le cas d'une personne qui [revient un autre jour](https://plausible.io/docs/metrics-definitions) : sur 7 ou 30 jours, quelqu'un qui vient chaque jour compte une fois par jour.
+- **Pourquoi Plausible peut en afficher moins.** Plusieurs personnes qui partagent une adresse IP et utilisent la même version de navigateur comptent pour une seule.
+- **Bloqueurs de contenu.** EasyPrivacy et la liste de protection contre le pistage d'AdGuard bloquent les requêtes tierces vers `plausible.io`. Les visiteurs équipés d'un tel bloqueur peuvent n'être comptés que par A7s. Cette règle ne concerne pas un Plausible auto-hébergé sur votre propre domaine, mais les deux listes contiennent aussi des règles pour d'autres adresses, dont beaucoup commencent par `plausible.`.
+- **Robots.** Chaque outil reconnaît les robots à sa manière. Un Plausible auto-hébergé ne connaît que les robots d'exploration répertoriés dans la version installée ; une version ancienne peut donc compter des robots plus récents comme des visiteurs.
+
+Comparez **des vues avec des vues**, et les événements personnalisés selon le nombre de fois où chaque nom a été enregistré. Les visites, le taux de rebond et la durée de visite dépendent eux aussi de la façon de reconnaître un visiteur et ne concordent donc pas forcément. En [mode sans cookies](/fr/docs/privacy-options), l'identifiant d'A7s change chaque jour, ce qui se rapproche de la façon de compter de Plausible.
 
 ## Google Analytics
 

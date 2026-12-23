@@ -1,9 +1,9 @@
 ---
 title: Comparar com outras ferramentas
-description: Por que A7s, Jetpack Stats, WP Statistics e Google Analytics mostram números diferentes para o mesmo site, e como verificar de onde vem uma diferença.
+description: Por que A7s, Plausible, Jetpack Stats, WP Statistics e Google Analytics mostram números diferentes para o mesmo site, e como verificar de onde vem uma diferença.
 ---
 
-Duas ferramentas de analytics no mesmo site raramente concordam. Cada uma decide de um jeito o que conta como visita, quais visitas deixa de fora, o que é um visitante e a que dia pertence um evento. Esta página lista as diferenças que conhecemos entre a A7s e ferramentas muitas vezes instaladas ao lado dela em sites WordPress, e como verificar quais se aplicam a você.
+Duas ferramentas de analytics no mesmo site raramente concordam. Cada uma decide de um jeito o que conta como visita, quais visitas deixa de fora, o que é um visitante e a que dia pertence um evento. Esta página lista as diferenças que conhecemos entre a A7s e o Plausible, o Google Analytics e ferramentas muitas vezes instaladas ao lado dela em sites WordPress, e como verificar quais se aplicam a você.
 
 ## O que a A7s conta
 
@@ -55,6 +55,18 @@ Por isso **as contagens de visitantes não podem ser comparadas diretamente entr
 - A A7s atribui cada evento a um dia no **fuso horário do site** (configurações do site). Os plugins do WordPress usam o fuso horário definido no WordPress. Se forem diferentes, ou se os intervalos de datas forem diferentes, os números diários se deslocam de um dia para outro.
 - Num site com um ou dois dias de vida, **Últimos 7 dias** e **Últimos 30 dias** contêm os mesmos dados, e poucas visitas mudam qualquer porcentagem. Espere de três a sete dias completos no fuso do site antes de comparar.
 - Algumas ferramentas mostram dados novos com atraso. O Jetpack informa na documentação que suas estatísticas não são atualizadas instantaneamente, então os números do dia podem ficar mais baixos ali por um tempo.
+
+## Plausible
+
+O Plausible e a A7s reconhecem visitantes de formas diferentes, por isso suas contagens de visitantes respondem a perguntas diferentes. Em um único dia a diferença pode facilmente passar de 10%, e ela costuma crescer com o número de dias analisados.
+
+- **Como um visitante é reconhecido.** O Plausible usa [um hash de um salt diário, do domínio do site, do endereço IP e do user agent](https://plausible.io/data-policy). O salt é substituído e apagado a cada 24 horas. A A7s usa o ID aleatório descrito acima e conta cada navegador uma vez no intervalo todo.
+- **Por que o Plausible pode mostrar mais visitantes.** Quem troca de rede durante o dia, por exemplo do Wi-Fi para os dados móveis, é contado de novo. O mesmo vale para quem [volta em outro dia](https://plausible.io/docs/metrics-definitions): em 7 ou 30 dias, alguém que entra todos os dias conta uma vez por dia.
+- **Por que o Plausible pode mostrar menos.** Várias pessoas que compartilham um endereço IP e usam a mesma versão do navegador contam como uma só.
+- **Bloqueadores de conteúdo.** A EasyPrivacy e a lista de proteção contra rastreamento do AdGuard bloqueiam requisições de terceiros para `plausible.io`. Visitantes com um bloqueador assim podem ser contados só pela A7s. Essa regra não se aplica a um Plausible auto-hospedado no seu próprio domínio, mas as duas listas também têm regras para outros endereços, incluindo muitos que começam com `plausible.`.
+- **Bots.** Cada ferramenta reconhece bots à sua maneira. Um Plausible auto-hospedado só conhece os rastreadores listados na versão instalada, então uma versão antiga pode contar rastreadores mais novos como visitantes.
+
+Compare **visualizações com visualizações**, e os eventos personalizados pelo número de vezes que cada nome foi registrado. Visitas, taxa de rejeição e duração da visita também dependem de como um visitante é reconhecido, por isso não precisam coincidir. No [modo sem cookies](/pt/docs/privacy-options) o ID da A7s muda todos os dias, o que se aproxima da forma de contar do Plausible.
 
 ## Google Analytics
 

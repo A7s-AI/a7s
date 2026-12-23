@@ -50,7 +50,7 @@ O A7s mantém os totais diários agregados para sempre em todos os planos e perm
 Duas ferramentas de analytics raramente batem no visitante exato:
 
 - **Humanos vs. IA**: o A7s separa visitantes humanos de rastreadores de IA, fetchers, agentes e bots. Outras ferramentas descartam o tráfego de IA por completo ou misturam navegadores headless na contagem humana.
-- **Visitantes únicos em 7–30 dias**: ferramentas sem cookies (como o Plausible) reiniciam os hashes de visitantes diariamente à meia-noite. O A7s usa por padrão um ID aleatório próprio para deduplicar visitantes recorrentes ao longo de vários dias (os números do mesmo dia ficam próximos; visitantes únicos de 30 dias no A7s tendem a ser um pouco menores, a menos que você ative o [modo sem cookies](/pt/docs/privacy-options)).
+- **Visitantes únicos em 7–30 dias**: ferramentas sem cookies (como o Plausible) reiniciam os hashes de visitantes diariamente à meia-noite. O A7s usa por padrão um ID aleatório próprio para deduplicar visitantes recorrentes ao longo de vários dias. Mesmo em um único dia, o número de visitantes pode diferir em mais de 10%, e a diferença costuma crescer com o número de dias; o que deve ficar próximo são as visualizações. Veja [por que o número de visitantes difere do Plausible](/pt/docs/comparing-numbers#plausible). No [modo sem cookies](/pt/docs/privacy-options), o A7s também muda o ID todos os dias.
 - **Paridade da taxa de rejeição**: nunca espelhe eventos passivos de viewport/impressão para o A7s se a ferramenta antiga os ignorava — eventos personalizados interativos contam como engajamento tanto no Plausible quanto no A7s.
 
 ## Importação histórica em 1 clique (GA4, Plausible, Umami, Fathom, Simple Analytics, Matomo)
