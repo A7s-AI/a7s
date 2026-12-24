@@ -2,6 +2,15 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.24.2 (2026-12-24)
+
+### Highlights & Improvements
+- Milestone cards: when a site gets its first order, its first visitor, sign-up or order from an AI assistant, or reaches 100, 1,000, 10,000 or 100,000 visitors, its dashboard shows one quiet line. Open it for a picture you can download, copy or post on X. Amounts are hidden by default, and nothing is shared unless you share it.
+- AI Crawler Checker now explains `User-agent: __usage_ai-training` and how Google, Microsoft, OpenAI and Anthropic each treat it.
+
+### Fixes
+- The checker no longer applies the rules of a crawler name it does not know to the group before it.
+
 ## v2026.12.23.3 (2026-12-23)
 
 ### Highlights & Improvements
