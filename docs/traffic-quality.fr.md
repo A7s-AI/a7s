@@ -30,7 +30,25 @@ Le nombre de visites mesurées figure au-dessus des groupes. Le taux d’interac
 
 A7s observe les pressions de touches, actions du pointeur, contacts tactiles et mouvements de molette reconnus par le navigateur. Un mouvement du pointeur doit atteindre deux pixels CSS. Un simple défilement ne suffit pas. [WebDriver](https://www.w3.org/TR/webdriver2/#actions) peut aussi produire des événements de confiance. Pour une visite directe sur ordinateur, il faut une seule page mesurée, aucune interaction ni événement personnalisé ordinaire et 30 minutes d’inactivité. Il faut aussi un chemin typique de robot, un document initial en 404 ou 410, quatre dimensions de fenêtre nulles ou dix visites similaires sur au moins six chemins profonds distincts pendant une heure UTC, avec le même hôte, le même pays et les mêmes versions de navigateur et de système.
 
-La première page vue est comptée immédiatement. Au plus un signal supplémentaire par page est envoyé dans les 30 premières minutes, sans contenu des touches ni coordonnées. Sa conservation suit celle des données brutes. Il ne change ni durée, ni rebond, ni quota. Avec [`data-cookieless`](/fr/docs/privacy-options), rien n’est stocké dans le navigateur. Les visites suspectes comptent toujours dans le quota humain. Le revenu filtré vaut `null`.
+La première page vue est comptée immédiatement. Au plus un signal supplémentaire par page est envoyé dans les 30 premières minutes, sans contenu des touches ni coordonnées. Sa conservation suit celle des données brutes. Il ne change ni durée, ni rebond, ni quota. Avec [`data-cookieless`](/fr/docs/privacy-options), rien n’est stocké dans le navigateur. Les visites du groupe « Automatisation présumée » comptent toujours dans le quota humain. Le revenu filtré vaut `null`.
+
+## Visites arrivées en nombre
+
+Certains programmes ouvrent les pages d’un site l’une après l’autre en se présentant chaque fois comme un nouveau visiteur, souvent avec Google comme source. La ligne **Visites peut-être automatisées**, en haut de **Qualité du trafic**, les compte. Elle fonctionne avec toutes les versions du script et apparaît dès que de telles visites existent. À partir de 5 % des visiteurs, une mention sous le nombre de visiteurs y mène.
+
+Une visite est marquée lorsque tout ceci est vrai :
+
+- Au moins 10 visiteurs sur ordinateur venus du même moteur de recherche, ou au moins 20 d’une autre source, sont arrivés dans les mêmes dix minutes avec le même pays et le même système d’exploitation.
+- Au moins 90 % d’entre eux ont ouvert des pages différentes.
+- Au plus 10 % ont fait autre chose qu’ouvrir cette page. Ceux-là ne sont jamais marqués.
+
+**Le sens de « aucune action » dépend de votre script.** Avec la qualité du trafic activée, A7s voit les clics, les touchers, les touches et la molette. Sans elle, A7s sait seulement que personne n’a ouvert une deuxième page ni déclenché un événement personnalisé. Des personnes qui ont lu une page puis sont parties peuvent en faire partie : ce nombre est un indice.
+
+**Le nombre de visiteurs ne change pas.** Nous jugeons un groupe, sans rien prouver sur un visiteur précis, et les données d’origine restent intactes. Les pages vues marquées **ne sont pas facturées** et ne comptent pas pour les paliers de visiteurs. Choisissez **Masquer ces visites** pour voir le tableau de bord sans elles. Dans l’API : `filter=quality:is_not:batch`. Les tableaux de bord partagés et publics n’affichent pas cette ligne.
+
+Les marques apparaissent environ 45 minutes après la visite et peuvent être retirées si le visiteur revient le même jour. **Automatisation présumée** est un autre critère, qui examine les visites directes une par une. Une visite peut relever des deux.
+
+Avons-nous marqué de vraies personnes ? Écrivez à [support@a7s.ai](mailto:support@a7s.ai) avec le site et la date.
 
 ## [API](/fr/docs/api) · [MCP](/fr/docs/mcp)
 

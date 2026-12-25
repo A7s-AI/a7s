@@ -30,7 +30,25 @@ Der erste Seitenaufruf wartet nicht auf Eingaben. Zum Abschalten wechseln Sie zu
 
 A7s berücksichtigt vertrauenswürdige Tasten-, Berührungs-, Mausrad- und Zeigerereignisse. Eine Zeigerbewegung muss mindestens zwei CSS-Pixel erreichen. Scrollen allein genügt nicht. Auch [WebDriver](https://www.w3.org/TR/webdriver2/#actions) kann vertrauenswürdige Ereignisse erzeugen. Bei einem direkten Desktopbesuch mit einem gemessenen Seitenaufruf, ohne Eingabe oder gewöhnliches benutzerdefiniertes Ereignis und mit 30 Minuten Inaktivität prüft A7s weitere Signale. Dazu gehören typische Maschinenpfade, ein gemeldeter Dokumentstatus 404 oder 410, vier Fenstermaße von null oder mindestens zehn solche Besuche auf sechs verschiedenen tiefen Pfaden pro UTC-Stunde mit gleichem Host, Land, Browser- und Betriebssystemversion.
 
-Der erste Aufruf wird sofort gezählt. Pro Seite wird in den ersten 30 Minuten höchstens eine zusätzliche Markierung gesendet, ohne Tasteninhalte oder Koordinaten. Sie hat dieselbe Aufbewahrungsfrist wie Rohdaten und ändert weder Sitzungsdauer noch Absprungrate oder Kontingent. Mit [`data-cookieless`](/de/docs/privacy-options) wird nichts im Browser gespeichert. Verdachtsfälle zählen weiter als menschliche Seitenaufrufe. Gefilterte Umsätze sind `null`.
+Der erste Aufruf wird sofort gezählt. Pro Seite wird in den ersten 30 Minuten höchstens eine zusätzliche Markierung gesendet, ohne Tasteninhalte oder Koordinaten. Sie hat dieselbe Aufbewahrungsfrist wie Rohdaten und ändert weder Sitzungsdauer noch Absprungrate oder Kontingent. Mit [`data-cookieless`](/de/docs/privacy-options) wird nichts im Browser gespeichert. Besuche der Gruppe „Vermutete Automatisierung“ zählen weiter als menschliche Seitenaufrufe. Gefilterte Umsätze sind `null`.
+
+## Besuche, die in großer Zahl ankommen
+
+Manche Programme öffnen die Seiten einer Website nacheinander und geben sich jedes Mal als neuer Besucher aus, oft mit Google als Quelle. Die Zeile **Möglicherweise automatisierte Besuche** oben in der **Traffic-Qualität** zählt sie. Sie funktioniert mit jeder Version des Skripts und erscheint, sobald es solche Besuche gibt. Ab 5 % der Besucher weist ein Hinweis unter der Besucherzahl darauf hin.
+
+Ein Besuch wird markiert, wenn alles davon zutrifft:
+
+- Mindestens 10 Desktop-Besucher derselben Suchmaschine oder mindestens 20 aus einer anderen Quelle kamen innerhalb derselben zehn Minuten, mit gleichem Land und gleichem Betriebssystem.
+- Mindestens 90 % von ihnen öffneten unterschiedliche Seiten.
+- Höchstens 10 % taten mehr, als diese eine Seite zu öffnen. Wer mehr tat, wird nie markiert.
+
+**Was „keine Aktion“ heißt, hängt von deinem Skript ab.** Mit aktivierter Traffic-Qualität sieht A7s Klicks, Berührungen, Tastendrücke und das Mausrad. Ohne sie weiß A7s nur, dass niemand eine zweite Seite öffnete oder ein eigenes Ereignis auslöste. Menschen, die eine Seite lesen und gehen, können darunter sein. Die Zahl ist also nur ein Hinweis.
+
+**Die Besucherzahl ändert sich nicht.** Beurteilt wird die Gruppe, nicht der einzelne Besucher, deshalb bleiben die ursprünglichen Daten erhalten. Markierte Seitenaufrufe werden **nicht berechnet** und zählen nicht für Besucher-Meilensteine. Mit **Diese Besuche ausblenden** siehst du das Dashboard ohne sie. In der API: `filter=quality:is_not:batch`. Geteilte und öffentliche Dashboards zeigen die Zeile nicht.
+
+Markiert wird etwa 45 Minuten nach dem Besuch. Kommt der Besucher am selben Tag zurück, kann die Markierung entfallen. **Vermutete Automatisierung** ist etwas anderes und betrachtet einzelne Direktbesuche. Ein Besuch kann in beidem vorkommen.
+
+Haben wir echte Menschen markiert? Schreib mit Website und Datum an [support@a7s.ai](mailto:support@a7s.ai).
 
 ## [API](/de/docs/api) · [MCP](/de/docs/mcp)
 

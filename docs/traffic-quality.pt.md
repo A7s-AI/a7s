@@ -30,7 +30,25 @@ Acima dos grupos aparece o número de visitas medidas. A taxa de interação usa
 
 O A7s considera as teclas, toques, ações do ponteiro e da roda do mouse que o navegador marca como confiáveis. O deslocamento do ponteiro deve atingir dois pixels CSS. A rolagem sozinha não basta. [WebDriver](https://www.w3.org/TR/webdriver2/#actions) também pode gerar eventos confiáveis. Uma visita direta em computador requer uma única página medida, sem entrada nem eventos personalizados comuns e 30 minutos de inatividade. Além disso, exige um caminho típico de máquina, um documento inicial com status 404 ou 410, as quatro dimensões de janela zeradas ou dez visitas assim em pelo menos seis caminhos profundos distintos na mesma hora UTC, com o mesmo host, país e versões de navegador e sistema.
 
-A primeira visualização é registrada imediatamente. Cada visualização envia no máximo um sinal adicional nos primeiros 30 minutos, sem conteúdo de teclas nem coordenadas. O sinal segue a retenção dos dados brutos e não altera duração, rejeição nem cota. Com [`data-cookieless`](/pt/docs/privacy-options), nada é armazenado no navegador. Visitas suspeitas ainda contam na cota humana. A receita filtrada retorna `null`.
+A primeira visualização é registrada imediatamente. Cada visualização envia no máximo um sinal adicional nos primeiros 30 minutos, sem conteúdo de teclas nem coordenadas. O sinal segue a retenção dos dados brutos e não altera duração, rejeição nem cota. Com [`data-cookieless`](/pt/docs/privacy-options), nada é armazenado no navegador. As visitas do grupo “Possível automação” ainda contam na cota humana. A receita filtrada retorna `null`.
+
+## Visitas que chegam em grupo
+
+Alguns programas abrem as páginas de um site uma após a outra e se apresentam sempre como um novo visitante, muitas vezes com o Google como origem. A linha **Visitas possivelmente automatizadas**, no topo de **Qualidade do tráfego**, conta essas visitas. Ela funciona com qualquer versão do script e aparece quando existem visitas assim. A partir de 5% dos visitantes, um aviso abaixo do número de visitantes leva até ela.
+
+Uma visita é marcada quando tudo isto é verdade:
+
+- Pelo menos 10 visitantes de computador vindos do mesmo buscador, ou pelo menos 20 de qualquer outra origem, chegaram nos mesmos dez minutos com o mesmo país e sistema operacional.
+- Pelo menos 90% deles abriram páginas diferentes.
+- No máximo 10% fizeram algo além de abrir essa página. Quem fez algo mais nunca é marcado.
+
+**O que “nenhuma ação” significa depende do seu script.** Com a qualidade do tráfego ativada, o A7s vê cliques, toques, teclas e a roda do mouse. Sem ela, o A7s só sabe que ninguém abriu uma segunda página nem gerou um evento personalizado. Pessoas que leram uma página e saíram podem estar entre elas, então trate o número como um indício.
+
+**O número de visitantes não muda.** Avaliamos o grupo, sem provar nada sobre um visitante específico, por isso os dados originais são mantidos. As visualizações marcadas **não são cobradas** nem contam para os marcos de visitantes. Escolha **Ocultar estas visitas** para ver o painel sem elas. Na API, use `filter=quality:is_not:batch`. Painéis compartilhados e públicos não mostram a linha.
+
+As marcas aparecem cerca de 45 minutos após a visita e podem ser retiradas se o visitante voltar no mesmo dia. **Possível automação** é outra coisa: examina visitas diretas uma a uma. Uma visita pode estar nas duas.
+
+Acha que marcamos pessoas reais? Escreva para [support@a7s.ai](mailto:support@a7s.ai) com o site e a data.
 
 ## [API](/pt/docs/api) · [MCP](/pt/docs/mcp)
 

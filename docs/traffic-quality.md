@@ -46,6 +46,24 @@ In this dashboard of 100 simulated visits, 62 had trusted input. That’s 62% of
 
 The session ends after 30 minutes of inactivity. The report checks adjacent records around the selected dates and classifies the visit before applying page or source filters. Only rows in the requested range count toward the totals. Other filters keep their normal behavior.
 
+## Visits that arrive in a crowd
+
+Some programs open one page of a site after another, each time as a new visitor, often with Google as the source. The row **Possibly automated visits** at the top of **Traffic quality** counts them. It works with every version of the script and appears once such visits exist. If they are at least 5% of the visitors, a note under the visitor count leads to it.
+
+A visit is marked when all of this is true:
+
+- At least 10 desktop visitors from the same search engine, or at least 20 from any other source, arrived within the same ten minutes with the same country and operating system.
+- At least 90% of them opened different pages.
+- At most 10% of them did anything beyond opening that one page. Those who did are never marked.
+
+**What “did nothing” means depends on your script.** With traffic quality enabled, A7s would have seen a click, tap, key press or scroll wheel. Without it, A7s only knows that nobody opened a second page or sent a custom event. People who read one page and left can be among them, so treat the number as a hint.
+
+**The visitor count does not change.** This is a judgement about a crowd, not proof about one visitor, so the original data stays as it is. Marked pageviews are **not billed**, and they do not count toward visitor milestones. Select **Hide these visits** to see the dashboard without them. In the API, use `filter=quality:is_not:batch`. Shared and public dashboards do not show the row.
+
+Marks appear about 45 minutes after a visit and can be withdrawn if the visitor comes back the same day. This is separate from **Suspected automation** below, which looks at single Direct visits. A visit can be in both.
+
+Do you think we marked real people? Write to [support@a7s.ai](mailto:support@a7s.ai) with the site and the date.
+
 ## What qualifies
 
 A7s listens for browser-trusted pointer presses, touch starts, wheel and keyboard events. Pointer movement must reach two CSS pixels from the initial position. A scroll event alone does not qualify. A7s checks for exposed automation indicators on pageview and again before recording input. Known agents and recognized bots stay outside the human groups. Browser automation can still generate [trusted events](https://www.w3.org/TR/webdriver2/#actions). Use this to analyze traffic, never to authenticate a person.
@@ -63,7 +81,7 @@ The grouping is provisional. Visits can change groups as new pages and input arr
 
 The page sends at most one extra input marker per pageview, within 30 minutes. It carries no key contents, pointer coordinates or motion trail. The marker is matched to the original view by a site- and visitor-scoped hash of a random page token. It cannot start or extend a visit, alter the bounce rate, or count as a custom event or pageview. [Cookieless mode](/docs/privacy-options) adds no browser storage. Markers follow raw event retention.
 
-**Billing stays on human pageviews.** Recognized bots do not use that quota. A suspected visit still counts until classified otherwise. Filtering never changes your bill. Payments have no quality bucket, so quality-filtered revenue is unavailable (`null`), while the original attribution is preserved.
+**Billing stays on human pageviews.** Recognized bots do not use that quota. A visit in the suspected group still counts. Only visits marked because they [arrived in a crowd](#visits-that-arrive-in-a-crowd) are left out. Filtering never changes your bill. Payments have no quality bucket, so quality-filtered revenue is unavailable (`null`), while the original attribution is preserved.
 
 ## API and MCP
 

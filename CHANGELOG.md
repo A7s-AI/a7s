@@ -2,6 +2,14 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.25.1 (2026-12-25)
+
+### Highlights & Improvements
+- Traffic quality now has a **Possibly automated visits** row. It counts programs that open a site's pages one after another, each time as a new visitor and often with Google as the source. These visits stay in your visitor totals, and one click shows your numbers without them. They no longer count toward your monthly pageview quota or your visitor milestones. It works with every version of the tracking script, and visits since December 8 have been checked too.
+
+### Documentation
+- The traffic quality docs explain how these visits are recognized, when a mark is removed, and how they differ from the older "suspected automation" group.
+
 ## v2026.12.24.2 (2026-12-24)
 
 ### Highlights & Improvements
