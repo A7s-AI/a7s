@@ -184,7 +184,7 @@ Dates are days in the site's time zone, both ends included. Give a named `period
 
 | Parameter | Value |
 | --- | --- |
-| `period` | `today`, `yesterday`, `month` (since the 1st), `year` (since 1 January), or a number of days ending today: `7d`, `30d`, `90d`… The default is `30d`. |
+| `period` | `today`, `yesterday`, `24h` (from 00:00 yesterday until now), `month` (since the 1st), `year` (since 1 January), or a number of days ending today: `7d`, `30d`, `90d`… The default is `30d`. |
 | `from`, `to` | Dates as `YYYY-MM-DD`, at most 3660 days apart. |
 | `period=realtime` | The last thirty minutes, for `breakdown` and `ai-readers`. |
 | `compare` | For `top` and `sessions`: `previous` (default, equal-length prior period), `dow` (same day of week, shifted back in 7-day multiples), or `yoy` (same calendar dates one year earlier). |

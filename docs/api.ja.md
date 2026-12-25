@@ -151,7 +151,7 @@ curl "https://a7s.ai/api/sites/st_4f9k2m/stats/revenue?period=month&by=channel" 
 
 | パラメータ | 値 |
 | --- | --- |
-| `period` | `today`、`yesterday`、`month`（1 日から）、`year`（1 月 1 日から）、または今日で終わる日数（`7d`、`30d`、`90d`…）。既定は `30d`。 |
+| `period` | `today`、`yesterday`、`24h`（昨日の 0:00 から現在まで）、`month`（1 日から）、`year`（1 月 1 日から）、または今日で終わる日数（`7d`、`30d`、`90d`…）。既定は `30d`。 |
 | `from`、`to` | `YYYY-MM-DD` 形式の日付。間隔は最大 3660 日。 |
 | `period=realtime` | 直近 30 分間。`breakdown` と `ai-readers` で使えます。 |
 

@@ -151,7 +151,7 @@ As datas são dias no fuso horário do site, com as duas pontas incluídas. Info
 
 | Parâmetro | Valor |
 | --- | --- |
-| `period` | `today`, `yesterday`, `month` (desde o dia 1º), `year` (desde 1º de janeiro) ou um número de dias terminando hoje: `7d`, `30d`, `90d`… O padrão é `30d`. |
+| `period` | `today`, `yesterday`, `24h` (das 00:00 de ontem até agora), `month` (desde o dia 1º), `year` (desde 1º de janeiro) ou um número de dias terminando hoje: `7d`, `30d`, `90d`… O padrão é `30d`. |
 | `from`, `to` | Datas no formato `YYYY-MM-DD`, com no máximo 3.660 dias entre elas. |
 | `period=realtime` | Os últimos trinta minutos, para `breakdown` e `ai-readers`. |
 

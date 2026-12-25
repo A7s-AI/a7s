@@ -151,7 +151,7 @@ Datumsangaben sind Tage in der Zeitzone der Website, beide Enden eingeschlossen.
 
 | Parameter | Wert |
 | --- | --- |
-| `period` | `today`, `yesterday`, `month` (seit dem Monatsersten), `year` (seit dem 1. Januar) oder eine Anzahl Tage bis heute: `7d`, `30d`, `90d`… Standard ist `30d`. |
+| `period` | `today`, `yesterday`, `24h` (gestern ab 00:00 Uhr bis jetzt), `month` (seit dem Monatsersten), `year` (seit dem 1. Januar) oder eine Anzahl Tage bis heute: `7d`, `30d`, `90d`… Standard ist `30d`. |
 | `from`, `to` | Daten im Format `YYYY-MM-DD`, höchstens 3660 Tage auseinander. |
 | `period=realtime` | Die letzten dreißig Minuten, für `breakdown` und `ai-readers`. |
 

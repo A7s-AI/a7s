@@ -53,7 +53,7 @@ El panel de cada sitio permanece en una sola página rápida e incluye:
 
 - **Embudos de conversión:** define embudos multipaso de páginas vistas o eventos personalizados (**1** por sitio en Gratis, **sin límite** en Indie y Pro) con tasas de abandono entre pasos.
 - **Gráficos interactivos:** haz clic y arrastra sobre el gráfico principal de serie temporal para hacer zoom directo a un rango personalizado, o compara con el periodo anterior, el **mismo día de la semana** (`compare=dow`) o el año anterior.
-- **Actualización en vivo:** todos los paneles del dashboard se actualizan a la vez en segundo plano: cada 30 segundos en tiempo real, cada minuto para hoy y las últimas 24 horas, y cada 5 minutos para rangos más largos que incluyen hoy. Un rango que ya terminó no cambia, así que no se actualiza. Puedes pausarla en cualquier momento desde la barra de herramientas.
+- **Actualización en vivo:** todos los paneles del dashboard se actualizan a la vez en segundo plano: cada 30 segundos en tiempo real, cada minuto para hoy y para ayer y hoy juntos, y cada 5 minutos para rangos más largos que incluyen hoy. Un rango que ya terminó no cambia, así que no se actualiza. Puedes pausarla en cualquier momento desde la barra de herramientas.
 - **Atajos:** pulsa `⌘K` (o `Ctrl+K`) para saltar entre sitios, rangos de fechas y acciones, o pulsa `?` para ver todos los atajos de teclado.
 - **Ask AI** exporta la vista actual en Markdown. Revisa el contenido y quita las claves antes de compartirlo. [MCP](/es/docs/mcp)
 

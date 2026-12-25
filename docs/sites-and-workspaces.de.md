@@ -53,7 +53,7 @@ Jedes Website-Dashboard bleibt auf einer einzigen schnellen Seite und umfasst:
 
 - **Conversion-Funnels:** Definieren Sie mehrstufige Seitenaufruf- oder Ereignis-Funnels (**1** pro Website im kostenlosen Tarif, **unbegrenzt** in Indie und Pro) mit Absprungraten zwischen den Schritten.
 - **Interaktive Diagramme:** Klicken und ziehen Sie über das Haupt-Zeitreihendiagramm, um direkt in einen eigenen Zeitraum zu zoomen, oder vergleichen Sie mit dem vorherigen Zeitraum, demselben **Wochentag** (`compare=dow`) oder dem Vorjahr.
-- **Live-Auto-Refresh:** Alle Bereiche des Dashboards aktualisieren sich gemeinsam im Hintergrund: in Echtzeit alle 30 Sekunden, für heute und die letzten 24 Stunden jede Minute, für längere Zeiträume bis heute alle 5 Minuten. Ein abgeschlossener Zeitraum ändert sich nicht mehr und wird deshalb nicht aktualisiert. In der Werkzeugleiste lässt es sich jederzeit pausieren.
+- **Live-Auto-Refresh:** Alle Bereiche des Dashboards aktualisieren sich gemeinsam im Hintergrund: in Echtzeit alle 30 Sekunden, für heute sowie für gestern und heute zusammen jede Minute, für längere Zeiträume bis heute alle 5 Minuten. Ein abgeschlossener Zeitraum ändert sich nicht mehr und wird deshalb nicht aktualisiert. In der Werkzeugleiste lässt es sich jederzeit pausieren.
 - **Tastenkürzel:** Drücken Sie `⌘K` (oder `Ctrl+K`), um zwischen Websites, Zeiträumen und Aktionen zu springen, oder `?` für alle Tastenkürzel.
 - Mit **Ask AI** exportierst du die aktuelle Ansicht als Markdown. Prüfe den Inhalt und entferne Schlüssel vor der Weitergabe. [MCP](/de/docs/mcp)
 

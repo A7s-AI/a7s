@@ -33,6 +33,14 @@ claude mcp add --transport http a7s https://a7s.ai/mcp
 
 그런 다음 Claude Code에서 `/mcp`를 실행하고, a7s를 선택해 로그인하세요.
 
+### Codex
+
+```sh
+codex mcp add a7s --url https://a7s.ai/mcp
+```
+
+Codex가 브라우저에서 로그인 페이지를 엽니다. 열리지 않으면 `codex mcp login a7s`를 실행하세요.
+
 ### ChatGPT
 
 ChatGPT에서 URL은 `https://a7s.ai/mcp`, 인증 방식은 OAuth로 커넥터를 추가하세요. 위치는 **설정 → 앱 및 커넥터**(Settings → Apps & Connectors)이며, 고급 설정에서 개발자 모드를 먼저 켜야 합니다. ChatGPT가 로그인 페이지를 엽니다.
@@ -48,6 +56,8 @@ MCP 설정에서 `mcp_config.json` 파일을 열고 기존 서버를 유지한 �
   }
 }
 ```
+
+파일을 저장하는 것만으로는 연결되지 않으며, 로그인을 해야 합니다. Antigravity 앱에서는 **Plugins → Installed**를 열고 MCP Servers의 `a7s` 옆에 있는 **Authenticate**를 클릭하세요. Antigravity CLI에서는 `/mcp`를 실행하고 `a7s`를 선택하세요. 브라우저에서 허용한 뒤 코드가 표시되면 Antigravity에 붙여넣으세요.
 
 ### VS Code
 

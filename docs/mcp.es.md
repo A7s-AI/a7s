@@ -33,6 +33,14 @@ claude mcp add --transport http a7s https://a7s.ai/mcp
 
 Después, ejecuta `/mcp` en Claude Code, elige a7s e inicia sesión.
 
+### Codex
+
+```sh
+codex mcp add a7s --url https://a7s.ai/mcp
+```
+
+Codex abre la página de inicio de sesión en el navegador. Si no se abre, ejecuta `codex mcp login a7s`.
+
 ### ChatGPT
 
 En ChatGPT, agrega un conector con la URL `https://a7s.ai/mcp` y OAuth como autenticación: está en **Configuración → Aplicaciones y conectores** (Settings → Apps & Connectors), con el modo de desarrollador activado en la configuración avanzada. ChatGPT abre la página de inicio de sesión.
@@ -48,6 +56,8 @@ Añade A7s a `mcpServers` en `mcp_config.json` sin reemplazar los demás servido
   }
 }
 ```
+
+Guardar el archivo no basta: todavía tienes que iniciar sesión. En la aplicación de Antigravity, abre **Plugins → Installed** y haz clic en **Authenticate** junto a `a7s`, en MCP Servers; en la CLI de Antigravity, ejecuta `/mcp` y elige `a7s`. Acepta en el navegador y, si aparece un código, pégalo en Antigravity.
 
 ### VS Code
 

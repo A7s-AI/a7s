@@ -151,7 +151,7 @@ Les dates sont des jours dans le fuseau horaire du site, bornes comprises. Indiq
 
 | Paramètre | Valeur |
 | --- | --- |
-| `period` | `today`, `yesterday`, `month` (depuis le 1er du mois), `year` (depuis le 1er janvier), ou un nombre de jours se terminant aujourd’hui : `7d`, `30d`, `90d`… Par défaut, `30d`. |
+| `period` | `today`, `yesterday`, `24h` (d’hier 00:00 à maintenant), `month` (depuis le 1er du mois), `year` (depuis le 1er janvier), ou un nombre de jours se terminant aujourd’hui : `7d`, `30d`, `90d`… Par défaut, `30d`. |
 | `from`, `to` | Des dates au format `YYYY-MM-DD`, à 3 660 jours d’écart au plus. |
 | `period=realtime` | Les trente dernières minutes, pour `breakdown` et `ai-readers`. |
 

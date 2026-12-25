@@ -151,7 +151,7 @@ Las fechas son días en la zona horaria del sitio, con ambos extremos incluidos.
 
 | Parámetro | Valor |
 | --- | --- |
-| `period` | `today`, `yesterday`, `month` (desde el día 1), `year` (desde el 1 de enero) o un número de días que termina hoy: `7d`, `30d`, `90d`… El valor predeterminado es `30d`. |
+| `period` | `today`, `yesterday`, `24h` (desde las 00:00 de ayer hasta ahora), `month` (desde el día 1), `year` (desde el 1 de enero) o un número de días que termina hoy: `7d`, `30d`, `90d`… El valor predeterminado es `30d`. |
 | `from`, `to` | Fechas como `YYYY-MM-DD`, separadas por 3660 días como máximo. |
 | `period=realtime` | Los últimos treinta minutos, para `breakdown` y `ai-readers`. |
 

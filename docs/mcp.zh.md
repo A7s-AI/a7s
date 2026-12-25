@@ -47,6 +47,14 @@ claude mcp add --transport http a7s https://a7s.ai/mcp
 
 随后在 Claude Code 里执行 `/mcp`，选中 `a7s` 登录授权即可。
 
+### Codex
+
+```sh
+codex mcp add a7s --url https://a7s.ai/mcp
+```
+
+Codex 会在浏览器里打开登录页。如果没有打开，再运行 `codex mcp login a7s`。
+
 ### ChatGPT
 
 在 **Settings → Apps & Connectors**（开启开发者模式）中新增 OAuth 连接器，地址填 `https://a7s.ai/mcp`。
@@ -63,6 +71,8 @@ claude mcp add --transport http a7s https://a7s.ai/mcp
 }
 ```
 
+保存后还要登录一次，否则一直连不上。在 Antigravity 应用里打开 **Plugins → Installed**，在 MCP Servers 下点 `a7s` 旁边的 **Authenticate**；用命令行版的，运行 `/mcp` 再选 `a7s`。然后在浏览器里点同意；如果页面给了一串代码，把它粘贴回 Antigravity。
+
 ### VS Code
 
 写入 `.vscode/mcp.json`：
@@ -75,7 +85,7 @@ claude mcp add --transport http a7s https://a7s.ai/mcp
 }
 ```
 
-### 其他客户端（Codex、OpenClaw、自定义 Agent）
+### 其他客户端（OpenClaw、自定义 Agent）
 
 任何支持 Streamable HTTP 传输协议的 MCP 客户端均可通过 OAuth 2.1 或 [API 密钥](#使用-api-密钥) 接入。
 

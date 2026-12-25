@@ -184,7 +184,7 @@ curl "https://a7s.ai/api/sites/st_4f9k2m/stats/cloudflare?period=30d&view=crawle
 
 | 参数 | 取值 |
 | --- | --- |
-| `period` | `today`、`yesterday`、`month`（本月 1 日起）、`year`（1 月 1 日起），或截至今天的天数：`7d`、`30d`、`90d`……默认 `30d`。 |
+| `period` | `today`、`yesterday`、`24h`（昨天 0 点到现在）、`month`（本月 1 日起）、`year`（1 月 1 日起），或截至今天的天数：`7d`、`30d`、`90d`……默认 `30d`。 |
 | `from`、`to` | 日期，写成 `YYYY-MM-DD`，相隔最多 3660 天。 |
 | `period=realtime` | 最近三十分钟，用于 `breakdown` 和 `ai-readers`。 |
 | `compare` | 用于 `top` 与 `sessions`：`previous`（默认，等长上一时段）、`dow`（同星期对比，按 7 天整数倍回移）、`yoy`（去年同日）。 |

@@ -151,7 +151,7 @@ curl "https://a7s.ai/api/sites/st_4f9k2m/stats/revenue?period=month&by=channel" 
 
 | 파라미터 | 값 |
 | --- | --- |
-| `period` | `today`, `yesterday`, `month`(1일부터), `year`(1월 1일부터), 또는 오늘로 끝나는 일수: `7d`, `30d`, `90d`… 기본값은 `30d`입니다. |
+| `period` | `today`, `yesterday`, `24h`(어제 0시부터 지금까지), `month`(1일부터), `year`(1월 1일부터), 또는 오늘로 끝나는 일수: `7d`, `30d`, `90d`… 기본값은 `30d`입니다. |
 | `from`, `to` | `YYYY-MM-DD` 형식의 날짜. 최대 3660일 간격입니다. |
 | `period=realtime` | 최근 30분. `breakdown`과 `ai-readers`에 씁니다. |
 

@@ -53,7 +53,7 @@ Le tableau de bord de chaque site reste sur une seule page rapide et comprend :
 
 - **Entonnoirs de conversion :** définissez des entonnoirs multi-étapes basés sur des pages vues ou des événements personnalisés (**1** par site en Gratuit, **illimités** en Indie et Pro) avec les taux d’abandon entre chaque étape.
 - **Graphiques interactifs :** cliquez et faites glisser sur le graphique principal pour zoomer directement sur une plage de dates personnalisée, ou comparez avec la période précédente, le **même jour de la semaine** (`compare=dow`) ou l’année précédente.
-- **Actualisation automatique :** tous les panneaux du tableau de bord s’actualisent ensemble en arrière-plan : toutes les 30 secondes en temps réel, chaque minute pour aujourd’hui et les dernières 24 heures, et toutes les 5 minutes pour les périodes plus longues qui incluent aujourd’hui. Une période terminée ne change plus, elle n’est donc pas actualisée. Vous pouvez la mettre en pause à tout moment depuis la barre d’outils.
+- **Actualisation automatique :** tous les panneaux du tableau de bord s’actualisent ensemble en arrière-plan : toutes les 30 secondes en temps réel, chaque minute pour aujourd’hui et pour hier et aujourd’hui réunis, et toutes les 5 minutes pour les périodes plus longues qui incluent aujourd’hui. Une période terminée ne change plus, elle n’est donc pas actualisée. Vous pouvez la mettre en pause à tout moment depuis la barre d’outils.
 - **Raccourcis :** appuyez sur `⌘K` (ou `Ctrl+K`) pour basculer entre sites, périodes et actions, ou sur `?` pour afficher tous les raccourcis clavier.
 - **Ask AI** exporte la vue en Markdown. Vérifiez le contenu et retirez les clés avant tout partage. [MCP](/fr/docs/mcp)
 

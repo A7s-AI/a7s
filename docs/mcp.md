@@ -47,6 +47,14 @@ claude mcp add --transport http a7s https://a7s.ai/mcp
 
 Then run `/mcp` in Claude Code, choose `a7s`, and sign in.
 
+### Codex
+
+```sh
+codex mcp add a7s --url https://a7s.ai/mcp
+```
+
+Codex opens the sign-in page in your browser. If it does not, run `codex mcp login a7s`.
+
 ### ChatGPT
 
 In ChatGPT, add a connector with the URL `https://a7s.ai/mcp` and OAuth authentication under **Settings → Apps & Connectors** (with developer mode enabled).
@@ -63,6 +71,8 @@ In the MCP settings, add A7s to `mcp_config.json`. Leave your other servers in p
 }
 ```
 
+Saving the file does not connect it: you still need to sign in. In the Antigravity app, open **Plugins → Installed** and click **Authenticate** next to `a7s` under MCP Servers; in the Antigravity CLI, run `/mcp` and choose `a7s`. Approve in the browser, and if you are shown a code, paste it back into Antigravity.
+
 ### VS Code
 
 In `.vscode/mcp.json`:
@@ -77,7 +87,7 @@ In `.vscode/mcp.json`:
 
 VS Code prompts you to sign in when the server first starts.
 
-### Other clients (Codex, OpenClaw, custom agents)
+### Other clients (OpenClaw, custom agents)
 
 Any client speaking MCP over Streamable HTTP can connect with OAuth 2.1 or [an API key](#with-an-api-key).
 

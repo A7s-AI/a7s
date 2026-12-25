@@ -2,6 +2,37 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.25.3 (2026-12-25)
+
+### Highlights & Improvements
+- SEO & AI now opens on the free site check, and a site that was never checked gets its first check automatically. Findings are written in your language.
+- The site check is more accurate, so scores can differ from earlier ones: it follows a homepage that moves between the bare domain and `www`, asks nothing of pages you keep out of search (but warns if that is your homepage), and leaves out addresses that only scanners try.
+- Rankings show Google's 30-day average position next to the live position. Keywords that fail are tried once more, and each result is charged once.
+- The website offers your browser's language, and the home page remembers the one you choose. Common short addresses such as `/login` and `/demo` lead to the right page.
+
+### Fixes
+- A dashboard that Chrome loads in the background before you open it no longer stops at "We couldn't check your sign-in".
+
+### Documentation
+- The MCP docs add the Codex command and explain that Antigravity still has to sign in after you save its configuration.
+
+## v2026.12.25.2 (2026-12-25)
+
+### Highlights & Improvements
+- Payment pages open in the language of the page you came from. At the site limit, the page names the next plan, its price and how many sites it holds.
+- The AI assistant and the MCP summaries say when something is not known (for example, no payment provider is connected) instead of reporting 0. Before asking for credits, the assistant gives a first conclusion from the free data it has already read.
+- Search Console tables can show up to 500 rows.
+
+### Fixes
+- Rank checks, SERP lookups and keyword gaps now work for Hong Kong, Taiwan and Chinese in Singapore. They were refused before but still charged; those credits have been returned. Queries the data provider refuses are no longer charged.
+- Connecting Search Console without ticking its permission is now reported right away instead of looking connected, and so is an account that does not have the site.
+- Sites imported from Search Console or Cloudflare use your time zone instead of UTC.
+- The period called "24h" is now named for what it covers: yesterday and today. The value in links, the API and MCP stays `24h`.
+- Clearing filters brings each panel back to its first view.
+
+### Documentation
+- The API, MCP and "Sites and workspaces" docs say what the 24h period covers.
+
 ## v2026.12.25.1 (2026-12-25)
 
 ### Highlights & Improvements
