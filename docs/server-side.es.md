@@ -29,7 +29,7 @@ Content-Type: application/json
 | `st` | El código de estado de la respuesta. Envía `0`, u omítelo, si tu código se ejecuta antes de que exista la respuesta. |
 | `sa` | Encabezado `Signature-Agent` opcional (hasta 256 caracteres, sin caracteres de control; también se acepta `signatureAgent`) para ayudar a clasificar agentes de IA. |
 
-Una solicitud lleva hasta 500 eventos y como máximo 256 KB. A7s responde `202` con lo que conservó, por ejemplo `{"accepted": 3, "dropped": 0}`. Si llegan más de 600 solicitudes por minuto para un mismo sitio, la respuesta es `429`, con un encabezado `Retry-After`, vengan de donde vengan; por eso un servidor cuya dirección comparten otros clientes (un Cloudflare Worker, una función sin servidor) tiene su propio cupo. Los sitios con mucho tráfico que se acerquen a 600 solicitudes automatizadas por minuto pueden agrupar hasta 500 eventos por solicitud en un servidor persistente o usar la [integración con Cloudflare](/es/docs/integrations#cloudflare). Las solicitudes con una clave secreta incorrecta reciben `401`, y `429` cuando una misma dirección envía más de 60 de ellas en un minuto.
+Una solicitud lleva hasta 500 eventos y como máximo 256 KB. A7s responde `202` con lo que conservó, por ejemplo `{"accepted": 3, "dropped": 0}`. Si descarta algo, `reasons` indica el motivo (consulta [Compruébalo](#compruébalo)). Si llegan más de 600 solicitudes por minuto para un mismo sitio, la respuesta es `429`, con un encabezado `Retry-After`, vengan de donde vengan; por eso un servidor cuya dirección comparten otros clientes (un Cloudflare Worker, una función sin servidor) tiene su propio cupo. Los sitios con mucho tráfico que se acerquen a 600 solicitudes automatizadas por minuto pueden agrupar hasta 500 eventos por solicitud en un servidor persistente o usar la [integración con Cloudflare](/es/docs/integrations#cloudflare). Las solicitudes con una clave secreta incorrecta reciben `401`, y `429` cuando una misma dirección envía más de 60 de ellas en un minuto.
 
 El mismo endpoint acepta pagos, renovaciones y reembolsos, en la misma solicitud si quieres; consulta [Ingresos](/es/docs/revenue).
 
@@ -43,7 +43,7 @@ El encabezado `Authorization` lleva la clave secreta del sitio (`a7s_sk_…`). E
 
 Todos los ejemplos de abajo usan las mismas reglas. `AUTOMATED` coincide con los user agents que vale la pena enviar y con ningún navegador normal; A7s clasifica lo que llega con su propia lista, más larga. `SIGNATURE_AGENT` también deja pasar solicitudes cuyo encabezado `Signature-Agent` contiene una URL entre comillas (limpiada y enviada como `sa`), para no perder agentes de IA que usan un `User-Agent` de navegador normal. Todos los ejemplos informan solo solicitudes `GET` y `HEAD` y envían por defecto `origin + pathname` sin parámetros de consulta. `ASSET` omite imágenes, scripts y hojas de estilo, pero conserva `robots.txt`, los mapas del sitio y `llms.txt`, que los rastreadores de IA leen. `SKIP_PATH` omite los endpoints `/api/` y las sondas habituales de escáneres de vulnerabilidades, y el ejemplo de Next.js omite además las peticiones prefetch del enrutador.
 
-Integra el ejemplo adecuado en el middleware existente sin alterar las rutas ni el control de acceso. Usa `waitUntil` solo si el entorno lo ofrece. Express utiliza `finish`. El envío se ejecuta en segundo plano, con un límite de cinco segundos, y se ignoran los errores.
+Integra el ejemplo adecuado en el middleware existente sin alterar las rutas ni el control de acceso. Usa `waitUntil` solo si el entorno lo ofrece. Express utiliza `finish`. El envío se ejecuta en segundo plano, con un límite de cinco segundos, y no retrasa ninguna página. Si A7s rechaza un envío, los ejemplos escriben el estado y la respuesta en tu registro.
 
 Usa solo una IP de cliente de un único valor establecida por el alojamiento o por un proxy inverso de confianza sin que el cliente pueda falsificarla, y rechaza valores con comas o espacios en blanco. Nunca recurras al primer elemento de `X-Forwarded-For`. El ejemplo de Next.js lee el encabezado de valor único `x-real-ip` de Vercel cuando el sitio se expone directamente a Internet; si tu sitio está detrás de la nube naranja de Cloudflare, usa el ejemplo de Cloudflare Worker; en despliegues autoalojados, lee el encabezado de valor único sobrescrito incondicionalmente por tu proxy inverso externo (por ejemplo `A7S_TRUSTED_IP_HEADER` / `x-trusted-client-ip`) en lugar de `request.ip` (consulta las [plantillas de proxy first-party](/es/docs/script)). En Hono, pasa una función que lea la dirección única de confianza de tu entorno. Si falta la dirección o no es un único valor, omite el envío.
 
@@ -69,7 +69,11 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     Boolean(request.headers.get('next-router-segment-prefetch')) ||
     /prefetch/i.test(request.headers.get('purpose') ?? '') ||
     /prefetch/i.test(request.headers.get('sec-purpose') ?? '');
-  const { origin, pathname } = request.nextUrl;
+  const { pathname } = request.nextUrl;
+  // El host que pidió el visitante: si alojas Next.js por tu cuenta, nextUrl.origin puede ser localhost o el nombre de un contenedor.
+  const host = (request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '')
+    .split(',')[0]
+    .trim();
   const ua = request.headers.get('user-agent') ?? '';
   const sa = (request.headers.get('signature-agent') ?? '')
     .replace(/[\u0000-\u001f\u007f]/g, ' ')
@@ -82,6 +86,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
 
   if (
     key &&
+    host &&
     singleIp &&
     (method === 'GET' || method === 'HEAD') &&
     !isPrefetch &&
@@ -97,7 +102,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
           events: [
             {
               t: Math.floor(Date.now() / 1000),
-              u: `${origin}${pathname}`,
+              u: `https://${host}${pathname}`,
               ua,
               ip: singleIp,
               r: request.headers.get('referer') ?? '',
@@ -107,7 +112,11 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
           ],
         }),
         signal: AbortSignal.timeout(5000),
-      }).catch(() => {})
+      })
+        .then(async (res) => {
+          if (!res.ok) console.warn('A7s', res.status, await res.text());
+        })
+        .catch(() => {})
     );
   }
   return NextResponse.next();
@@ -170,7 +179,11 @@ export function a7s(key = process.env.A7S_SECRET_KEY) {
             ],
           }),
           signal: AbortSignal.timeout(5000),
-        }).catch(() => {});
+        })
+          .then(async (res) => {
+            if (!res.ok) console.warn('A7s', res.status, await res.text());
+          })
+          .catch(() => {});
       });
     }
     next();
@@ -243,7 +256,11 @@ export const a7s = (
       ],
     }),
     signal: AbortSignal.timeout(5000),
-  }).catch(() => {});
+  })
+    .then(async (res) => {
+      if (!res.ok) console.warn('A7s', res.status, await res.text());
+    })
+    .catch(() => {});
   try {
     c.executionCtx.waitUntil(sent); // Cloudflare Workers
   } catch {
@@ -315,7 +332,11 @@ export default {
             ],
           }),
           signal: AbortSignal.timeout(5000),
-        }).catch(() => {})
+        })
+          .then(async (res) => {
+            if (!res.ok) console.warn('A7s', res.status, await res.text());
+          })
+          .catch(() => {})
       );
     }
     return response;
@@ -334,3 +355,18 @@ curl -A "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)" https
 ```
 
 Luego abre el panel del sitio y cambia a IA: la solicitud aparece ahí.
+
+¿No aparece? Mira el registro de tu servidor. Cuando A7s rechaza un envío, los ejemplos escriben una línea que empieza por `A7s`, con el estado y lo que hay que cambiar. Un `401` significa que `A7S_SECRET_KEY` falta, está incompleta o es otro tipo de clave.
+
+Con un `202` también se pueden descartar eventos. Para verlo, escribe la respuesta en el registro una vez mientras pruebas. `reasons` los cuenta, por ejemplo `{"accepted": 0, "dropped": 1, "reasons": {"wrong_host": 1}}`:
+
+| Motivo | Qué significa |
+| --- | --- |
+| `wrong_host` | El host de `u` no es el dominio del sitio, ni un subdominio, ni un alias. Envía el host público o añade el dominio en **Dominios adicionales (alias)**, en los ajustes del sitio. |
+| `human_on_collect` | La solicitud parece de una persona. A las personas las cuenta el script, así que es normal. |
+| `bad_timestamp` | `t` tiene más de 7 días o está más de 5 minutos en el futuro. |
+| `invalid` | Falta un campo o su formato no es válido. |
+| `paused`, `fair_use` | Tu espacio de trabajo ha alcanzado su límite de este mes. |
+| `buffer_full` | A7s no pudo aceptar el evento en ese momento. |
+
+En `/api/collect`, `localhost`, las direcciones privadas y los nombres sin punto cuentan como el dominio del sitio.

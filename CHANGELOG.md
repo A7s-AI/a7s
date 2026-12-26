@@ -2,6 +2,29 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.26.1 (2026-12-26)
+
+### Highlights & Improvements
+- Server-side reports from sites you host yourself are now counted when they carry `localhost`, a private address or a container name instead of your domain. They count for the site whose secret key sent them.
+- When A7s leaves out something your server reported, the answer now says why, with a count for each reason. A wrong secret key gets a message that says what was sent instead, such as a public site key or a key that is cut off. Quotes around the key no longer matter.
+
+### Fixes
+- Visitors who come back from more payment and sign-in pages, including Google's country sign-in pages, YooMoney and Alipay checkout, no longer show those pages as their traffic source. Visits that pass through WeChat's link confirmation page are shown as WeChat.
+
+### Documentation
+- The server-side Next.js example now reports the address your visitors use, also when you host Next.js yourself. The Next.js, Express, Hono and Cloudflare Worker examples write a line to your log when A7s refuses a report, and "Check it" explains every reason. If you copied an earlier example for a self-hosted site, we suggest updating it.
+
+## v2026.12.25.5 (2026-12-25)
+
+### Fixes
+- When the site check cannot reach a homepage, it now finishes and tells you so.
+
+## v2026.12.25.4 (2026-12-25)
+
+### Fixes
+- Every page that Google's crawlers open is counted again. With recent versions of the script, only the first of them was.
+- Moving quickly from page to page no longer makes the script resend events too early, which could show an error in the browser console.
+
 ## v2026.12.25.3 (2026-12-25)
 
 ### Highlights & Improvements

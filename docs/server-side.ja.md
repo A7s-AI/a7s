@@ -29,7 +29,7 @@ Content-Type: application/json
 | `st` | レスポンスのステータス。レスポンスができる前にコードが動く場合は、`0` を送るか省略します。 |
 | `sa` | 任意の `Signature-Agent` リクエストヘッダー（最大 256 文字、制御文字なし。`signatureAgent` も可）。AI エージェントの分類に役立てます。 |
 
-1 回のリクエストで送れるのは最大 500 イベント、256 KB までです。A7s は `202` を返し、受け付けた件数を示します（例：`{"accepted": 3, "dropped": 0}`）。1 つのサイトに対して 1 分間に 600 を超えるリクエストがあると、送信元がどこであっても、`Retry-After` ヘッダー付きの `429` を返します。そのため、他の顧客とアドレスを共有しているサーバー（Cloudflare Worker やサーバーレス関数など）でも、サイトごとに独自の上限で数えられます。自動化リクエストが毎分 600 件に近づく大規模サイトでは、常駐サーバー側で 1 リクエスト最大 500 イベントにまとめて送信するか、[Cloudflare 連携](/ja/docs/integrations#cloudflare)を利用してください。シークレットキーが間違っているリクエストには `401` を返し、1 つのアドレスから 1 分間に 60 を超えて送られると `429` を返します。
+1 回のリクエストで送れるのは最大 500 イベント、256 KB までです。A7s は `202` を返し、受け付けた件数を示します（例：`{"accepted": 3, "dropped": 0}`）。受け付けなかったものがあれば、`reasons` に理由が入ります（[確認する](#確認する)を参照）。1 つのサイトに対して 1 分間に 600 を超えるリクエストがあると、送信元がどこであっても、`Retry-After` ヘッダー付きの `429` を返します。そのため、他の顧客とアドレスを共有しているサーバー（Cloudflare Worker やサーバーレス関数など）でも、サイトごとに独自の上限で数えられます。自動化リクエストが毎分 600 件に近づく大規模サイトでは、常駐サーバー側で 1 リクエスト最大 500 イベントにまとめて送信するか、[Cloudflare 連携](/ja/docs/integrations#cloudflare)を利用してください。シークレットキーが間違っているリクエストには `401` を返し、1 つのアドレスから 1 分間に 60 を超えて送られると `429` を返します。
 
 同じエンドポイントで支払い、更新、返金も受け付けます。同じリクエストにまとめてもかまいません。[収益](/ja/docs/revenue)を参照してください。
 
@@ -43,7 +43,7 @@ Content-Type: application/json
 
 以下の例では、どれも同じルールを使います。`AUTOMATED` は、送信する価値のあるユーザーエージェントに一致し、通常のブラウザには一致しません。届いたリクエストは、A7s が独自のより長いリストで分類します。`SIGNATURE_AGENT` は、`Signature-Agent` ヘッダーに引用符付き URL を含むリクエストも通過させ（整形して `sa` として送信）、通常のブラウザ `User-Agent` を使う AI エージェントを取りこぼさないようにします。すべての例は `GET` と `HEAD` のみを計測し、プライバシー保護のため既定でクエリ文字列を除いた `origin + pathname` を送ります。`ASSET` は画像、スクリプト、スタイルシートを除外しつつ、AI クローラーが読む `robots.txt`、サイトマップ、`llms.txt` は残します。`SKIP_PATH` は `/api/` や一般的な脆弱性スキャナーの探索パスを除外し、Next.js の例ではルーターの prefetch リクエストも除外します。
 
-実行環境に合う例を既存のミドルウェアに組み込み、ルーティングやアクセス制御を維持します。`waitUntil` は対応する環境でのみ使います。Express では `finish` を使います。送信はバックグラウンドで行い、5 秒でタイムアウトし、エラーは無視します。
+実行環境に合う例を既存のミドルウェアに組み込み、ルーティングやアクセス制御を維持します。`waitUntil` は対応する環境でのみ使います。Express では `finish` を使います。送信はバックグラウンドで行い、5 秒でタイムアウトし、ページの表示を遅らせません。A7s が受け付けなかったときは、ステータスと応答をログに書き出します。
 
 ホスティング環境または信頼できるリバースプロキシが設定し、利用者が偽装できない単一値の IP のみ使用し、カンマや空白を含む値は拒否します。`X-Forwarded-For` の先頭要素には絶対にフォールバックしないでください。Next.js の例では、インターネットに直接公開されている Vercel が設定する単一値の `x-real-ip` を読み取ります。前面に Cloudflare のオレンジクラウドがある場合は Cloudflare Worker の例を使ってください。セルフホスト環境では `request.ip` ではなく、外側のリバースプロキシが無条件に上書きする単一値ヘッダー（例：`A7S_TRUSTED_IP_HEADER` / `x-trusted-client-ip`）を読み取ります（[ファーストパーティプロキシのテンプレート](/ja/docs/script)を参照）。Hono では環境に応じて信頼できる単一アドレスを取得する関数を渡します。アドレスが不明または単一値でない場合は送信を省略します。
 
@@ -69,7 +69,11 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     Boolean(request.headers.get('next-router-segment-prefetch')) ||
     /prefetch/i.test(request.headers.get('purpose') ?? '') ||
     /prefetch/i.test(request.headers.get('sec-purpose') ?? '');
-  const { origin, pathname } = request.nextUrl;
+  const { pathname } = request.nextUrl;
+  // 訪問者が実際にアクセスしたホスト。Next.js を自分でホストすると、nextUrl.origin は localhost やコンテナ名になることがある。
+  const host = (request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '')
+    .split(',')[0]
+    .trim();
   const ua = request.headers.get('user-agent') ?? '';
   const sa = (request.headers.get('signature-agent') ?? '')
     .replace(/[\u0000-\u001f\u007f]/g, ' ')
@@ -82,6 +86,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
 
   if (
     key &&
+    host &&
     singleIp &&
     (method === 'GET' || method === 'HEAD') &&
     !isPrefetch &&
@@ -97,7 +102,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
           events: [
             {
               t: Math.floor(Date.now() / 1000),
-              u: `${origin}${pathname}`,
+              u: `https://${host}${pathname}`,
               ua,
               ip: singleIp,
               r: request.headers.get('referer') ?? '',
@@ -107,7 +112,11 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
           ],
         }),
         signal: AbortSignal.timeout(5000),
-      }).catch(() => {})
+      })
+        .then(async (res) => {
+          if (!res.ok) console.warn('A7s', res.status, await res.text());
+        })
+        .catch(() => {})
     );
   }
   return NextResponse.next();
@@ -170,7 +179,11 @@ export function a7s(key = process.env.A7S_SECRET_KEY) {
             ],
           }),
           signal: AbortSignal.timeout(5000),
-        }).catch(() => {});
+        })
+          .then(async (res) => {
+            if (!res.ok) console.warn('A7s', res.status, await res.text());
+          })
+          .catch(() => {});
       });
     }
     next();
@@ -243,7 +256,11 @@ export const a7s = (
       ],
     }),
     signal: AbortSignal.timeout(5000),
-  }).catch(() => {});
+  })
+    .then(async (res) => {
+      if (!res.ok) console.warn('A7s', res.status, await res.text());
+    })
+    .catch(() => {});
   try {
     c.executionCtx.waitUntil(sent); // Cloudflare Workers
   } catch {
@@ -315,7 +332,11 @@ export default {
             ],
           }),
           signal: AbortSignal.timeout(5000),
-        }).catch(() => {})
+        })
+          .then(async (res) => {
+            if (!res.ok) console.warn('A7s', res.status, await res.text());
+          })
+          .catch(() => {})
       );
     }
     return response;
@@ -334,3 +355,18 @@ curl -A "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)" https
 ```
 
 続けてサイトのダッシュボードを開き、AI に切り替えると、そのリクエストが表示されています。
+
+表示されない場合は、サーバーのログを確認してください。A7s が受け付けなかったとき、例のコードは `A7s` で始まる行に、ステータスと直し方を書き出します。`401` は、`A7S_SECRET_KEY` が未設定、途中で切れている、または別の種類のキーであることを示します。
+
+`202` でもイベントが破棄されることがあります。確認するには、テスト中に一度、応答をログに出してください。`reasons` に理由ごとの件数が入ります（例：`{"accepted": 0, "dropped": 1, "reasons": {"wrong_host": 1}}`）。
+
+| 理由 | 意味 |
+| --- | --- |
+| `wrong_host` | `u` のホストが、サイトのドメイン、サブドメイン、エイリアスのいずれでもありません。公開されているホストを送るか、サイト設定の「追加ドメイン（エイリアス）」に追加してください。 |
+| `human_on_collect` | 人によるアクセスと判断されました。人はスクリプトが数えるため、正常な動作です。 |
+| `bad_timestamp` | `t` が 7 日より前、または 5 分より先の時刻です。 |
+| `invalid` | フィールドが足りないか、形式が正しくありません。 |
+| `paused`、`fair_use` | ワークスペースが今月の上限に達しています。 |
+| `buffer_full` | その時点では A7s がイベントを受け取れませんでした。 |
+
+`/api/collect` では、`localhost`、プライベートアドレス、ドットを含まない名前は、サイト自身のドメインとして数えます。

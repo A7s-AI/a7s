@@ -29,7 +29,7 @@ Content-Type: application/json
 | `st` | 响应状态码。如果你的代码在响应生成之前运行，传 `0` 或者不传。 |
 | `sa` | 可选的 `Signature-Agent` 请求头（最多 256 字符，不含控制字符；也接受 `signatureAgent`），用于辅助识别声明身份的 AI Agent。 |
 
-一次请求最多带 500 个事件，大小不超过 256 KB。A7s 返回 `202`，并说明收下了多少，比如 `{"accepted": 3, "dropped": 0}`。同一站点每分钟超过 600 个请求时，会返回 `429`，并带上 `Retry-After` 请求头。这个限制按站点计算，与请求来自哪个地址无关，所以即使你的服务器与其他客户共用地址（比如 Cloudflare Worker 或无服务器函数），也有自己的额度。高流量站点如果每分钟自动化请求接近 600 次，可在常驻服务中按批聚合发送（每次最多 500 条事件），或改用 [Cloudflare 集成](/zh/docs/integrations#cloudflare)。密钥错误的请求返回 `401`；同一地址每分钟发出超过 60 个这样的请求后，返回 `429`。
+一次请求最多带 500 个事件，大小不超过 256 KB。A7s 返回 `202`，并说明收下了多少，比如 `{"accepted": 3, "dropped": 0}`。如果有没收下的，`reasons` 会说明原因（见[检查一下](#检查一下)）。同一站点每分钟超过 600 个请求时，会返回 `429`，并带上 `Retry-After` 请求头。这个限制按站点计算，与请求来自哪个地址无关，所以即使你的服务器与其他客户共用地址（比如 Cloudflare Worker 或无服务器函数），也有自己的额度。高流量站点如果每分钟自动化请求接近 600 次，可在常驻服务中按批聚合发送（每次最多 500 条事件），或改用 [Cloudflare 集成](/zh/docs/integrations#cloudflare)。密钥错误的请求返回 `401`；同一地址每分钟发出超过 60 个这样的请求后，返回 `429`。
 
 付款、续费和退款也发到这个接口，愿意的话可以放在同一个请求里，见[收入](/zh/docs/revenue)。
 
@@ -43,7 +43,7 @@ Content-Type: application/json
 
 下面的示例都遵循同一套过滤规则。`AUTOMATED` 匹配值得上报的 User-Agent，不会匹配普通浏览器；收到的请求再由 A7s 用它自己更完整的名单来分类。`SIGNATURE_AGENT` 还会放行在 `Signature-Agent` 头中声明带引号网址的请求（清洗后作为 `sa` 上报），避免漏掉使用普通浏览器 User-Agent 的 AI Agent。所有示例仅上报 `GET` 和 `HEAD` 请求，默认仅发送不含查询参数的 `origin + pathname`。`ASSET` 跳过图片、脚本和样式文件，同时保留 `robots.txt`、站点地图和 `llms.txt`，因为 AI 爬虫会读它们。`SKIP_PATH` 跳过 `/api/` 接口和常见漏洞扫描探测路径，Next.js 示例还会跳过路由 prefetch 请求。
 
-按运行时选用示例，合并到现有中间件，保留路由和权限检查。仅在运行时支持时使用 `waitUntil`。Express 使用 `finish` 事件。上报在后台执行，超时为 5 秒，发送失败不影响正常响应。
+按运行时选用示例，合并到现有中间件，保留路由和权限检查。仅在运行时支持时使用 `waitUntil`。Express 使用 `finish` 事件。上报在后台执行，超时为 5 秒，不影响正常响应。如果 A7s 拒收，示例会把状态码和说明写进你的日志。
 
 只采用托管平台或可信反向代理设置且客户端无法伪造的单值 IP，拒绝包含逗号或空白字符的值，切勿回退读取 `X-Forwarded-For` 首项。Next.js 示例读取直接面向公网的 Vercel 写入的单值 `x-real-ip`；如果站点前面套了 Cloudflare 橙云代理，请改用下方的 Cloudflare Worker 示例；自托管部署请改读外层反向代理无条件覆写的单值可信请求头（例如 `A7S_TRUSTED_IP_HEADER` / `x-trusted-client-ip`），切勿使用 `request.ip`（详见[第一方代理模板](/zh/docs/script)）。Hono 示例需要传入按当前运行时读取可信单值地址的函数。地址缺失或非单值时跳过上报。
 
@@ -69,7 +69,11 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     Boolean(request.headers.get('next-router-segment-prefetch')) ||
     /prefetch/i.test(request.headers.get('purpose') ?? '') ||
     /prefetch/i.test(request.headers.get('sec-purpose') ?? '');
-  const { origin, pathname } = request.nextUrl;
+  const { pathname } = request.nextUrl;
+  // 访客实际访问的域名：自己部署 Next.js 时，nextUrl.origin 可能是 localhost 或容器名。
+  const host = (request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '')
+    .split(',')[0]
+    .trim();
   const ua = request.headers.get('user-agent') ?? '';
   const sa = (request.headers.get('signature-agent') ?? '')
     .replace(/[\u0000-\u001f\u007f]/g, ' ')
@@ -82,6 +86,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
 
   if (
     key &&
+    host &&
     singleIp &&
     (method === 'GET' || method === 'HEAD') &&
     !isPrefetch &&
@@ -97,7 +102,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
           events: [
             {
               t: Math.floor(Date.now() / 1000),
-              u: `${origin}${pathname}`,
+              u: `https://${host}${pathname}`,
               ua,
               ip: singleIp,
               r: request.headers.get('referer') ?? '',
@@ -107,7 +112,11 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
           ],
         }),
         signal: AbortSignal.timeout(5000),
-      }).catch(() => {})
+      })
+        .then(async (res) => {
+          if (!res.ok) console.warn('A7s', res.status, await res.text());
+        })
+        .catch(() => {})
     );
   }
   return NextResponse.next();
@@ -170,7 +179,11 @@ export function a7s(key = process.env.A7S_SECRET_KEY) {
             ],
           }),
           signal: AbortSignal.timeout(5000),
-        }).catch(() => {});
+        })
+          .then(async (res) => {
+            if (!res.ok) console.warn('A7s', res.status, await res.text());
+          })
+          .catch(() => {});
       });
     }
     next();
@@ -243,7 +256,11 @@ export const a7s = (
       ],
     }),
     signal: AbortSignal.timeout(5000),
-  }).catch(() => {});
+  })
+    .then(async (res) => {
+      if (!res.ok) console.warn('A7s', res.status, await res.text());
+    })
+    .catch(() => {});
   try {
     c.executionCtx.waitUntil(sent); // Cloudflare Workers
   } catch {
@@ -315,7 +332,11 @@ export default {
             ],
           }),
           signal: AbortSignal.timeout(5000),
-        }).catch(() => {})
+        })
+          .then(async (res) => {
+            if (!res.ok) console.warn('A7s', res.status, await res.text());
+          })
+          .catch(() => {})
       );
     }
     return response;
@@ -334,3 +355,18 @@ curl -A "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)" https
 ```
 
 然后打开这个站点的仪表盘，切换到 AI：这次请求就在里面。
+
+没看到？先看服务器日志。A7s 拒收时，示例会写一行以 `A7s` 开头的日志，带上状态码和修改办法。`401` 表示 `A7S_SECRET_KEY` 没有设置、不完整，或者填成了别的密钥。
+
+返回 `202` 时，也可能有事件没收下。测试时可以把返回内容打印一次。`reasons` 会按原因列出数量，比如 `{"accepted": 0, "dropped": 1, "reasons": {"wrong_host": 1}}`：
+
+| 原因 | 含义 |
+| --- | --- |
+| `wrong_host` | `u` 里的域名不是站点域名、子域名或别名。请发送对外的域名，或在站点设置的“附加域名（别名）”里加上它。 |
+| `human_on_collect` | 这次请求看起来是真人访问。真人由脚本统计，所以这是正常的。 |
+| `bad_timestamp` | `t` 早于 7 天前，或比当前时间超前 5 分钟以上。 |
+| `invalid` | 缺少字段，或字段格式不对。 |
+| `paused`、`fair_use` | 你的工作区已达到本月上限。 |
+| `buffer_full` | A7s 当时暂时收不下这个事件。 |
+
+发到 `/api/collect` 的 `localhost`、内网地址和不含点的主机名，都会算作站点自己的域名。

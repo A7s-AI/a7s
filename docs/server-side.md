@@ -29,7 +29,7 @@ Content-Type: application/json
 | `st` | The response status. Send `0`, or leave it out, when your code runs before the response exists. |
 | `sa` | Optional `Signature-Agent` request header (up to 256 characters, no control characters; `signatureAgent` is also accepted) to aid AI agent classification. |
 
-One request carries up to 500 events and at most 256 KB. A7s answers `202` with what it kept, for example `{"accepted": 3, "dropped": 0}`. More than 600 requests a minute for one site are answered `429`, with a `Retry-After` header, from wherever they come, so a server whose address other customers share (a Cloudflare Worker, a serverless function) has its own allowance. High-traffic sites approaching 600 automated requests a minute can batch up to 500 events per request in a long-lived server, or use the [Cloudflare integration](/docs/integrations#cloudflare). Requests with a wrong secret key are answered `401`, and `429` once one address sends more than 60 of them in a minute.
+One request carries up to 500 events and at most 256 KB. A7s answers `202` with what it kept, for example `{"accepted": 3, "dropped": 0}`. When it drops something, `reasons` says why (see [Check it](#check-it)). More than 600 requests a minute for one site are answered `429`, with a `Retry-After` header, from wherever they come, so a server whose address other customers share (a Cloudflare Worker, a serverless function) has its own allowance. High-traffic sites approaching 600 automated requests a minute can batch up to 500 events per request in a long-lived server, or use the [Cloudflare integration](/docs/integrations#cloudflare). Requests with a wrong secret key are answered `401`, and `429` once one address sends more than 60 of them in a minute.
 
 The same endpoint takes payments, renewals and refunds, in the same request if you like; see [Revenue](/docs/revenue).
 
@@ -43,7 +43,7 @@ The `Authorization` header uses the site's secret key (`a7s_sk_…`). The dashbo
 
 All examples below use the same rules. `AUTOMATED` matches user agents that are worth sending and no ordinary browser; A7s classifies what arrives with its own, longer list. `SIGNATURE_AGENT` also lets through requests with a quoted URL in `Signature-Agent` (sanitized and forwarded as `sa`), so AI agents that send an ordinary browser `User-Agent` are not missed. Every example reports `GET` and `HEAD` requests only and sends `origin + pathname` without query parameters by default. `ASSET` skips images, scripts and styles, while keeping `robots.txt`, sitemaps and `llms.txt`, which AI crawlers read. `SKIP_PATH` skips `/api/` endpoints and common vulnerability-scanner probes, and the Next.js example also skips router prefetch requests.
 
-Merge the matching example into your existing middleware, preserving routing and access checks. Use `waitUntil` only where the runtime provides it. Express uses `finish`. Reporting runs in the background with a five-second timeout and ignores delivery errors.
+Merge the matching example into your existing middleware, preserving routing and access checks. Use `waitUntil` only where the runtime provides it. Express uses `finish`. Reporting runs in the background with a five-second timeout and never holds up a page. When A7s refuses a report, the examples write its status and answer to your log.
 
 Use only a single-value client IP that your hosting platform or trusted reverse proxy sets and protects from spoofing, and reject values containing commas or whitespace. Never fall back to the first entry of `X-Forwarded-For`. The Next.js example reads Vercel's single-value `x-real-ip` for deployments facing the public internet directly; if your site sits behind Cloudflare orange cloud, use the Cloudflare Worker example instead; for self-hosted deployments, read the single-value header unconditionally overwritten by your outer reverse proxy (for example `A7S_TRUSTED_IP_HEADER` / `x-trusted-client-ip`) instead of `request.ip` (see [First-party proxy templates](/docs/script)). The Hono example expects a function that reads the trusted single address for your runtime. Skip reporting when the address is missing or not a single value.
 
@@ -69,7 +69,11 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     Boolean(request.headers.get('next-router-segment-prefetch')) ||
     /prefetch/i.test(request.headers.get('purpose') ?? '') ||
     /prefetch/i.test(request.headers.get('sec-purpose') ?? '');
-  const { origin, pathname } = request.nextUrl;
+  const { pathname } = request.nextUrl;
+  // The host the visitor asked for: when you host Next.js yourself, nextUrl.origin can be localhost or a container's name.
+  const host = (request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '')
+    .split(',')[0]
+    .trim();
   const ua = request.headers.get('user-agent') ?? '';
   const sa = (request.headers.get('signature-agent') ?? '')
     .replace(/[\u0000-\u001f\u007f]/g, ' ')
@@ -82,6 +86,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
 
   if (
     key &&
+    host &&
     singleIp &&
     (method === 'GET' || method === 'HEAD') &&
     !isPrefetch &&
@@ -97,7 +102,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
           events: [
             {
               t: Math.floor(Date.now() / 1000),
-              u: `${origin}${pathname}`,
+              u: `https://${host}${pathname}`,
               ua,
               ip: singleIp,
               r: request.headers.get('referer') ?? '',
@@ -107,7 +112,11 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
           ],
         }),
         signal: AbortSignal.timeout(5000),
-      }).catch(() => {})
+      })
+        .then(async (res) => {
+          if (!res.ok) console.warn('A7s', res.status, await res.text());
+        })
+        .catch(() => {})
     );
   }
   return NextResponse.next();
@@ -170,7 +179,11 @@ export function a7s(key = process.env.A7S_SECRET_KEY) {
             ],
           }),
           signal: AbortSignal.timeout(5000),
-        }).catch(() => {});
+        })
+          .then(async (res) => {
+            if (!res.ok) console.warn('A7s', res.status, await res.text());
+          })
+          .catch(() => {});
       });
     }
     next();
@@ -243,7 +256,11 @@ export const a7s = (
       ],
     }),
     signal: AbortSignal.timeout(5000),
-  }).catch(() => {});
+  })
+    .then(async (res) => {
+      if (!res.ok) console.warn('A7s', res.status, await res.text());
+    })
+    .catch(() => {});
   try {
     c.executionCtx.waitUntil(sent); // Cloudflare Workers
   } catch {
@@ -315,7 +332,11 @@ export default {
             ],
           }),
           signal: AbortSignal.timeout(5000),
-        }).catch(() => {})
+        })
+          .then(async (res) => {
+            if (!res.ok) console.warn('A7s', res.status, await res.text());
+          })
+          .catch(() => {})
       );
     }
     return response;
@@ -334,3 +355,18 @@ curl -A "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)" https
 ```
 
 Then open the site's dashboard and switch to AI: the request is there.
+
+Not there? Look at your server's log. When A7s refuses a report, the examples write a line that starts with `A7s`, with the status and what to change. A `401` means that `A7S_SECRET_KEY` is missing, cut off, or another kind of key.
+
+A `202` can also drop events. To see it, log the answer once while you test. `reasons` counts them, for example `{"accepted": 0, "dropped": 1, "reasons": {"wrong_host": 1}}`:
+
+| Reason | What it means |
+| --- | --- |
+| `wrong_host` | The host in `u` is not the site's domain, a subdomain or an alias. Send the public host, or add the domain under **Additional domains (aliases)** in the site settings. |
+| `human_on_collect` | The request looks like a person's. The script counts people, so this is expected. |
+| `bad_timestamp` | `t` is more than 7 days old or more than 5 minutes ahead. |
+| `invalid` | A field is missing or malformed. |
+| `paused`, `fair_use` | Your workspace has reached its limit for this month. |
+| `buffer_full` | A7s could not take the event at that moment. |
+
+On `/api/collect`, `localhost`, private addresses and names without a dot count as the site's own domain.

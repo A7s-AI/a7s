@@ -29,7 +29,7 @@ Content-Type: application/json
 | `st` | 응답 상태 코드. 응답이 만들어지기 전에 코드가 실행된다면 `0`을 보내거나 생략하세요. |
 | `sa` | 선택적 `Signature-Agent` 요청 헤더(최대 256자, 제어 문자 불가, `signatureAgent`도 허용). AI 에이전트 분류에 사용됩니다. |
 
-요청 하나에는 이벤트를 500개까지, 최대 256KB까지 담을 수 있습니다. A7s는 `202`와 함께 보관한 결과를 응답합니다(예: `{"accepted": 3, "dropped": 0}`). 한 사이트로 분당 600건이 넘는 요청이 오면 `Retry-After` 헤더와 함께 `429`로 응답하며, 요청이 어디서 오든 마찬가지입니다. 그래서 다른 고객과 주소를 함께 쓰는 서버(Cloudflare Worker, 서버리스 함수)에는 자기만의 한도가 있습니다. 자동화 요청이 분당 600건에 가까운 트래픽이 큰 사이트는 상시 실행 서버에서 요청당 최대 500개 이벤트로 묶어 보내거나 [Cloudflare 연동](/ko/docs/integrations#cloudflare)을 사용하세요. 시크릿 키가 틀린 요청에는 `401`로 응답하고, 한 주소에서 그런 요청이 분당 60건을 넘으면 `429`로 응답합니다.
+요청 하나에는 이벤트를 500개까지, 최대 256KB까지 담을 수 있습니다. A7s는 `202`와 함께 보관한 결과를 응답합니다(예: `{"accepted": 3, "dropped": 0}`). 버린 이벤트가 있으면 `reasons`에 이유가 담깁니다([확인하기](#확인하기) 참고). 한 사이트로 분당 600건이 넘는 요청이 오면 `Retry-After` 헤더와 함께 `429`로 응답하며, 요청이 어디서 오든 마찬가지입니다. 그래서 다른 고객과 주소를 함께 쓰는 서버(Cloudflare Worker, 서버리스 함수)에는 자기만의 한도가 있습니다. 자동화 요청이 분당 600건에 가까운 트래픽이 큰 사이트는 상시 실행 서버에서 요청당 최대 500개 이벤트로 묶어 보내거나 [Cloudflare 연동](/ko/docs/integrations#cloudflare)을 사용하세요. 시크릿 키가 틀린 요청에는 `401`로 응답하고, 한 주소에서 그런 요청이 분당 60건을 넘으면 `429`로 응답합니다.
 
 같은 엔드포인트로 결제, 갱신, 환불도 보낼 수 있으며, 원한다면 같은 요청에 함께 담아도 됩니다. [매출](/ko/docs/revenue)을 참고하세요.
 
@@ -43,7 +43,7 @@ Content-Type: application/json
 
 아래 예제는 모두 같은 규칙을 따릅니다. `AUTOMATED`는 보낼 가치가 있는 사용자 에이전트와 일치하고, 일반 브라우저와는 일치하지 않습니다. 도착한 요청은 A7s가 자체적으로 가진 더 긴 목록으로 분류합니다. `SIGNATURE_AGENT`는 `Signature-Agent` 헤더에 따옴표로 감싼 URL이 있는 요청도 통과시켜(정리 후 `sa`로 전달) 일반 브라우저 `User-Agent`를 보내는 AI 에이전트를 놓치지 않도록 합니다. 모든 예제는 `GET`과 `HEAD` 요청만 보고하며, 개인정보 보호를 위해 기본적으로 쿼리 문자열을 제외한 `origin + pathname`을 전송합니다. `ASSET`은 이미지, 스크립트, 스타일시트를 건너뛰면서도 AI 크롤러가 읽는 `robots.txt`, 사이트맵, `llms.txt`는 유지합니다. `SKIP_PATH`는 `/api/` 엔드포인트와 흔한 취약점 스캐너 탐색 경로를 건너뛰며, Next.js 예제는 라우터 prefetch 요청도 건너뜁니다.
 
-실행 환경에 맞는 예제를 기존 미들웨어에 병합하고 라우팅과 접근 제어를 유지하세요. `waitUntil`은 지원하는 환경에서만 사용하세요. Express는 `finish`를 사용합니다. 전송은 백그라운드에서 처리하며 5초 후에 중단하고 전송 오류는 무시합니다.
+실행 환경에 맞는 예제를 기존 미들웨어에 병합하고 라우팅과 접근 제어를 유지하세요. `waitUntil`은 지원하는 환경에서만 사용하세요. Express는 `finish`를 사용합니다. 전송은 백그라운드에서 처리하며 5초 후에 중단하고 페이지를 지연시키지 않습니다. A7s가 보고를 거부하면 예제가 상태 코드와 응답을 로그에 남깁니다.
 
 호스팅 플랫폼이나 신뢰할 수 있는 리버스 프록시가 설정하고 클라이언트가 위조할 수 없는 단일 값 IP만 사용하며, 쉼표나 공백이 포함된 값은 거부하세요. `X-Forwarded-For`의 첫 번째 항목으로 절대 폴백하지 마세요. Next.js 예제는 인터넷에 직접 노출된 Vercel이 설정하는 단일 값 `x-real-ip`를 읽습니다. 사이트 앞단에 Cloudflare 오렌지 클라우드가 있다면 대신 Cloudflare Worker 예제를 사용하세요. 셀프 호스팅 환경에서는 `request.ip` 대신 외부 리버스 프록시가 무조건 덮어쓰는 단일 값 헤더(예: `A7S_TRUSTED_IP_HEADER` / `x-trusted-client-ip`)를 읽으세요([퍼스트파티 프록시 템플릿](/ko/docs/script) 참고). Hono에서는 실행 환경에 맞는 신뢰할 수 있는 단일 주소를 읽는 함수를 전달하세요. 주소가 없거나 단일 값이 아니면 전송을 건너뛰세요.
 
@@ -69,7 +69,11 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
     Boolean(request.headers.get('next-router-segment-prefetch')) ||
     /prefetch/i.test(request.headers.get('purpose') ?? '') ||
     /prefetch/i.test(request.headers.get('sec-purpose') ?? '');
-  const { origin, pathname } = request.nextUrl;
+  const { pathname } = request.nextUrl;
+  // 방문자가 실제로 접속한 호스트입니다. Next.js를 직접 호스팅하면 nextUrl.origin이 localhost나 컨테이너 이름일 수 있습니다.
+  const host = (request.headers.get('x-forwarded-host') ?? request.headers.get('host') ?? '')
+    .split(',')[0]
+    .trim();
   const ua = request.headers.get('user-agent') ?? '';
   const sa = (request.headers.get('signature-agent') ?? '')
     .replace(/[\u0000-\u001f\u007f]/g, ' ')
@@ -82,6 +86,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
 
   if (
     key &&
+    host &&
     singleIp &&
     (method === 'GET' || method === 'HEAD') &&
     !isPrefetch &&
@@ -97,7 +102,7 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
           events: [
             {
               t: Math.floor(Date.now() / 1000),
-              u: `${origin}${pathname}`,
+              u: `https://${host}${pathname}`,
               ua,
               ip: singleIp,
               r: request.headers.get('referer') ?? '',
@@ -107,7 +112,11 @@ export function proxy(request: NextRequest, event: NextFetchEvent) {
           ],
         }),
         signal: AbortSignal.timeout(5000),
-      }).catch(() => {})
+      })
+        .then(async (res) => {
+          if (!res.ok) console.warn('A7s', res.status, await res.text());
+        })
+        .catch(() => {})
     );
   }
   return NextResponse.next();
@@ -170,7 +179,11 @@ export function a7s(key = process.env.A7S_SECRET_KEY) {
             ],
           }),
           signal: AbortSignal.timeout(5000),
-        }).catch(() => {});
+        })
+          .then(async (res) => {
+            if (!res.ok) console.warn('A7s', res.status, await res.text());
+          })
+          .catch(() => {});
       });
     }
     next();
@@ -243,7 +256,11 @@ export const a7s = (
       ],
     }),
     signal: AbortSignal.timeout(5000),
-  }).catch(() => {});
+  })
+    .then(async (res) => {
+      if (!res.ok) console.warn('A7s', res.status, await res.text());
+    })
+    .catch(() => {});
   try {
     c.executionCtx.waitUntil(sent); // Cloudflare Workers
   } catch {
@@ -315,7 +332,11 @@ export default {
             ],
           }),
           signal: AbortSignal.timeout(5000),
-        }).catch(() => {})
+        })
+          .then(async (res) => {
+            if (!res.ok) console.warn('A7s', res.status, await res.text());
+          })
+          .catch(() => {})
       );
     }
     return response;
@@ -334,3 +355,18 @@ curl -A "Mozilla/5.0 (compatible; GPTBot/1.2; +https://openai.com/gptbot)" https
 ```
 
 그런 다음 사이트의 대시보드를 열고 AI 보기로 전환하면 이 요청이 보입니다.
+
+보이지 않나요? 서버 로그를 확인하세요. A7s가 보고를 거부하면 예제는 `A7s`로 시작하는 줄에 상태 코드와 고칠 내용을 남깁니다. `401`은 `A7S_SECRET_KEY`가 없거나, 잘렸거나, 다른 종류의 키라는 뜻입니다.
+
+`202`라도 이벤트가 버려질 수 있습니다. 확인하려면 테스트할 때 응답을 한 번 로그에 남겨 보세요. `reasons`에 이유별 개수가 담깁니다(예: `{"accepted": 0, "dropped": 1, "reasons": {"wrong_host": 1}}`).
+
+| 이유 | 의미 |
+| --- | --- |
+| `wrong_host` | `u`의 호스트가 사이트 도메인, 하위 도메인, 별칭 중 어디에도 속하지 않습니다. 공개 호스트를 보내거나 사이트 설정의 '추가 도메인(별칭)'에 도메인을 추가하세요. |
+| `human_on_collect` | 사람의 요청으로 보입니다. 사람은 스크립트가 집계하므로 정상입니다. |
+| `bad_timestamp` | `t`가 7일보다 오래되었거나 5분 넘게 앞서 있습니다. |
+| `invalid` | 필드가 없거나 형식이 잘못되었습니다. |
+| `paused`, `fair_use` | 워크스페이스가 이번 달 한도에 도달했습니다. |
+| `buffer_full` | 그 순간 A7s가 이벤트를 받을 수 없었습니다. |
+
+`/api/collect`에서는 `localhost`, 사설 주소, 점이 없는 이름을 사이트 자체 도메인으로 집계합니다.
