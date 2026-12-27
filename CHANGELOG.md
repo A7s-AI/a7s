@@ -2,6 +2,14 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.27.2 (2026-12-27)
+
+### Highlights & Improvements
+- You can now load A7s from your own domain, such as `s.example.com`, so visitors whose network cannot reach `a7s.ai` are counted too. Add one DNS record under **Settings → Load A7s from your own domain**. A7s gets the certificate, keeps the address running and tells you when it is ready. The new installation code falls back to `a7s.ai` if your address does not answer, and a visit is still counted once.
+
+### Documentation
+- New guide: [Load A7s from your own domain](https://a7s.ai/docs/own-domain), with the DNS steps for Cloudflare, GoDaddy, Namecheap, Amazon Route 53, Alibaba Cloud DNS and DNSPod.
+
 ## v2026.12.26.1 (2026-12-26)
 
 ### Highlights & Improvements

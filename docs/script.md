@@ -96,6 +96,8 @@ See [Comparing with other tools](/docs/comparing-numbers) for full exclusion det
 
 ## A proxy on your own domain
 
+For most sites there is an easier way that needs one DNS record and no server: [Load A7s from your own domain](/docs/own-domain). Run a proxy when you cannot add DNS records or when requests must stay on the same host name.
+
 Some content blockers stop requests sent directly to third-party analytics domains. To serve both the script and the event endpoint from your own origin, point the tag at your proxy paths:
 
 ```html

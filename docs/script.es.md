@@ -96,6 +96,8 @@ Consulta [Comparar con otras herramientas](/es/docs/comparing-numbers) para ver 
 
 ## Un proxy en tu propio dominio
 
+Para la mayoría de los sitios hay una forma más sencilla, con un registro DNS y sin servidor: [Cargar A7s desde tu propio dominio](/es/docs/own-domain). Usa un proxy si no puedes añadir registros DNS o si las peticiones deben quedarse en el mismo host.
+
 Algunos bloqueadores de contenido detienen las solicitudes enviadas directamente a dominios de analítica de terceros. Para servir tanto el script como el endpoint de eventos desde tu propio origen, apunta la etiqueta a las rutas de tu proxy:
 
 ```html

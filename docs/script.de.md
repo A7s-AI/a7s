@@ -96,6 +96,8 @@ Weitere Hinweise zu Ausschlüssen und zur Prüfung finden Sie unter [Vergleich m
 
 ## Ein Proxy auf Ihrer eigenen Domain
 
+Für die meisten Websites geht es einfacher, mit einem DNS-Eintrag und ohne Server: [A7s über Ihre eigene Domain laden](/de/docs/own-domain). Einen Proxy brauchen Sie, wenn Sie keine DNS-Einträge anlegen können oder Anfragen auf demselben Hostnamen bleiben müssen.
+
 Manche Content-Blocker stoppen Anfragen an Drittanbieter-Analysedomains. Wenn Sie Skript und Event-Endpunkt über Ihre eigene Domain ausliefern möchten, richten Sie das Tag auf Ihre Proxy-Pfade aus:
 
 ```html

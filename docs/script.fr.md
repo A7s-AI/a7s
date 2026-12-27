@@ -96,6 +96,8 @@ Voir [Comparer avec d'autres outils](/fr/docs/comparing-numbers) pour tous les d
 
 ## Un proxy sur votre propre domaine
 
+Pour la plupart des sites, il existe plus simple, avec un enregistrement DNS et sans serveur : [Charger A7s depuis votre propre domaine](/fr/docs/own-domain). Utilisez un proxy si vous ne pouvez pas ajouter d’enregistrement DNS ou si les requêtes doivent rester sur le même hôte.
+
 Certains bloqueurs de contenu arrêtent les requêtes adressées directement aux domaines d’analyse tiers. Pour servir à la fois le script et le point de collecte depuis votre propre origine, pointez la balise vers les chemins de votre proxy :
 
 ```html
