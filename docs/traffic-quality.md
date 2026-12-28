@@ -48,19 +48,21 @@ The session ends after 30 minutes of inactivity. The report checks adjacent reco
 
 ## Visits that arrive in a crowd
 
-Some programs open one page of a site after another, each time as a new visitor, often with Google as the source. The row **Possibly automated visits** at the top of **Traffic quality** counts them. It works with every version of the script and appears once such visits exist. If they are at least 5% of the visitors, a note under the visitor count leads to it.
+Some programs open one page of a site after another, each time as a new visitor, often with Google as the source. Others send many visitors to the same few pages at the same time. The row **Possibly automated visits** at the top of **Traffic quality** counts them. It works with every version of the script and appears once such visits exist. If they are at least 5% of the visitors, a note under the visitor count leads to it.
 
-A visit is marked when all of this is true:
+**Everyone on a different page.** These visits are marked when all of this is true:
 
 - At least 10 desktop visitors from the same search engine, or at least 20 from any other source, arrived within the same ten minutes with the same country and operating system.
 - At least 90% of them opened different pages.
 - At most 10% of them did anything beyond opening that one page. Those who did are never marked.
 
-**What “did nothing” means depends on your script.** With traffic quality enabled, A7s would have seen a click, tap, key press or scroll wheel. Without it, A7s only knows that nobody opened a second page or sent a custom event. People who read one page and left can be among them, so treat the number as a hint.
+**Many on the same few pages.** Many visitors come directly and at the same time, from the same country and with the same operating system, and open the same few pages over and over. They are marked when practically none of them does anything and further signs point to a program. We do not say here which signs and limits these are, so that programs cannot simply avoid them. If such a visitor opened several pages, all of them are marked.
+
+**What “did nothing” means depends on your script.** With traffic quality enabled, A7s would have seen a click, tap, key press or scroll wheel. Without it, A7s only knows which pages were opened and that nobody sent a custom event. People who read one page and left can be among them, so treat the number as a hint.
 
 **The visitor count does not change.** This is a judgement about a crowd, not proof about one visitor, so the original data stays as it is. Marked pageviews are **not billed**, and they do not count toward visitor milestones. Select **Hide these visits** to see the dashboard without them. In the API, use `filter=quality:is_not:batch`. Shared and public dashboards do not show the row.
 
-Marks appear about 45 minutes after a visit and can be withdrawn if the visitor comes back the same day. This is separate from **Suspected automation** below, which looks at single Direct visits. A visit can be in both.
+Marks appear about 45 minutes after a visit and can be withdrawn if the visitor does something later the same day. This is separate from **Suspected automation** below, which looks at single Direct visits. A visit can be in both.
 
 Do you think we marked real people? Write to [support@a7s.ai](mailto:support@a7s.ai) with the site and the date.
 

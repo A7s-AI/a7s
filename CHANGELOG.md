@@ -2,6 +2,11 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.28.1 (2026-12-28)
+
+### Highlights & Improvements
+- **More automated visits recognized.** "Possibly automated visits" under Traffic quality now also covers crowds of visitors who open the same few pages over and over at the same time. Like the visits marked before, they stay in your visitor count, are not billed and do not count toward visitor milestones, and you can hide them with one click. If a visitor milestone was reached only because of such visits, it is withdrawn or moved to the right day.
+
 ## v2026.12.27.2 (2026-12-27)
 
 ### Highlights & Improvements

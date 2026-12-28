@@ -34,19 +34,21 @@ A primeira visualização é registrada imediatamente. Cada visualização envia
 
 ## Visitas que chegam em grupo
 
-Alguns programas abrem as páginas de um site uma após a outra e se apresentam sempre como um novo visitante, muitas vezes com o Google como origem. A linha **Visitas possivelmente automatizadas**, no topo de **Qualidade do tráfego**, conta essas visitas. Ela funciona com qualquer versão do script e aparece quando existem visitas assim. A partir de 5% dos visitantes, um aviso abaixo do número de visitantes leva até ela.
+Alguns programas abrem as páginas de um site uma após a outra e se apresentam sempre como um novo visitante, muitas vezes com o Google como origem. Outros enviam muitos visitantes às mesmas poucas páginas ao mesmo tempo. A linha **Visitas possivelmente automatizadas**, no topo de **Qualidade do tráfego**, conta essas visitas. Ela funciona com qualquer versão do script e aparece quando existem visitas assim. A partir de 5% dos visitantes, um aviso abaixo do número de visitantes leva até ela.
 
-Uma visita é marcada quando tudo isto é verdade:
+**Cada um em uma página diferente.** Essas visitas são marcadas quando tudo isto é verdade:
 
 - Pelo menos 10 visitantes de computador vindos do mesmo buscador, ou pelo menos 20 de qualquer outra origem, chegaram nos mesmos dez minutos com o mesmo país e sistema operacional.
 - Pelo menos 90% deles abriram páginas diferentes.
 - No máximo 10% fizeram algo além de abrir essa página. Quem fez algo mais nunca é marcado.
 
-**O que “nenhuma ação” significa depende do seu script.** Com a qualidade do tráfego ativada, o A7s vê cliques, toques, teclas e a roda do mouse. Sem ela, o A7s só sabe que ninguém abriu uma segunda página nem gerou um evento personalizado. Pessoas que leram uma página e saíram podem estar entre elas, então trate o número como um indício.
+**Muitos nas mesmas poucas páginas.** Muitos visitantes chegam diretamente e ao mesmo tempo, do mesmo país e com o mesmo sistema operacional, e abrem repetidamente as mesmas poucas páginas. Eles são marcados quando quase nenhum faz nada e há outros sinais de que se trata de um programa. Não dizemos aqui quais são esses sinais e limites, para que os programas não consigam contorná-los. Se um visitante assim abriu várias páginas, todas são marcadas.
+
+**O que “nenhuma ação” significa depende do seu script.** Com a qualidade do tráfego ativada, o A7s vê cliques, toques, teclas e a roda do mouse. Sem ela, o A7s só sabe quais páginas foram abertas e que ninguém gerou um evento personalizado. Pessoas que leram uma página e saíram podem estar entre elas, então trate o número como um indício.
 
 **O número de visitantes não muda.** Avaliamos o grupo, sem provar nada sobre um visitante específico, por isso os dados originais são mantidos. As visualizações marcadas **não são cobradas** nem contam para os marcos de visitantes. Escolha **Ocultar estas visitas** para ver o painel sem elas. Na API, use `filter=quality:is_not:batch`. Painéis compartilhados e públicos não mostram a linha.
 
-As marcas aparecem cerca de 45 minutos após a visita e podem ser retiradas se o visitante voltar no mesmo dia. **Possível automação** é outra coisa: examina visitas diretas uma a uma. Uma visita pode estar nas duas.
+As marcas aparecem cerca de 45 minutos após a visita e podem ser retiradas se o visitante fizer algo mais no mesmo dia. **Possível automação** é outra coisa: examina visitas diretas uma a uma. Uma visita pode estar nas duas.
 
 Acha que marcamos pessoas reais? Escreva para [support@a7s.ai](mailto:support@a7s.ai) com o site e a data.
 

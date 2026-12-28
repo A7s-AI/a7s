@@ -34,19 +34,21 @@ Der erste Aufruf wird sofort gezählt. Pro Seite wird in den ersten 30 Minuten h
 
 ## Besuche, die in großer Zahl ankommen
 
-Manche Programme öffnen die Seiten einer Website nacheinander und geben sich jedes Mal als neuer Besucher aus, oft mit Google als Quelle. Die Zeile **Möglicherweise automatisierte Besuche** oben in der **Traffic-Qualität** zählt sie. Sie funktioniert mit jeder Version des Skripts und erscheint, sobald es solche Besuche gibt. Ab 5 % der Besucher weist ein Hinweis unter der Besucherzahl darauf hin.
+Manche Programme öffnen die Seiten einer Website nacheinander und geben sich jedes Mal als neuer Besucher aus, oft mit Google als Quelle. Andere schicken viele Besucher gleichzeitig auf dieselben wenigen Seiten. Die Zeile **Möglicherweise automatisierte Besuche** oben in der **Traffic-Qualität** zählt sie. Sie funktioniert mit jeder Version des Skripts und erscheint, sobald es solche Besuche gibt. Ab 5 % der Besucher weist ein Hinweis unter der Besucherzahl darauf hin.
 
-Ein Besuch wird markiert, wenn alles davon zutrifft:
+**Jeder auf einer anderen Seite.** Diese Besuche werden markiert, wenn alles davon zutrifft:
 
 - Mindestens 10 Desktop-Besucher derselben Suchmaschine oder mindestens 20 aus einer anderen Quelle kamen innerhalb derselben zehn Minuten, mit gleichem Land und gleichem Betriebssystem.
 - Mindestens 90 % von ihnen öffneten unterschiedliche Seiten.
 - Höchstens 10 % taten mehr, als diese eine Seite zu öffnen. Wer mehr tat, wird nie markiert.
 
-**Was „keine Aktion“ heißt, hängt von deinem Skript ab.** Mit aktivierter Traffic-Qualität sieht A7s Klicks, Berührungen, Tastendrücke und das Mausrad. Ohne sie weiß A7s nur, dass niemand eine zweite Seite öffnete oder ein eigenes Ereignis auslöste. Menschen, die eine Seite lesen und gehen, können darunter sein. Die Zahl ist also nur ein Hinweis.
+**Viele auf denselben wenigen Seiten.** Viele Besucher kommen direkt und gleichzeitig, aus demselben Land und mit demselben Betriebssystem, und öffnen immer wieder dieselben wenigen Seiten. Sie werden markiert, wenn so gut wie niemand von ihnen etwas tut und weitere Anzeichen auf ein Programm hindeuten. Welche Anzeichen und Grenzen das sind, schreiben wir hier nicht, damit Programme sie nicht einfach umgehen. Hat ein solcher Besucher mehrere Seiten geöffnet, werden alle markiert.
+
+**Was „keine Aktion“ heißt, hängt von deinem Skript ab.** Mit aktivierter Traffic-Qualität sieht A7s Klicks, Berührungen, Tastendrücke und das Mausrad. Ohne sie weiß A7s nur, welche Seiten geöffnet wurden und dass niemand ein eigenes Ereignis auslöste. Menschen, die eine Seite lesen und gehen, können darunter sein. Die Zahl ist also nur ein Hinweis.
 
 **Die Besucherzahl ändert sich nicht.** Beurteilt wird die Gruppe, nicht der einzelne Besucher, deshalb bleiben die ursprünglichen Daten erhalten. Markierte Seitenaufrufe werden **nicht berechnet** und zählen nicht für Besucher-Meilensteine. Mit **Diese Besuche ausblenden** siehst du das Dashboard ohne sie. In der API: `filter=quality:is_not:batch`. Geteilte und öffentliche Dashboards zeigen die Zeile nicht.
 
-Markiert wird etwa 45 Minuten nach dem Besuch. Kommt der Besucher am selben Tag zurück, kann die Markierung entfallen. **Vermutete Automatisierung** ist etwas anderes und betrachtet einzelne Direktbesuche. Ein Besuch kann in beidem vorkommen.
+Markiert wird etwa 45 Minuten nach dem Besuch. Tut der Besucher am selben Tag noch etwas anderes, kann die Markierung entfallen. **Vermutete Automatisierung** ist etwas anderes und betrachtet einzelne Direktbesuche. Ein Besuch kann in beidem vorkommen.
 
 Haben wir echte Menschen markiert? Schreib mit Website und Datum an [support@a7s.ai](mailto:support@a7s.ai).
 
