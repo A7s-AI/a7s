@@ -23,6 +23,7 @@ Microsoft Clarity 通过 `clarity.ms/tag/…` 录制页面会话与热力图，�
 - 在每个页面的 <head> 里、Microsoft Clarity 脚本旁边，按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-scroll-depth data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  不要给这个标签加 integrity 属性：脚本会更新，加了之后浏览器会拒绝加载。
   脚本会自己统计页面浏览，路由切换也包括在内。不要加页面浏览的调用。
 - 在每个 window.clarity?.('event', name) 旁补一行 window.a7s?.(name)。
 - 不要把 clarity('identify', ...) 或用户邮箱、姓名传给 A7s。

@@ -35,6 +35,7 @@ Stage 1B — Side-by-side dual-tracking in code (do NOT remove Matomo yet):
 - Add these two lines, in this order, inside <head> on every page, once, next to the Matomo script:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-outbound-links data-file-downloads data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  Do not add an integrity attribute to this tag. The script gets updates, and browsers would then refuse to load it.
   The script counts page views by itself, route changes included. Add no page view calls.
 - Next to every _paq.push(['trackEvent', category, action, name, value]), add window.a7s?.(action || category, { category, name, value }). Skip trackPageView.
 - Next to _paq.push(['trackEcommerceOrder', orderId, grandTotal, ...]), add window.a7s?.('revenue', { amount: grandTotal, currency, orderId }) using the project's real three-letter currency code.

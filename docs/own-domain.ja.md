@@ -45,6 +45,8 @@ description: DNS レコード 1 件だけで、スクリプトの配信とイベ
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://s.example.com/js/a7s-privacy.js" onerror="…"></script>
 ```
 
+**このタグに `integrity` 属性を付けないでください。** ブラウザがファイルを固定のハッシュ値と照合するようになり、次にスクリプトが更新されると読み込みが拒否され、データが届かなくなります。
+
 `onerror` の部分はここでは省略しているため、タグは設定ページからコピーしてください。アドレスが応答しないとき、この部分が `a7s.ai` からスクリプトを読み込みます。その場合も訪問は 1 回だけ数えられます。古いタグもそのまま動くので、急ぐ必要はなく、データも失われません。[WordPress のスニペット](/ja/docs/wordpress)では、スクリプトのアドレスの `https://a7s.ai` を自分のアドレスに変更します。Content-Security-Policy を送っているサイトでは、`script-src` と `connect-src` で自分のアドレスを許可してください。
 
 JSX（React、Next.js）では `onerror` 属性を外してください。サイト独自のアドレスが応答しないときに、`a7s.ai` からスクリプトを読み込むためだけのものです。

@@ -46,6 +46,8 @@ description: 把脚本和数据接收放到你自己的地址下，只需一条 
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://s.example.com/js/a7s-privacy.js" onerror="…"></script>
 ```
 
+**不要给这个标签加 `integrity` 属性。** 它会让浏览器拿脚本和一个写死的校验值比对；我们的脚本会更新，更新后对不上，浏览器就拒绝加载，访问数据也会停。
+
 请从设置页复制，标签里的 `onerror` 部分比这里显示的长。你的地址没有响应时，这一段会改从 `a7s.ai` 加载脚本，一次访问仍然只计一次。旧标签继续有效，不用着急，中间也不会丢数据。使用 [WordPress 代码片段](/zh/docs/wordpress)时，把脚本地址里的 `https://a7s.ai` 换成你的地址。网站设置了 Content-Security-Policy 时，请在 `script-src` 和 `connect-src` 里允许你的地址。
 
 用 JSX（React、Next.js）时请去掉 `onerror` 属性。它只在站点自己的地址没有响应时，改从 `a7s.ai` 加载脚本。

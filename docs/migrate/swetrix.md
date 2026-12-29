@@ -31,6 +31,7 @@ Stage 1 — Side-by-side installation & event mirroring (do NOT remove Swetrix y
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  Do not add an integrity attribute to this tag. The script gets updates, and browsers would then refuse to load it.
   The script counts page views and SPA route transitions automatically. Add no manual pageview calls.
 - Mirror every `swetrix.track({ ev, meta })` call to `window.a7s?.(ev, meta)` (exclude PII).
 - Skip `swetrix.trackViews()` (A7s tracks pageviews and SPA transitions automatically).

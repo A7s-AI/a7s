@@ -13,6 +13,8 @@ Für Kampagnenberichte empfiehlt sich `standard`. Wenn Sie auf Kampagnen und Her
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
+**Fügen Sie diesem Tag kein `integrity`-Attribut hinzu.** Damit vergleicht der Browser die Datei mit einer festen Prüfsumme. Nach unserem nächsten Update würde er das Skript ablehnen, und es kämen keine Daten mehr an.
+
 `standard` behält bis zu fünf Kampagnenfelder (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) und nur den Ursprung der Verweisadresse. Erkannte Anzeigenklick-IDs werden durch eine Markierung wie `gclid=1` ersetzt. Alle anderen Parameter einschließlich `ref` und `source` entfallen. `strict` entfernt die gesamte Abfrage und die Verweisadresse. Dadurch können mehr Besuche als Direktzugriffe erscheinen.
 
 Bei einer Reiseseite bleibt zum Beispiel der Kampagnenname erhalten. Der Suchbegriff entfällt und der Besuch zählt weiterhin.
@@ -39,7 +41,7 @@ Behalten Sie nur UTM-Werte bei, deren Inhalt Sie kontrollieren. Auch Pfade und z
 
 Die Regel `/orders/:id` wandelt `/orders/42/items` in `/orders/:id/items` um. Der Vergleich erfolgt am Anfang des Pfads nach ganzen Segmenten und beachtet Groß- und Kleinschreibung. Bis zu 32 durch Kommas getrennte Muster mit jeweils bis zu 256 Zeichen sind möglich. Jedes braucht einen Platzhalter wie `:id` und darf nicht mit einem Schrägstrich enden. Ungültige Muster können die Übermittlung verhindern.
 
-Um ein Ereignis auszuschließen oder eine Eigenschaft zu entfernen, definieren Sie in Ihrem JavaScript eine synchrone globale Funktion **vor** dem Tracker. Ergänzen Sie das Tag um `data-before-send="filterA7s"`. Verwenden Sie nur den Funktionsnamen ohne Klammern oder Punkte.
+Um ein Ereignis auszuschließen oder eine Eigenschaft zu entfernen, definieren Sie in Ihrem JavaScript eine synchrone globale Funktion **vor** dem Tracker. Ergänzen Sie das Tag um `data-before-send="filterA7s"`. Verwenden Sie nur den Funktionsnamen ohne Klammern oder Punkte. Wenn Ihr eigener Code das Tag einfügt, zum Beispiel erst nach der Einwilligung, setzen Sie auch dort kein `integrity`.
 
 ```js
 window.filterA7s = function (event) {

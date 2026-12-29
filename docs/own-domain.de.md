@@ -45,6 +45,8 @@ Ist die Adresse bereit, zeigen **Einstellungen** und **Installation**, die Promp
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://s.example.com/js/a7s-privacy.js" onerror="…"></script>
 ```
 
+**Fügen Sie diesem Tag kein `integrity`-Attribut hinzu.** Damit vergleicht der Browser die Datei mit einer festen Prüfsumme. Nach unserem nächsten Update würde er das Skript ablehnen, und es kämen keine Daten mehr an.
+
 Kopieren Sie das Tag aus den Einstellungen, denn der Teil `onerror` ist länger als hier gezeigt. Antwortet Ihre Adresse nicht, lädt er das Skript stattdessen von `a7s.ai`. Ein Besuch zählt trotzdem nur einmal. Das alte Tag funktioniert weiter, Sie können sich also Zeit lassen und verlieren keine Daten. Im [WordPress-Snippet](/de/docs/wordpress) ersetzen Sie `https://a7s.ai` in der Skriptadresse durch Ihre Adresse. Sendet Ihre Website eine Content-Security-Policy, erlauben Sie die Adresse in `script-src` und `connect-src`.
 
 Lassen Sie in JSX (React, Next.js) das Attribut `onerror` weg. Es lädt das Skript nur dann von `a7s.ai`, wenn die eigene Adresse der Website nicht antwortet.

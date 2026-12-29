@@ -45,6 +45,8 @@ Quando o endereço está pronto, as páginas **Configurações** e **Instalaçã
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://s.example.com/js/a7s-privacy.js" onerror="…"></script>
 ```
 
+**Não adicione o atributo `integrity` a esta tag.** Ele faz o navegador comparar o arquivo com um hash fixo, então, depois da nossa próxima atualização, o navegador recusaria o script e os dados parariam de chegar.
+
 Copie a tag das configurações, porque a parte `onerror` é maior do que aqui. Se o seu endereço não responder, essa parte carrega o script de `a7s.ai`. A visita é contada uma única vez. A tag antiga continua funcionando, então não há pressa e nenhum dado se perde. No [snippet do WordPress](/pt/docs/wordpress), troque `https://a7s.ai` no endereço do script pelo seu. Se o site envia uma Content-Security-Policy, permita o seu endereço em `script-src` e `connect-src`.
 
 Em JSX (React, Next.js), deixe de fora o atributo `onerror`. Ele só carrega o script de `a7s.ai` quando o endereço próprio do site não responde.

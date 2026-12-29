@@ -45,6 +45,8 @@ description: DNS 레코드 하나로 스크립트 제공과 이벤트 수신을 
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://s.example.com/js/a7s-privacy.js" onerror="…"></script>
 ```
 
+**이 태그에 `integrity` 속성을 추가하지 마세요.** 브라우저가 파일을 고정된 해시 값과 비교하게 되어, 다음에 스크립트가 업데이트되면 로드를 거부하고 데이터가 더 이상 들어오지 않습니다.
+
 `onerror` 부분은 여기서 줄여 표시했으므로 태그는 설정 페이지에서 복사하세요. 내 주소가 응답하지 않으면 이 부분이 `a7s.ai`에서 스크립트를 불러옵니다. 이때도 방문은 한 번만 집계됩니다. 이전 태그도 계속 작동하므로 서두를 필요가 없고 데이터도 사라지지 않습니다. [WordPress 코드 조각](/ko/docs/wordpress)에서는 스크립트 주소의 `https://a7s.ai`를 내 주소로 바꾸세요. 사이트가 Content-Security-Policy를 보낸다면 `script-src`와 `connect-src`에 내 주소를 허용하세요.
 
 JSX(React, Next.js)에서는 `onerror` 속성을 빼세요. 사이트 자체 주소가 응답하지 않을 때 `a7s.ai`에서 스크립트를 불러오는 용도일 뿐입니다.

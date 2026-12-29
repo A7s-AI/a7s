@@ -13,6 +13,8 @@ URL のフィルタリング、訪問者 ID の保存、同意の管理はそれ
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
+**このタグに `integrity` 属性を付けないでください。** ブラウザがファイルを固定のハッシュ値と照合するようになり、次にスクリプトが更新されると読み込みが拒否され、データが届かなくなります。
+
 `standard` はキャンペーン項目を最大 5 つ（`utm_source`、`utm_medium`、`utm_campaign`、`utm_content`、`utm_term`）と、参照元のオリジンのみを残します。認識した広告クリック ID は `gclid=1` のような有無を示す印に置き換えます。`ref` や `source` を含む他のパラメータは削除します。`strict` はクエリ全体と参照元を削除するため、直接流入の割合が増える場合があります。
 
 たとえば旅行サイトでは、訪問を計測しながらキャンペーン名を残し、検索語を削除できます。
@@ -39,7 +41,7 @@ https://travel.example/tours?utm_campaign=spring&q=lake#map
 
 `/orders/:id` は `/orders/42/items` を `/orders/:id/items` に変換します。先頭からセグメント単位で比較し、大文字と小文字を区別します。末尾にスラッシュを付けず、1 件 256 文字以内のパターンをカンマ区切りで 32 件まで指定できます。各パターンには `:id` などのプレースホルダーが必要です。無効な設定では送信できない場合があります。
 
-プロパティを削除したり、イベントの送信を取り消したりするには、計測スクリプトの**実行前**に独自の JavaScript で同期のグローバル関数を定義します。タグに `data-before-send="filterA7s"` を追加し、括弧やドットを含まない関数名のみを指定します。
+プロパティを削除したり、イベントの送信を取り消したりするには、計測スクリプトの**実行前**に独自の JavaScript で同期のグローバル関数を定義します。タグに `data-before-send="filterA7s"` を追加し、括弧やドットを含まない関数名のみを指定します。タグを自分のコードで挿入する場合（たとえば同意後に読み込む場合）も、`integrity` は設定しないでください。
 
 ```js
 window.filterA7s = function (event) {

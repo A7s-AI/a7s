@@ -31,6 +31,7 @@ Peec AI 在你网站上没有任何统计代码。接入一行 A7s 脚本（并�
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  不要给这个标签加 integrity 属性：脚本会更新，加了之后浏览器会拒绝加载。
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在每个页面的 `<head>` 中添加这两行 A7s 脚本，立刻开始记录真实人类访客、ChatGPT/Perplexity/Claude/Gemini 推荐流量与转化。
 - 如果仓库包含服务端中间件或边缘代理（Next.js、Cloudflare Workers、TanStack Start、Express），参考 https://a7s.ai/zh/docs/server-side.md 建议补上轻量 AI 爬虫转发，100% 捕获不执行 JS 的 GPTBot 与 ClaudeBot。

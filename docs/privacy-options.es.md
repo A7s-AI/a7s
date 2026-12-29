@@ -13,6 +13,8 @@ Usa `standard` para medir campañas. Si no necesitas datos de campañas ni refer
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
+**No añadas el atributo `integrity` a esta etiqueta.** Hace que el navegador compare el archivo con un hash fijo, así que tras nuestra próxima actualización rechazaría el script y dejarían de llegar datos.
+
 `standard` conserva hasta cinco campos de campaña (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) y solo el origen de la referencia. Sustituye los identificadores de clic publicitario reconocidos por marcas de presencia como `gclid=1`. Elimina los demás parámetros, incluidos `ref` y `source`. `strict` elimina toda la consulta y la referencia, por lo que más visitas pueden aparecer como directas.
 
 Por ejemplo, un sitio de viajes puede conservar el nombre de la campaña y eliminar el término de búsqueda sin perder la visita.
@@ -39,7 +41,7 @@ Conserva solo valores UTM cuyo contenido controles. Las rutas y los valores perm
 
 La regla `/orders/:id` convierte `/orders/42/items` en `/orders/:id/items`. Se comparan segmentos completos desde el inicio de la ruta, distinguiendo mayúsculas y minúsculas. Admite hasta 32 patrones separados por comas, de hasta 256 caracteres cada uno, sin barra final y con un marcador como `:id`. Un patrón inválido puede impedir el envío.
 
-Para eliminar una propiedad o cancelar un evento, define una función global síncrona en tu JavaScript **antes** del script de análisis. Añade `data-before-send="filterA7s"` a la etiqueta. Usa solo el nombre de la función, sin paréntesis ni puntos.
+Para eliminar una propiedad o cancelar un evento, define una función global síncrona en tu JavaScript **antes** del script de análisis. Añade `data-before-send="filterA7s"` a la etiqueta. Usa solo el nombre de la función, sin paréntesis ni puntos. Si tu propio código inserta la etiqueta, por ejemplo tras el consentimiento, tampoco pongas `integrity` ahí.
 
 ```js
 window.filterA7s = function (event) {

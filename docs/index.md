@@ -25,6 +25,8 @@ Put the tag inside `<head>` on every page of the site:
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
+**Do not add an `integrity` attribute to this tag.** It makes the browser compare the file with a fixed hash, so after our next update the browser would refuse the script and your data would stop.
+
 [URL privacy](/docs/privacy-options) · Choose a privacy script to filter URLs on the device before collection. One tag replaces your existing tracker. Keep any consent checks and proxy configuration.
 
 Replace `SITE_KEY` with your key. If your code calls `a7s()` while pages are still loading, put the one-line stub from [The script tag](/docs/script) before it. A shared layout or template usually renders one `<head>` for all pages, so the tag goes there once. [The script tag](/docs/script) explains what it does, and [Single-page apps](/docs/single-page-apps) shows where it goes in common frameworks.
@@ -36,6 +38,8 @@ You can also hand this step to a coding agent: [Install with an agent](/docs/ins
 Deploy, open your site in a browser, then open the site's dashboard in A7s. Your visit is there.
 
 ![A7s live dashboard showing human visitors, AI crawlers, sources, and revenue on one screen](./media/dashboard-overview-en.png)
+
+If data arrived before and has stopped, see [Why did my data suddenly stop?](/docs/script#why-did-my-data-suddenly-stop).
 
 The script sends nothing from `localhost` and other local addresses, so pages served by a development server are not counted. To try it locally, add a second site with the domain `localhost` and put `data-debug` on the tag while you develop. It then sends from `localhost` and logs each event in the browser's console:
 

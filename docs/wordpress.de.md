@@ -61,6 +61,8 @@ add_action(
 );
 ```
 
+**Fügen Sie diesem Tag kein `integrity`-Attribut hinzu.** Damit vergleicht der Browser die Datei mit einer festen Prüfsumme. Nach unserem nächsten Update würde er das Skript ablehnen, und es kämen keine Daten mehr an.
+
 1. Öffnen Sie in A7s die Installationsseite der Website und kopieren Sie das Tag. Ersetzen Sie damit die Beispielzeile zwischen den beiden `A7S_TAG`-Zeilen. Fügen Sie alles genau so ein, wie Sie es kopiert haben, auch eine erste `<script>`-Zeile, falls vorhanden. Bauen Sie es nicht von Hand nach: Wenn Sie später Tracking-Optionen ändern, kopieren Sie das neue Tag und fügen es erneut ein.
 2. Lassen Sie `$a7s_skip_roles` leer, um alle angemeldeten Nutzer auszulassen, wie es Jetpack Stats standardmäßig tut. Um nur einige Rollen auszulassen, listen Sie diese auf, zum Beispiel `array( 'administrator', 'editor' )`; Personen mit anderen Rollen, etwa Kunden oder Abonnenten, werden dann gezählt.
 3. Legen Sie das Snippet an einer der unten beschriebenen Stellen ab.

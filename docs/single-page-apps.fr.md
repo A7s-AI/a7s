@@ -13,6 +13,8 @@ Avec la confidentialité des URL, `data-hash-routing` détecte toujours les chan
 
 Dans le `<head>` commun, insérez une seule fois l’amorce de mise en file, puis le script avec `defer`. Dans Next.js, ne déplacez pas un seul des deux vers `next/script` avec `afterInteractive`. Conservez les vérifications du consentement, les règles de lint et la CSP. Si elle est stricte, autorisez l’amorce statique avec le nonce ou le hachage du projet.
 
+**N’ajoutez pas d’attribut `integrity` à cette balise.** Le navigateur compare alors le fichier à une empreinte fixe : après notre prochaine mise à jour, il refuserait le script et vos données s’arrêteraient.
+
 **Next.js, App Router**, dans `app/layout.tsx` :
 
 ```tsx

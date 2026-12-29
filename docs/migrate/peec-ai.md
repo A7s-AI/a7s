@@ -31,6 +31,7 @@ Stage 1 — Side-by-side installation & event mirroring (do NOT remove Peec AI y
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  Do not add an integrity attribute to this tag. The script gets updates, and browsers would then refuse to load it.
   The script counts page views and SPA route transitions automatically. Add no manual pageview calls.
 - Add the two A7s script lines inside `<head>` on every page to start tracking real human visitors, AI referrals (ChatGPT, Perplexity, Claude, Gemini), and conversions immediately.
 - If this repo has a server middleware / edge proxy (Next.js, Cloudflare Workers, TanStack Start, Express), check https://a7s.ai/docs/server-side.md and suggest adding the lightweight AI-crawler forwarder so non-JS bots like GPTBot and ClaudeBot are captured with 100% precision.

@@ -13,6 +13,8 @@ Für die Traffic-Qualität ersetzen Sie `a7s-privacy.js` durch `a7s-quality-priv
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-quality-privacy.js"></script>
 ```
 
+**Fügen Sie diesem Tag kein `integrity`-Attribut hinzu.** Damit vergleicht der Browser die Datei mit einer festen Prüfsumme. Nach unserem nächsten Update würde er das Skript ablehnen, und es kämen keine Daten mehr an.
+
 Der erste Seitenaufruf wartet nicht auf Eingaben. Zum Abschalten wechseln Sie zurück zum entsprechenden Skript ohne Qualitätsmessung. Vorhandene Daten verfallen mit den Rohdaten. [URL-Datenschutz](/de/docs/privacy-options)
 
 ## So funktioniert es

@@ -25,6 +25,8 @@ description: 几分钟把 A7s 装到网站上，看到真人和 AI 分开计数�
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
+**不要给这个标签加 `integrity` 属性。** 它会让浏览器拿脚本和一个写死的校验值比对；我们的脚本会更新，更新后对不上，浏览器就拒绝加载，访问数据也会停。
+
 [网址隐私保护](/zh/docs/privacy-options) · 选择隐私版脚本，在浏览器里过滤网址后再上报。用新标签替换旧标签，只加载一份。保留现有的用户同意逻辑和代理配置。
 
 把 `SITE_KEY` 换成你的站点标识。如果你的代码会在页面加载过程中调用 `a7s()`，请在它前面加上[脚本标签](/zh/docs/script)里那一行占位代码。通常网站有一个公共的布局或模板来渲染所有页面的 `<head>`，在那里加一次就够了。[脚本标签](/zh/docs/script)讲了它做什么，[单页应用](/zh/docs/single-page-apps)列出了常见框架里该放在哪儿。
@@ -36,6 +38,8 @@ description: 几分钟把 A7s 装到网站上，看到真人和 AI 分开计数�
 部署后，用浏览器打开你的网站，再打开 A7s 里这个站点的仪表盘，就能看到你刚才的访问。
 
 ![A7s 实时数据看板：真人流量、AI 爬虫、来源渠道与支付收入一屏打通](./media/dashboard-overview-zh.png)
+
+如果原来有数据、后来突然没了，看[为什么突然没有数据了？](/zh/docs/script#为什么突然没有数据了)。
 
 脚本在 `localhost` 等本地地址上不发送任何数据，所以开发服务器上的页面不会被统计。想在本地试，可以再添加一个域名为 `localhost` 的站点，并在开发时给标签加上 `data-debug`。这样它会在 `localhost` 上发送，并在浏览器控制台里打印每个事件：
 

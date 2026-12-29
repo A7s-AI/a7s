@@ -26,6 +26,7 @@ Step 1, side by side:
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  Do not add an integrity attribute to this tag. The script gets updates, and browsers would then refuse to load it.
   The script counts page views by itself, route changes included. Add no page view calls.
 - Next to every browser-side posthog.capture(name, properties) call for a key event (sign-up, purchase, upgrade and the like), add window.a7s?.(name, props) with up to 16 of its properties (strings, numbers or booleans). Skip events that only serve product analytics, and leave every PostHog call in place.
 - For purchases, add window.a7s?.('revenue', { amount, currency, orderId }) with the real amount in currency units and the order id.

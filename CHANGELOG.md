@@ -2,6 +2,28 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.29.3 (2026-12-29)
+
+### Highlights & Improvements
+- **Ask your AI tool to compare with the same weekdays or with last year.** Over MCP, `get_top_stats` now accepts `compare`: `dow` (the same weekdays, shifted back by whole weeks), `yoy` or `yoy_dow`. The summary names the dates it compared with.
+- MCP tool descriptions now say when to use a tool and when another one fits better. If a workspace has no site yet, your AI tool can offer to add one.
+
+### Fixes
+- Two texts about what connected apps may do were wrong and are corrected. The consent page now says that write access is preselected when an app asks for it, and that you can clear it. The Connected apps page used to say that apps cannot change anything. It now says that each app can do only what you allowed when you connected it.
+
+### Documentation
+- The [MCP guide](https://a7s.ai/docs/mcp) is rewritten in all 8 languages. It starts with the address and the steps for each tool, adds Orca and Grok Build (formerly Cursor), and covers connecting before you have an account or a site. It also explains that, for members who can create API keys, an Ask AI packet includes a read-only key in plain text by default, and how to leave it out.
+
+## v2026.12.29.2 (2026-12-29)
+
+### Fixes
+- Crawler visits that reach A7s only on the second attempt are now counted. Before this, some visits by Google's crawler were missing from your crawler numbers. Visitor numbers were not affected.
+
+## v2026.12.29.1 (2026-12-29)
+
+### Highlights & Improvements
+- **Keep `integrity` off the A7s script tag.** The install guides now say so. The script gets updates, and a fixed hash makes browsers refuse it after the next one. If your site's tag has such a hash, the dashboard tells you and shows how to fix it.
+
 ## v2026.12.28.1 (2026-12-28)
 
 ### Highlights & Improvements

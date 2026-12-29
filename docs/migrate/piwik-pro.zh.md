@@ -31,6 +31,7 @@ Piwik PRO 从 `*.containers.piwik.pro` 加载标签管理器+同意管理器+统
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  不要给这个标签加 integrity 属性：脚本会更新，加了之后浏览器会拒绝加载。
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在 Piwik PRO 容器脚本旁并行加入 A7s 脚本（暂不移除旧容器）。
 - 将每个 `_paq.push(['trackEvent', category, action, name])` 镜像为 `window.a7s?.(action, { category, label: name })`。

@@ -13,6 +13,8 @@ description: 直接流入が急増したとき、入力があった訪問とそ�
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-quality-privacy.js"></script>
 ```
 
+**このタグに `integrity` 属性を付けないでください。** ブラウザがファイルを固定のハッシュ値と照合するようになり、次にスクリプトが更新されると読み込みが拒否され、データが届かなくなります。
+
 初回のページビューは操作を待たずに計測します。操作シグナルの収集を停止するには、品質測定機能のない元のスクリプトに戻してください。既存の記録は生データの保持期間が終わると消えます。 [URL のプライバシー](/ja/docs/privacy-options)
 
 ## 判定方法

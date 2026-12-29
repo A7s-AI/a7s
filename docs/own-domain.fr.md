@@ -45,6 +45,8 @@ Une fois l’adresse prête, les pages **Paramètres** et **Installation**, les 
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://s.example.com/js/a7s-privacy.js" onerror="…"></script>
 ```
 
+**N’ajoutez pas d’attribut `integrity` à cette balise.** Le navigateur compare alors le fichier à une empreinte fixe : après notre prochaine mise à jour, il refuserait le script et vos données s’arrêteraient.
+
 Copiez la balise depuis les paramètres, car sa partie `onerror` est plus longue qu’ici. Si votre adresse ne répond pas, cette partie charge le script depuis `a7s.ai`. La visite n’est comptée qu’une fois. L’ancienne balise fonctionne toujours : rien ne presse et aucune donnée n’est perdue. Dans l’[extrait WordPress](/fr/docs/wordpress), remplacez `https://a7s.ai` dans l’adresse du script par la vôtre. Si votre site envoie une Content-Security-Policy, autorisez votre adresse dans `script-src` et `connect-src`.
 
 En JSX (React, Next.js), omettez l’attribut `onerror`. Il ne sert qu’à charger le script depuis `a7s.ai` quand l’adresse propre au site ne répond pas.

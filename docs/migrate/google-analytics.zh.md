@@ -49,6 +49,7 @@ description: 一键 Google OAuth（或上传 GA4 CSV）导入 GA4 历史数据�
 - 在公共 <head> 中、现有 GA4 代码旁边按顺序加入这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-outbound-links data-file-downloads data-scroll-depth data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  不要给这个标签加 integrity 属性：脚本会更新，加了之后浏览器会拒绝加载。
   脚本会自动记录页面浏览和 SPA 路由跳转，无需手动补发 pageview。
 - 在每个 gtag('event', name, params) 旁用 try/catch 补一行 window.a7s?.(name, props)，保留最多 16 个标量属性（字符串、数字或布尔值），保留原 gtag 调用不动。
 - 遇到 gtag('event', 'purchase', ...) 时补一行 window.a7s?.('revenue', { amount: value, currency, orderId: transaction_id })，或备注将由 A7s 的 Stripe/Creem/Waffo/Dodo 原生连接器同步。

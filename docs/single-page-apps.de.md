@@ -13,6 +13,8 @@ Mit URL-Datenschutz erkennt `data-hash-routing` weiterhin Routenwechsel. Die URL
 
 Fügen Sie im gemeinsamen `<head>` zuerst den Warteschlangen-Platzhalter und dann das Skript mit `defer` jeweils einmal ein. Verschieben Sie in Next.js keinen der beiden Teile separat in `next/script` mit `afterInteractive`. Behalten Sie Einwilligungsprüfung, Lint-Regeln und CSP bei. Erlauben Sie den statischen Platzhalter bei strenger CSP per Nonce oder Hash des Projekts.
 
+**Fügen Sie diesem Tag kein `integrity`-Attribut hinzu.** Damit vergleicht der Browser die Datei mit einer festen Prüfsumme. Nach unserem nächsten Update würde er das Skript ablehnen, und es kämen keine Daten mehr an.
+
 **Next.js, App Router**, in `app/layout.tsx`:
 
 ```tsx

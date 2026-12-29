@@ -30,6 +30,7 @@ Semrush 只提供外部估算和模拟 Prompt；A7s 通过第一方脚本 + 可�
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  不要给这个标签加 integrity 属性：脚本会更新，加了之后浏览器会拒绝加载。
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在全站 `<head>` 添加这两行 A7s 脚本，跨域名记录 100% 真实人类访客、AI 推荐与转化。
 - 若项目有服务端或边缘中间件，参考 https://a7s.ai/zh/docs/server-side.md 补充捕获无头 AI 爬虫。

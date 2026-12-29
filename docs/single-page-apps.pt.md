@@ -13,6 +13,8 @@ Com a privacidade de URLs, `data-hash-routing` continua detectando mudanças de 
 
 No `<head>` compartilhado, insira uma única vez o código de fila e, em seguida, o script com `defer`. No Next.js, não mova apenas um deles para `next/script` com `afterInteractive`. Mantenha as verificações de consentimento, as regras de lint e a CSP. Se a CSP for rígida, autorize o código estático com o nonce ou o hash do projeto.
 
+**Não adicione o atributo `integrity` a esta tag.** Ele faz o navegador comparar o arquivo com um hash fixo, então, depois da nossa próxima atualização, o navegador recusaria o script e os dados parariam de chegar.
+
 **Next.js, App Router**, em `app/layout.tsx`:
 
 ```tsx

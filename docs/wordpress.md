@@ -61,6 +61,8 @@ add_action(
 );
 ```
 
+**Do not add an `integrity` attribute to this tag.** It makes the browser compare the file with a fixed hash, so after our next update the browser would refuse the script and your data would stop.
+
 1. In A7s, open the site's installation page and copy the tag. Replace the example line between the two `A7S_TAG` lines with it. Paste all of it, exactly as copied, including a first `<script>` line if there is one. Don't rebuild it by hand: when you change tracking options later, copy the new tag and paste it again.
 2. Leave `$a7s_skip_roles` empty to leave out everyone who is logged in, as Jetpack Stats does by default. To leave out only some roles, list them, for example `array( 'administrator', 'editor' )`; people with other roles, such as customers or subscribers, are then counted.
 3. Put the snippet in one of the places described below.

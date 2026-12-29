@@ -42,7 +42,7 @@ A7s 每一篇文档在末尾加 `.md` 都是纯 Markdown（例如 `https://a7s.a
    - **GA4**：打开 `https://a7s.ai/zh/dashboard/sites/<siteId>/settings#ga4-import`，确认 Google OAuth 已连接并匹配好 GA4 媒体资源，核对自动填入的切分日期后点击「导入 GA4 历史数据」（遇到登录、2FA 或验证码时立刻暂停让用户亲自完成）。
    - **Plausible / Umami / Fathom / Simple Analytics / Matomo**：从旧工具后台导出 `.zip` 或 `.csv`（或读取用户提供的文件），打开 `https://a7s.ai/zh/dashboard/sites/<siteId>/settings#import-history`，确认「跳过该日期及之后」，直接上传整包 `.zip` 或 CSV（**不要**手动解压 Plausible `.zip`，也**不要**手动拆分 Umami 原始事件 CSV，A7s 全部自动处理）并点击「开始导入」。
 4. **阶段 1B — 代码双计并行（严禁删除旧统计代码）**：
-   - 在公共 `<head>` 或根布局里按顺序添加一次 A7s 占位脚本与 `<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>`；不要手写 pageview 监听。
+   - 在公共 `<head>` 或根布局里按顺序添加一次 A7s 占位脚本与 `<script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>`；不要手写 pageview 监听。不要给这个标签加 `integrity` 属性：脚本会更新，加了之后浏览器会拒绝加载。
    - 在旧统计的互动事件旁用 `try/catch` 镜像调用 `window.a7s?.(name, props)`，严格复用原有过滤条件（跳过被动曝光事件；绝不发送邮箱、姓名、用户 ID 等 PII）。
    - 运行项目类型检查与测试，向用户汇报：修改了哪些文件、映射与未映射事件清单、历史数据导入的日期范围与总行数，**然后停下来等待确认**。
 5. **阶段 2 — 对账并正式清理（仅等用户明确开口后执行）**：

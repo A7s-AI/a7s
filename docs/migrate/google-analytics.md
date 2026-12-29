@@ -51,6 +51,7 @@ Stage 1B — Side-by-side dual-tracking in code (do NOT remove GA4 yet):
 - Add these two lines, in this order, inside <head> on every page, once, next to the existing GA4 code:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-outbound-links data-file-downloads data-scroll-depth data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  Do not add an integrity attribute to this tag. The script gets updates, and browsers would then refuse to load it.
   The script counts page views and SPA route changes automatically. Add no manual page view calls.
 - Next to every gtag('event', name, params) call, add window.a7s?.(name, props) inside try/catch, keeping up to 16 scalar parameters (strings, numbers, or booleans). Leave the gtag calls in place.
 - Next to gtag('event', 'purchase', ...), add window.a7s?.('revenue', { amount: value, currency, orderId: transaction_id }) — or note if payments will be synced directly via A7s's Stripe/Creem/Waffo/Dodo connector.

@@ -27,6 +27,7 @@ GA4는 `gtag.js` 스니펫(`googletagmanager.com/gtag/js?id=G-…`)이나 Google
 - 모든 페이지의 <head> 안, 기존 GA4 코드 옆에 다음 두 줄을 이 순서대로 한 번만 추가하세요.
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  이 태그에 integrity 속성을 추가하지 마세요. 스크립트는 업데이트되며, 그러면 브라우저가 로드를 거부합니다.
   스크립트는 라우트 변경을 포함해 페이지뷰를 스스로 집계합니다. 페이지뷰 호출은 추가하지 마세요.
 - 모든 gtag('event', name, params) 호출 옆에 window.a7s?.(name, props)를 추가하세요. props에는 같은 파라미터(문자열, 숫자, 불리언)를 최대 16개까지 담으세요. gtag 호출은 그대로 두세요.
 - gtag('event', 'purchase', ...) 옆에는 window.a7s?.('revenue', { amount: value, currency, orderId: transaction_id })를 추가하세요.

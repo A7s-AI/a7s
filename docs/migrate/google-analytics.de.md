@@ -27,6 +27,7 @@ Schritt 1, Parallelbetrieb:
 - Füge diese zwei Zeilen in dieser Reihenfolge einmal in den <head> jeder Seite ein, zusätzlich zum vorhandenen GA4-Code:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  Füge diesem Tag kein integrity-Attribut hinzu. Das Skript wird aktualisiert, und Browser würden es dann nicht mehr laden.
   Das Skript zählt Seitenaufrufe selbst, auch Routenwechsel. Füge keine eigenen Aufrufe für Seitenaufrufe hinzu.
 - Füge neben jedem Aufruf gtag('event', name, params) einen Aufruf window.a7s?.(name, props) ein, wobei props dieselben Parameter enthält (Strings, Zahlen oder Booleans), höchstens 16. Lass die gtag-Aufrufe stehen.
 - Füge neben gtag('event', 'purchase', ...) den Aufruf window.a7s?.('revenue', { amount: value, currency, orderId: transaction_id }) ein.

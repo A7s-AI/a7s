@@ -64,6 +64,7 @@ Umami 不在浏览器里存储任何内容。A7s 默认使用第一方随机标�
 - 在公共 <head> 中、Umami 脚本旁边按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  不要给这个标签加 integrity 属性：脚本会更新，加了之后浏览器会拒绝加载。
   脚本会自动统计页面浏览和 SPA 路由切换，不要手动补发 pageview。
 - 在每个 umami.track(name, data) 调用旁用 try/catch 镜像调用 window.a7s?.(name, data)（最多 16 个字符串/数字/布尔属性），保留原 Umami 调用不动。
 - 对带 data-umami-event 属性的元素，补充点击处理函数调用 window.a7s?.(name, props)（属性取自 data-umami-event-*）。

@@ -25,6 +25,8 @@ Setzen Sie das Tag auf jeder Seite der Website in den `<head>`:
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
+**Fügen Sie diesem Tag kein `integrity`-Attribut hinzu.** Damit vergleicht der Browser die Datei mit einer festen Prüfsumme. Nach unserem nächsten Update würde er das Skript ablehnen, und es kämen keine Daten mehr an.
+
 [URL-Datenschutz](/de/docs/privacy-options) · Mit dem Datenschutzskript filtert der Browser URLs vor dem Versand. Ersetzen Sie das bisherige Tag und behalten Sie Einwilligungsregeln und Proxy-Einstellungen bei.
 
 Ersetzen Sie `SITE_KEY` durch Ihren Schlüssel. Wenn Ihr Code `a7s()` aufruft, während Seiten noch laden, setzen Sie den einzeiligen Platzhalter aus [Das Skript-Tag](/de/docs/script) davor. Meist rendert ein gemeinsames Layout oder Template den `<head>` für alle Seiten; dann gehört das Tag einmal dorthin. [Das Skript-Tag](/de/docs/script) erklärt, was es tut, und [Single-Page-Apps](/de/docs/single-page-apps) zeigt, wohin es in gängigen Frameworks gehört.
@@ -36,6 +38,8 @@ Sie können diesen Schritt auch einem Coding-Agenten überlassen: [Installation 
 Deployen Sie die Änderung, öffnen Sie Ihre Website im Browser und dann das Dashboard der Website in A7s. Ihr Besuch ist dort zu sehen.
 
 ![A7s-Live-Dashboard mit menschlichen Besuchern, KI-Crawlern, Quellen und Umsatz auf einer Seite](./media/dashboard-overview-en.png)
+
+Kamen vorher Daten an und jetzt nicht mehr, lesen Sie [Warum kommen plötzlich keine Daten mehr an?](/de/docs/script#warum-kommen-plötzlich-keine-daten-mehr-an).
 
 Das Skript sendet nichts von `localhost` und anderen lokalen Adressen; Seiten von einem Entwicklungsserver werden also nicht gezählt. Um es lokal auszuprobieren, legen Sie eine zweite Website mit der Domain `localhost` an und setzen während der Entwicklung `data-debug` in das Tag. Dann sendet es auch von `localhost` und schreibt jedes Ereignis in die Konsole des Browsers:
 

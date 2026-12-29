@@ -13,6 +13,8 @@ URL 개인정보 보호를 사용해도 `data-hash-routing`은 경로 변경을 
 
 공통 `<head>`에 대기열 스텁을 먼저 넣고 `defer`가 있는 스크립트를 이어서 한 번씩 넣으세요. Next.js에서는 둘 중 하나만 `next/script`의 `afterInteractive`로 옮기지 마세요. 기존 동의 절차, 린트 규칙, CSP를 유지하세요. 엄격한 CSP를 사용한다면 프로젝트의 nonce나 해시로 정적 스텁을 허용하세요.
 
+**이 태그에 `integrity` 속성을 추가하지 마세요.** 브라우저가 파일을 고정된 해시 값과 비교하게 되어, 다음에 스크립트가 업데이트되면 로드를 거부하고 데이터가 더 이상 들어오지 않습니다.
+
 **Next.js(App Router)**: `app/layout.tsx`에 넣습니다.
 
 ```tsx

@@ -13,6 +13,8 @@ Con privacidad de URL, `data-hash-routing` sigue detectando cambios de ruta. La 
 
 Añade una sola vez en el `<head>` compartido la cola provisional y después el script con `defer`. En Next.js no muevas solo uno de los dos a `next/script` con `afterInteractive`. Conserva los controles de consentimiento, las reglas de lint y la CSP. Si la CSP es estricta, autoriza el código provisional con el nonce o el hash del proyecto.
 
+**No añadas el atributo `integrity` a esta etiqueta.** Hace que el navegador compare el archivo con un hash fijo, así que tras nuestra próxima actualización rechazaría el script y dejarían de llegar datos.
+
 **Next.js, App Router**, en `app/layout.tsx`:
 
 ```tsx

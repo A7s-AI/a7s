@@ -13,6 +13,8 @@ Para medir a qualidade do tráfego, troque `a7s-privacy.js` por `a7s-quality-pri
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-quality-privacy.js"></script>
 ```
 
+**Não adicione o atributo `integrity` a esta tag.** Ele faz o navegador comparar o arquivo com um hash fixo, então, depois da nossa próxima atualização, o navegador recusaria o script e os dados parariam de chegar.
+
 A primeira visualização não depende de uma interação. Para parar de coletar sinais de qualidade, volte ao script correspondente sem esse recurso. Os dados existentes expiram com os dados brutos. [Privacidade de URLs](/pt/docs/privacy-options)
 
 ## Como funciona

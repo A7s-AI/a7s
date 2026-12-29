@@ -13,6 +13,8 @@ With URL privacy, `data-hash-routing` still detects route changes. The transmitt
 
 Place the queue stub first, then the deferred script, once in the shared `<head>`. In Next.js keep the two together. Avoid delaying just one via `next/script` with `afterInteractive`. Keep existing consent checks, lint rules and CSP. For a strict CSP, authorize the static stub with the project's nonce or hash.
 
+**Do not add an `integrity` attribute to this tag.** It makes the browser compare the file with a fixed hash, so after our next update the browser would refuse the script and your data would stop.
+
 **Next.js, App Router**, in `app/layout.tsx`:
 
 ```tsx

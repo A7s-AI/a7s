@@ -24,6 +24,7 @@ Ma clé de site A7s est SITE_KEY. Faites passer la mesure d'audience de ce proje
 - Ajoutez ces deux lignes, dans cet ordre, dans le <head> de chaque page, une seule fois :
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  N’ajoute pas d’attribut integrity à cette balise. Le script est mis à jour et les navigateurs refuseraient alors de le charger.
   Le script compte les pages vues tout seul, changements de route compris. N'ajoutez aucun appel de page vue.
 - Laissez en place toute balise beacon.min.js existante. S'il n'y en a aucune dans le code, dites-le-moi : Cloudflare l'injecte probablement, et je vérifierai dans le tableau de bord.
 - À la fin, listez les fichiers que vous avez modifiés.

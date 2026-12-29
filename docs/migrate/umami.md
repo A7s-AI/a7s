@@ -64,6 +64,7 @@ Stage 1B — Side-by-side dual-tracking in code (do NOT remove Umami yet):
 - Add these two lines, in this order, inside <head> on every page, once, next to the Umami script:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  Do not add an integrity attribute to this tag. The script gets updates, and browsers would then refuse to load it.
   The script counts page views and SPA route transitions automatically. Add no manual page view calls.
 - Next to every umami.track(name, data) call, add window.a7s?.(name, data) inside try/catch with up to 16 scalar values (strings, numbers, booleans). Keep the Umami calls in place.
 - For elements with data-umami-event attributes, add a click handler that calls window.a7s?.(name, props) using the data-umami-event-* attributes.

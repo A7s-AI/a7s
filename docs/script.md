@@ -10,6 +10,8 @@ description: The script tag, privacy controls, custom events and the a7s() funct
 
 The second line is the tag: put it inside `<head>` on every page you want counted. With `defer` the browser renders the page first. The first line, a stub, is optional. It keeps the calls to `a7s()` that your code makes before the script has loaded, and the script sends them after its first page view.
 
+**Do not add an `integrity` attribute to this tag.** It makes the browser compare the file with a fixed hash, so after our next update the browser would refuse the script and your data would stop.
+
 [URL privacy](/docs/privacy-options) · Choose a privacy script to filter URLs on the device before collection. One tag replaces your existing tracker. Keep any consent checks and proxy configuration.
 
 **[Traffic quality](/docs/traffic-quality)** · Use `a7s-quality-privacy.js` to compare visits with and without trusted input. Keep the original pageview. Replace the existing tag on your site.
@@ -75,6 +77,18 @@ interface Window {
   a7s?: A7s;
 }
 ```
+
+## Why did my data suddenly stop?
+
+Open your site and look at the browser's console. If it says the A7s script was blocked because of its `integrity` attribute, the tag carries a hash of an older version of the script. Coding agents sometimes add one.
+
+1. Find the A7s tag, in your HTML or in the code that inserts it.
+2. Delete only the `integrity="…"` part. Leave everything else as it is.
+3. Deploy again. New visits arrive right away.
+
+Visits from the time in between were never sent and cannot be recovered.
+
+If the console shows no such message, check that the tag is still on the page. A redesign or a new template often drops it.
 
 ## Your own visits
 

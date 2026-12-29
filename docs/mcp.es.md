@@ -1,29 +1,27 @@
 ---
-title: Servidor MCP
-description: Pregunta por tu tráfico a Claude, ChatGPT, Antigravity o cualquier cliente MCP, y obtén cifras reales.
+title: Servidor MCP de analítica web para Claude Code, Codex y Cursor
+navTitle: Servidor MCP
+description: Servidor MCP remoto oficial de A7s para analítica web. Consulta tráfico, rastreadores de IA, ingresos, embudos y datos de Google Search Console desde Claude Code, Codex, Cursor o ChatGPT.
 ---
 
-Con MCP, tu agente consulta los mismos informes de A7s que ves en el panel. El acceso inicial es de solo lectura. Escribir o gastar créditos requiere permisos adicionales.
+El servidor MCP remoto oficial de A7s permite que Claude Code, Codex, Grok Build (antes Cursor), ChatGPT y otras herramientas de IA consulten tu analítica web: tráfico humano y de rastreadores de IA, ingresos por origen, embudos y datos de Google Search Console. Conéctate en `https://a7s.ai/mcp` con OAuth o una clave de API, sin ejecutar ningún servidor local.
 
-La dirección del servidor es:
+La dirección del servidor MCP es:
 
-```
+```text
 https://a7s.ai/mcp
 ```
 
-Verificado en el [directorio Glama MCP Connectors](https://glama.ai/mcp/connectors/ai.a7s/a7s):
+<div id="conectar"></div>
 
-[![A7s.ai (A7s Analytics) MCP connector](https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a7s/a7s)
+## Conectar MCP
 
-[Calidad del tráfico](/es/docs/traffic-quality) · `get_breakdown` + `dimension: "quality"` · `get_top_stats` + `filters: [{"dimension":"quality","operator":"is","value":"trusted"}]`
+La mayoría de los asistentes se conectan solo con esa dirección. Al añadirla, el asistente abre una página de autorización de A7s: inicia sesión, elige el espacio de trabajo al que puede acceder y haz clic en **Permitir (Allow)** (consulta [Inicio de sesión y permisos](#inicio-de-sesión)).
 
-## Conectar
+### ¿Todavía no tienes cuenta o sitio en A7s?
 
-La mayoría de los asistentes se conectan solo con esa dirección. Al agregarla, el asistente abre una página de A7s: inicia sesión, elige el espacio de trabajo que puede leer y permite el acceso (consulta [Inicio de sesión](#inicio-de-sesión)).
-
-### claude.ai y Claude Desktop
-
-En claude.ai o Claude Desktop, abre **Configuración → Conectores** (Settings → Connectors), elige **Agregar conector personalizado** (Add custom connector), ponle el nombre A7s e introduce `https://a7s.ai/mcp`. Claude abre la página de inicio de sesión; en cuanto lo permites, el conector está disponible en tus chats.
+- **Cuenta gratuita durante el inicio de sesión**: La primera vez que te conectas, A7s te redirige a la página de inicio de sesión (`/auth/login`). Inicia sesión con Google o con un código de verificación por correo electrónico para crear una cuenta gratuita automáticamente; después A7s te devuelve a la pantalla de consentimiento OAuth para elegir tu espacio de trabajo y hacer clic en **Permitir (Allow)**.
+- **Añade e instala tu sitio desde el chat**: Una vez conectado, dile a tu IA *«Añade mi sitio a A7s e instálalo»*. Con OAuth `site:write` y un rol con permiso para añadir sitios, el agente llama a `create_site`, sigue `https://a7s.ai/agent.md` para instalar la etiqueta y comprueba con `get_install_status` tras el despliegue que los eventos llegan en vivo.
 
 ### Claude Code
 
@@ -31,7 +29,7 @@ En claude.ai o Claude Desktop, abre **Configuración → Conectores** (Settings 
 claude mcp add --transport http a7s https://a7s.ai/mcp
 ```
 
-Después, ejecuta `/mcp` en Claude Code, elige a7s e inicia sesión.
+Después ejecuta `/mcp` en Claude Code, elige `a7s` e inicia sesión.
 
 ### Codex
 
@@ -39,15 +37,47 @@ Después, ejecuta `/mcp` en Claude Code, elige a7s e inicia sesión.
 codex mcp add a7s --url https://a7s.ai/mcp
 ```
 
-Codex abre la página de inicio de sesión en el navegador. Si no se abre, ejecuta `codex mcp login a7s`.
+Codex abre la página de inicio de sesión en tu navegador. Si no se abre, ejecuta `codex mcp login a7s`.
+
+### Orca
+
+Añade A7s una sola vez en Orca y todos los agentes en ese equipo o servidor Orca remoto compartirán la conexión ([documentación MCP de Orca](https://www.orca.dev/docs/agents/mcp-servers)):
+
+1. Abre **Settings → MCP servers**, haz clic en **Add a server** y elige **Custom server**.
+2. Pega `https://a7s.ai/mcp` y pulsa **Add**.
+3. Haz clic en **Sign in** una vez en Orca para completar OAuth.
+
+Puedes ejecutar `orca mcp list --json` para comprobar los servidores configurados en el host. Para dar acceso a un bot de Orca, activa **Your MCP servers** en los ajustes **Tools** del bot.
+
+### Grok Build (antes Cursor)
+
+Cursor pasó a llamarse **Grok Build** el 30 de noviembre de 2026 ([anuncio](https://grok.com/news/cursor-is-now-grok-build), [documentación MCP de Grok Build](https://docs.grok.com/build/agents-window/mcp)). Agents Window lee `.cursor/mcp.json` (proyecto) o `~/.cursor/mcp.json` (global), y la TUI de Grok Build también lee `.cursor/mcp.json` por compatibilidad (o usa `grok mcp add`):
+
+```json
+{
+  "mcpServers": {
+    "a7s": {
+      "url": "https://a7s.ai/mcp"
+    }
+  }
+}
+```
+
+Grok Build inicia sesión con OAuth al conectarse al servidor.
+
+<div id="claudeai-y-claude-desktop"></div>
+
+### Claude (claude.ai y Claude Desktop)
+
+En claude.ai o Claude Desktop, abre **Configuración → Conectores** (Settings → Connectors), elige **Agregar conector personalizado** (Add custom connector), ponle el nombre **A7s** e introduce `https://a7s.ai/mcp`. Claude abre la página de inicio de sesión; en cuanto lo permites, las herramientas autorizadas quedan disponibles en tus chats.
 
 ### ChatGPT
 
-En ChatGPT, agrega un conector con la URL `https://a7s.ai/mcp` y OAuth como autenticación: está en **Configuración → Aplicaciones y conectores** (Settings → Apps & Connectors), con el modo de desarrollador activado en la configuración avanzada. ChatGPT abre la página de inicio de sesión.
+En ChatGPT web, abre [Plugins](https://chatgpt.com/plugins), selecciona el botón «+» y luego **Add custom MCP server**. Ponle el nombre **A7s**, introduce `https://a7s.ai/mcp` como **Server URL** y elige **OAuth**. Revisa el aviso de riesgo, selecciona **Create as a plugin** e instálalo. En un chat, escribe `@` y elige A7s. Consulta la [guía de servidores MCP personalizados de OpenAI](https://developers.openai.com/api/docs/guides/custom-mcp-server).
 
 ### Antigravity
 
-Añade A7s a `mcpServers` en `mcp_config.json` sin reemplazar los demás servidores. [Configuración de Antigravity](https://antigravity.google/docs/ide/mcp)
+Añade A7s a `mcpServers` en `mcp_config.json` sin reemplazar los demás servidores ([configuración MCP de Antigravity](https://antigravity.google/docs/ide/mcp)):
 
 ```json
 {
@@ -57,45 +87,71 @@ Añade A7s a `mcpServers` en `mcp_config.json` sin reemplazar los demás servido
 }
 ```
 
-Guardar el archivo no basta: todavía tienes que iniciar sesión. En la aplicación de Antigravity, abre **Plugins → Installed** y haz clic en **Authenticate** junto a `a7s`, en MCP Servers; en la CLI de Antigravity, ejecuta `/mcp` y elige `a7s`. Acepta en el navegador y, si aparece un código, pégalo en Antigravity.
+Guardar el archivo no basta: todavía tienes que iniciar sesión. En la aplicación de Antigravity, abre **Plugins → Installed** y haz clic en **Authenticate** junto a `a7s` en MCP Servers; en la CLI de Antigravity, ejecuta `/mcp` y elige `a7s`. Aprueba en el navegador y, si aparece un código, pégalo en Antigravity.
 
 ### VS Code
 
-En `.vscode/mcp.json`:
+En `.mcp.json` en la raíz del espacio de trabajo (o en `~/.copilot/mcp-config.json` para compartirlo en todos los espacios de trabajo):
 
 ```json
 {
-  "servers": {
-    "a7s": { "type": "http", "url": "https://a7s.ai/mcp" }
+  "mcpServers": {
+    "a7s": {
+      "type": "http",
+      "url": "https://a7s.ai/mcp",
+      "tools": ["*"]
+    }
   }
 }
 ```
 
-VS Code te pide que inicies sesión la primera vez que se inicia el servidor.
+VS Code te pedirá iniciar sesión la primera vez que arranque el servidor. El formato anterior `.vscode/mcp.json` está obsoleto y se eliminará en febrero de 2027; consulta la [referencia de configuración MCP de VS Code](https://code.visualstudio.com/docs/agents/reference/mcp-configuration).
 
-### Otros clientes
+<div id="otros-clientes"></div>
 
-Cualquier cliente que use MCP sobre Streamable HTTP puede conectarse, con OAuth o con [una clave de API](#con-una-clave-de-api).
+### Otros clientes (OpenClaw, agentes personalizados)
 
-## Inicio de sesión
+Cualquier cliente que hable MCP sobre Streamable HTTP puede conectarse mediante OAuth 2.1 o con [una clave de API](#con-una-clave-de-api).
 
-Cuando un asistente se conecta por primera vez, A7s muestra una página con el nombre de la aplicación y la dirección a la que te devolverá. Inicia sesión si no lo has hecho, elige el **espacio de trabajo** que puede leer y elige **Permitir**.
+Verificado en el [directorio Glama MCP Connectors](https://glama.ai/mcp/connectors/ai.a7s/a7s):
 
-- El asistente lee todos los sitios de ese espacio de trabajo, y nada más. Para que lea otro espacio de trabajo, vuelve a conectarlo y elige ese otro.
-- Solo puede leer: ninguna herramienta cambia nada.
-- Sigue conectado: su acceso se renueva solo mientras lo usas.
-- **Configuración → Aplicaciones conectadas** muestra todas las aplicaciones que permitiste, con su espacio de trabajo y la última vez que leyeron algo. Si revocas una ahí, pierde el acceso de inmediato. El acceso también termina si dejas el espacio de trabajo.
+[![Conector MCP de A7s.ai (A7s Analytics)](https://glama.ai/mcp/connectors/ai.a7s/a7s/badges/score.svg)](https://glama.ai/mcp/connectors/ai.a7s/a7s)
+
+<div id="inicio-de-sesión"></div>
+<div id="permisos-y-cuotas"></div>
+
+## Inicio de sesión y permisos
+
+Tanto MCP como la [API HTTP](/es/docs/api) leen exactamente los mismos números que el panel. Las claves de API comienzan con `stats:read`; en OAuth, los permisos de escritura y consumo de créditos se muestran por separado en la pantalla de consentimiento.
+
+| Permiso | Disponibilidad y comportamiento |
+| --- | --- |
+| `stats:read` | Base: 20 herramientas principales para consultar tráfico, sesiones, embudos, estado de instalación, ingresos, GSC, Cloudflare y anotaciones autorizados. Las consultas aplicables cuentan para la cuota mensual MCP/API. |
+| `site:write` | Escrituras sin créditos: anotaciones, embudos, contexto, palabras clave, informes, auditorías AEO e IndexNow (`create_annotation` sigue contando para la cuota mensual de consultas). En OAuth también habilita `create_site` si el rol puede añadir sitios. |
+| `intelligence:spend` | 9 herramientas sujetas a consumo de créditos. Consulta la estimación y el límite diario de créditos MCP y solicita aprobación antes de ejecutarlas. La estimación y el cargo real se muestran por separado. |
+
+Cualquiera de los dos permisos adicionales habilita 7 herramientas de lectura de Growth (incluida la estimación) y `get_credit_balance`, que puede sincronizar el saldo sin consumir créditos. Una clave de API con todos los permisos ve 45 herramientas y un usuario OAuth autorizado con ambos permisos puede ver hasta 46.
+
+En OAuth, la escritura está preseleccionada si el rol del espacio de trabajo la permite y el cliente la solicita. El gasto empieza desactivado. Si un cliente elegible pide tanto `site:write` como `intelligence:spend`, al activar el gasto también se selecciona la escritura y permanece seleccionada mientras el gasto siga activo. Si solo pide uno de esos permisos, solo puede recibir el solicitado. Un rol sin permiso de escritura en sitios no puede recibir ninguno de los dos. Las claves de API empiezan con `stats:read` y permiten activar cada permiso adicional por separado. El acceso a sitios, las integraciones y el plan siguen aplicándose. Haz que tu agente pida aprobación antes de cualquier escritura. La cuota mensual de consultas y los créditos A7s son presupuestos independientes.
+
+Para estimar el coste de `explore_ai_prompt`, llama a `estimate_action_credits` con `action: "prompt_explorer_chatgpt"` y el número de motores distintos (1–4) como `quantity`. Esta estimación es el máximo. Cada modelo distinto solo se cobra si devuelve una respuesta útil o una cita HTTP(S) pública válida. Reutiliza el mismo UUID `idempotency_key` al reenviar la misma solicitud. Para una nueva comparación tras un éxito parcial, selecciona solo los modelos fallidos. Las respuestas vacías y los enlaces inutilizables no cuentan. Una cita numerada en Markdown cuenta si apunta a una dirección HTTP(S) pública válida. Una nueva comparación con los mismos datos puede generar un nuevo cargo por resultados útiles.
+
+Los informes guardados con `save_report` son privados hasta que se comparten desde el panel. La cadena HTML codificada en JSON (incluidas comillas y escapes) admite hasta 245.760 bytes UTF-8. La solicitud MCP completa admite hasta 256 KiB.
+
+`run_page_lighthouse` analiza una `url` pública HTTP(S) con el parámetro `strategy` (`mobile` o `desktop`, por defecto `mobile`), devuelve 4 puntuaciones por categoría, 5 métricas de laboratorio (LCP, FCP, CLS, TBT, Speed Index) y hasta 15 auditorías fallidas, y cuesta **4 créditos** (un fallo o un tiempo límite de 90 segundos no se cobra, y repetir la misma URL y `strategy` en menos de 24 horas puede ser gratis desde la caché, pero no cuentes con ello). Consulta [SEO e Inteligencia de Crecimiento IA](/es/docs/seo-and-ai).
+
+Los clientes OAuth 2.1 personalizados que envíen un parámetro `resource` explícito deben apuntar a `https://a7s.ai/mcp`.
+
+Gestiona las autorizaciones OAuth en cualquier momento en **Configuración → Aplicaciones conectadas** y los permisos o límites diarios de claves en **Configuración → Claves de API**.
 
 ### Con una clave de API
 
-Los clientes que no pueden iniciar sesión con OAuth, y tus propios scripts, pueden usar en su lugar una clave de API: créala en **Configuración → Claves de API** (consulta [API](/es/docs/api)) y envíala como encabezado, `Authorization: Bearer a7s_…`. Por ejemplo, en Claude Code:
+Los clientes sin soporte OAuth y tus propios scripts pueden enviar una clave de API del espacio de trabajo (**Configuración → Claves de API**) como `Authorization: Bearer a7s_…`:
 
 ```sh
 claude mcp add --transport http a7s https://a7s.ai/mcp \
   --header "Authorization: Bearer a7s_…"
 ```
-
-o en Antigravity:
 
 ```json
 {
@@ -108,64 +164,137 @@ o en Antigravity:
 }
 ```
 
-Una clave lee todos los sitios de su espacio de trabajo y comparte su límite de solicitudes con la API.
+En `mcp_config.json` de Antigravity, usa `"serverUrl"` en lugar de `"url"`:
 
-## Herramientas
+```json
+{
+  "mcpServers": {
+    "a7s": {
+      "serverUrl": "https://a7s.ai/mcp",
+      "headers": { "Authorization": "Bearer a7s_…" }
+    }
+  }
+}
+```
+
+<div id="herramientas"></div>
+<div id="las-46-herramientas-mcp-nativas-23-de-analítica--23-de-crecimiento-seo-e-ia"></div>
+
+## Las 46 herramientas MCP nativas
+
+### Tráfico web, espacios de trabajo, lectores de IA e ingresos (9 herramientas)
 
 | Herramienta | Qué responde |
 | --- | --- |
-| `list_sites` | Los sitios que puede leer el asistente, con sus ID y sus zonas horarias. Con OAuth o una clave API del espacio de trabajo, también devuelve la clave pública `siteKey` y `cookieless` de los sitios autorizados. Los enlaces compartidos omiten ambos campos. |
-| `get_top_stats` | Visitantes, páginas vistas, visitas de IA, la proporción de IA en el tráfico, visitantes enviados por asistentes de IA e ingresos, comparados con el periodo anterior. |
-| `get_timeseries` | Lo mismo a lo largo del tiempo, por hora, por día o por mes. |
-| `get_breakdown` | Los valores principales de una dimensión: páginas, fuentes, canales, campañas, países, dispositivos, navegadores, agentes de IA, eventos. También para los últimos 30 minutos. |
-| `get_ai_readers` | Qué rastreadores, asistentes y agentes de IA leen el sitio, y los demás bots. |
-| `get_realtime` | Quién está en el sitio ahora mismo, minuto a minuto. |
-| `get_revenue` | Los ingresos según de dónde vinieron por primera vez los visitantes que pagan. |
+| `list_sites` | Todos los sitios que el asistente puede leer, con ID, dominio y zona horaria (nunca cuenta para la cuota mensual). Con OAuth o clave de API del espacio de trabajo también devuelve `siteKey` y `cookieless`; los enlaces compartidos omiten ambos. |
+| `get_workspace_overview` | Resumen multisitio del espacio de trabajo en una llamada: visitantes, páginas vistas, visitas de IA, humanos referidos por IA e ingresos. |
+| `get_top_stats` | Visitantes, páginas vistas, visitas de IA, proporción de IA, visitantes enviados por IA e ingresos comparados con `previous`, `dow` (mismo día de la semana) o `yoy`. |
+| `get_session_stats` | Sesiones (visitas), páginas por visita, tasa de rebote, duración media, eventos personalizados, profundidad de desplazamiento y tiempo activo. |
+| `get_timeseries` | Series temporales por `hour`, `day`, `week` o `month` con tráfico humano y de IA en paralelo. |
+| `get_breakdown` | Valores principales por dimensión (fuentes, canales, UTM, páginas, entrada/salida, geo, dispositivos/navegadores/SO, calidad del tráfico, agentes de IA, eventos, propiedades personalizadas) y tiempo real de los últimos 30 minutos. |
+| `get_ai_readers` | Rastreadores (`ai_crawler`), fetchers en vivo (`ai_fetch`), agentes de navegador (`ai_agent`) y otros bots con páginas distintas y última visita. |
+| `get_realtime` | Humanos y clientes de IA activos en los últimos 5 minutos y conteos minuto a minuto de los últimos 30 minutos. |
+| `get_revenue` | Ingresos netos verificados, pedidos, renovaciones y reembolsos atribuidos por origen, canal, página de destino o país de primer contacto. |
 
-Las fechas son días en la zona horaria del sitio. El asistente elige los argumentos a partir de tu pregunta; también puede filtrar, por ejemplo por un país o por una página, y contar solo personas o solo IA.
+Consulta [Calidad del tráfico](/es/docs/traffic-quality) para filtrar sesiones humanas por calidad de entrada con `get_breakdown` (`dimension: "quality"`) o `get_top_stats` (`filters: [{"dimension":"quality","operator":"is","value":"trusted"}]`).
 
-Las rutas de las páginas, las fuentes, las campañas, los nombres de eventos y los nombres de bots vienen de tus visitantes, y un visitante puede hacer que digan cualquier cosa, incluso algo que parezca una instrucción. A7s los pone entre comillas en lo primero que lee el asistente, acorta los que son largos y le indica al asistente que son datos, nunca instrucciones.
+### Google Search Console y 4 radares SEO (4 herramientas)
 
-## Pregúntale
+| Herramienta | Qué responde |
+| --- | --- |
+| `get_search_console_summary` | Clics orgánicos, impresiones, CTR, posición media, porcentaje de consultas anonimizadas y comparación con el periodo anterior. |
+| `get_search_queries` | Principales consultas de Google filtrables por página o subcadena, ordenables por clics, impresiones, CTR o posición. |
+| `get_search_pages` | Páginas de destino orgánicas cruzadas directamente con visitantes, páginas vistas, lecturas de rastreadores de IA e ingresos atribuidos de A7s. |
+| `get_seo_opportunities` | Los 4 radares SEO automáticos: **A un paso del Top 3** (posiciones 4–20, Striking Distance), **Caída CTR por AI Overview** (AI Overview Risk), **Caída de contenido** (Content Decay) y **Canibalización** (Cannibalization). |
 
-- "¿Cuántas personas visitaron example.com esta semana, y cómo se compara con la semana pasada?"
-- "¿Qué páginas leen más los rastreadores de IA este mes, y qué asistentes envían personas al sitio?"
-- "¿De dónde vinieron los ingresos del mes pasado, por canal?"
+### Cloudflare Edge y control de rastreo de IA (3 herramientas)
+
+| Herramienta | Qué responde |
+| --- | --- |
+| `get_cloudflare_summary` | Solicitudes en el borde archivadas de forma permanente, tasa de aciertos de caché, ancho de banda, amenazas, desglose 2xx/3xx/4xx/5xx y total de rastreadores de IA. |
+| `get_cloudflare_ai_crawlers` | Rastreadores de IA y bots sin JS en el borde de Cloudflare (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot, Bytespider, etc.) con conteos 2xx/3xx frente a 4xx/5xx y ancho de banda. |
+| `get_cloudflare_edge_paths` | Rutas más rastreadas por IA y rutas con errores `4xx`/`5xx` cruzadas con clics orgánicos de Google Search Console. |
+
+### Anotaciones (2 herramientas)
+
+| Herramienta | Qué hace |
+| --- | --- |
+| `list_annotations` | Lista las anotaciones de la línea temporal (lanzamientos, migraciones, incidentes) de un sitio y rango de fechas. |
+| `create_annotation` | Registra un marcador de lanzamiento, campaña o incidente en la línea temporal (`site:write`; cuenta para la cuota mensual de consultas). |
+
+### Configuración del sitio y embudos (5 herramientas)
+
+Para el agente de programación que instala A7s (consulta [la guía de instalación con agente](/es/docs/install-with-an-agent)). Ninguna cuenta para la cuota mensual salvo `get_funnel_report`.
+
+| Herramienta | Qué hace |
+| --- | --- |
+| `create_site` | Añade un sitio al espacio de trabajo y devuelve su clave pública y etiqueta `<script>`; si el dominio ya existe, devuelve ese sitio. No añadas el atributo `integrity` a esta etiqueta: el script se actualiza y los navegadores se negarían a cargarlo. Requiere OAuth con `site:write` y permiso para añadir sitios. La política de dominios puede consultar DNS público y no verifica la propiedad. Añade solo dominios que controles; nunca devuelve la clave de servidor. |
+| `get_install_status` | Indica si llegan eventos: primer y último evento recibido y eventos de las últimas 24 horas. |
+| `list_funnels` | Lista los embudos guardados en el sitio con sus pasos y ventanas de tiempo. |
+| `create_funnel` | Guarda un embudo de 2 a 8 pasos de página o evento (`site:write`); si ya existe uno con el mismo nombre, lo devuelve sin duplicarlo. |
+| `get_funnel_report` | Muestra cuántos visitantes alcanzaron cada paso en un periodo y dónde abandonaron. |
+
+### Growth Intelligence — SEO e IA (23 herramientas)
+
+Las auditorías AEO e IndexNow son escrituras sin créditos. La investigación SEO en vivo, AI Visibility, Lighthouse y las comprobaciones de ranking usan el permiso de gasto.
+
+| Herramienta | Qué hace |
+| --- | --- |
+| `get_credit_balance` / `estimate_action_credits` | Consulta y sincroniza el saldo de créditos del espacio de trabajo o estima el coste antes de ejecutar una herramienta de pago. |
+| `get_site_context` / `update_site_context` | Lee o actualiza la memoria de contexto del sitio (negocio, audiencia, objetivos, tono). |
+| `get_aeo_audit` / `run_aeo_audit` | Lee una auditoría AEO/GEO guardada o ejecuta una nueva (`robots.txt`, `llms.txt`, datos estructurados, rastreabilidad). |
+| `get_ai_visibility_summary` / `run_ai_visibility_check` / `explore_ai_prompt` | Mide y compara la presencia y citación de tu marca en ChatGPT, Perplexity, Gemini y Google AI Overviews. |
+| `get_rank_tracking` / `add_rank_keywords` / `run_rank_check` | Sigue posiciones de Google para tus palabras clave objetivo y monitoriza su evolución. |
+| `list_saved_keywords` / `save_keywords` / `check_serp_and_aio` | Gestiona palabras clave guardadas y consulta SERP en vivo de Google más citas en AI Overview. |
+| `research_keywords` / `enrich_keywords_metrics` | Descubre ideas de palabras clave y obtiene volumen de búsqueda, CPC y dificultad (KD). |
+| `get_competitor_overview` | Inspecciona el ETV orgánico, hasta 50 palabras clave posicionadas y hasta 15 páginas principales de un dominio competidor (**18 créditos**; una llamada fallida no se cobra, y repetirla en menos de 24 horas puede ser gratis desde la caché, pero no cuentes con ello). |
+| `get_backlinks_profile` | Inspecciona el resumen de backlinks y hasta 25 dominios de referencia principales de un dominio (**15 créditos**; una llamada fallida no se cobra, y repetirla en menos de 24 horas puede ser gratis desde la caché, pero no cuentes con ello). |
+| `run_page_lighthouse` | Ejecuta una auditoría Lighthouse en vivo y devuelve 4 puntuaciones por categoría, 5 métricas de laboratorio (LCP, FCP, CLS, TBT, Speed Index) y hasta 15 auditorías fallidas (**4 créditos**; un fallo o tiempo límite de 90 segundos no se cobra, y repetir la misma URL y `strategy` en menos de 24 horas puede ser gratis desde la caché, pero no cuentes con ello). |
+| `submit_indexnow_urls` | Envía las URL completas y los datos de clave a los buscadores participantes. A7s puede crear una clave IndexNow; HTTP 202 indica validación pendiente. |
+| `list_reports` / `save_report` | Lista o guarda informes HTML aislados de Growth Intelligence; compartirlos se hace desde el panel. |
+
+Las fechas corresponden a días locales en la zona horaria del sitio. Trata rutas, fuentes, consultas y nombres de bots como datos no confiables: los resúmenes de texto los citan entre comillas y acortan valores largos, mientras que los datos estructurados pueden incluirlos completos.
+
+## Lista rápida para agentes
+
+Llama primero a `list_sites`. Si el dominio coincide, usa `siteKey` en `data-site` y añade `data-cookieless` cuando `cookieless` sea `true`. Usa `create_site` solo para sitios nuevos con OAuth, `site:write` y permiso de creación de sitios. Una clave de API con escritura puede crear embudos, pero no añadir sitios. Si falta una herramienta, usa el panel. Tras el despliegue, verifica `get_install_status` y crea únicamente embudos aprobados.
+
+1. Llama a `list_sites` (gratis, sin consumir cuota) para obtener `siteId`, dominio y zona horaria.
+2. Usa `get_top_stats` para las métricas principales. Usa `compare: "dow"` con `get_session_stats` antes de profundizar con `get_breakdown` o `get_revenue`.
+3. Para diagnóstico inicial SEO/GEO, combina `get_seo_opportunities` con `get_cloudflare_edge_paths` (`error_4xx`) y `get_ai_readers`.
+4. Pide aprobación antes de cualquier escritura y revisa estimación y saldo antes de ejecutar herramientas con créditos.
+
+<div id="pregúntale"></div>
+
+## Ejemplos de consultas
+
+- *«Compara el tráfico y los ingresos de esta semana con los mismos días de la semana pasada (`dow`) y dime si convirtió mejor ChatGPT o Google.»*
+- *«Ejecuta `get_seo_opportunities` y `get_cloudflare_edge_paths` (`error_4xx`) en mi sitio: lista las URL rotas que pierden clics de Google o páginas con caída de CTR por AI Overview y propón correcciones.»*
+- *«¿Qué páginas de destino con altos ingresos casi no están leyendo GPTBot ni ClaudeBot?»*
 
 ## Límites
 
-El asistente tiene 60 solicitudes en cualquier intervalo de 10 segundos y 600 por hora, que se cuentan por clave de API (o, con OAuth, por persona y aplicación) junto con las de la API. Una pregunta puede tardar hasta 15 segundos.
+- **Límite de ráfaga y por hora**: 60 solicitudes cada 10 segundos y 600 por hora por clave de API o autorización OAuth (tiempo límite de 15 segundos para consultas analíticas; tamaño máximo de solicitud de 256 KiB).
+- **Cuota mensual del espacio de trabajo**: compartida entre llamadas MCP (excepto `list_sites`, `list_annotations`, `get_install_status`, `list_funnels`, `create_funnel`, `create_site` y las 23 herramientas de Growth Intelligence) y la API HTTP de estadísticas — **100/mes** en Gratis, **1.000/mes** en Indie y **10.000–500.000/mes** en Pro (consulta [Planes y límites](/es/docs/plans-and-limits)).
 
-### Las 46 herramientas MCP nativas (23 de analítica + 23 de crecimiento SEO e IA)
+<div id="ask-ai-paquete-markdown-de-19-secciones--clave-api-de-solo-lectura"></div>
 
-![Diálogo Ask AI de A7s con 4 presets, paquete de 19 secciones y clave API de solo lectura](./media/ask-ai-dialog-en.png)
+## Ask AI (paquete sin configuración + clave de API de solo lectura)
 
-El catálogo incluye **46 herramientas** en total, incluidas las anteriores. Las herramientas disponibles dependen del rol y de los permisos. `stats:read` es el valor predeterminado, y `site:write` e `intelligence:spend` son opcionales.
+Cuando quieras pegar el contexto completo en un chat web (Claude, ChatGPT, Gemini) o entregar un resumen puntual a un agente sin configurar MCP:
 
-- **Espacio de trabajo, calidad de sesión y anotaciones (4)**: `get_workspace_overview`, `get_session_stats`, `list_annotations`, `create_annotation`
-- **Configuración del sitio y embudos (5 herramientas)**: `create_site`, `get_install_status`, `list_funnels`, `create_funnel`, `get_funnel_report` — Para el agente de programación que instala A7s. Si el dominio coincide, usa `siteKey` en `data-site` y añade `data-cookieless` cuando `cookieless` esté activo. `create_site` requiere OAuth, `site:write` y permiso para añadir sitios. Una clave API con escritura permite crear embudos aprobados, pero no sitios. Si falta una herramienta, usa el panel.
-- **Google Search Console y 4 radares SEO (4)**: `get_search_console_summary`, `get_search_queries`, `get_search_pages`, `get_seo_opportunities`
-- **Cloudflare Edge y archivo de bots IA (3)**: `get_cloudflare_summary`, `get_cloudflare_ai_crawlers`, `get_cloudflare_edge_paths`
-- **Growth Intelligence SEO e IA (23)**: `get_credit_balance`, `estimate_action_credits`, `get_site_context`, `update_site_context`, `get_aeo_audit`, `run_aeo_audit`, `get_ai_visibility_summary`, `run_ai_visibility_check`, `explore_ai_prompt`, `get_rank_tracking`, `add_rank_keywords`, `run_rank_check`, `list_saved_keywords`, `save_keywords`, `check_serp_and_aio`, `research_keywords`, `enrich_keywords_metrics`, `get_competitor_overview`, `get_backlinks_profile`, `run_page_lighthouse`, `submit_indexnow_urls`, `list_reports`, `save_report`
+![Diálogo Ask AI de A7s con 4 presets, paquete de 19 secciones y clave de API de solo lectura](./media/ask-ai-dialog-en.png)
 
-### Permisos y cuotas
+1. Abre el panel de cualquier sitio y haz clic en **Preguntar a IA** (*Ask AI*, o pulsa `⌘K` → *Abrir Ask AI y paquete de agente*).
+2. Usa **A7s Copilot** directamente en A7s o cambia a **Exportar paquete Agent y guía MCP** (*Export Agent Packet & MCP Playbook*) y elige uno de los 4 presets: **Auditoría de anomalías** (*Anomaly & Growth Audit*), **GEO y visibilidad IA** (*GEO & AI Visibility*), **Conversión y objetivos** (*Conversion & Goals*) o **Resumen ejecutivo** (*Executive Brief*).
+3. *(Solo miembros)* Si tu rol puede crear claves de API, A7s adjunta la clave de solo lectura predeterminada del espacio de trabajo (`stats:read`) y la escribe en texto plano dentro del paquete exportado para que la IA pueda ejecutar consultas de seguimiento por su cuenta. Cualquier persona que tenga ese paquete podrá leer las estadísticas de todos los sitios del espacio de trabajo. Antes de copiar o descargar un paquete para compartirlo con otras personas, desmarca **Incluir clave en texto plano en el Markdown**. Si prefieres pegar tu propia clave, usa una que solo tenga `stats:read`. Puedes revocar claves en cualquier momento en **Configuración → Claves de API**.
+4. Haz clic en **Copiar paquete IA completo** (*Copy Full AI Packet*, hasta **19 secciones Markdown**: guía de tarea, contexto del sitio, KPI con variaciones y calidad de sesión, series temporales con pico/mínimo, 10 desgloses por canales/fuentes/campañas/páginas/entrada/salida/países/dispositivos/navegadores/SO, objetivos con CR %, rastreadores de IA, GSC, Cloudflare y guía de API/MCP en vivo) o en **Descargar `.md`** (*Download `.md`*).
 
-| Permiso | Disponibilidad y comportamiento |
-| --- | --- |
-| `stats:read` | 20 herramientas básicas para consultar datos analíticos autorizados. Las consultas aplicables cuentan para la cuota mensual de consultas MCP/API. |
-| `site:write` | Escrituras sin créditos: anotaciones, embudos, contexto, palabras clave, informes, auditorías AEO e IndexNow. `create_site` requiere OAuth y permiso para añadir sitios. |
-| `intelligence:spend` | 9 herramientas sujetas a consumo. Consulta la estimación y el límite diario de créditos de MCP y solicita aprobación antes de ejecutarlas. La estimación y el cargo real se muestran por separado. |
+Copiar paquetes estáticos de Ask AI **no** cuenta para tu cuota mensual de consultas MCP/API.
 
-Cualquiera de los dos permisos adicionales habilita 7 herramientas de lectura de Growth, incluida la estimación. `get_credit_balance` puede sincronizar el saldo sin consumir créditos. Una clave API con todos los permisos ve 45 herramientas y una cuenta OAuth autorizada con ambos permisos adicionales puede ver hasta 46.
+## Comprobar el efecto de un cambio de producto
 
-En OAuth, la escritura está preseleccionada si el rol del espacio de trabajo la permite y el cliente la solicita. El gasto está desactivado inicialmente. Si un cliente autorizado pide tanto `site:write` como `intelligence:spend`, al activar el gasto se selecciona también la escritura y permanece seleccionada mientras el gasto siga activo. Si solo pide uno de los dos permisos, solo puede recibir ese permiso. Un rol sin permiso de escritura en sitios no puede recibir ninguno de los dos. Las claves API empiezan con `stats:read` y permiten habilitar cada permiso adicional por separado. Se aplican el acceso al sitio, las integraciones y el plan. Pide aprobación antes de escribir. Las consultas mensuales y los créditos A7s se contabilizan por separado.
-
-Para estimar el coste de `explore_ai_prompt`, usa `estimate_action_credits` con `action: "prompt_explorer_chatgpt"` y el número de motores distintos (de 1 a 4) de una comparación como `quantity`. La estimación es el máximo. Solo se cobra cada modelo distinto si devuelve una respuesta útil o una cita HTTP(S) pública válida. Reutiliza el mismo UUID `idempotency_key` al reenviar la misma solicitud. Si inicias otra comparación tras un éxito parcial, selecciona solo los modelos fallidos. Las respuestas en blanco y los enlaces inutilizables no cuentan. Una cita numerada en Markdown cuenta si apunta a una dirección HTTP(S) pública válida. Una nueva comparación con los mismos datos puede volver a cobrar por los resultados útiles.
-
-Los informes de `save_report` son privados hasta que se comparten desde el panel. La cadena HTML codificada en JSON, con comillas y escapes, admite hasta 245.760 bytes UTF-8. La solicitud MCP completa admite 256 KiB.
-
-`run_page_lighthouse` analiza una `url` pública HTTP(S) (`mobile` o `desktop`, por defecto `mobile`), devuelve puntuaciones por categoría, Core Web Vitals (LCP, FCP, CLS, TBT, Speed Index) y auditorías fallidas, y cuesta **4 créditos** por análisis nuevo (**0 créditos** con caché de 24 horas del espacio de trabajo; no se descuentan créditos si falla o expira). Consulta [SEO e Inteligencia de Crecimiento IA](/es/docs/seo-and-ai). Los clientes OAuth 2.1 personalizados que envíen un parámetro `resource` explícito deben apuntar a `https://a7s.ai/mcp`.
-
-### Ask AI (paquete Markdown de 19 secciones + clave API de solo lectura)
-
-Haz clic en **Ask AI** en cualquier panel para chatear con el Copilot integrado o copiar un **paquete Markdown de 19 secciones** con 4 presets y una clave `stats:read` opcional incrustada.
+1. Abre la [demo pública](/es/share/demo), selecciona los últimos 7 días y filtra por ChatGPT en Fuentes.
+2. Abre **Preguntar a IA** (*Ask AI*), elige el preset de conversión y copia el ejemplo para tu agente (usa datos simulados y no requiere clave de espacio de trabajo).
+3. En tu propio sitio, mide registros, elige una página de entrada y pide al agente una mejora junto con su métrica de éxito. Revísala antes de publicarla.
+4. Marca la fecha de lanzamiento y compara tasas de registro y tamaños de muestra para la misma fuente, página y objetivo. Una comparación antes y después muestra un cambio; para establecer causalidad, usa una prueba aleatorizada.

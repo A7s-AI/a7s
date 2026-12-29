@@ -61,6 +61,8 @@ add_action(
 );
 ```
 
+**N’ajoutez pas d’attribut `integrity` à cette balise.** Le navigateur compare alors le fichier à une empreinte fixe : après notre prochaine mise à jour, il refuserait le script et vos données s’arrêteraient.
+
 1. Dans A7s, ouvrez la page d'installation du site et copiez la balise. Remplacez par elle la ligne d'exemple entre les deux lignes `A7S_TAG`. Collez-la entièrement, telle que copiée, y compris une première ligne `<script>` s'il y en a une. Ne la reconstruisez pas à la main : si vous modifiez plus tard les options de suivi, copiez la nouvelle balise et collez-la de nouveau.
 2. Laissez `$a7s_skip_roles` vide pour exclure toute personne connectée, comme le fait Jetpack Stats par défaut. Pour n'exclure que certains rôles, listez-les, par exemple `array( 'administrator', 'editor' )` ; les personnes ayant d'autres rôles, comme les clients ou les abonnés, sont alors comptées.
 3. Placez l'extrait à l'un des endroits décrits ci-dessous.

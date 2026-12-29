@@ -25,6 +25,8 @@ Coloque a tag dentro do `<head>` em todas as páginas do site:
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
+**Não adicione o atributo `integrity` a esta tag.** Ele faz o navegador comparar o arquivo com um hash fixo, então, depois da nossa próxima atualização, o navegador recusaria o script e os dados parariam de chegar.
+
 [Privacidade de URLs](/pt/docs/privacy-options) · Escolha o script de privacidade para filtrar URLs no navegador antes do envio. Substitua a tag existente e preserve os controles de consentimento e a configuração do proxy.
 
 Troque `SITE_KEY` pela sua chave. Se o seu código chama `a7s()` enquanto as páginas ainda estão carregando, coloque antes da tag o stub de uma linha descrito em [A tag de script](/pt/docs/script). Um layout ou template compartilhado costuma renderizar um único `<head>` para todas as páginas, então a tag vai ali, uma vez só. [A tag de script](/pt/docs/script) explica o que ela faz, e [Aplicações de página única](/pt/docs/single-page-apps) mostra onde colocá-la nos frameworks mais comuns.
@@ -36,6 +38,8 @@ Você também pode passar esta etapa para um agente de programação: [Instalar 
 Faça o deploy, abra seu site em um navegador e depois abra o painel do site no A7s. Sua visita estará lá.
 
 ![Painel ao vivo do A7s com visitantes humanos, rastreadores de IA, fontes e receita na mesma tela](./media/dashboard-overview-en.png)
+
+Se os dados chegavam e pararam, veja [Por que meus dados pararam de repente?](/pt/docs/script#por-que-meus-dados-pararam-de-repente).
 
 O script não envia nada a partir de `localhost` e de outros endereços locais, então as páginas servidas por um servidor de desenvolvimento não são contadas. Para testar localmente, adicione um segundo site com o domínio `localhost` e coloque `data-debug` na tag enquanto desenvolve. Assim, o script passa a enviar a partir de `localhost` e registra cada evento no console do navegador:
 

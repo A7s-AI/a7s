@@ -31,6 +31,7 @@ Amplitude 浏览器 SDK 实测高达 `34.69 KB` gzip（`129.2 KB` 源码），�
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  不要给这个标签加 integrity 属性：脚本会更新，加了之后浏览器会拒绝加载。
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 将获客与转化类的 `amplitude.track(name, props)` 镜像为 `window.a7s?.(name, cleanProps)`（去除 PII）。
 - 跳过 `amplitude.setUserId()` 和 `amplitude.identify()`。

@@ -11,6 +11,7 @@ My A7s site key is SITE_KEY. Add A7s web analytics to this project.
 1. Find where the <head> of every page is rendered (for example app/layout.tsx in Next.js, index.html in a Vite app, the base template of a server-rendered site) and add these two lines inside <head>, once, in this order:
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
    <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+   Do not add an integrity attribute to this tag. The script gets updates, and browsers would then refuse to load it.
    Use the configured script. Preserve URL privacy, path masks, the callback and referrer policy. If you need the privacy variant, change the script URL as well as the attributes.
    The script counts page views by itself, route changes in single-page apps included. Do not add any other page view code.
    Keep the site's CSP, consent checks and custom script attributes. If you cannot access the documentation, install and verify only the tag, then list the steps you skipped.

@@ -22,6 +22,7 @@ description: 一段话，让 Agent 把网站从百度统计（`hm.js`）迁到 A
 - 在每个页面的 <head> 里、Baidu Tongji (百度统计) 脚本旁边，按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  不要给这个标签加 integrity 属性：脚本会更新，加了之后浏览器会拒绝加载。
   脚本会自己统计页面浏览，路由切换也包括在内。不要加页面浏览的调用。
 - 在每个 _hmt.push(['_trackEvent', category, action, optLabel, optValue]) 旁补一行 window.a7s?.(action || category, { category, label: optLabel, value: optValue })。
 - 跳过 _trackPageview 调用，A7s 会自动监听单页路由切换。

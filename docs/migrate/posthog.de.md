@@ -26,6 +26,7 @@ Schritt 1, Parallelbetrieb:
 - Füge diese zwei Zeilen in dieser Reihenfolge einmal in den <head> jeder Seite ein:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  Füge diesem Tag kein integrity-Attribut hinzu. Das Skript wird aktualisiert, und Browser würden es dann nicht mehr laden.
   Das Skript zählt Seitenaufrufe selbst, auch Routenwechsel. Füge keine eigenen Aufrufe für Seitenaufrufe hinzu.
 - Füge neben jedem browserseitigen Aufruf posthog.capture(name, properties) für ein wichtiges Ereignis (Registrierung, Kauf, Upgrade und Ähnliches) einen Aufruf window.a7s?.(name, props) mit bis zu 16 seiner Eigenschaften (Strings, Zahlen oder Booleans) ein. Überspringe Ereignisse, die nur der Produktanalyse dienen, und lass jeden PostHog-Aufruf stehen.
 - Füge für Käufe window.a7s?.('revenue', { amount, currency, orderId }) mit dem echten Betrag in Währungseinheiten und der Bestell-ID ein.

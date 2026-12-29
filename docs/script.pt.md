@@ -10,6 +10,8 @@ description: A tag do script, as opções de privacidade, os eventos personaliza
 
 A segunda linha é a tag: coloque-a dentro do `<head>` em todas as páginas que você quer contar. Com `defer`, o navegador renderiza a página primeiro. A primeira linha, um stub, é opcional. Ela guarda as chamadas a `a7s()` que o seu código faz antes de o script carregar, e o script as envia depois da primeira visualização de página.
 
+**Não adicione o atributo `integrity` a esta tag.** Ele faz o navegador comparar o arquivo com um hash fixo, então, depois da nossa próxima atualização, o navegador recusaria o script e os dados parariam de chegar.
+
 [Privacidade de URLs](/pt/docs/privacy-options) · Escolha o script de privacidade para filtrar URLs no navegador antes do envio. Substitua a tag existente e preserve os controles de consentimento e a configuração do proxy.
 
 **[Qualidade do tráfego](/pt/docs/traffic-quality)** · Use `a7s-quality-privacy.js` para comparar visitas com e sem interação confiável e manter a primeira visualização. Substitua a tag atual.
@@ -75,6 +77,18 @@ interface Window {
   a7s?: A7s;
 }
 ```
+
+## Por que meus dados pararam de repente?
+
+Abra seu site e veja o console do navegador. Se ele disser que o script da A7s foi bloqueado por causa do atributo `integrity`, a tag traz o hash de uma versão antiga do script. Às vezes, agentes de código o adicionam.
+
+1. Encontre a tag da A7s, no seu HTML ou no código que a insere.
+2. Apague somente a parte `integrity="…"`. Deixe todo o resto como está.
+3. Faça o deploy de novo. As novas visitas chegam na hora.
+
+As visitas desse intervalo nunca foram enviadas e não podem ser recuperadas.
+
+Se o console não mostrar essa mensagem, confira se a tag ainda está na página. Uma reformulação ou um novo modelo costuma removê-la.
 
 ## Suas próprias visitas
 

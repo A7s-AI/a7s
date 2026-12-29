@@ -30,6 +30,7 @@ Profound 需要企业级 CDN 日志管道与定制销售合同；A7s 提供开�
 - 在每个页面的 <head> 里按顺序加一次这两行：
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  不要给这个标签加 integrity 属性：脚本会更新，加了之后浏览器会拒绝加载。
   脚本会自动统计页面浏览与 SPA 路由切换，无需额外手动报 PV。
 - 在全站 `<head>` 添加这两行 A7s 脚本，立即开启第一方全站与 AI 推荐统计。
 - 检查仓库中是否存在 Profound 的 CDN 日志转发脚本；第一阶段暂不删除，同时参考 https://a7s.ai/zh/docs/server-side.md 建议接入 A7s 轻量服务端 AI 爬虫转发。

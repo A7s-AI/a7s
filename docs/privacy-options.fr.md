@@ -13,6 +13,8 @@ Pour mesurer les campagnes, choisissez `standard`. Si vous n’avez besoin ni de
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
+**N’ajoutez pas d’attribut `integrity` à cette balise.** Le navigateur compare alors le fichier à une empreinte fixe : après notre prochaine mise à jour, il refuserait le script et vos données s’arrêteraient.
+
 `standard` conserve jusqu’à cinq champs de campagne (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) et seulement l’origine du référent. Les identifiants de clic publicitaire reconnus sont remplacés par un indicateur tel que `gclid=1`. Les autres paramètres, y compris `ref` et `source`, sont supprimés. `strict` retire la requête entière et le référent. Davantage de visites peuvent alors apparaître en accès direct.
 
 Un site de voyages peut ainsi garder le nom de la campagne et retirer le terme de recherche sans perdre la visite.
@@ -39,7 +41,7 @@ Conservez uniquement les valeurs UTM que vous maîtrisez. Les chemins et les val
 
 La règle `/orders/:id` transforme `/orders/42/items` en `/orders/:id/items`. Elle compare des segments entiers en début de chemin et respecte la casse. Utilisez jusqu’à 32 motifs séparés par des virgules, de 256 caractères chacun au maximum, sans barre oblique finale. Chacun doit avoir un paramètre comme `:id`. Un motif invalide peut bloquer l’envoi.
 
-Pour retirer une propriété ou annuler un événement, définissez une fonction globale synchrone dans votre JavaScript **avant** le script de mesure. Ajoutez `data-before-send="filterA7s"` à la balise. Indiquez uniquement le nom de la fonction, sans parenthèses ni point.
+Pour retirer une propriété ou annuler un événement, définissez une fonction globale synchrone dans votre JavaScript **avant** le script de mesure. Ajoutez `data-before-send="filterA7s"` à la balise. Indiquez uniquement le nom de la fonction, sans parenthèses ni point. Si votre propre code insère la balise, par exemple après le consentement, n’y ajoutez pas non plus `integrity`.
 
 ```js
 window.filterA7s = function (event) {

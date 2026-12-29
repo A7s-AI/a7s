@@ -13,6 +13,8 @@ URL 필터링, 방문자 ID 저장, 동의 관리는 각각 독립적으로 설�
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
+**이 태그에 `integrity` 속성을 추가하지 마세요.** 브라우저가 파일을 고정된 해시 값과 비교하게 되어, 다음에 스크립트가 업데이트되면 로드를 거부하고 데이터가 더 이상 들어오지 않습니다.
+
 `standard`는 캠페인 필드 최대 5개(`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`)와 유입 URL의 출처만 유지합니다. 인식된 광고 클릭 ID는 `gclid=1`처럼 존재 여부만 표시합니다. `ref`와 `source`를 포함한 나머지 매개변수는 제거합니다. `strict`는 모든 쿼리와 유입 URL을 제거하므로 직접 유입 비율이 높아질 수 있습니다.
 
 여행 사이트에서는 방문을 집계하면서 캠페인 이름만 남기고 검색어를 제거할 수 있습니다.
@@ -39,7 +41,7 @@ https://travel.example/tours?utm_campaign=spring&q=lake#map
 
 `/orders/:id` 규칙은 `/orders/42/items`를 `/orders/:id/items`로 바꿉니다. 경로 시작부터 구간 단위로 대소문자를 구분해 비교합니다. 끝에 슬래시 없이 256자 이내의 패턴을 쉼표로 구분해 최대 32개까지 지정하세요. 각 패턴에는 `:id`와 같은 자리표시자가 필요합니다. 잘못된 규칙은 전송을 막을 수 있습니다.
 
-속성을 제거하거나 이벤트 전송을 취소하려면 분석 스크립트가 **실행되기 전에** 직접 작성한 JavaScript에서 동기 전역 함수를 정의하세요. 태그에 `data-before-send="filterA7s"`를 추가하고 괄호나 점 없이 함수 이름만 지정하세요.
+속성을 제거하거나 이벤트 전송을 취소하려면 분석 스크립트가 **실행되기 전에** 직접 작성한 JavaScript에서 동기 전역 함수를 정의하세요. 태그에 `data-before-send="filterA7s"`를 추가하고 괄호나 점 없이 함수 이름만 지정하세요. 직접 작성한 코드로 태그를 삽입하는 경우(예: 동의 후 로드)에도 `integrity`를 설정하지 마세요.
 
 ```js
 window.filterA7s = function (event) {

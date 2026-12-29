@@ -25,6 +25,8 @@ To enable traffic quality, use `a7s-quality-privacy.js` in place of `a7s-privacy
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-quality-privacy.js"></script>
 ```
 
+**Do not add an `integrity` attribute to this tag.** It makes the browser compare the file with a fixed hash, so after our next update the browser would refuse the script and your data would stop.
+
 The automatic pageview does not wait for input. Switch back to the corresponding script without quality signals to stop collecting them. Existing evidence expires with raw data. [URL privacy](/docs/privacy-options)
 
 ## Read the report

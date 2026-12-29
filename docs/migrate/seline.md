@@ -31,6 +31,7 @@ Stage 1 — Side-by-side installation & event mirroring (do NOT remove Seline ye
 - Add these two lines, in this order, inside <head> on every page, once:
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  Do not add an integrity attribute to this tag. The script gets updates, and browsers would then refuse to load it.
   The script counts page views and SPA route transitions automatically. Add no manual pageview calls.
 - Mirror every `seline.track(name, props)` call to `window.a7s?.(name, props)` (strip any email/name PII from props).
 - Beside `data-sln-event` attributes, add `data-a7s-event`.

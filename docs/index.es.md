@@ -25,6 +25,8 @@ Pon la etiqueta dentro de `<head>` en todas las páginas del sitio:
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
+**No añadas el atributo `integrity` a esta etiqueta.** Hace que el navegador compare el archivo con un hash fijo, así que tras nuestra próxima actualización rechazaría el script y dejarían de llegar datos.
+
 [Privacidad de las URL](/es/docs/privacy-options) · Usa el script de privacidad para filtrar las URL en el navegador antes del envío. Sustituye la etiqueta anterior y conserva los controles de consentimiento y la configuración del proxy.
 
 Sustituye `SITE_KEY` por tu clave. Si tu código llama a `a7s()` mientras las páginas aún se están cargando, pon antes el código auxiliar de una línea que aparece en [La etiqueta de script](/es/docs/script). Normalmente, una plantilla o un layout compartido genera un solo `<head>` para todas las páginas, así que la etiqueta va ahí una vez. [La etiqueta de script](/es/docs/script) explica qué hace, y [Aplicaciones de una sola página](/es/docs/single-page-apps) muestra dónde va en los frameworks más comunes.
@@ -36,6 +38,8 @@ También puedes encargarle este paso a un agente de programación: [Instalar con
 Despliega los cambios, abre tu sitio en un navegador y luego abre el panel del sitio en A7s. Ahí está tu visita.
 
 ![Panel en vivo de A7s con visitantes humanos, rastreadores de IA, fuentes e ingresos en una sola pantalla](./media/dashboard-overview-en.png)
+
+Si antes llegaban datos y ahora no, consulta [¿Por qué han dejado de llegar datos de repente?](/es/docs/script#por-qué-han-dejado-de-llegar-datos-de-repente).
 
 El script no envía nada desde `localhost` ni desde otras direcciones locales, así que las páginas que sirve un servidor de desarrollo no se cuentan. Para probarlo en local, agrega un segundo sitio con el dominio `localhost` y pon `data-debug` en la etiqueta mientras desarrollas. Así envía desde `localhost` y muestra cada evento en la consola del navegador:
 

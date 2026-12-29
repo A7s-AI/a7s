@@ -13,6 +13,8 @@ Start with `standard` for campaign reports. Use `strict` if you do not need camp
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
+**Do not add an `integrity` attribute to this tag.** It makes the browser compare the file with a fixed hash, so after our next update the browser would refuse the script and your data would stop.
+
 `standard` keeps up to five campaign fields (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`) and the referrer’s origin. Recognized ad click IDs become presence markers such as `gclid=1`. Other query values, including `ref` and `source`, are removed. `strict` removes the entire query and referrer, so more visits may appear as Direct.
 
 For example, a tour page can keep its campaign while dropping a search term. No visit needs to be discarded.
@@ -39,7 +41,7 @@ Only retain UTM values you control. Paths and allowed values can still contain p
 
 The rule `/orders/:id` turns `/orders/42/items` into `/orders/:id/items`. Rules match case-sensitive prefixes by whole segments. Use up to 32 comma-separated patterns of up to 256 characters each, without trailing slashes. Each needs a placeholder such as `:id`. Invalid rules can prevent delivery.
 
-To remove a custom property or cancel an event, define a synchronous global function **before** the tracker in your own JavaScript. Add `data-before-send="filterA7s"` to the tag. Use a single function name, without parentheses or dots.
+To remove a custom property or cancel an event, define a synchronous global function **before** the tracker in your own JavaScript. Add `data-before-send="filterA7s"` to the tag. Use a single function name, without parentheses or dots. If your own code inserts the tag, for example after consent, leave out `integrity` there too.
 
 ```js
 window.filterA7s = function (event) {

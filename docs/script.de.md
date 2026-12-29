@@ -10,6 +10,8 @@ description: Das Skript-Tag, Datenschutzoptionen, eigene Ereignisse und die Funk
 
 Die zweite Zeile ist das Tag: Setzen Sie es auf jeder Seite, die gezählt werden soll, in den `<head>`. Mit `defer` rendert der Browser zuerst die Seite. Die erste Zeile, ein Platzhalter, ist optional. Sie merkt sich die Aufrufe von `a7s()`, die Ihr Code ausführt, bevor das Skript geladen ist, und das Skript sendet sie nach seinem ersten Seitenaufruf.
 
+**Fügen Sie diesem Tag kein `integrity`-Attribut hinzu.** Damit vergleicht der Browser die Datei mit einer festen Prüfsumme. Nach unserem nächsten Update würde er das Skript ablehnen, und es kämen keine Daten mehr an.
+
 [URL-Datenschutz](/de/docs/privacy-options) · Mit dem Datenschutzskript filtert der Browser URLs vor dem Versand. Ersetzen Sie das bisherige Tag und behalten Sie Einwilligungsregeln und Proxy-Einstellungen bei.
 
 **[Traffic-Qualität](/de/docs/traffic-quality)** · Mit `a7s-quality-privacy.js` vergleichst du Besuche mit und ohne vertrauenswürdige Eingabe. Der erste Seitenaufruf bleibt erhalten. Ersetze das bisherige Tag.
@@ -75,6 +77,18 @@ interface Window {
   a7s?: A7s;
 }
 ```
+
+## Warum kommen plötzlich keine Daten mehr an?
+
+Öffnen Sie Ihre Website und sehen Sie in die Konsole des Browsers. Steht dort, dass das A7s-Skript wegen seines `integrity`-Attributs blockiert wurde, enthält das Tag die Prüfsumme einer älteren Version. Coding-Agenten fügen sie manchmal hinzu.
+
+1. Suchen Sie das A7s-Tag in Ihrem HTML oder in dem Code, der es einfügt.
+2. Löschen Sie nur den Teil `integrity="…"`. Alles andere bleibt, wie es ist.
+3. Stellen Sie die Website neu bereit. Neue Besuche kommen sofort an.
+
+Besuche aus der Zwischenzeit wurden nie gesendet und lassen sich nicht wiederherstellen.
+
+Zeigt die Konsole keine solche Meldung, prüfen Sie, ob das Tag noch auf der Seite ist. Bei einem neuen Design oder einer neuen Vorlage geht es oft verloren.
 
 ## Ihre eigenen Besuche
 

@@ -27,6 +27,8 @@ description: 直接访问突然暴涨，哪些访客有过可信交互？筛选�
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-quality-privacy.js"></script>
 ```
 
+**不要给这个标签加 `integrity` 属性。** 它会让浏览器拿脚本和一个写死的校验值比对；我们的脚本会更新，更新后对不上，浏览器就拒绝加载，访问数据也会停。
+
 首次页面浏览无需等待交互。换回对应的不含质量检测的脚本即可停止检测，已有记录按原始数据保留期到期。 [网址隐私保护](/zh/docs/privacy-options)
 
 ## 读懂四组访问

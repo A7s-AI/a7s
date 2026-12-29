@@ -13,6 +13,8 @@ description: 在浏览器中过滤网址、遮盖动态路径，并选择访客�
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
 ```
 
+**不要给这个标签加 `integrity` 属性。** 它会让浏览器拿脚本和一个写死的校验值比对；我们的脚本会更新，更新后对不上，浏览器就拒绝加载，访问数据也会停。
+
 `standard` 最多保留五个推广字段（`utm_source`、`utm_medium`、`utm_campaign`、`utm_content`、`utm_term`），来源网址仅保留协议、主机和端口。已识别的广告点击标识只保留存在标记，例如 `gclid=1`。其余查询参数（含 `ref` 和 `source`）都会移除。`strict` 会移除所有查询参数和来源网址，因此直接访问的占比可能上升。
 
 例如，旅游网站可以保留活动名称、去掉搜索词，同时正常统计这次访问。
@@ -39,7 +41,7 @@ https://travel.example/tours?utm_campaign=spring&q=lake#map
 
 规则 `/orders/:id` 会把 `/orders/42/items` 变为 `/orders/:id/items`。按完整路径段匹配前缀，区分大小写。最多填写 32 条规则，用英文逗号分隔。每条最长 256 个字符，至少包含一个 `:id` 这样的占位符，末尾不要加斜杠。无效规则可能导致事件无法发送。
 
-如需移除自定义属性或取消某个事件，请在自己的 JavaScript 中定义同步全局函数，确保它**先于统计脚本执行**。在标签上添加 `data-before-send="filterA7s"`，属性值只填函数名，不带括号或点号。
+如需移除自定义属性或取消某个事件，请在自己的 JavaScript 中定义同步全局函数，确保它**先于统计脚本执行**。在标签上添加 `data-before-send="filterA7s"`，属性值只填函数名，不带括号或点号。如果标签是由你自己的代码插入的（例如等访客同意之后才加载），那里也不要设置 `integrity`。
 
 ```js
 window.filterA7s = function (event) {

@@ -27,6 +27,7 @@ Ma clé de site A7s est SITE_KEY. Faites passer la mesure d'audience de ce proje
 - Ajoutez ces deux lignes, dans cet ordre, dans le <head> de la mise en page racine, une seule fois, à côté de <Analytics /> :
   <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
   <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+  N’ajoute pas d’attribut integrity à cette balise. Le script est mis à jour et les navigateurs refuseraient alors de le charger.
   Le script compte les pages vues tout seul, changements de route compris. N'ajoutez aucun appel de page vue.
 - À côté de chaque appel track(name, properties) de @vercel/analytics côté navigateur, ajoutez window.a7s?.(name, properties) avec les mêmes propriétés. Laissez les appels en place.
 - Pour les appels track() de @vercel/analytics/server, trouvez la page que la personne voit après cette action et proposez-y un appel a7s(). N'ajoutez pas d'appels côté serveur.

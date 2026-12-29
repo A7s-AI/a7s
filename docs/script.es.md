@@ -10,6 +10,8 @@ description: La etiqueta del script, las opciones de privacidad, los eventos per
 
 La segunda línea es la etiqueta: colócala dentro de `<head>` en todas las páginas que quieras contar. Con `defer`, el navegador renderiza primero la página. La primera línea, un pequeño código auxiliar, es opcional. Guarda las llamadas a `a7s()` que tu código realiza antes de que se cargue el script, y el script las envía después de su primera página vista.
 
+**No añadas el atributo `integrity` a esta etiqueta.** Hace que el navegador compare el archivo con un hash fijo, así que tras nuestra próxima actualización rechazaría el script y dejarían de llegar datos.
+
 [Privacidad de las URL](/es/docs/privacy-options) · Usa el script de privacidad para filtrar las URL en el navegador antes del envío. Sustituye la etiqueta anterior y conserva los controles de consentimiento y la configuración del proxy.
 
 **[Calidad del tráfico](/es/docs/traffic-quality)** · Usa `a7s-quality-privacy.js` para comparar visitas con y sin interacción de confianza y conservar la primera página vista. Sustituye la etiqueta actual.
@@ -75,6 +77,18 @@ interface Window {
   a7s?: A7s;
 }
 ```
+
+## ¿Por qué han dejado de llegar datos de repente?
+
+Abre tu sitio y mira la consola del navegador. Si dice que el script de A7s se bloqueó por su atributo `integrity`, la etiqueta lleva el hash de una versión anterior del script. A veces lo añaden los agentes de programación.
+
+1. Busca la etiqueta de A7s, en tu HTML o en el código que la inserta.
+2. Borra solo la parte `integrity="…"`. Deja todo lo demás como está.
+3. Vuelve a desplegar. Las visitas nuevas llegan de inmediato.
+
+Las visitas de ese intervalo nunca se enviaron y no se pueden recuperar.
+
+Si la consola no muestra ese mensaje, comprueba que la etiqueta sigue en la página. Un rediseño o una plantilla nueva suele eliminarla.
 
 ## Tus propias visitas
 

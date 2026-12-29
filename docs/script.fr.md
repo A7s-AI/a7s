@@ -10,6 +10,8 @@ description: La balise du script, les options de confidentialité, les événeme
 
 La deuxième ligne est la balise : placez-la dans le `<head>` de chaque page que vous voulez compter. Avec `defer`, le navigateur affiche d’abord la page. La première ligne, une amorce, est facultative. Elle conserve les appels à `a7s()` que votre code effectue avant le chargement du script, et le script les envoie après sa première page vue.
 
+**N’ajoutez pas d’attribut `integrity` à cette balise.** Le navigateur compare alors le fichier à une empreinte fixe : après notre prochaine mise à jour, il refuserait le script et vos données s’arrêteraient.
+
 [Confidentialité des URL](/fr/docs/privacy-options) · Utilisez le script de confidentialité pour filtrer les URL dans le navigateur avant l’envoi. Remplacez la balise existante et conservez les contrôles de consentement et la configuration du proxy.
 
 **[Qualité du trafic](/fr/docs/traffic-quality)** · Avec `a7s-quality-privacy.js`, comparez les visites avec ou sans interaction de confiance en conservant la première page vue. Remplacez la balise existante.
@@ -75,6 +77,18 @@ interface Window {
   a7s?: A7s;
 }
 ```
+
+## Pourquoi mes données se sont-elles soudain arrêtées ?
+
+Ouvrez votre site et regardez la console du navigateur. Si elle indique que le script A7s a été bloqué à cause de son attribut `integrity`, la balise contient l’empreinte d’une ancienne version du script. Les agents de code en ajoutent parfois une.
+
+1. Trouvez la balise A7s, dans votre HTML ou dans le code qui l’insère.
+2. Supprimez uniquement la partie `integrity="…"`. Ne touchez à rien d’autre.
+3. Redéployez. Les nouvelles visites arrivent aussitôt.
+
+Les visites de cette période n’ont jamais été envoyées et ne peuvent pas être récupérées.
+
+Si la console n’affiche pas ce message, vérifiez que la balise est toujours sur la page. Une refonte ou un nouveau modèle la fait souvent disparaître.
 
 ## Vos propres visites
 

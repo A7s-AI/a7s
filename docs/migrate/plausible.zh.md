@@ -47,6 +47,7 @@ Plausible 不在浏览器存数据（每天重置哈希）。A7s 默认保存一
 1. 找到挂载 Plausible <script> 的位置（如 app/layout.tsx、app/[locale]/layout.tsx、index.html 或公共模板），在它旁边按顺序加一次这两行：
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
    <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+   不要给这个标签加 integrity 属性：脚本会更新，加了之后浏览器会拒绝加载。
    （若是 Next.js App Router，可在 Plausible 的 <Script> 旁边并列挂载 <Script id="a7s-analytics" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js" data-site="SITE_KEY" strategy="afterInteractive" />。）
    - a7s-privacy.js 会自动监听首屏和 SPA 的 pushState/popstate 路由切换，不要额外写手动 pageview 监听器。
    - 保持与原 Plausible 扩展完全一致：仅当原脚本启用了外链、文件下载或 hash 路由时，才加上 data-outbound-links / data-file-downloads / data-hash-routing。

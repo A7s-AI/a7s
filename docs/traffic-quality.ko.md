@@ -13,6 +13,8 @@ description: 직접 유입이 급증할 때 첫 페이지부터 입력이 있는
 <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-quality-privacy.js"></script>
 ```
 
+**이 태그에 `integrity` 속성을 추가하지 마세요.** 브라우저가 파일을 고정된 해시 값과 비교하게 되어, 다음에 스크립트가 업데이트되면 로드를 거부하고 데이터가 더 이상 들어오지 않습니다.
+
 첫 페이지뷰는 사용자 입력을 기다리지 않습니다. 품질 신호 수집을 중지하려면 품질 측정 기능이 없는 원래 스크립트로 돌아가세요. 기존 기록은 원시 데이터 보존 기간이 끝나면 만료됩니다. [URL 개인정보 보호](/ko/docs/privacy-options)
 
 ## 판단 기준

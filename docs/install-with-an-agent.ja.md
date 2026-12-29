@@ -11,6 +11,7 @@ description: A7s をプロジェクトに導入するための、Claude Code、C
 1. すべてのページの <head> を出力している場所（例：Next.js なら app/layout.tsx、Vite アプリなら index.html、サーバーレンダリングのサイトならベーステンプレート）を探し、<head> の中に次の 2 行をこの順番で 1 回だけ追加してください：
    <script>window.a7s=window.a7s||function(){(a7s.q=a7s.q||[]).push(arguments)}</script>
    <script defer data-site="SITE_KEY" data-url-privacy="standard" referrerpolicy="no-referrer" src="https://a7s.ai/js/a7s-privacy.js"></script>
+   このタグに integrity 属性を付けないでください。スクリプトは更新されるため、付けるとブラウザが読み込みを拒否します。
    設定済みのスクリプトを使い、URL のプライバシー、マスク、コールバック、参照元ポリシーを維持してください。プライバシー版に変更する場合は属性とスクリプト URL の両方を切り替えてください。
    ページビューはスクリプトが自動で数えます。シングルページアプリのルート遷移も含みます。ページビュー用のコードはほかに追加しないでください。
    既存の CSP、同意確認、タグのカスタム属性を維持してください。ドキュメントにアクセスできない場合は、タグの設置と確認だけを行い、省略した手順を報告してください。

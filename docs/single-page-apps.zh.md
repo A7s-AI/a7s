@@ -13,6 +13,8 @@ description: 路由切换会自动统计。常见框架里脚本标签该放在�
 
 在共享的 `<head>` 中先放入队列占位代码，再放带 `defer` 的脚本，各一次。Next.js 中保持这两段的顺序，别把其中一段单独改成 `next/script` 的 `afterInteractive`。保留现有同意机制、代码检查规则和 CSP。严格的 CSP 下，使用项目已有的 nonce 或哈希来允许这段静态占位代码。
 
+**不要给这个标签加 `integrity` 属性。** 它会让浏览器拿脚本和一个写死的校验值比对；我们的脚本会更新，更新后对不上，浏览器就拒绝加载，访问数据也会停。
+
 **Next.js（App Router）**，在 `app/layout.tsx` 里：
 
 ```tsx
