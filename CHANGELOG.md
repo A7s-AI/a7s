@@ -2,6 +2,12 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.29.4 (2026-12-29)
+
+### Fixes
+- **Search Console query impressions and CTR now match Google Search Console.** Previously, when a search showed several links from your site (such as sitelinks for your brand name), A7s added up each link's impressions for that query. That made query impressions several times too high, pushed CTR down, and sometimes put top-ranking brand queries into Striking Distance opportunities. A7s now uses Google's site-level query totals instead, while keeping each query's top landing page.
+- After this update, query impressions may drop and CTR may rise — that is the corrected number, not missing data. Historical dates are being backfilled automatically in the background and will finish within a day (you can also click **Sync now** in your Search Console settings to refresh the last 30 days right away); until backfill finishes, older and newer dates in a range may briefly mix both counts.
+
 ## v2026.12.29.3 (2026-12-29)
 
 ### Highlights & Improvements
