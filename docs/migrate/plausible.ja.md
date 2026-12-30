@@ -99,7 +99,7 @@ Strict safety rules:
 A7s の **設定** からキーと OAuth 接続を管理できます。
 
 - **API キー**：`/settings/apikeys`（`a7s_k_…` キーの作成・失効、およびクイック MCP コピーコマンド）。[API](/ja/docs/api)を参照してください。
-- **連携済みアプリ（MCP）**：`/settings/connected-apps`（Claude Code、Antigravity、ChatGPT 向けの OAuth セッション）。[MCP サーバー](/ja/docs/mcp)を参照してください。
+- **連携アプリ（MCP）**：`/settings/connected-apps`（Claude Code、Antigravity、ChatGPT 向けの OAuth セッション）。[MCP サーバー](/ja/docs/mcp)を参照してください。
 
 `https://a7s.ai/mcp` に接続したら、両方のツールを少なくとも丸 1 日（できれば 3〜7 日）並行して動かします。その後、下の検証プロンプトをエージェントに貼り付けてください。
 

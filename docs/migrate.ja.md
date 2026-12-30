@@ -14,7 +14,7 @@ A7s のすべてのドキュメントページは、末尾に `.md` を付ける
 
 エージェントは、読み取り専用の分析アクセスを使って移行結果を自動検証することもできます。
 
-- **MCP サーバー（`https://a7s.ai/mcp`）**：Claude Code、Antigravity、VS Code、ChatGPT を OAuth で接続し、**設定 → 連携済みアプリ**（`/settings/connected-apps`）で認可済みクライアントを管理できます。[MCP サーバー](/ja/docs/mcp)を参照してください。
+- **MCP サーバー（`https://a7s.ai/mcp`）**：Claude Code、Antigravity、VS Code、ChatGPT を OAuth で接続し、**設定 → 連携アプリ**（`/settings/connected-apps`）で認可済みクライアントを管理できます。[MCP サーバー](/ja/docs/mcp)を参照してください。
 - **API キー（`a7s_k_…`）**：スクリプト、CI での数値整合チェック、OAuth 非対応の MCP クライアント向けに、**設定 → API キー**（`/settings/apikeys`）でワークスペースの API キーを作成・確認・失効できます。[API](/ja/docs/api)を参照してください。
 
 ## 現在お使いのツールを選ぶ

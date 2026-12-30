@@ -8,6 +8,18 @@ Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET ht
 - **A hint for mistyped email domains at sign-in.** If the security check cannot load and you sign in with an email code instead, A7s now tells you when the email domain cannot receive mail, so you can check the spelling.
 - Error messages are now more consistent when something goes wrong on our side.
 
+## v2026.12.30.3 (2026-12-30)
+
+### Fixes
+- Bold and italic text now shows correctly on Chinese, Japanese and Korean pages. In some places the raw asterisks were visible.
+- Docs pages no longer scroll sideways on phones when a line contains one very long word.
+- The Connected apps page and Ask AI now describe access and pasted keys more exactly.
+
+## v2026.12.30.2 (2026-12-30)
+
+### Highlights & Improvements
+- **Connecting Google Search Console now takes two steps in a row.** First you confirm your Google account, then you allow A7s to read your search data. There is no longer a box to tick by hand on Google's page. If it does not connect, you can usually try again with **Reconnect** in the message.
+
 ## v2026.12.29.4 (2026-12-29)
 
 ### Fixes
