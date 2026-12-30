@@ -2,6 +2,12 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2026.12.30.4 (2026-12-30)
+
+### Fixes
+- **A hint for mistyped email domains at sign-in.** If the security check cannot load and you sign in with an email code instead, A7s now tells you when the email domain cannot receive mail, so you can check the spelling.
+- Error messages are now more consistent when something goes wrong on our side.
+
 ## v2026.12.29.4 (2026-12-29)
 
 ### Fixes
