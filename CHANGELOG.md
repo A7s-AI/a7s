@@ -2,6 +2,25 @@
 
 Public release notes for **[A7s](https://a7s.ai)** · Live version API: [`GET https://a7s.ai/api/version`](https://a7s.ai/api/version).
 
+## v2027.01.02.2 (2027-01-02)
+
+### Fixes
+- Site audits, filling in site details from your website, and Ask AI now read very large or broken pages faster.
+- Text that Ask AI reads from a web page now shows special characters such as © correctly.
+
+## v2027.01.02.1 (2027-01-02)
+
+### Highlights & Improvements
+- **Add sites on more hosting platforms.** You can now add your own site when it lives on a subdomain of platforms such as `run.app`, `it.com` or `elasticbeanstalk.com`.
+- Email sign-in codes now allow two more wrong tries before you need a new code.
+
+### Fixes
+- When you are over your plan late in the month and collection will not pause before the monthly count starts again, the dashboard, the billing page and the email now say so and name the day the count starts again. Before this, they could show a pause date that did not apply.
+- If an AI tool sends A7s a connection request that is not valid, you now see what went wrong on an A7s page.
+
+### Documentation
+- The [MCP guide](https://a7s.ai/docs/mcp) now links to the optional A7s Growth Assistant for Orca (in Chinese), in all 8 languages.
+
 ## v2026.12.30.4 (2026-12-30)
 
 ### Fixes
