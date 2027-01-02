@@ -47,6 +47,8 @@ Codex 会在浏览器里打开登录页。如果没有打开，再运行 `codex 
 
 可用 `orca mcp list --json` 核查本机或配对主机上的 MCP 服务列表；如需让 Orca Bot 使用本机 MCP，可在 Bot 的 **Tools** 设置中开启 **Your MCP servers**。
 
+也可以[在 Orca 中打开 A7s 增长助手（中文版）](https://share.orca.dev/bots/share/4bb81783633a41858c4f40d10f5092cb)。导入时确认允许助手使用 `a7s` 工具，在助手的工具设置中登录自己的 A7s 账号，再发送 `帮我看看网站`。数据足够时，助手会提出一件值得做的事，由你决定是否去做。周报和日检可按需分别开启。
+
 ### Grok Build（原 Cursor）
 
 Cursor 已于 2026 年 11 月 30 日更名为 **Grok Build**（[更名公告](https://grok.com/news/cursor-is-now-grok-build)，[Grok Build MCP 文档](https://docs.grok.com/build/agents-window/mcp)）。Agents Window 会读取项目级 `.cursor/mcp.json` 或全局 `~/.cursor/mcp.json`，Grok Build 终端版（TUI）同样兼容读取 `.cursor/mcp.json`（也可使用 `grok mcp add`）：

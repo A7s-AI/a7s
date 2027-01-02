@@ -47,6 +47,8 @@ Add A7s once in Orca and every agent on that computer or remote Orca server shar
 
 Run `orca mcp list --json` to inspect configured servers on the host. To expose host MCP servers to an Orca Bot, enable **Your MCP servers** under the bot's **Tools** settings.
 
+You can also [open the A7s Growth Assistant (Chinese version) in Orca](https://share.orca.dev/bots/share/4bb81783633a41858c4f40d10f5092cb). When importing it, confirm that it can use the `a7s` tools. Sign in to your own A7s account in the assistant’s tool settings, then send `帮我看看网站` (“Review my site”). With enough data, it suggests one action and leaves the decision to you. You can enable weekly reports and daily checks separately.
+
 ### Grok Build (formerly Cursor)
 
 Cursor was renamed to **Grok Build** on November 30, 2026 ([announcement](https://grok.com/news/cursor-is-now-grok-build), [Grok Build MCP docs](https://docs.grok.com/build/agents-window/mcp)). The Agents Window reads `.cursor/mcp.json` (project) or `~/.cursor/mcp.json` (global), and the Grok Build TUI also reads `.cursor/mcp.json` for compatibility (or use `grok mcp add`):

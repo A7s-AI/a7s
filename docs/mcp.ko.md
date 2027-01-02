@@ -49,6 +49,8 @@ Orca에 A7s를 한 번만 추가하고 로그인하면 해당 컴퓨터 또는 �
 
 호스트에 설정된 서버 목록은 `orca mcp list --json`으로 확인할 수 있으며, Orca Bot에서 사용하려면 봇의 **Tools** 설정에서 **Your MCP servers**를 켜세요.
 
+[Orca에서 A7s 성장 도우미(중국어 버전)를 열어](https://share.orca.dev/bots/share/4bb81783633a41858c4f40d10f5092cb) 사용할 수도 있습니다. 가져올 때 `a7s` 도구 사용을 허용하고 도우미의 도구 설정에서 본인의 A7s 계정으로 로그인하세요. 그런 다음 `帮我看看网站`(사이트를 살펴봐 주세요)라고 보내세요. 데이터가 충분하면 도우미가 개선할 점을 하나 제안합니다. 실행 여부는 직접 결정할 수 있습니다. 주간 보고서와 일일 점검은 각각 켤 수 있습니다.
+
 ### Grok Build(구 Cursor)
 
 Cursor는 2026년 11월 30일에 **Grok Build**로 이름이 바뀌었습니다([공지](https://grok.com/news/cursor-is-now-grok-build), [Grok Build MCP 문서](https://docs.grok.com/build/agents-window/mcp)). Agents Window는 프로젝트 `.cursor/mcp.json` 또는 전역 `~/.cursor/mcp.json`을 읽고, Grok Build TUI도 호환성을 위해 `.cursor/mcp.json`을 함께 읽습니다(`grok mcp add`도 지원).
